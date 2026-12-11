@@ -1,0 +1,542 @@
+{
+  "_comment": "Declarative media standardization map for active portfolio repositories. Excludes deferred VO/SLAM repos, LaneLinesDetection (on hold), archived repos (Yolov_models, VO2MAP, RoadTagByCameraGps), private default-off repos, and unrelated local folders.",
+  "local_demo_root": "/home/thippeswamy/Downloads/project_organized/project_demo_organized",
+  "local_runner_root": "/home/thippeswamy/Downloads/project_organized/project_runners",
+  "repos": {
+    "FaceRecognition": {
+      "branch": "master",
+      "items": [
+        {
+          "type": "video",
+          "source": "local:face_recognition/face_recognition_demo.mp4",
+          "out": "face_recognition_demo.mp4",
+          "title": "Real-Time Face Recognition Inference",
+          "max_width": 1280
+        },
+        {
+          "type": "video",
+          "source": "local:face_recognition/face_recognition_with_auto_tagging.mp4",
+          "out": "face_recognition_auto_tagging.mp4",
+          "title": "One-Shot Auto-Tagging with Depth Sensing",
+          "max_width": 1280
+        },
+        {
+          "type": "video",
+          "source": "local:face_recognition/face_recognition_with_auto_training.mp4",
+          "out": "face_recognition_auto_training.mp4",
+          "title": "Automated Dataset Augmentation & Training",
+          "max_width": 1280
+        },
+        {
+          "type": "image",
+          "source": "github:FaceRecognition/master/runs/classify/case1/results.png",
+          "out": "training_results.webp",
+          "title": "YOLOv8 Classifier Training & Validation Curves",
+          "fit": "contain"
+        }
+      ]
+    },
+    "ZED2i": {
+      "branch": "master",
+      "items": [
+        {
+          "type": "stereo_video",
+          "left": "github:ZED2i/master/default/code/Working/ZedSdk/camera control/python/left.avi",
+          "right": "github:ZED2i/master/default/code/Working/ZedSdk/camera control/python/right.avi",
+          "out": "zed2i_stereo_capture.mp4",
+          "title": "Synchronized ZED 2i Left & Right Stereo Capture",
+          "max_width": 1280
+        }
+      ]
+    },
+    "ImageProcessingCourse": {
+      "branch": "master",
+      "items": [
+        {
+          "type": "image",
+          "source": "github:ImageProcessingCourse/master/Weeak1/Q1/G1_Output10.jpg",
+          "out": "filtering_output_01.webp",
+          "title": "Spatial Filtering & Edge Enhancement Output",
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "source": "github:ImageProcessingCourse/master/Weeak1/Q1/G1_Output11.jpg",
+          "out": "filtering_output_02.webp",
+          "title": "Frequency-Domain Transform & Noise Removal",
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "source": "github:ImageProcessingCourse/master/Weeak1/Q1/G1_Output12.jpg",
+          "out": "filtering_output_03.webp",
+          "title": "Morphological & Gradient Feature Analysis",
+          "fit": "contain"
+        }
+      ]
+    },
+    "LaneMappingTool": {
+      "branch": "master",
+      "items": [
+        {
+          "type": "video",
+          "source": "local:lane_mapping_tool/lane_mapping_tool_v3.mp4",
+          "out": "lane_mapping_tool_v3.mp4",
+          "title": "Lane Graph v3: Spline Smoothing & Junction Logic",
+          "max_width": 1600,
+          "crf": 25
+        },
+        {
+          "type": "video",
+          "source": "local:lane_mapping_tool/lane_mapping_tool_lane_visualization_editing_tool.mp4",
+          "out": "lane_visualization_editor.mp4",
+          "title": "Interactive Lane Visualization & Editing Studio",
+          "max_width": 1440,
+          "crf": 27
+        },
+        {
+          "type": "image",
+          "source": "github:LaneMappingTool/master/web/frontend/public/reference_ui.png",
+          "out": "reference_ui.webp",
+          "title": "Web Frontend Editing & Graph Inspection UI",
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "source": "local:lane_mapping_tool/lane_mapping_tool_v3_hotspot_analysis.png",
+          "out": "hotspot_analysis.webp",
+          "title": "Curvature & Path Hotspot Analysis",
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "source": "local:lane_mapping_tool/lane_mapping_tool_v3_run_comparison.png",
+          "out": "run_comparison.webp",
+          "title": "Multi-Run Trajectory Smoothing Comparison",
+          "fit": "contain"
+        }
+      ]
+    },
+    "sdf_to_nav_mesh": {
+      "branch": "master",
+      "items": [
+        {
+          "type": "image",
+          "source": "github:sdf_to_nav_mesh/master/docs/gazebo_world.png",
+          "out": "gazebo_world.webp",
+          "title": "Source Gazebo SDF Uneven-Terrain World",
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "source": "github:sdf_to_nav_mesh/master/docs/rviz_nav_mesh.png",
+          "out": "rviz_nav_mesh.webp",
+          "title": "Generated 3D Navigation Mesh in RViz2",
+          "fit": "contain"
+        },
+        {
+          "type": "video",
+          "source": "github:3d_robot/master/mesh_navigation/docs/images/controllers/mesh_mppi.gif",
+          "out": "mesh_navigation_mppi.mp4",
+          "title": "3D Mesh-Based MPPI Navigation over Uneven Terrain",
+          "max_width": 1280
+        },
+        {
+          "type": "image",
+          "source": "github:3d_robot/master/elevation_mapping_cupy/docs/media/overview.png",
+          "out": "elevation_mapping_overview.webp",
+          "title": "GPU Elevation Mapping & Terrain Decomposition",
+          "fit": "contain"
+        }
+      ]
+    },
+    "Carla": {
+      "branch": "master",
+      "items": [
+        {
+          "type": "carla_timelapse",
+          "repo": "Carla",
+          "branch": "master",
+          "prefix": "examples/_out/",
+          "sample_count": 30,
+          "fps": 6,
+          "out": "carla_simulation_timelapse.mp4",
+          "title": "CARLA Autonomous Traffic & Scenario Simulation",
+          "still_out": "carla_scene_frame.webp",
+          "still_title": "CARLA Sensor Camera Simulation Frame"
+        }
+      ]
+    },
+    "MBD-dSPACE": {
+      "branch": "master",
+      "items": [
+        {
+          "type": "video",
+          "source": "local:vehicle_control/vehicle_control_dspace_motor_control_1.mp4",
+          "out": "dspace_motor_control.mp4",
+          "title": "dSPACE SCALEXIO Real-Time Motor Control (HIL)",
+          "max_width": 1280
+        },
+        {
+          "type": "video",
+          "source": "local:vehicle_control/vehicle_control_car_3d_space_project_1_recording_phone_edited.mp4",
+          "out": "dspace_car_hardware_demo.mp4",
+          "title": "MATLAB/Simulink & dSPACE Vehicle Hardware Validation",
+          "max_width": 1280
+        },
+        {
+          "type": "image",
+          "source": "local:vehicle_control/vehicle_control_vehicle_controller_1.png",
+          "out": "dspace_simulink_controller_01.webp",
+          "title": "Simulink Vehicle Control Logic Architecture",
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "source": "local:vehicle_control/vehicle_control_vehicle_controller_2.png",
+          "out": "dspace_simulink_controller_02.webp",
+          "title": "Closed-Loop SIL / HIL Subsystem Model",
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "source": "local:vehicle_control/vehicle_control_car_3d_space_hardware_image_1.jpg",
+          "out": "dspace_hardware_01.webp",
+          "title": "dSPACE Hardware-in-the-Loop Test Bench Setup"
+        },
+        {
+          "type": "image",
+          "source": "local:vehicle_control/vehicle_control_car_3d_space_hardware_image_3.jpg",
+          "out": "dspace_hardware_02.webp",
+          "title": "Vehicle Controller & Actuator Wiring Integration"
+        }
+      ]
+    },
+    "Arduino": {
+      "branch": "master",
+      "items": [
+        {
+          "type": "video",
+          "source": "local:ultrasonic_sensors/ultrasonic_sensors_video_11.mp4",
+          "out": "ultrasonic_obstacle_avoidance.mp4",
+          "title": "Ultrasonic Sensor Obstacle-Avoiding Car Demo",
+          "max_width": 1280
+        },
+        {
+          "type": "image",
+          "source": "local:ultrasonic_sensors/ultrasonic_sensors_image_01.jpg",
+          "out": "ultrasonic_hardware_01.webp",
+          "title": "Ultrasonic Ranging & Microcontroller Wiring"
+        },
+        {
+          "type": "image",
+          "source": "local:automatic_irrigation_system/automatic_irrigation_system_image_01.jpg",
+          "out": "iot_irrigation_01.webp",
+          "title": "IoT Automatic Irrigation & Water Management Hardware"
+        },
+        {
+          "type": "image",
+          "source": "local:automatic_irrigation_system/automatic_irrigation_system_image_07.jpg",
+          "out": "iot_irrigation_02.webp",
+          "title": "Soil-Moisture Sensing & Relay Pump Assembly"
+        },
+        {
+          "type": "image",
+          "source": "local:two_way_traffic_light/two_way_traffic_light_image_01.jpg",
+          "out": "traffic_control_01.webp",
+          "title": "Two-Way Traffic Light Controller Circuit"
+        },
+        {
+          "type": "image",
+          "source": "local:light_controller/light_controller_image_01.jpg",
+          "out": "light_controller_01.webp",
+          "title": "Automated Light Controller Prototype"
+        }
+      ]
+    },
+    "EceProject": {
+      "branch": "master",
+      "items": [
+        {
+          "type": "video",
+          "source": "github:EceProject/master/Arduino Uno/FireTracking/assets/video1.mp4",
+          "out": "fire_tracking_demo_01.mp4",
+          "title": "Embedded Vision Fire Detection & Tracking Demo",
+          "max_width": 1280
+        },
+        {
+          "type": "video",
+          "source": "github:EceProject/master/Arduino Uno/Resources/Media/fire2.mp4",
+          "out": "fire_tracking_demo_02.mp4",
+          "title": "Real-Time Flame Tracking Test Sequence",
+          "max_width": 1280
+        },
+        {
+          "type": "image",
+          "source": "github:EceProject/master/Arduino Uno/FireTracking/assets/Images/fireImages1.png",
+          "out": "fire_tracking_frame_01.webp",
+          "title": "Fire Tracking Vision Pipeline Snapshot"
+        }
+      ]
+    },
+    "SpeechCalculator": {
+      "branch": "main",
+      "items": [
+        {
+          "type": "video",
+          "source": "local:calculator/calculator_speech_calculator.gif",
+          "out": "speech_calculator_demo.mp4",
+          "title": "Voice Expression Parsing & Calculation Demo",
+          "max_width": 960
+        },
+        {
+          "type": "image",
+          "source": "local:calculator/calculator_image_01.png",
+          "out": "calculator_ui_01.webp",
+          "title": "Calculator Interface & Expression Evaluator",
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "source": "local:calculator/calculator_image_03.webp",
+          "out": "calculator_ui_02.webp",
+          "title": "Spoken Math Input & Result Display",
+          "fit": "contain"
+        }
+      ]
+    },
+    "3D-Car-racing-game": {
+      "branch": "main",
+      "items": [
+        {
+          "type": "video",
+          "source": "local:car_racing/car_racing_car_game_1.mp4",
+          "out": "car_racing_gameplay_01.mp4",
+          "title": "Unity 3D Car Racing — Complete Track Run",
+          "max_width": 1280
+        },
+        {
+          "type": "video",
+          "source": "local:car_racing/car_racing_gta_3_2024_06_14_16_10_23.mp4",
+          "out": "car_racing_gameplay_02.mp4",
+          "title": "Unity 3D City Driving & Physics Showcase",
+          "max_width": 1280,
+          "crf": 27
+        }
+      ]
+    },
+    "Snake-GUI-game": {
+      "branch": "main",
+      "items": [
+        {
+          "type": "video",
+          "source": "local:snake_game/snake_game_video_11.mp4",
+          "out": "snake_gameplay.mp4",
+          "title": "Java Swing Snake GUI — Complete Gameplay",
+          "max_width": 1280
+        },
+        {
+          "type": "image",
+          "source": "local:snake_game/snake_game_image_01.png",
+          "out": "snake_screen_01.webp",
+          "title": "Snake GUI Game Board",
+          "fit": "contain"
+        }
+      ]
+    },
+    "Maze-game": {
+      "branch": "main",
+      "items": [
+        {
+          "type": "video",
+          "source": "local:maze_game/maze_game.mp4",
+          "out": "maze_gameplay.mp4",
+          "title": "Greenfoot Maze Game — Complete Run",
+          "max_width": 1080,
+          "fit": "contain"
+        }
+      ]
+    },
+    "ChainReactionGame": {
+      "branch": "main",
+      "items": [
+        {
+          "type": "video",
+          "source": "local:chain_reaction/chain_reaction_video_11.mp4",
+          "out": "chain_reaction_gameplay.mp4",
+          "title": "Chain Reaction Strategy Game — Complete Demo",
+          "max_width": 1280
+        },
+        {
+          "type": "image",
+          "source": "local:chain_reaction/chain_reaction_image_01.png",
+          "out": "chain_reaction_screen_01.webp",
+          "title": "Chain Reaction Grid State",
+          "fit": "contain"
+        }
+      ]
+    },
+    "SuperMarioGame": {
+      "branch": "main",
+      "items": [
+        {
+          "type": "video",
+          "source": "local:super_mario/super_mario_video_11.mp4",
+          "out": "super_mario_gameplay.mp4",
+          "title": "Java 2D Platformer (Super Mario Clone) Demo",
+          "max_width": 1280,
+          "crf": 27
+        },
+        {
+          "type": "image",
+          "source": "local:super_mario/super_mario_image_01.png",
+          "out": "super_mario_screen_01.webp",
+          "title": "2D Platformer Level Design",
+          "fit": "contain"
+        }
+      ]
+    },
+    "BallonBlastGame": {
+      "branch": "main",
+      "items": [
+        {
+          "type": "video",
+          "source": "local:balloon_blast/balloon_blast_video_11.mp4",
+          "out": "balloon_blast_gameplay.mp4",
+          "title": "Balloon Blast Arcade Game — Complete Demo",
+          "max_width": 1280
+        }
+      ]
+    },
+    "BrickGame": {
+      "branch": "main",
+      "items": [
+        {
+          "type": "video",
+          "source": "local:brick/brick_video_11.mp4",
+          "out": "brick_breaker_gameplay.mp4",
+          "title": "Brick Breaker Arcade Game — Complete Demo",
+          "max_width": 1280
+        }
+      ]
+    },
+    "Flappy-bird-game": {
+      "branch": "main",
+      "items": [
+        {
+          "type": "video",
+          "source": "local:flappy_bird/flappy_bird_game.mp4",
+          "out": "flappy_bird_gameplay.mp4",
+          "title": "Flappy Bird Java Clone — Complete Demo",
+          "max_width": 720,
+          "fit": "contain"
+        }
+      ]
+    },
+    "TicTacToeGUI": {
+      "branch": "main",
+      "items": [
+        {
+          "type": "video",
+          "source": "local:tic_tac_toe/tic_tac_toe_video_11.mp4",
+          "out": "tic_tac_toe_ai_gameplay.mp4",
+          "title": "Tic-Tac-Toe GUI with AI — Complete Match",
+          "max_width": 1280
+        }
+      ]
+    },
+    "Puzzle-game": {
+      "branch": "main",
+      "items": [
+        {
+          "type": "video",
+          "source": "local:puzzle_game/puzzle_game_my_puzzle_2024_06_14_08_17_51.mp4",
+          "out": "number_puzzle_gameplay.mp4",
+          "title": "Sliding Number Puzzle GUI — Complete Solve",
+          "max_width": 720,
+          "crf": 27,
+          "fit": "contain"
+        }
+      ],
+      "runners": [
+        "number-puzzle/NumberPuzzleGame.jar",
+        "number-puzzle/NumberPuzzleGame.exe"
+      ]
+    },
+    "SecureAppLocker": {
+      "branch": "main",
+      "items": [
+        {
+          "type": "image",
+          "source": "local:locker_app/locker_app.png",
+          "out": "secure_app_locker_01.webp",
+          "title": "Secure App Locker Authentication UI",
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "source": "local:locker_app/locker_app_2.png",
+          "out": "secure_app_locker_02.webp",
+          "title": "Locked Applications Control Panel",
+          "fit": "contain"
+        }
+      ]
+    },
+    "BasicMathCalculatorApp": {
+      "branch": "main",
+      "items": [],
+      "runners": [
+        "basic-math-calculator/BasicMathCalculator.jar",
+        "basic-math-calculator/BasicMathCalculator.exe"
+      ]
+    },
+    "HandCricketGame": {
+      "branch": "main",
+      "items": [],
+      "runners": [
+        "hand-cricket/HandCricketGame.jar",
+        "hand-cricket/HandCricketGame.exe"
+      ]
+    },
+    "LoginSystemWithGUI": {
+      "branch": "main",
+      "items": [],
+      "runners": [
+        "login-system-gui/LoginSystemWithGUI.jar",
+        "login-system-gui/LoginSystemWithGUI.exe"
+      ]
+    },
+    "MultiAppRunnerLoginAuth": {
+      "branch": "main",
+      "items": [],
+      "runners": [
+        "multi-app-runner-login-auth/MultiAppRunnerLoginAuth.jar",
+        "multi-app-runner-login-auth/MultiAppRunnerLoginAuth.exe"
+      ]
+    },
+    "NumberGuesserGame": {
+      "branch": "main",
+      "items": [],
+      "runners": [
+        "number-guesser/NumberGuesserApp.jar",
+        "number-guesser/NumberGuesserApp.exe"
+      ]
+    },
+    "SimpleContactsManager": {
+      "branch": "main",
+      "items": [],
+      "runners": [
+        "simple-contacts-messages-manager/SimpleConactsMessagesManager.jar",
+        "simple-contacts-messages-manager/SimpleConactsMessagesManager.exe"
+      ]
+    },
+    "TextBasedTicTacToe": {
+      "branch": "main",
+      "items": [],
+      "runners": [
+        "tic-tac-toe/TicTacToeConsoleGame.jar",
+        "tic-tac-toe/TicTacToeConsoleGame.exe"
+      ]
+    }
+  }
+}
