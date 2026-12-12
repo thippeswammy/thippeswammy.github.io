@@ -516,15 +516,15 @@
       opacity: 0; transform: translateY(20px); pointer-events: none; transition: opacity .4s, transform .5s var(--ease); backdrop-filter: blur(20px); }
     .to-top.show { opacity: 1; transform: none; pointer-events: auto; }
     /* Collapsible Page Outline / Skeleton Navigator (aligned flush with header.top right edge on all screens) */
-    .outline-wrap { position: fixed; right: max(16px, calc((100vw - 1180px) / 2)); top: 16px; z-index: 1900; display: flex; flex-direction: column; align-items: flex-end; gap: 8px;
+    .outline-wrap { position: fixed; right: max(16px, 2.5vw, calc((100vw - 1580px) / 2)); top: 16px; z-index: 1900; display: flex; flex-direction: column; align-items: flex-end; gap: 8px;
       transform: translateY(var(--ol-y, 64px)); transition: transform .55s var(--ease); will-change: transform; }
     .outline-wrap.header-hidden { transform: translateY(0); }
     .outline-toggle { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 99px; border: 1px solid var(--border-hi);
-      background: rgba(10, 12, 26, .88); color: var(--text); font-family: var(--mono); font-size: 12px; font-weight: 500; cursor: pointer;
+      background: rgba(10, 12, 26, .92); color: var(--text); font-family: var(--mono); font-size: 12px; font-weight: 500; cursor: pointer;
       box-shadow: 0 10px 28px rgba(0, 0, 0, .42); transition: border-color .25s, background .25s, color .25s; }
-    .outline-toggle:hover, .outline-wrap.open .outline-toggle { border-color: rgba(var(--accent-rgb), .75); background: rgba(16, 20, 42, .96); color: #fff; }
+    .outline-toggle:hover, .outline-wrap.open .outline-toggle { border-color: rgba(var(--accent-rgb), .75); background: #10142a; color: #fff; }
     .outline-panel { width: min(272px, calc(100vw - 24px)); max-height: min(65dvh, calc(100dvh - 120px)); display: none; flex-direction: column; border-radius: 16px; border: 1px solid var(--border-hi);
-      background: rgba(10, 12, 26, .96); box-shadow: 0 24px 64px rgba(0, 0, 0, .65); overflow: hidden; }
+      background: #0a0c1a; box-shadow: 0 24px 64px rgba(0, 0, 0, .7); overflow: hidden; }
     .outline-wrap.open .outline-panel { display: flex; }
     .outline-head { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; border-bottom: 1px solid var(--border);
       font-family: var(--mono); font-size: 11px; color: var(--cyan); letter-spacing: .08em; text-transform: uppercase; }

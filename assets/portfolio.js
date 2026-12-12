@@ -961,8 +961,10 @@
     function syncOutlineOffset() {
       var owSync = document.getElementById('outline-wrap');
       if (!owSync || !header) return;
-      var hOffset = header.offsetHeight + 10;
-      owSync.style.setProperty('--ol-y', hOffset + 'px');
+      var hr = header.getBoundingClientRect();
+      var rightGap = Math.max(10, Math.round(document.documentElement.clientWidth - hr.right));
+      owSync.style.right = rightGap + 'px';
+      owSync.style.setProperty('--ol-y', (header.offsetHeight + 10) + 'px');
       owSync.classList.toggle('header-hidden', header.classList.contains('hidden'));
     }
     syncOutlineOffset();
