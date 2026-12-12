@@ -962,9 +962,18 @@
       var owSync = document.getElementById('outline-wrap');
       if (!owSync || !header) return;
       var hr = header.getBoundingClientRect();
-      var rightGap = Math.max(10, Math.round(document.documentElement.clientWidth - hr.right));
-      owSync.style.right = rightGap + 'px';
-      owSync.style.setProperty('--ol-y', (header.offsetHeight + 10) + 'px');
+      var vw = document.documentElement.clientWidth;
+      var rightSpace = vw - hr.right;
+      var btnW = 108;
+      if (rightSpace >= btnW + 24) {
+        // Wide screen: place outside header.top, directly to the right of Contact, vertically centered with header
+        owSync.style.right = Math.round(rightSpace - btnW - 12) + 'px';
+        owSync.style.setProperty('--ol-y', Math.max(0, Math.round((header.offsetHeight - 34) / 2)) + 'px');
+      } else {
+        // Normal / mobile screen: align flush with header.top right edge, just below header
+        owSync.style.right = Math.max(10, Math.round(rightSpace)) + 'px';
+        owSync.style.setProperty('--ol-y', (header.offsetHeight + 10) + 'px');
+      }
       owSync.classList.toggle('header-hidden', header.classList.contains('hidden'));
     }
     syncOutlineOffset();
