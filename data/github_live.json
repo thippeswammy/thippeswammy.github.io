@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T16:02:25Z",
+  "generatedAt": "2026-12-12T16:14:09Z",
   "owner": "thippeswammy",
   "repos": {
     "3D-Car-racing-game": {
@@ -789,101 +789,92 @@
       "demos": [
         {
           "type": "image",
-          "src": "https://raw.githubusercontent.com/thippeswammy/ImageProcessingCourse/master/Weeak1/Q1/ProcessedImage%3D256By128%20%20ColorLevelsPerPixel%3D2%20%20NumbersOfBitsPerPixel%3D1.jpg",
-          "title": "Week 1 \u00b7 Q1: 1-Bit Intensity Quantization (2 Gray Levels)",
+          "src": "https://raw.githubusercontent.com/thippeswammy/ImageProcessingCourse/master/assets/portfolio/01_bit_depth_quantization.webp",
+          "title": "Week 1 \u00b7 Q1: Intensity Bit-Depth Quantization (8-Bit to 1-Bit)",
           "repo": "ImageProcessingCourse",
-          "width": 1536,
-          "height": 864,
+          "width": 1242,
+          "height": 817,
           "fit": "contain"
         },
         {
           "type": "image",
-          "src": "https://raw.githubusercontent.com/thippeswammy/ImageProcessingCourse/master/Weeak1/Q1/ProcessedImage%3D256By16%20%20ColorLevelsPerPixel%3D16%20%20NumbersOfBitsPerPixel%3D4.jpg",
-          "title": "Week 1 \u00b7 Q1: 4-Bit Intensity Quantization (16 Gray Levels)",
+          "src": "https://raw.githubusercontent.com/thippeswammy/ImageProcessingCourse/master/assets/portfolio/02_spatial_filtering_downsampling.webp",
+          "title": "Week 1 \u00b7 Q2 & Q4: Spatial Averaging & Block Resolution Downsampling",
           "repo": "ImageProcessingCourse",
-          "width": 1536,
-          "height": 864,
+          "width": 1150,
+          "height": 817,
           "fit": "contain"
         },
         {
           "type": "image",
-          "src": "https://raw.githubusercontent.com/thippeswammy/ImageProcessingCourse/master/Weeak1/Q1/ProcessedImage%3D256By2%20%20ColorLevelsPerPixel%3D128%20%20NumbersOfBitsPerPixel%3D7.jpg",
-          "title": "Week 1 \u00b7 Q1: 7-Bit Intensity Quantization (128 Gray Levels)",
+          "src": "https://raw.githubusercontent.com/thippeswammy/ImageProcessingCourse/master/assets/portfolio/03_geometric_transforms.webp",
+          "title": "Week 1 \u00b7 Q3: Geometric Rotation & Affine Warping (+45\u00b0 / +90\u00b0 / Scaled)",
           "repo": "ImageProcessingCourse",
-          "width": 1536,
-          "height": 864,
+          "width": 939,
+          "height": 817,
           "fit": "contain"
         },
         {
           "type": "image",
-          "src": "https://raw.githubusercontent.com/thippeswammy/ImageProcessingCourse/master/Weeak1/Q4/image_3x3.jpg",
-          "title": "Week 1 \u00b7 Q4: Spatial Resolution Downsampling (3\u00d73 Block Averaging)",
+          "src": "https://raw.githubusercontent.com/thippeswammy/ImageProcessingCourse/master/assets/portfolio/04_dct_jpeg_quantization.webp",
+          "title": "Week 2 \u00b7 Q2 & Q6: 8\u00d78 Block 2D DCT Transform & JPEG Quantization Error",
           "repo": "ImageProcessingCourse",
-          "width": 1280,
-          "height": 720,
+          "width": 1044,
+          "height": 817,
           "fit": "contain"
         },
         {
           "type": "image",
-          "src": "https://raw.githubusercontent.com/thippeswammy/ImageProcessingCourse/master/Weeak1/Q4/image_7x7.jpg",
-          "title": "Week 1 \u00b7 Q4: Spatial Resolution Downsampling (7\u00d77 Block Averaging)",
+          "src": "https://raw.githubusercontent.com/thippeswammy/ImageProcessingCourse/master/assets/portfolio/05_fft_frequency_filtering.webp",
+          "title": "Week 2 \u00b7 Q5: 2D FFT Spectrum & Low-Pass / High-Pass Frequency Filtering",
           "repo": "ImageProcessingCourse",
-          "width": 548,
-          "height": 308,
+          "width": 1155,
+          "height": 817,
           "fit": "contain"
         },
         {
           "type": "image",
-          "src": "https://raw.githubusercontent.com/thippeswammy/ImageProcessingCourse/master/Weeak2/Q2/DCT_img0.png",
-          "title": "Week 2 \u00b7 Q2: 2D Orthonormal Discrete Cosine Transform (DCT)",
+          "src": "https://raw.githubusercontent.com/thippeswammy/ImageProcessingCourse/master/assets/portfolio/06_prediction_error_entropy.webp",
+          "title": "Week 2 \u00b7 Q6: Spatial Prediction Error & Entropy Histogram Analysis",
           "repo": "ImageProcessingCourse",
-          "width": 256,
-          "height": 256,
+          "width": 1290,
+          "height": 816,
           "fit": "contain"
         },
         {
           "type": "image",
-          "src": "https://raw.githubusercontent.com/thippeswammy/ImageProcessingCourse/master/Weeak2/Q3/QuantizedImg.png",
-          "title": "Week 2 \u00b7 Q3: Uniform Coefficient Quantization (JPEG-Style)",
+          "src": "https://raw.githubusercontent.com/thippeswammy/ImageProcessingCourse/master/assets/portfolio/07_histogram_equalization.webp",
+          "title": "Week 3 \u00b7 Q1: CDF Histogram Equalization & Dynamic-Range Enhancement",
           "repo": "ImageProcessingCourse",
-          "width": 512,
-          "height": 512,
+          "width": 1289,
+          "height": 817,
           "fit": "contain"
         },
         {
           "type": "image",
-          "src": "https://raw.githubusercontent.com/thippeswammy/ImageProcessingCourse/master/Weeak2/Q3/ErrorImg.png",
-          "title": "Week 2 \u00b7 Q3: Quantization Residual Error Map",
+          "src": "https://raw.githubusercontent.com/thippeswammy/ImageProcessingCourse/master/assets/portfolio/08_salt_pepper_median_filter.webp",
+          "title": "Week 3 \u00b7 Q3: Salt-and-Pepper Noise & Median Filter Restoration",
           "repo": "ImageProcessingCourse",
-          "width": 512,
-          "height": 512,
+          "width": 1150,
+          "height": 817,
           "fit": "contain"
         },
         {
           "type": "image",
-          "src": "https://raw.githubusercontent.com/thippeswammy/ImageProcessingCourse/master/Weeak2/Q3/ErrorImg-plot.png",
-          "title": "Week 2 \u00b7 Q3: Quantization Error Frequency Distribution",
+          "src": "https://raw.githubusercontent.com/thippeswammy/ImageProcessingCourse/master/assets/portfolio/09_gaussian_nlm_denoising.webp",
+          "title": "Week 3 \u00b7 Q4 & Q5: Non-Local Means & Multi-Frame Gaussian Denoising",
           "repo": "ImageProcessingCourse",
-          "width": 640,
-          "height": 480,
+          "width": 1225,
+          "height": 817,
           "fit": "contain"
         },
         {
           "type": "image",
-          "src": "https://raw.githubusercontent.com/thippeswammy/ImageProcessingCourse/master/Weeak2/Q4/QuantizedImg.png",
-          "title": "Week 2 \u00b7 Q4: Block-Wise Top-8 Largest DCT Coefficient Reconstruction",
+          "src": "https://raw.githubusercontent.com/thippeswammy/ImageProcessingCourse/master/assets/portfolio/10_edge_detection_suite.webp",
+          "title": "Week 3 \u00b7 Q5: Edge Detection Suite (Sobel \u00b7 Laplacian \u00b7 Canny)",
           "repo": "ImageProcessingCourse",
-          "width": 512,
-          "height": 512,
-          "fit": "contain"
-        },
-        {
-          "type": "image",
-          "src": "https://raw.githubusercontent.com/thippeswammy/ImageProcessingCourse/master/Weeak2/Q4/ErrorImg.png",
-          "title": "Week 2 \u00b7 Q4: Top-8 Block Reconstruction Residual Error",
-          "repo": "ImageProcessingCourse",
-          "width": 512,
-          "height": 512,
+          "width": 1150,
+          "height": 817,
           "fit": "contain"
         }
       ],
