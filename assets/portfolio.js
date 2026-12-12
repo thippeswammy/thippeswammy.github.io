@@ -291,10 +291,10 @@
     }).join('') + '</div>';
     h += '<div class="scroll-hint h-anim"><i></i>scroll to explore</div></div>';
 
-    h += '<div class="hero-right h-anim">';
-    h += '<div class="hero-top-right"><div class="avatar-ring"><img src="' + esc(P.avatar) + '" alt="' + esc(P.name) + '"></div></div>';
+    h += '<div class="hero-right">';
+    h += '<div class="hero-top-right h-anim"><div class="avatar-ring"><img src="' + esc(P.avatar) + '" alt="' + esc(P.name) + '"></div></div>';
     if (hasHeroReel) {
-      h += '<div class="hero-reel">' + window.MediaStage.renderMarkup(stageRegistry['stage-hero-reel']) + '</div>';
+      h += '<div class="hero-reel h-anim">' + window.MediaStage.renderMarkup(stageRegistry['stage-hero-reel']) + '</div>';
     }
     h += '</div></section>';
 

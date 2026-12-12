@@ -427,21 +427,101 @@
       .pipe li { flex-basis: 45%; margin-right: 10px; }
       .pipe li::after { display: none; }
     }
+    @media (max-width: 768px) {
+      /* Preserve desktop completely; restructure mobile into a clean single-column touch-first flow */
+      .wrap { max-width: 100%; padding: 0 14px; }
+      header.top { width: calc(100% - 18px); top: 8px; padding: 7px 10px; gap: 8px; border-radius: 16px; }
+      nav.links { gap: 3px; padding-right: 26px; -webkit-mask-image: linear-gradient(90deg, #000 84%, transparent); mask-image: linear-gradient(90deg, #000 84%, transparent); }
+      nav.links a { padding: 6px 10px; font-size: 12.5px; border-radius: 10px; }
+      nav.links a.cta-nav { margin-left: 2px; }
+
+      /* Mobile Hero: compact avatar -> role -> headline -> lead -> 2x2 CTAs -> Live Showreel -> facts */
+      .hero { display: flex; flex-direction: column; align-items: stretch; gap: 14px; padding: 78px 0 28px; min-height: auto; }
+      .hero-left, .hero-right { display: contents; }
+      .hero-top-right { order: 1; justify-content: center; margin-bottom: 2px; }
+      .avatar-ring { width: 88px; height: 88px; }
+      .eyebrow { order: 2; font-size: 12px; min-height: 20px; margin-bottom: 0; justify-content: center; }
+      .hero h1 { order: 3; font-size: clamp(26px, 7.2vw, 34px); line-height: 1.12; margin-bottom: 2px; text-align: center; }
+      .hero .lead { order: 4; font-size: 14.8px; line-height: 1.6; margin-bottom: 4px; text-align: left; }
+      .hero .btns { order: 5; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; width: 100%; }
+      .hero .btns .btn { justify-content: center; padding: 11px 10px; font-size: 13.5px; border-radius: 12px; }
+      .hero-reel { order: 6; max-width: 100%; margin-top: 4px; }
+      .facts { order: 7; grid-template-columns: 1fr; gap: 10px; margin-top: 4px; }
+      .fact { padding: 13px 15px; border-radius: 14px; }
+      .scroll-hint { display: none; }
+
+      /* Section rhythm & consistent media-first project cards */
+      .part { padding: 26px 0 44px; }
+      .part-head { grid-template-columns: 1fr; gap: 4px; margin-bottom: 18px; }
+      .part-num { font-size: 36px; line-height: 1; }
+      .part-title { font-size: 24px; gap: 8px; }
+      .part-intro { font-size: 14.5px; }
+      .jump { gap: 6px; margin-top: 12px; }
+      .jump a { font-size: 12px; padding: 5px 10px; }
+
+      .feature, .job, .pub { padding: 18px 15px; }
+      .feature { margin-bottom: 16px; }
+      .feature.has-stage { gap: 16px; }
+      .feature.has-stage .f-stage { order: -1; }
+      .feature.has-stage.alt .f-stage { order: -1; }
+      .feature.has-stage.alt .f-copy { order: 0; }
+      .f-top { flex-direction: column; gap: 8px; }
+      .f-title { font-size: 20px; }
+      .tagline { font-size: 14.5px; margin-bottom: 14px; }
+      .feature li { font-size: 14px; padding-left: 18px; }
+      .pipe { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 4px 0 16px; }
+      .pipe li { margin-right: 0; min-width: 0; font-size: 12px; padding: 9px 10px; }
+      .pipe li::after { display: none; }
+      .f-links { gap: 8px; }
+      .f-links a, .f-links button.link-btn { flex: 1 1 auto; text-align: center; justify-content: center; font-size: 13px; padding: 9px 12px; }
+
+      .g-head { padding: 16px 15px; gap: 10px; }
+      .g-title { font-size: 17px; }
+      .g-desc { font-size: 13px; }
+      .items { padding: 12px; gap: 14px; }
+      .rc-media { padding: 8px 8px 0; }
+      .rc-body { padding: 12px 13px 14px; gap: 8px; }
+      .i-name { font-size: 15.5px; }
+      .i-desc { font-size: 13.5px; }
+      .rc-actions { gap: 8px; }
+      .rc-btn { flex: 1 1 auto; justify-content: center; padding: 8px 10px; font-size: 12.8px; }
+
+      .timeline { padding-left: 20px; gap: 14px; }
+      .job .dot { left: -21px; }
+      .contact { padding: 26px 16px; gap: 22px; }
+      .cform .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .cform .btns .btn.primary { grid-column: 1 / -1; justify-content: center; }
+      .cform .btns .btn { justify-content: center; }
+
+      /* Dock theme picker cleanly below footer on mobile so it never overlaps buttons or video stages */
+      footer { padding: 30px 0 16px; }
+      .themes { position: static; margin: 0 auto 26px; width: fit-content; left: auto; bottom: auto; }
+      .to-top { width: 40px; height: 40px; right: 12px; bottom: 14px; border-radius: 12px; font-size: 16px; }
+    }
     @media (max-width: 600px) {
-      .wrap { padding: 0 14px; }
-      header.top { width: calc(100% - 20px); top: 10px; padding: 8px 8px 8px 10px; gap: 8px; }
-      nav.links a { padding: 7px 10px; font-size: 13px; }
-      .facts { grid-template-columns: 1fr; }
-      .part-head { grid-template-columns: 1fr; gap: 6px; }
-      .feature, .job, .pub { padding: 22px 18px; }
-      .f-top { flex-direction: column; }
-      .g-head { padding: 18px; }
-      .items { padding: 16px 14px; gap: 16px; }
-      .timeline { padding-left: 22px; }
-      .job .dot { left: -23px; }
-      .hero .lead { font-size: 16px; }
-      .clb-dialog { padding: 14px; }
-      .clb-stage { height: 46vh; }
+      /* 2-row MediaStage bar on narrow phones: full readable title above comfortable touch buttons */
+      .st-chrome { padding: 8px 10px 9px; gap: 6px; }
+      .st-bar { flex-direction: column; align-items: stretch; gap: 7px; }
+      .st-caption { font-size: 12.2px; }
+      .st-ctrls { width: 100%; justify-content: flex-end; gap: 6px; }
+      .st-btn { width: 34px; height: 34px; border-radius: 9px; }
+
+      /* Mobile-optimized Cinema Lightbox */
+      .cinema-lb { padding: 8px; }
+      .clb-dialog { width: 100%; max-height: 96dvh; padding: 12px; gap: 9px; border-radius: 16px; }
+      .clb-head { gap: 8px; flex-wrap: nowrap; }
+      .clb-title { font-size: 15.5px; }
+      .clb-badge { display: none; }
+      .clb-repo { font-size: 11.5px; padding: 5px 9px; white-space: nowrap; }
+      .clb-stage { height: min(36vh, 260px); border-radius: 12px; }
+      .clb-footer { flex-direction: column; align-items: stretch; gap: 8px; }
+      .clb-slide-title { font-size: 14px; }
+      .clb-slide-sub { font-size: 11px; }
+      .clb-nav { width: 100%; justify-content: space-between; }
+      .clb-hd-btn { flex: 1; text-align: center; padding: 8px 10px; font-size: 11.5px; }
+      .clb-thumb { flex: 0 0 124px; }
+      .clb-thumb img, .clb-thumb-ph { height: 64px; }
+      .clb-hint { display: none; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
