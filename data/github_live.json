@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T15:37:33Z",
+  "generatedAt": "2026-12-12T16:02:25Z",
   "owner": "thippeswammy",
   "repos": {
     "3D-Car-racing-game": {
@@ -546,20 +546,6 @@
       "demos": [],
       "runners": []
     },
-    "DPVO": {
-      "name": "DPVO",
-      "owner": "thippeswammy",
-      "private": false,
-      "archived": false,
-      "stars": 0,
-      "language": "C++",
-      "pushedAt": "2025-07-12",
-      "defaultBranch": "master",
-      "htmlUrl": "https://github.com/thippeswammy/DPVO",
-      "homepage": "",
-      "demos": [],
-      "runners": []
-    },
     "DROID_slam": {
       "name": "DROID_slam",
       "owner": "thippeswammy",
@@ -660,22 +646,11 @@
       "archived": false,
       "stars": 2,
       "language": "Python",
-      "pushedAt": "2026-12-11",
+      "pushedAt": "2026-12-12",
       "defaultBranch": "master",
       "htmlUrl": "https://github.com/thippeswammy/FaceRecognition",
       "homepage": "",
       "demos": [
-        {
-          "type": "video",
-          "src": "https://raw.githubusercontent.com/thippeswammy/FaceRecognition/master/assets/portfolio/face_recognition_demo.mp4",
-          "title": "Real-Time Face Recognition Inference",
-          "repo": "FaceRecognition",
-          "poster": "https://raw.githubusercontent.com/thippeswammy/FaceRecognition/master/assets/portfolio/face_recognition_demo.poster.webp",
-          "width": 1280,
-          "height": 720,
-          "duration": 10.84,
-          "hasAudio": true
-        },
         {
           "type": "video",
           "src": "https://raw.githubusercontent.com/thippeswammy/FaceRecognition/master/assets/portfolio/face_recognition_auto_tagging.mp4",
@@ -684,19 +659,8 @@
           "poster": "https://raw.githubusercontent.com/thippeswammy/FaceRecognition/master/assets/portfolio/face_recognition_auto_tagging.poster.webp",
           "width": 1280,
           "height": 720,
-          "duration": 10.84,
-          "hasAudio": true
-        },
-        {
-          "type": "video",
-          "src": "https://raw.githubusercontent.com/thippeswammy/FaceRecognition/master/assets/portfolio/face_recognition_auto_training.mp4",
-          "title": "Automated Dataset Augmentation & Training",
-          "repo": "FaceRecognition",
-          "poster": "https://raw.githubusercontent.com/thippeswammy/FaceRecognition/master/assets/portfolio/face_recognition_auto_training.poster.webp",
-          "width": 1280,
-          "height": 720,
-          "duration": 10.84,
-          "hasAudio": true
+          "duration": 10.83,
+          "hasAudio": false
         },
         {
           "type": "image",
@@ -818,36 +782,108 @@
       "archived": false,
       "stars": 1,
       "language": "Python",
-      "pushedAt": "2026-12-11",
+      "pushedAt": "2026-12-12",
       "defaultBranch": "master",
       "htmlUrl": "https://github.com/thippeswammy/ImageProcessingCourse",
       "homepage": "",
       "demos": [
         {
           "type": "image",
-          "src": "https://raw.githubusercontent.com/thippeswammy/ImageProcessingCourse/master/assets/portfolio/filtering_output_01.webp",
-          "title": "Spatial Filtering & Edge Enhancement Output",
+          "src": "https://raw.githubusercontent.com/thippeswammy/ImageProcessingCourse/master/Weeak1/Q1/ProcessedImage%3D256By128%20%20ColorLevelsPerPixel%3D2%20%20NumbersOfBitsPerPixel%3D1.jpg",
+          "title": "Week 1 \u00b7 Q1: 1-Bit Intensity Quantization (2 Gray Levels)",
           "repo": "ImageProcessingCourse",
-          "width": 1400,
-          "height": 788,
+          "width": 1536,
+          "height": 864,
           "fit": "contain"
         },
         {
           "type": "image",
-          "src": "https://raw.githubusercontent.com/thippeswammy/ImageProcessingCourse/master/assets/portfolio/filtering_output_02.webp",
-          "title": "Frequency-Domain Transform & Noise Removal",
+          "src": "https://raw.githubusercontent.com/thippeswammy/ImageProcessingCourse/master/Weeak1/Q1/ProcessedImage%3D256By16%20%20ColorLevelsPerPixel%3D16%20%20NumbersOfBitsPerPixel%3D4.jpg",
+          "title": "Week 1 \u00b7 Q1: 4-Bit Intensity Quantization (16 Gray Levels)",
           "repo": "ImageProcessingCourse",
-          "width": 1400,
-          "height": 788,
+          "width": 1536,
+          "height": 864,
           "fit": "contain"
         },
         {
           "type": "image",
-          "src": "https://raw.githubusercontent.com/thippeswammy/ImageProcessingCourse/master/assets/portfolio/filtering_output_03.webp",
-          "title": "Morphological & Gradient Feature Analysis",
+          "src": "https://raw.githubusercontent.com/thippeswammy/ImageProcessingCourse/master/Weeak1/Q1/ProcessedImage%3D256By2%20%20ColorLevelsPerPixel%3D128%20%20NumbersOfBitsPerPixel%3D7.jpg",
+          "title": "Week 1 \u00b7 Q1: 7-Bit Intensity Quantization (128 Gray Levels)",
           "repo": "ImageProcessingCourse",
-          "width": 1400,
-          "height": 788,
+          "width": 1536,
+          "height": 864,
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/ImageProcessingCourse/master/Weeak1/Q4/image_3x3.jpg",
+          "title": "Week 1 \u00b7 Q4: Spatial Resolution Downsampling (3\u00d73 Block Averaging)",
+          "repo": "ImageProcessingCourse",
+          "width": 1280,
+          "height": 720,
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/ImageProcessingCourse/master/Weeak1/Q4/image_7x7.jpg",
+          "title": "Week 1 \u00b7 Q4: Spatial Resolution Downsampling (7\u00d77 Block Averaging)",
+          "repo": "ImageProcessingCourse",
+          "width": 548,
+          "height": 308,
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/ImageProcessingCourse/master/Weeak2/Q2/DCT_img0.png",
+          "title": "Week 2 \u00b7 Q2: 2D Orthonormal Discrete Cosine Transform (DCT)",
+          "repo": "ImageProcessingCourse",
+          "width": 256,
+          "height": 256,
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/ImageProcessingCourse/master/Weeak2/Q3/QuantizedImg.png",
+          "title": "Week 2 \u00b7 Q3: Uniform Coefficient Quantization (JPEG-Style)",
+          "repo": "ImageProcessingCourse",
+          "width": 512,
+          "height": 512,
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/ImageProcessingCourse/master/Weeak2/Q3/ErrorImg.png",
+          "title": "Week 2 \u00b7 Q3: Quantization Residual Error Map",
+          "repo": "ImageProcessingCourse",
+          "width": 512,
+          "height": 512,
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/ImageProcessingCourse/master/Weeak2/Q3/ErrorImg-plot.png",
+          "title": "Week 2 \u00b7 Q3: Quantization Error Frequency Distribution",
+          "repo": "ImageProcessingCourse",
+          "width": 640,
+          "height": 480,
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/ImageProcessingCourse/master/Weeak2/Q4/QuantizedImg.png",
+          "title": "Week 2 \u00b7 Q4: Block-Wise Top-8 Largest DCT Coefficient Reconstruction",
+          "repo": "ImageProcessingCourse",
+          "width": 512,
+          "height": 512,
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/ImageProcessingCourse/master/Weeak2/Q4/ErrorImg.png",
+          "title": "Week 2 \u00b7 Q4: Top-8 Block Reconstruction Residual Error",
+          "repo": "ImageProcessingCourse",
+          "width": 512,
+          "height": 512,
           "fit": "contain"
         }
       ],
@@ -1223,92 +1259,6 @@
         }
       ]
     },
-    "MultipleVo": {
-      "name": "Comparative-Visual-Odometry",
-      "owner": "thippeswammy",
-      "private": false,
-      "archived": false,
-      "stars": 0,
-      "language": "HTML",
-      "pushedAt": "2026-12-12",
-      "defaultBranch": "master",
-      "htmlUrl": "https://github.com/thippeswammy/Comparative-Visual-Odometry",
-      "homepage": "",
-      "demos": [
-        {
-          "type": "image",
-          "src": "https://raw.githubusercontent.com/thippeswammy/MultipleVo/master/assets/platform/autonomous_buggy.jpg",
-          "title": "Autonomous Ground Vehicle Sensor Platform (GITAM Campus)",
-          "repo": "MultipleVo",
-          "width": 4160,
-          "height": 2508
-        },
-        {
-          "type": "image",
-          "src": "https://raw.githubusercontent.com/thippeswammy/MultipleVo/master/assets/architecture/evaluation_pipeline.png",
-          "title": "Monocular VO Evaluation & Trajectory Profiling Pipeline",
-          "repo": "MultipleVo",
-          "width": 601,
-          "height": 871,
-          "fit": "contain"
-        },
-        {
-          "type": "image",
-          "src": "https://raw.githubusercontent.com/thippeswammy/MultipleVo/master/assets/architecture/resource_monitor_pipeline.png",
-          "title": "Asynchronous Jetson Xavier NX Resource Monitoring Architecture",
-          "repo": "MultipleVo",
-          "width": 450,
-          "height": 620,
-          "fit": "contain"
-        },
-        {
-          "type": "image",
-          "src": "https://raw.githubusercontent.com/thippeswammy/MultipleVo/master/assets/platform/gitam_seq_g00_gt.png",
-          "title": "GITAM Campus Dataset Seq-G00 RTK-GNSS Ground Truth",
-          "repo": "MultipleVo",
-          "width": 2970,
-          "height": 1769,
-          "fit": "contain"
-        },
-        {
-          "type": "image",
-          "src": "https://raw.githubusercontent.com/thippeswammy/MultipleVo/master/assets/plots/kitti_09_dpvo.png",
-          "title": "KITTI Seq-09 Benchmark \u2014 DPVO Trajectory vs Ground Truth",
-          "repo": "MultipleVo",
-          "width": 2970,
-          "height": 1769,
-          "fit": "contain"
-        },
-        {
-          "type": "image",
-          "src": "https://raw.githubusercontent.com/thippeswammy/MultipleVo/master/assets/plots/kitti_09_orb_slam_mono.png",
-          "title": "KITTI Seq-09 Benchmark \u2014 Monocular ORB-SLAM Trajectory",
-          "repo": "MultipleVo",
-          "width": 2560,
-          "height": 1525,
-          "fit": "contain"
-        },
-        {
-          "type": "image",
-          "src": "https://raw.githubusercontent.com/thippeswammy/MultipleVo/master/assets/plots/gitam_g00_dpvo.png",
-          "title": "Custom GITAM Seq-G00 \u2014 DPVO Trajectory Evaluation",
-          "repo": "MultipleVo",
-          "width": 2970,
-          "height": 1769,
-          "fit": "contain"
-        },
-        {
-          "type": "image",
-          "src": "https://raw.githubusercontent.com/thippeswammy/MultipleVo/master/assets/plots/gitam_g01_orb_slam_mono.png",
-          "title": "Custom GITAM Seq-G01 (Hard) \u2014 Monocular ORB-SLAM Evaluation",
-          "repo": "MultipleVo",
-          "width": 2970,
-          "height": 1769,
-          "fit": "contain"
-        }
-      ],
-      "runners": []
-    },
     "my_bot": {
       "name": "my_bot",
       "owner": "thippeswammy",
@@ -1376,20 +1326,6 @@
       "demos": [],
       "runners": [],
       "demoHiddenByDefault": true
-    },
-    "NeetCodeProblems": {
-      "name": "NeetCodeProblems",
-      "owner": "thippeswammy",
-      "private": false,
-      "archived": false,
-      "stars": 0,
-      "language": "Java",
-      "pushedAt": "2026-05-22",
-      "defaultBranch": "master",
-      "htmlUrl": "https://github.com/thippeswammy/NeetCodeProblems",
-      "homepage": "",
-      "demos": [],
-      "runners": []
     },
     "NumberGuesserGame": {
       "name": "NumberGuesserGame",
@@ -1517,20 +1453,6 @@
           "ext": "jar"
         }
       ]
-    },
-    "RoadTagByCameraGps": {
-      "name": "RoadTagByCameraGps",
-      "owner": "thippeswammy",
-      "private": false,
-      "archived": true,
-      "stars": 0,
-      "language": "Kotlin",
-      "pushedAt": "2025-05-07",
-      "defaultBranch": "master",
-      "htmlUrl": "https://github.com/thippeswammy/RoadTagByCameraGps",
-      "homepage": "",
-      "demos": [],
-      "runners": []
     },
     "ros2_learning": {
       "name": "ros2_learning",
@@ -1900,35 +1822,6 @@
         }
       ],
       "runners": []
-    },
-    "VO2MAP": {
-      "name": "VO2MAP",
-      "owner": "thippeswammy",
-      "private": false,
-      "archived": true,
-      "stars": 0,
-      "language": "HTML",
-      "pushedAt": "2026-05-08",
-      "defaultBranch": "master",
-      "htmlUrl": "https://github.com/thippeswammy/VO2MAP",
-      "homepage": "",
-      "demos": [],
-      "runners": []
-    },
-    "Yolov_models": {
-      "name": "Yolov_models",
-      "owner": "thippeswammy",
-      "private": true,
-      "archived": true,
-      "stars": 0,
-      "language": "Python",
-      "pushedAt": "2025-07-19",
-      "defaultBranch": "master",
-      "htmlUrl": "",
-      "homepage": "",
-      "demos": [],
-      "runners": [],
-      "demoHiddenByDefault": true
     },
     "ZED2i": {
       "name": "ZED2i",

@@ -53,7 +53,7 @@
     if (item.fit === 'cover') return false;
     if (item.width && item.height) {
       var r = item.width / item.height;
-      return Math.abs(r - stageRatio) / stageRatio > 0.22;
+      return Math.abs(r - stageRatio) / stageRatio > 0.12;
     }
     return false;
   }

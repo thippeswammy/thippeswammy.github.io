@@ -8,23 +8,9 @@
       "items": [
         {
           "type": "video",
-          "source": "local:face_recognition/face_recognition_demo.mp4",
-          "out": "face_recognition_demo.mp4",
-          "title": "Real-Time Face Recognition Inference",
-          "max_width": 1280
-        },
-        {
-          "type": "video",
           "source": "local:face_recognition/face_recognition_with_auto_tagging.mp4",
           "out": "face_recognition_auto_tagging.mp4",
           "title": "One-Shot Auto-Tagging with Depth Sensing",
-          "max_width": 1280
-        },
-        {
-          "type": "video",
-          "source": "local:face_recognition/face_recognition_with_auto_training.mp4",
-          "out": "face_recognition_auto_training.mp4",
-          "title": "Automated Dataset Augmentation & Training",
           "max_width": 1280
         },
         {
@@ -54,23 +40,68 @@
       "items": [
         {
           "type": "image",
-          "source": "github:ImageProcessingCourse/master/Weeak1/Q1/G1_Output10.jpg",
-          "out": "filtering_output_01.webp",
-          "title": "Spatial Filtering & Edge Enhancement Output",
+          "repoPath": "Weeak1/Q1/ProcessedImage=256By128  ColorLevelsPerPixel=2  NumbersOfBitsPerPixel=1.jpg",
+          "title": "Week 1 · Q1: 1-Bit Intensity Quantization (2 Gray Levels)",
           "fit": "contain"
         },
         {
           "type": "image",
-          "source": "github:ImageProcessingCourse/master/Weeak1/Q1/G1_Output11.jpg",
-          "out": "filtering_output_02.webp",
-          "title": "Frequency-Domain Transform & Noise Removal",
+          "repoPath": "Weeak1/Q1/ProcessedImage=256By16  ColorLevelsPerPixel=16  NumbersOfBitsPerPixel=4.jpg",
+          "title": "Week 1 · Q1: 4-Bit Intensity Quantization (16 Gray Levels)",
           "fit": "contain"
         },
         {
           "type": "image",
-          "source": "github:ImageProcessingCourse/master/Weeak1/Q1/G1_Output12.jpg",
-          "out": "filtering_output_03.webp",
-          "title": "Morphological & Gradient Feature Analysis",
+          "repoPath": "Weeak1/Q1/ProcessedImage=256By2  ColorLevelsPerPixel=128  NumbersOfBitsPerPixel=7.jpg",
+          "title": "Week 1 · Q1: 7-Bit Intensity Quantization (128 Gray Levels)",
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "repoPath": "Weeak1/Q4/image_3x3.jpg",
+          "title": "Week 1 · Q4: Spatial Resolution Downsampling (3×3 Block Averaging)",
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "repoPath": "Weeak1/Q4/image_7x7.jpg",
+          "title": "Week 1 · Q4: Spatial Resolution Downsampling (7×7 Block Averaging)",
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "repoPath": "Weeak2/Q2/DCT_img0.png",
+          "title": "Week 2 · Q2: 2D Orthonormal Discrete Cosine Transform (DCT)",
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "repoPath": "Weeak2/Q3/QuantizedImg.png",
+          "title": "Week 2 · Q3: Uniform Coefficient Quantization (JPEG-Style)",
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "repoPath": "Weeak2/Q3/ErrorImg.png",
+          "title": "Week 2 · Q3: Quantization Residual Error Map",
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "repoPath": "Weeak2/Q3/ErrorImg-plot.png",
+          "title": "Week 2 · Q3: Quantization Error Frequency Distribution",
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "repoPath": "Weeak2/Q4/QuantizedImg.png",
+          "title": "Week 2 · Q4: Block-Wise Top-8 Largest DCT Coefficient Reconstruction",
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "repoPath": "Weeak2/Q4/ErrorImg.png",
+          "title": "Week 2 · Q4: Top-8 Block Reconstruction Residual Error",
           "fit": "contain"
         }
       ]

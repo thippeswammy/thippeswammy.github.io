@@ -227,7 +227,7 @@
                 "README.md": "88049ead30785cb4badbb568ac13aef1ca6e32f6"
             },
             "info": {
-                "description": "MATLAB and Simulink models for embedded systems, automotive behavioral modeling, sensor interfacing, real-time control, and hardware integration using Arduino, Raspberry Pi, STM32, and dSPACE.",
+                "description": "MATLAB and Simulink models for embedded systems, automotive behavioral modeling, sensor interfacing, real-time control, and hardware integration using Arduino, Raspberry Pi, and dSPACE.",
                 "language": null,
                 "topics": [
                     "arduino",

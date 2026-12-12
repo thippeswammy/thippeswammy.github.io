@@ -353,7 +353,7 @@
     h += '<form class="cform" id="contact-form" data-to="' + esc(P.email) + '" novalidate>';
     h += '<label>Your name<input name="name" autocomplete="name" placeholder="Jane Doe"></label>';
     h += '<label>Your email (so I can reply)<input name="email" type="email" autocomplete="email" placeholder="jane@company.com"></label>';
-    h += '<label>Message<textarea name="message" required placeholder="Hi Thippeswamy, we have a perception role..."></textarea></label>';
+    h += '<label>Message<textarea name="message" required placeholder="Hi Thippeswamy, I\'d love to connect about a project, collaboration, or idea..."></textarea></label>';
     h += '<div class="btns"><button type="button" class="btn primary" data-send="gmail">' + ICON.mail + 'Open in Gmail</button>';
     h += '<button type="button" class="btn" data-send="mailto">Mail app</button><button type="button" class="btn" data-send="copy">Copy email</button></div>';
     h += '<p class="hint">Nothing is sent from this page; your mail client opens with the message filled in.</p></form></div></section>';

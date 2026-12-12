@@ -205,8 +205,8 @@ window.PROJECTS = [
 
   { id:'matlab', cluster:'embedded', name:'MatlabModels', lang:'MATLAB',
     tagline:'MATLAB/Simulink automotive models',
-    summary:'MATLAB and Simulink models for embedded automotive systems — sensor interfacing, behavioral modeling, and hardware integration with Arduino, RPi, STM32, and dSPACE.',
-    highlights:['SIL/HIL workflow validation','Arduino/STM32/RPi hardware interfacing','Automotive behavioral modeling','CAN bus signal simulation in Simulink'],
+    summary:'MATLAB and Simulink models for embedded automotive systems — sensor interfacing, behavioral modeling, and hardware integration with Arduino, RPi, and dSPACE.',
+    highlights:['SIL/HIL workflow validation','Arduino/RPi hardware interfacing','Automotive behavioral modeling','CAN bus signal simulation in Simulink'],
     tech:['MATLAB','Simulink','dSPACE'],
     github:'https://github.com/thippeswammy/MatlabModels', isPrivate:false },
 
