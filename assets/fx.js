@@ -130,21 +130,35 @@
       var cost = performance.now() - c0;
       if (cost > 7) { if (++slow > 40 && pts.length > 70) { pts.length = Math.floor(pts.length * .75); slow = 0; } } else slow = Math.max(0, slow - 1);
     }
+    var LOW_POWER = COARSE || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
     function loop() {
-      if (!visible || REDUCED) return;
-      requestAnimationFrame(function (t) { frame(t); loop(); });
+      if (!visible || REDUCED || LOW_POWER) return;
+      requestAnimationFrame(function (t) {
+        if (!document.body.classList.contains('lb-open')) frame(t);
+        loop();
+      });
     }
-    if (REDUCED) frame(0); else loop();
+    if (REDUCED || LOW_POWER) frame(0); else loop();
   }
 
   /* ---------- cursor glow ---------- */
   function startCursor() {
     if (COARSE || REDUCED) return;
     var g = document.createElement('div'); g.className = 'cursor-glow'; document.body.appendChild(g);
-    var x = 0, y = 0, tx = 0, ty = 0, on = false;
-    window.addEventListener('mousemove', function (e) { tx = e.clientX; ty = e.clientY; if (!on) { on = true; g.style.opacity = 1; x = tx; y = ty; } }, { passive: true });
+    var x = 0, y = 0, tx = 0, ty = 0, on = false, raf = 0;
+    function tick() {
+      raf = 0;
+      if (!on) return;
+      x += (tx - x) * .18; y += (ty - y) * .18;
+      g.style.transform = 'translate3d(' + (x - 200) + 'px,' + (y - 200) + 'px,0)';
+      if (Math.abs(tx - x) > 0.5 || Math.abs(ty - y) > 0.5) raf = requestAnimationFrame(tick);
+    }
+    window.addEventListener('mousemove', function (e) {
+      tx = e.clientX; ty = e.clientY;
+      if (!on) { on = true; g.style.opacity = 1; x = tx; y = ty; }
+      if (!raf) raf = requestAnimationFrame(tick);
+    }, { passive: true });
     document.addEventListener('mouseleave', function () { g.style.opacity = 0; on = false; });
-    (function tick() { x += (tx - x) * .14; y += (ty - y) * .14; g.style.transform = 'translate3d(' + (x - 200) + 'px,' + (y - 200) + 'px,0)'; requestAnimationFrame(tick); })();
   }
 
   /* ---------- magnetic buttons + card tilt (event delegation, no per-element listeners) ---------- */

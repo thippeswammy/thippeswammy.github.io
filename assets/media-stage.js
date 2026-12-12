@@ -508,7 +508,7 @@
 
     var mainHtml = hasMedia
       ? '<div class="clb-main">' +
-          '<div class="clb-stage"><div class="clb-ambient"></div><div class="clb-media"></div></div>' +
+          '<div class="clb-stage"><div class="clb-ambient"></div><div class="clb-media"></div><div class="clb-loader" aria-hidden="true"><div class="clb-loader-pill"><span class="spin-ring"></span><span>Buffering video…</span></div></div></div>' +
           '<div class="clb-footer">' +
             '<div class="clb-info"><div class="clb-slide-title"></div><div class="clb-slide-sub"></div></div>' +
             '<div class="clb-nav">' +
@@ -542,6 +542,7 @@
     document.body.classList.add('lb-open');
     if (window.lenis) window.lenis.stop();
 
+    var stageBox = ov.querySelector('.clb-stage');
     var mediaBox = ov.querySelector('.clb-media');
     var amb = ov.querySelector('.clb-ambient');
     var counter = ov.querySelector('.clb-counter');
@@ -604,18 +605,26 @@
         curVideo = null;
       }
       mediaBox.innerHTML = '';
+      if (stageBox) stageBox.classList.add('is-loading');
       var v = document.createElement('video');
       v.src = (usingFull && item.fullUrl) ? item.fullUrl : item.src;
       if (poster) v.poster = poster;
       v.controls = true;
       v.playsInline = true;
       v.autoplay = true;
+      v.preload = 'auto';
+      var hideLoader = function () { if (stageBox) stageBox.classList.remove('is-loading'); };
+      v.addEventListener('waiting', function () { if (stageBox) stageBox.classList.add('is-loading'); });
+      v.addEventListener('canplay', hideLoader);
+      v.addEventListener('playing', hideLoader);
+      v.addEventListener('loadeddata', hideLoader);
       v.addEventListener('play', function () { held = false; if (holdBtn) holdBtn.innerHTML = ICON.pause; });
       v.addEventListener('pause', function () { held = true; if (holdBtn) holdBtn.innerHTML = ICON.play; });
       v.addEventListener('ended', function () {
         if (items.length > 1 && !usingFull) show(idx + 1);
       });
       v.addEventListener('error', function () {
+        hideLoader();
         if (usingFull && item.src) {
           usingFull = false;
           updateMeta(item);

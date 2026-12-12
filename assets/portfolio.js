@@ -449,21 +449,7 @@
 
   function renderGroupsBlock(groups) {
     if (!groups || !groups.length) return '';
-    var h = '';
-    if (groups.length > 1) {
-      h += '<div class="group-tabs reveal" role="tablist" aria-label="Project categories">';
-      groups.forEach(function (g, i) {
-        var count = g.items.reduce(function (n, it) { return n + 1 + (it.also ? it.also.length : 0); }, 0);
-        h += '<button type="button" class="gtab' + (i === 0 ? ' active' : '') + '" data-group-tab="' + esc(g.id) + '" aria-pressed="' + (i === 0 ? 'true' : 'false') + '">';
-        h += '<span class="gtab-title">' + esc(g.title) + '</span>';
-        h += '<span class="gtab-count">' + count + ' repos</span>';
-        h += '</button>';
-      });
-      h += '<button type="button" class="gtab gtab-all" data-group-expand-all="1">Show all</button>';
-      h += '</div>';
-    }
-    h += '<div class="groups">' + groups.map(function (g, i) { return renderGroup(g, i === 0); }).join('') + '</div>';
-    return h;
+    return '<div class="groups">' + groups.map(function (g) { return renderGroup(g, true); }).join('') + '</div>';
   }
 
   function partHead(num, kicker, title, id, intro, jumps) {
@@ -599,6 +585,45 @@
 
     document.getElementById('footer').innerHTML = '© ' + new Date().getFullYear() + ' ' + esc(P.name) +
       ' · <a href="explorer.html">Browse every repository and GitHub activity →</a>';
+
+    // Collapsible Page Outline / Skeleton Navigator
+    var oldOl = document.getElementById('outline-wrap');
+    if (oldOl) oldOl.remove();
+    var olItems = [{ id: 'experience', label: 'Experience', children: [] }];
+    d.parts.forEach(function (part) {
+      var kids = part.featured.map(function (f) { return { id: f.id, label: shortTitle(f.title) }; })
+        .concat(part.groups.map(function (g) { return { id: g.id, label: g.title }; }));
+      olItems.push({ id: part.id, label: part.nav || part.title, children: kids });
+    });
+    olItems.push({ id: 'publication', label: 'Publication', children: [] });
+    olItems.push({ id: 'skills', label: 'Skills', children: [] });
+    olItems.push({ id: 'education', label: 'Education', children: [] });
+    olItems.push({
+      id: 'more-work',
+      label: 'More work',
+      children: (mw.groups || []).map(function (g) { return { id: g.id, label: g.title }; })
+    });
+    olItems.push({ id: 'contact', label: 'Contact', children: [] });
+
+    var olHtml = '<button type="button" class="outline-toggle" data-outline-toggle aria-expanded="false" aria-label="Toggle page outline">☰ Outline</button>' +
+      '<div class="outline-panel" role="navigation" aria-label="Page outline" data-lenis-prevent>' +
+      '<div class="outline-head"><span>Page Outline</span><button type="button" class="outline-min" data-outline-toggle aria-label="Minimize outline">−</button></div>' +
+      '<div class="outline-list">' +
+      olItems.map(function (sec) {
+        var s = '<a class="outline-sec" href="#' + esc(sec.id) + '" data-ol-sec="' + esc(sec.id) + '"><span class="ol-dot"></span><span>' + esc(sec.label) + '</span></a>';
+        if (sec.children && sec.children.length) {
+          s += sec.children.map(function (c) {
+            return '<a class="outline-sub" href="#' + esc(c.id) + '" title="' + esc(c.label) + '">' + esc(c.label) + '</a>';
+          }).join('');
+        }
+        return s;
+      }).join('') +
+      '</div></div>';
+    var olWrap = document.createElement('div');
+    olWrap.id = 'outline-wrap';
+    olWrap.className = 'outline-wrap';
+    olWrap.innerHTML = olHtml;
+    document.body.appendChild(olWrap);
 
     if (window.MediaStage) {
       window.MediaStage.mountAll(stageRegistry);
@@ -866,11 +891,33 @@
       if (c) { e.preventDefault(); copyLink(c.getAttribute('data-copy')); return; }
       var gh = e.target.closest('.g-head');
       if (gh) { toggleGroup(gh.closest('.group')); return; }
+      var ow = document.getElementById('outline-wrap');
+      var olt = e.target.closest('[data-outline-toggle]');
+      if (olt) {
+        e.preventDefault();
+        if (ow) {
+          var isOpen = ow.classList.toggle('open');
+          var tBtn = ow.querySelector('.outline-toggle');
+          if (tBtn) tBtn.setAttribute('aria-expanded', String(isOpen));
+        }
+        return;
+      }
+      // Click anywhere outside the outline panel automatically minimizes it
+      if (ow && ow.classList.contains('open') && !e.target.closest('#outline-wrap')) {
+        ow.classList.remove('open');
+        var tBtnOut = ow.querySelector('.outline-toggle');
+        if (tBtnOut) tBtnOut.setAttribute('aria-expanded', 'false');
+      }
       var a = e.target.closest('a[href^="#"]');
       if (a) {
         var hash = a.getAttribute('href');
         if (hash.length < 2) return;
         e.preventDefault();
+        if (ow && a.closest('#outline-wrap')) {
+          ow.classList.remove('open');
+          var tBtnIn = ow.querySelector('.outline-toggle');
+          if (tBtnIn) tBtnIn.setAttribute('aria-expanded', 'false');
+        }
         history.pushState(null, '', hash);
         goToHash(hash);
         return;
@@ -888,6 +935,16 @@
       }
     });
     window.addEventListener('popstate', function () { goToHash(location.hash); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        var ow = document.getElementById('outline-wrap');
+        if (ow && ow.classList.contains('open')) {
+          ow.classList.remove('open');
+          var tBtn = ow.querySelector('.outline-toggle');
+          if (tBtn) tBtn.setAttribute('aria-expanded', 'false');
+        }
+      }
+    });
 
     // mouse glow
     document.addEventListener('mousemove', function (e) {
@@ -907,6 +964,9 @@
       bar.style.width = (max > 0 ? (y / max) * 100 : 0) + '%';
       if (y <= 30) header.classList.remove('hidden');
       else if (Math.abs(y - last) > 6) header.classList.toggle('hidden', y > last && y > 140);
+      var owSync = document.getElementById('outline-wrap');
+      if (owSync) owSync.classList.toggle('header-hidden', header.classList.contains('hidden'));
+      revealAboveViewport();
       header.classList.toggle('scrolled', y > 50);
       top.classList.toggle('show', y > 900);
       last = y; ticking = false;
@@ -919,6 +979,7 @@
         entries.forEach(function (en) {
           if (!en.isIntersecting) return;
           navLinks.forEach(function (l) { l.classList.toggle('active', l.getAttribute('data-nav') === en.target.id && !l.classList.contains('cta-nav')); });
+          document.querySelectorAll('[data-ol-sec]').forEach(function (l) { l.classList.toggle('active', l.getAttribute('data-ol-sec') === en.target.id); });
           var act = document.querySelector('[data-nav].active');
           if (act && act.scrollIntoView && window.innerWidth < 920) act.parentNode.scrollTo({ left: act.offsetLeft - 40, behavior: 'smooth' });
         });
@@ -941,19 +1002,34 @@
     gsap.set('.reveal', { opacity: 0, y: 36 });
     ScrollTrigger.batch('.reveal', {
       start: 'top 92%', once: true,
-      onEnter: function (els) { gsap.to(els, { opacity: 1, y: 0, duration: 0.85, ease: 'power3.out', stagger: 0.08, overwrite: true }); }
+      onEnter: function (els) { gsap.to(els, { opacity: 1, y: 0, duration: 0.75, ease: 'power3.out', stagger: 0.06, overwrite: true }); },
+      onEnterBack: function (els) { gsap.to(els, { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out', overwrite: true }); }
     });
     gsap.utils.toArray('.part-num').forEach(function (el) {
       gsap.fromTo(el, { yPercent: 22 }, { yPercent: -14, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } });
     });
-    window.addEventListener('load', function () { ScrollTrigger.refresh(); });
+    revealAboveViewport();
+    window.addEventListener('load', function () { ScrollTrigger.refresh(); revealAboveViewport(); });
+  }
+
+  function revealAboveViewport() {
+    if (!HAS_GSAP || REDUCED) return;
+    var limit = window.scrollY + window.innerHeight + 160;
+    var pending = document.querySelectorAll('.reveal:not(.revealed)');
+    for (var i = 0; i < pending.length; i++) {
+      var r = pending[i];
+      if (r.getBoundingClientRect().top + window.scrollY <= limit) {
+        r.classList.add('revealed');
+        gsap.to(r, { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out', overwrite: true });
+      }
+    }
   }
 
   function revealAllNow() {
     if (!HAS_GSAP || REDUCED) return;
     var id = decodeURIComponent(location.hash.replace(/^#/, ''));
     var el = id && document.getElementById(id);
-    if (!el) return;
+    if (!el) { revealAboveViewport(); return; }
     var y = el.getBoundingClientRect().top + window.scrollY;
     document.querySelectorAll('.reveal').forEach(function (r) {
       if (r.getBoundingClientRect().top + window.scrollY <= y + window.innerHeight) gsap.set(r, { opacity: 1, y: 0 });
@@ -961,8 +1037,8 @@
   }
 
   Promise.all([
-    fetch('data/portfolio.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }),
-    fetch('data/github_live.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : { repos: {} }; }).catch(function () { return { repos: {} }; })
+    fetch('data/portfolio.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }),
+    fetch('data/github_live.json').then(function (r) { return r.ok ? r.json() : { repos: {} }; }).catch(function () { return { repos: {} }; })
   ])
     .then(function (results) {
       var data = results[0];
@@ -977,6 +1053,6 @@
       }
     })
     .catch(function (err) {
-      document.getElementById('app').innerHTML = '<div class="loading">Could not load data/portfolio.json (' + esc(err.message) + '). See <a href="https://github.com/thippeswammy">github.com/thippeswammy</a>.</div>';
+      document.getElementById('app').innerHTML = '<div class="loading"><div class="loading-card"><div class="loading-title">Unable to load portfolio</div><div class="loading-sub">Offline or slow connection (' + esc(err.message) + ')</div><button type="button" class="btn primary" onclick="location.reload()">Retry Reload</button></div></div>';
     });
 })();

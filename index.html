@@ -20,6 +20,8 @@
   <link rel="canonical" href="https://thippeswammy.github.io/">
   <link rel="icon" href="https://avatars.githubusercontent.com/u/73697198?v=4">
   <link rel="preload" href="data/portfolio.json" as="fetch" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
   <link rel="preload" href="data/github_live.json" as="fetch" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -513,9 +515,50 @@
     .to-top { position: fixed; right: 22px; bottom: 22px; width: 46px; height: 46px; border-radius: 14px; border: 1px solid var(--border); background: var(--glass-strong); color: var(--text); font-size: 18px; cursor: pointer; z-index: 1500;
       opacity: 0; transform: translateY(20px); pointer-events: none; transition: opacity .4s, transform .5s var(--ease); backdrop-filter: blur(20px); }
     .to-top.show { opacity: 1; transform: none; pointer-events: auto; }
+    /* Collapsible Page Outline / Skeleton Navigator */
+    .outline-wrap { position: fixed; right: 22px; top: 82px; z-index: 1900; display: flex; flex-direction: column; align-items: flex-end; gap: 8px;
+      transition: transform .55s var(--ease); will-change: transform; }
+    .outline-wrap.header-hidden { transform: translateY(-64px); }
+    .outline-toggle { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 99px; border: 1px solid var(--border-hi);
+      background: rgba(10, 12, 26, .88); color: var(--text); font-family: var(--mono); font-size: 12px; font-weight: 500; cursor: pointer;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, .42); transition: border-color .25s, transform .25s var(--ease), background .25s; }
+    .outline-toggle:hover, .outline-wrap.open .outline-toggle { border-color: rgba(var(--accent-rgb), .75); background: rgba(16, 20, 42, .96); color: #fff; }
+    .outline-panel { width: 272px; max-height: min(68vh, 520px); display: none; flex-direction: column; border-radius: 16px; border: 1px solid var(--border-hi);
+      background: rgba(10, 12, 26, .96); box-shadow: 0 24px 64px rgba(0, 0, 0, .65); overflow: hidden; }
+    .outline-wrap.open .outline-panel { display: flex; }
+    .outline-head { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; border-bottom: 1px solid var(--border);
+      font-family: var(--mono); font-size: 11px; color: var(--cyan); letter-spacing: .08em; text-transform: uppercase; }
+    .outline-min { width: 26px; height: 26px; border-radius: 8px; border: 1px solid var(--border); background: rgba(255, 255, 255, .04); color: var(--muted); cursor: pointer; display: grid; place-items: center; font-size: 14px; }
+    .outline-min:hover { color: #fff; border-color: var(--border-hi); }
+    .outline-list { overflow-y: auto; padding: 8px; display: flex; flex-direction: column; gap: 2px; scrollbar-width: thin; }
+    .outline-sec { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 9px; font-size: 13px; font-weight: 600; color: var(--text); transition: background .18s, color .18s; }
+    .outline-sec:hover { background: rgba(255, 255, 255, .06); color: #fff; }
+    .outline-sec.active { background: rgba(var(--accent-rgb), .22); color: #fff; }
+    .outline-sec .ol-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--dim); flex: none; }
+    .outline-sec.active .ol-dot { background: var(--cyan); }
+    .outline-sub { padding: 4px 10px 4px 24px; border-radius: 8px; font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: background .18s, color .18s; }
+    .outline-sub:hover { background: rgba(255, 255, 255, .06); color: #fff; }
+    .outline-sub::before { content: "└ "; color: var(--dim); font-family: var(--mono); }
     .toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 30px); opacity: 0; padding: 10px 18px; border-radius: 12px; background: var(--glass-strong); border: 1px solid var(--border-hi); font-size: 14px; z-index: 3000; transition: opacity .3s, transform .5s var(--ease); pointer-events: none; backdrop-filter: blur(20px); }
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
-    .loading { min-height: 60vh; display: grid; place-items: center; color: var(--dim); font-family: var(--mono); font-size: 13px; }
+    .loading { position: fixed; inset: 0; z-index: 3500; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 24px; text-align: center; background: rgba(6, 6, 15, .88); }
+    .loading-card { width: min(420px, 100%); padding: 28px 24px; border-radius: 20px; background: rgba(14, 18, 36, .88); border: 1px solid var(--border-hi);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, .5); display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    .loading-title { font-family: var(--font-h); font-size: 17px; font-weight: 600; color: var(--text); }
+    .loading-sub { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+    .loading-skel { width: 100%; display: grid; gap: 8px; margin-top: 6px; }
+    .loading-skel i { display: block; height: 10px; border-radius: 6px; background: linear-gradient(90deg, rgba(255,255,255,.04) 25%, rgba(var(--accent-rgb),.18) 50%, rgba(255,255,255,.04) 75%);
+      background-size: 200% 100%; animation: skel-shimmer 1.4s ease-in-out infinite; }
+    .loading-skel i:nth-child(2) { width: 78%; }
+    .loading-skel i:nth-child(3) { width: 56%; }
+    @keyframes skel-shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+    .spin-ring { width: 34px; height: 34px; border-radius: 50%; border: 3px solid rgba(148, 163, 184, .18); border-top-color: var(--cyan); border-right-color: var(--indigo); animation: spin-ring .75s linear infinite; will-change: transform; flex: none; }
+    @keyframes spin-ring { to { transform: rotate(360deg); } }
+    .clb-loader { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; opacity: 0; transition: opacity .2s ease; z-index: 4; background: rgba(6, 8, 18, .45); }
+    .clb-loader-pill { display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px; border-radius: 99px; background: rgba(10, 12, 26, .92); border: 1px solid var(--border-hi);
+      font-family: var(--mono); font-size: 12px; color: var(--text); box-shadow: 0 12px 30px rgba(0, 0, 0, .5); }
+    .clb-loader-pill .spin-ring { width: 18px; height: 18px; border-width: 2px; }
+    .clb-stage.is-loading .clb-loader { opacity: 1; }
 
     @media (max-width: 1060px) {
       .feature.has-stage, .feature.has-stage.alt, .feature.no-stage-split { grid-template-columns: 1fr; }
@@ -618,6 +661,9 @@
       footer { padding: 30px 0 16px; }
       .themes { position: static; margin: 0 auto 26px; width: fit-content; left: auto; bottom: auto; }
       .to-top { width: 40px; height: 40px; right: 12px; bottom: 14px; border-radius: 12px; font-size: 16px; }
+      .outline-wrap { right: 12px; top: 68px; }
+      .outline-wrap.header-hidden { transform: translateY(-54px); }
+      .outline-panel { width: min(272px, calc(100vw - 24px)); max-height: 58vh; }
     }
     @media (max-width: 600px) {
       /* 2-row MediaStage bar on narrow phones: full readable title above comfortable touch buttons */
@@ -648,6 +694,8 @@
       .clb-bullets li { font-size: 13px; }
       .clb-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .clb-hint { display: none; }
+      header.top, .cinema-lb, .to-top, .toast, .st-pill, .st-kicker { backdrop-filter: none; -webkit-backdrop-filter: none; }
+      .st-ambient, .clb-ambient { display: none; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
@@ -665,7 +713,14 @@
   </header>
 
   <main id="app" class="wrap">
-    <div class="loading">loading portfolio…</div>
+    <div class="loading" role="status" aria-live="polite">
+      <div class="loading-card">
+        <span class="spin-ring" aria-hidden="true"></span>
+        <div class="loading-title">Loading portfolio…</div>
+        <div class="loading-sub">Syncing projects, demos &amp; live metadata</div>
+        <div class="loading-skel" aria-hidden="true"><i></i><i></i><i></i></div>
+      </div>
+    </div>
     <noscript>
       <p style="padding:140px 0;color:#94a3b8">This page needs JavaScript. See <a href="https://github.com/thippeswammy">github.com/thippeswammy</a> or the <a href="assets/THIPPESWAMY_KS_CV.pdf">resume (PDF)</a>.</p>
     </noscript>
