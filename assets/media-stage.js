@@ -1,0 +1,589 @@
+/* Multi-demo cycling MediaStage + Standalone Cinema Lightbox.
+   Features:
+   - Auto-cycling across mixed MP4 videos & WebP images (Ken Burns motion on photos)
+   - Adaptive mixed-resolution framing (auto `contain` over soft blurred ambient backdrop for 1:1, portrait & diagrams)
+   - Synchronized per-slide dynamic caption bar & segmented progress bars
+   - Full user controls: Back, Hold/Pause, Forward, Mute/Unmute, Expand Cinema Lightbox
+   - Viewport-gated playback via IntersectionObserver (max 2 active decoders) */
+(function () {
+  'use strict';
+
+  var REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var IMG_DURATION = 5500;       // ms per image slide
+  var MAX_VIDEO_PREVIEW = 20000; // ms cap before cycling to next clip (when >1 demo & not held)
+  var MAX_ACTIVE_STAGES = 2;
+
+  var ICON = {
+    prev: '<svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>',
+    next: '<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>',
+    pause: '<svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>',
+    play: '<svg viewBox="0 0 24 24"><polygon points="7,5 19,12 7,19"/></svg>',
+    muted: '<svg viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>',
+    sound: '<svg viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 010 7M19 5a10 10 0 010 14"/></svg>',
+    expand: '<svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>',
+    close: '<svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>'
+  };
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  function shouldContain(item, stageRatio) {
+    if (item.fit === 'contain') return true;
+    if (item.fit === 'cover') return false;
+    if (item.width && item.height) {
+      var r = item.width / item.height;
+      return Math.abs(r - stageRatio) / stageRatio > 0.22;
+    }
+    return false;
+  }
+
+  /* Registry of mounted stages for viewport decoder budgeting */
+  var stages = [];
+  var activeSet = new Set();
+  var lightbox = null;
+
+  function renderStageMarkup(opts) {
+    var items = opts.items || [];
+    if (!items.length) return '';
+    var compact = !!opts.compact;
+    var ratio = opts.ratio || (compact ? '16/9' : '16/10');
+    var first = items[0];
+    var poster = first.poster || (first.type === 'image' ? first.src : '');
+    var multi = items.length > 1;
+    var badgeLabel = (first.type === 'video' ? 'VIDEO' : 'IMAGE') + ' · 01/' + pad2(items.length);
+
+    var segs = items.map(function (it, i) {
+      return '<button type="button" class="st-seg' + (i === 0 ? ' active' : '') + '" data-seg="' + i + '" aria-label="Slide ' + (i + 1) + ': ' + esc(it.title || '') + '"><span></span></button>';
+    }).join('');
+
+    var h = '<div class="stage' + (compact ? ' stage-compact' : '') + '" data-stage-id="' + esc(opts.id) + '" data-ratio="' + esc(ratio) + '">';
+    h += '<div class="st-viewport">';
+    h += '<div class="st-ambient" style="' + (poster ? 'background-image:url(\'' + esc(poster) + '\')' : '') + '" aria-hidden="true"></div>';
+    h += '<div class="st-layer"></div>';
+    h += '<div class="st-top">';
+    h += '<span class="st-pill">' + esc(badgeLabel) + '</span>';
+    if (opts.kicker) h += '<span class="st-kicker">' + esc(opts.kicker) + '</span>';
+    h += '</div>';
+    h += '<div class="st-held-badge" aria-hidden="true">HELD</div>';
+    h += '</div>';
+
+    h += '<div class="st-chrome">';
+    if (multi) h += '<div class="st-segs" role="tablist" aria-label="Demo slides">' + segs + '</div>';
+    h += '<div class="st-bar">';
+    h += '<div class="st-meta"><span class="st-caption" title="' + esc(first.title || '') + '">' + esc(first.title || '') + '</span></div>';
+    h += '<div class="st-ctrls">';
+    if (multi) h += '<button type="button" class="st-btn" data-act="prev" title="Previous demo" aria-label="Previous demo">' + ICON.prev + '</button>';
+    h += '<button type="button" class="st-btn" data-act="hold" title="Hold / Pause" aria-label="Hold or pause demo">' + ICON.pause + '</button>';
+    if (multi) h += '<button type="button" class="st-btn" data-act="next" title="Next demo" aria-label="Next demo">' + ICON.next + '</button>';
+    h += '<button type="button" class="st-btn st-mute" data-act="mute" title="Unmute / Mute" aria-label="Toggle audio" style="display:none">' + ICON.muted + '</button>';
+    h += '<button type="button" class="st-btn" data-act="expand" title="Open Cinema Lightbox" aria-label="Expand demo in Cinema Lightbox">' + ICON.expand + '</button>';
+    h += '</div></div></div></div>';
+    return h;
+  }
+
+  function createStage(el, opts) {
+    var items = opts.items || [];
+    if (!items.length) return null;
+
+    var ratioParts = (opts.ratio || '16/10').split('/');
+    var stageRatio = Number(ratioParts[0]) / Number(ratioParts[1] || 1);
+
+    var state = {
+      el: el,
+      opts: opts,
+      items: items,
+      idx: 0,
+      isVisible: false,
+      isHeld: REDUCED,
+      isMuted: true,
+      timer: null,
+      video: null,
+      progressRaf: null,
+      slideStart: 0
+    };
+
+    var layer = el.querySelector('.st-layer');
+    var ambient = el.querySelector('.st-ambient');
+    var pill = el.querySelector('.st-pill');
+    var caption = el.querySelector('.st-caption');
+    var holdBtn = el.querySelector('[data-act="hold"]');
+    var muteBtn = el.querySelector('[data-act="mute"]');
+    var segs = Array.prototype.slice.call(el.querySelectorAll('.st-seg'));
+
+    function clearTimers() {
+      if (state.timer) { clearTimeout(state.timer); state.timer = null; }
+      if (state.progressRaf) { cancelAnimationFrame(state.progressRaf); state.progressRaf = null; }
+    }
+
+    function updateHoldUI() {
+      el.classList.toggle('is-held', state.isHeld);
+      if (holdBtn) {
+        holdBtn.innerHTML = state.isHeld ? ICON.play : ICON.pause;
+        holdBtn.setAttribute('aria-pressed', String(state.isHeld));
+        holdBtn.title = state.isHeld ? 'Resume auto-play' : 'Hold / Pause';
+      }
+    }
+
+    function setSegFill(index, pct) {
+      segs.forEach(function (s, i) {
+        var fill = s.querySelector('span');
+        s.classList.toggle('active', i === index);
+        if (i < index) fill.style.width = '100%';
+        else if (i > index) fill.style.width = '0%';
+        else fill.style.width = Math.max(0, Math.min(100, pct)) + '%';
+      });
+    }
+
+    function tickProgress() {
+      if (state.isHeld || !state.isVisible || lightbox) return;
+      var item = items[state.idx];
+      if (item.type === 'video' && state.video) {
+        var dur = Math.min(state.video.duration || (item.duration || 10), items.length > 1 ? MAX_VIDEO_PREVIEW / 1000 : 9999);
+        if (dur > 0) setSegFill(state.idx, (state.video.currentTime / dur) * 100);
+      } else {
+        var elapsed = performance.now() - state.slideStart;
+        setSegFill(state.idx, (elapsed / IMG_DURATION) * 100);
+      }
+      state.progressRaf = requestAnimationFrame(tickProgress);
+    }
+
+    function scheduleAdvance(ms) {
+      clearTimers();
+      if (state.isHeld || !state.isVisible || items.length < 2 || lightbox) return;
+      state.slideStart = performance.now();
+      state.timer = setTimeout(function () { go(state.idx + 1, false); }, ms);
+      if (segs.length) state.progressRaf = requestAnimationFrame(tickProgress);
+    }
+
+    function applyFit(mediaEl, item, naturalW, naturalH) {
+      var temp = { fit: item.fit, width: naturalW || item.width, height: naturalH || item.height };
+      var contain = shouldContain(temp, stageRatio);
+      el.classList.toggle('fit-contain', contain);
+      mediaEl.classList.toggle('is-contain', contain);
+    }
+
+    function mountSlide(index) {
+      clearTimers();
+      if (state.video) {
+        try { state.video.pause(); } catch (e) {}
+        state.video.removeAttribute('src');
+        state.video.load();
+        state.video = null;
+      }
+
+      state.idx = (index + items.length) % items.length;
+      var item = items[state.idx];
+      var poster = item.poster || (item.type === 'image' ? item.src : '');
+
+      ambient.style.backgroundImage = poster ? 'url("' + poster.replace(/"/g, '\\"') + '")' : '';
+      pill.textContent = (item.type === 'video' ? 'VIDEO' : 'IMAGE') + ' · ' + pad2(state.idx + 1) + '/' + pad2(items.length);
+      caption.textContent = item.title || opts.title || '';
+      caption.title = caption.textContent;
+      setSegFill(state.idx, 0);
+
+      if (muteBtn) {
+        muteBtn.style.display = (item.type === 'video' && item.hasAudio) ? '' : 'none';
+        muteBtn.innerHTML = state.isMuted ? ICON.muted : ICON.sound;
+      }
+
+      layer.innerHTML = '';
+
+      if (item.type === 'video') {
+        var v = document.createElement('video');
+        v.muted = state.isMuted;
+        v.playsInline = true;
+        v.setAttribute('playsinline', '');
+        v.setAttribute('muted', '');
+        v.loop = items.length === 1;
+        v.preload = state.isVisible ? 'metadata' : 'none';
+        if (poster) v.poster = poster;
+        v.src = item.src;
+        applyFit(v, item);
+
+        v.addEventListener('loadedmetadata', function () {
+          applyFit(v, item, v.videoWidth, v.videoHeight);
+        });
+        v.addEventListener('ended', function () {
+          if (items.length > 1 && !state.isHeld && state.isVisible && !lightbox) {
+            go(state.idx + 1, false);
+          } else if (items.length === 1 && !state.isHeld) {
+            v.currentTime = 0;
+            v.play().catch(function () {});
+          }
+        });
+        v.addEventListener('error', function () {
+          // Graceful fallback to poster image if video fails
+          if (poster) {
+            layer.innerHTML = '<img src="' + esc(poster) + '" alt="' + esc(item.title || '') + '" class="st-img is-contain">';
+            el.classList.add('fit-contain');
+          }
+          if (items.length > 1 && !state.isHeld && state.isVisible) {
+            scheduleAdvance(IMG_DURATION);
+          }
+        });
+
+        layer.appendChild(v);
+        state.video = v;
+
+        if (state.isVisible && !state.isHeld && !lightbox) {
+          v.play().catch(function () {});
+          if (items.length > 1) {
+            var capMs = item.duration ? Math.min(item.duration * 1000 + 350, MAX_VIDEO_PREVIEW) : MAX_VIDEO_PREVIEW;
+            scheduleAdvance(capMs);
+          } else if (segs.length) {
+            state.progressRaf = requestAnimationFrame(tickProgress);
+          }
+        }
+      } else {
+        var img = document.createElement('img');
+        img.src = item.src;
+        img.alt = item.title || opts.title || '';
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        var isDiagram = item.fit === 'contain';
+        img.className = 'st-img' + (!isDiagram && !REDUCED ? ' kenburns' : '');
+        applyFit(img, item);
+        img.addEventListener('load', function () {
+          applyFit(img, item, img.naturalWidth, img.naturalHeight);
+        });
+        layer.appendChild(img);
+        if (state.isVisible && !state.isHeld && !lightbox) {
+          scheduleAdvance(IMG_DURATION);
+        }
+      }
+
+      updateHoldUI();
+    }
+
+    function go(nextIdx, userInitiated) {
+      mountSlide(nextIdx);
+      if (userInitiated && state.isHeld && state.video) {
+        // When held, show the first frame cleanly without autoplaying
+        state.video.pause();
+      }
+    }
+
+    function play() {
+      if (state.isHeld || lightbox) return;
+      if (state.video) {
+        if (!state.video.src) state.video.src = items[state.idx].src;
+        state.video.play().catch(function () {});
+        if (items.length > 1) {
+          var item = items[state.idx];
+          var capMs = item.duration ? Math.min(item.duration * 1000 + 350, MAX_VIDEO_PREVIEW) : MAX_VIDEO_PREVIEW;
+          scheduleAdvance(capMs);
+        } else if (segs.length) {
+          state.progressRaf = requestAnimationFrame(tickProgress);
+        }
+      } else {
+        scheduleAdvance(IMG_DURATION);
+      }
+    }
+
+    function pause() {
+      clearTimers();
+      if (state.video) {
+        try { state.video.pause(); } catch (e) {}
+      }
+    }
+
+    function toggleHold() {
+      state.isHeld = !state.isHeld;
+      updateHoldUI();
+      if (state.isHeld) pause();
+      else play();
+    }
+
+    function toggleMute() {
+      state.isMuted = !state.isMuted;
+      if (state.video) state.video.muted = state.isMuted;
+      if (muteBtn) muteBtn.innerHTML = state.isMuted ? ICON.muted : ICON.sound;
+    }
+
+    el.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-act]');
+      if (btn) {
+        e.preventDefault();
+        e.stopPropagation();
+        var act = btn.getAttribute('data-act');
+        if (act === 'prev') go(state.idx - 1, true);
+        else if (act === 'next') go(state.idx + 1, true);
+        else if (act === 'hold') toggleHold();
+        else if (act === 'mute') toggleMute();
+        else if (act === 'expand') openLightbox(opts, state.idx);
+        return;
+      }
+      var seg = e.target.closest('[data-seg]');
+      if (seg) {
+        e.preventDefault();
+        e.stopPropagation();
+        go(Number(seg.getAttribute('data-seg')), true);
+        return;
+      }
+      if (e.target.closest('.st-viewport')) {
+        openLightbox(opts, state.idx);
+      }
+    });
+
+    // Hovering a compact card prioritizes its playback immediately
+    if (opts.compact) {
+      el.addEventListener('mouseenter', function () {
+        if (!state.isHeld && !lightbox) {
+          state.isVisible = true;
+          play();
+        }
+      });
+    }
+
+    mountSlide(0);
+
+    var api = {
+      el: el,
+      state: state,
+      setVisible: function (vis) {
+        state.isVisible = vis;
+        if (vis) {
+          if (activeSet.size >= MAX_ACTIVE_STAGES && !activeSet.has(api)) {
+            var oldest = activeSet.values().next().value;
+            if (oldest && oldest !== api) {
+              oldest.pause();
+              activeSet.delete(oldest);
+            }
+          }
+          activeSet.add(api);
+          play();
+        } else {
+          activeSet.delete(api);
+          pause();
+        }
+      },
+      pause: pause,
+      play: play
+    };
+    stages.push(api);
+    return api;
+  }
+
+  /* ---------- Standalone Full-Viewport Cinema Lightbox ---------- */
+  function openLightbox(opts, startIdx) {
+    closeLightbox();
+    stages.forEach(function (s) { s.pause(); });
+
+    var items = opts.items || [];
+    if (!items.length) return;
+    var idx = (startIdx || 0) % items.length;
+    var held = false;
+
+    var ov = document.createElement('div');
+    ov.className = 'cinema-lb';
+    ov.setAttribute('role', 'dialog');
+    ov.setAttribute('aria-modal', 'true');
+    ov.setAttribute('aria-label', opts.title || 'Demo Viewer');
+
+    var repoLinkHtml = opts.repoUrl
+      ? '<a class="clb-repo" href="' + esc(opts.repoUrl) + '" target="_blank" rel="noopener">Open Repo ↗</a>'
+      : '';
+
+    var stripHtml = items.length > 1
+      ? '<div class="clb-strip">' + items.map(function (it, i) {
+          var thumb = it.poster || (it.type === 'image' ? it.src : '');
+          return '<button type="button" class="clb-thumb' + (i === idx ? ' active' : '') + '" data-lb-idx="' + i + '">' +
+            (thumb ? '<img src="' + esc(thumb) + '" alt="" loading="lazy">' : '<div class="clb-thumb-ph"></div>') +
+            '<span class="clb-thumb-tag">' + (it.type === 'video' ? '▶' : 'IMG') + '</span>' +
+            '<span class="clb-thumb-lbl">' + pad2(i + 1) + ' · ' + esc(it.title || '') + '</span></button>';
+        }).join('') + '</div>'
+      : '';
+
+    ov.innerHTML =
+      '<div class="clb-dialog">' +
+        '<div class="clb-head">' +
+          '<div class="clb-head-l"><h3 class="clb-title">' + esc(opts.title || 'Project Showcase') + '</h3>' +
+          (opts.badge ? '<span class="clb-badge">' + esc(opts.badge) + '</span>' : '') + '</div>' +
+          '<div class="clb-head-r"><span class="clb-counter"></span>' + repoLinkHtml +
+          '<button type="button" class="clb-close" data-lb="close" aria-label="Close lightbox">' + ICON.close + '</button></div>' +
+        '</div>' +
+        '<div class="clb-stage"><div class="clb-ambient"></div><div class="clb-media"></div></div>' +
+        '<div class="clb-footer">' +
+          '<div class="clb-info"><div class="clb-slide-title"></div><div class="clb-slide-sub"></div></div>' +
+          '<div class="clb-nav">' +
+            (items.length > 1 ? '<button type="button" class="st-btn" data-lb="prev" title="Previous (←)" aria-label="Previous">' + ICON.prev + '</button>' : '') +
+            '<button type="button" class="st-btn" data-lb="hold" title="Play / Pause (Space)" aria-label="Play or Pause">' + ICON.pause + '</button>' +
+            (items.length > 1 ? '<button type="button" class="st-btn" data-lb="next" title="Next (→)" aria-label="Next">' + ICON.next + '</button>' : '') +
+          '</div>' +
+        '</div>' +
+        stripHtml +
+        '<div class="clb-hint">← / → switch · Space play / pause · Esc close</div>' +
+      '</div>';
+
+    document.body.appendChild(ov);
+    document.body.classList.add('lb-open');
+    if (window.lenis) window.lenis.stop();
+
+    var mediaBox = ov.querySelector('.clb-media');
+    var amb = ov.querySelector('.clb-ambient');
+    var counter = ov.querySelector('.clb-counter');
+    var sTitle = ov.querySelector('.clb-slide-title');
+    var sSub = ov.querySelector('.clb-slide-sub');
+    var holdBtn = ov.querySelector('[data-lb="hold"]');
+    var thumbs = Array.prototype.slice.call(ov.querySelectorAll('.clb-thumb'));
+    var curVideo = null;
+
+    function show(i) {
+      if (curVideo) {
+        try { curVideo.pause(); } catch (e) {}
+        curVideo.removeAttribute('src');
+        curVideo.load();
+        curVideo = null;
+      }
+      idx = (i + items.length) % items.length;
+      var item = items[idx];
+      var poster = item.poster || (item.type === 'image' ? item.src : '');
+      amb.style.backgroundImage = poster ? 'url("' + poster.replace(/"/g, '\\"') + '")' : '';
+      counter.textContent = pad2(idx + 1) + ' / ' + pad2(items.length);
+      sTitle.textContent = item.title || opts.title || '';
+      var metaParts = [item.type === 'video' ? 'Video Demo' : 'Image Preview'];
+      if (item.repo) metaParts.push('Repo: ' + item.repo);
+      if (item.width && item.height) metaParts.push(item.width + '×' + item.height);
+      if (item.duration) metaParts.push(Math.round(item.duration) + 's');
+      sSub.textContent = metaParts.join(' · ');
+
+      thumbs.forEach(function (t, ti) {
+        t.classList.toggle('active', ti === idx);
+        if (ti === idx && t.scrollIntoView) t.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
+      });
+
+      mediaBox.innerHTML = '';
+      if (item.type === 'video') {
+        var v = document.createElement('video');
+        v.src = item.src;
+        if (poster) v.poster = poster;
+        v.controls = true;
+        v.playsInline = true;
+        v.autoplay = true;
+        v.addEventListener('play', function () { held = false; holdBtn.innerHTML = ICON.pause; });
+        v.addEventListener('pause', function () { held = true; holdBtn.innerHTML = ICON.play; });
+        v.addEventListener('ended', function () {
+          if (items.length > 1) show(idx + 1);
+        });
+        mediaBox.appendChild(v);
+        curVideo = v;
+        v.play().catch(function () {});
+        held = false;
+        holdBtn.innerHTML = ICON.pause;
+      } else {
+        var img = document.createElement('img');
+        img.src = item.src;
+        img.alt = item.title || '';
+        mediaBox.appendChild(img);
+        held = true;
+        holdBtn.innerHTML = ICON.play;
+      }
+    }
+
+    function togglePlay() {
+      if (curVideo) {
+        if (curVideo.paused) curVideo.play().catch(function () {});
+        else curVideo.pause();
+      } else if (items.length > 1) {
+        show(idx + 1);
+      }
+    }
+
+    ov.addEventListener('click', function (e) {
+      if (e.target === ov) { closeLightbox(); return; }
+      var act = e.target.closest('[data-lb]');
+      if (act) {
+        var k = act.getAttribute('data-lb');
+        if (k === 'close') closeLightbox();
+        else if (k === 'prev') show(idx - 1);
+        else if (k === 'next') show(idx + 1);
+        else if (k === 'hold') togglePlay();
+        return;
+      }
+      var th = e.target.closest('[data-lb-idx]');
+      if (th) show(Number(th.getAttribute('data-lb-idx')));
+    });
+
+    function onKey(e) {
+      if (e.key === 'Escape') closeLightbox();
+      else if (e.key === 'ArrowLeft' && items.length > 1) { e.preventDefault(); show(idx - 1); }
+      else if (e.key === 'ArrowRight' && items.length > 1) { e.preventDefault(); show(idx + 1); }
+      else if (e.key === ' ' && e.target.tagName !== 'BUTTON') { e.preventDefault(); togglePlay(); }
+    }
+    document.addEventListener('keydown', onKey);
+
+    lightbox = {
+      ov: ov,
+      destroy: function () {
+        document.removeEventListener('keydown', onKey);
+        if (curVideo) {
+          try { curVideo.pause(); } catch (e) {}
+          curVideo.removeAttribute('src');
+          curVideo.load();
+        }
+        ov.remove();
+        document.body.classList.remove('lb-open');
+        if (window.lenis) window.lenis.start();
+      }
+    };
+
+    show(idx);
+  }
+
+  function closeLightbox() {
+    if (!lightbox) return;
+    var cur = lightbox;
+    lightbox = null;
+    cur.destroy();
+    activeSet.forEach(function (s) { s.play(); });
+  }
+
+  /* Viewport observer across all mounted stages */
+  var io = null;
+  function observeStages() {
+    if (io) io.disconnect();
+    if (!('IntersectionObserver' in window)) {
+      stages.slice(0, MAX_ACTIVE_STAGES).forEach(function (s) { s.setVisible(true); });
+      return;
+    }
+    io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        var api = en.target.__mediaStage;
+        if (api) api.setVisible(en.isIntersecting && en.intersectionRatio >= 0.3);
+      });
+    }, { threshold: [0, 0.3, 0.6] });
+
+    stages.forEach(function (s) {
+      s.el.__mediaStage = s;
+      io.observe(s.el);
+    });
+  }
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) {
+      stages.forEach(function (s) { s.pause(); });
+    } else if (!lightbox) {
+      activeSet.forEach(function (s) { s.play(); });
+    }
+  });
+
+  window.MediaStage = {
+    renderMarkup: renderStageMarkup,
+    mountAll: function (registry) {
+      stages = [];
+      activeSet.clear();
+      Object.keys(registry).forEach(function (id) {
+        var el = document.querySelector('[data-stage-id="' + id + '"]');
+        if (el) createStage(el, registry[id]);
+      });
+      observeStages();
+    },
+    openLightbox: openLightbox,
+    closeLightbox: closeLightbox
+  };
+})();

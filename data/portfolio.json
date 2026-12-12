@@ -29,6 +29,9 @@
       "featured": [
         {
           "id": "infrastructer",
+          "repo": "InfratrackAdas",
+          "showDemo": false,
+          "pipeline": ["Detection", "Tracking + re-ID", "Monocular depth", "Visual odometry", "OSM map matching", "Landmark map"],
           "short": "Dashcam + phone GPS → road-sign map checked against OpenStreetMap. C++, live at 10 Hz on a laptop GPU, 3.2 m median ATE over 33 KITTI / nuScenes / Oxford drives.",
           "title": "InfraStructer: Road-Infrastructure Audit from a Single Camera",
           "status": { "label": "Private repo · in active development", "kind": "private" },
@@ -50,6 +53,7 @@
         },
         {
           "id": "autosegmentor",
+          "repo": "AutoSegmentor",
           "short": "SAM2 + CoTracker3 auto-labeling: annotate one frame, export YOLO detection, segmentation and pose datasets for the whole video. On PyPI.",
           "media": { "src": "https://raw.githubusercontent.com/thippeswammy/AutoSegmentor/master/assets/road_poster.jpg", "alt": "AutoSegmentor propagating instance masks for road, vehicles and riders across an Indian street video", "caption": "Masks for road, vehicles and riders propagated across a street video from a few clicks." },
           "title": "AutoSegmentor: Video-to-Dataset Auto-Labeling",
@@ -67,11 +71,12 @@
             { "label": "GitHub", "url": "https://github.com/thippeswammy/AutoSegmentor" },
             { "label": "PyPI", "url": "https://pypi.org/project/autosegmentor/" },
             { "label": "Docs", "url": "https://thippeswammy.github.io/AutoSegmentor/" },
-            { "label": "Demo video", "url": "https://drive.google.com/file/d/1Y19lwf_IIuzwVe-3j9vX0uicV_iWbrHZ/view?usp=sharing" }
+            { "label": "Live Showcase", "url": "https://thippeswammy.github.io/AutoSegmentor/#road-demo" }
           ]
         },
         {
           "id": "adas-indian-roads",
+          "repo": "ADAS-for-Indian-Road-Vehicle",
           "short": "YOLOv8-Seg drivable-region and object perception for Indian roads, trained on a 45,000+ image dataset I built from 40 videos.",
           "media": { "src": "https://raw.githubusercontent.com/thippeswammy/ADAS-for-Indian-Road-Vehicle/HEAD/Model/RoadSeg/val_batch0_pred.jpg", "alt": "YOLOv8-Seg road segmentation predictions on a validation batch, including noisy and low-light augmented frames", "caption": "Validation predictions from the road-segmentation model, including augmented noisy frames." },
           "title": "Drivable-Region & Object Perception for Indian Roads",
@@ -87,7 +92,10 @@
             { "value": "40", "label": "source videos" }
           ],
           "tags": ["YOLOv8-Seg", "Semantic segmentation", "Object detection", "Dataset curation", "OpenCV"],
-          "links": [ { "label": "GitHub", "url": "https://github.com/thippeswammy/ADAS-for-Indian-Road-Vehicle" } ]
+          "links": [
+            { "label": "GitHub", "url": "https://github.com/thippeswammy/ADAS-for-Indian-Road-Vehicle" },
+            { "label": "Docs & Demo", "url": "https://thippeswammy.github.io/ADAS-for-Indian-Road-Vehicle/" }
+          ]
         }
       ],
       "groups": [
@@ -96,9 +104,10 @@
           "title": "More Computer Vision & Deep Learning",
           "desc": "Lane perception, face recognition, segmentation training, stereo depth and coursework.",
           "items": [
+            { "name": "SceneComposer", "private": true, "showDemo": false, "desc": "Synthetic dataset generation for detection and instance segmentation: extracts real object crops and masks from COCO-style data, composes and harmonizes them into new scenes, and regenerates clean YOLO/COCO labels with a provenance manifest.", "tech": "Python · COCO · YOLO · synthetic data" },
             { "name": "LaneLinesDetection", "url": "https://github.com/thippeswammy/LaneLinesDetection", "desc": "Classical CV and deep-learning lane and road detection compared side by side: HybridNets multitask inference in ONNX, U-Net road segmentation and curved-lane tracking.", "tech": "ONNX · U-Net · OpenCV" },
             { "name": "FaceRecognition", "url": "https://github.com/thippeswammy/FaceRecognition", "desc": "Face recognition with two engines: one-shot auto-tagging with depth sensing, and a YOLOv8 detect-and-classify model trained on a custom augmented dataset. Deployed on a Raspberry Pi.", "tech": "YOLOv8 · one-shot learning" },
-            { "name": "Yolov_models", "private": true, "desc": "Workspace for training and evaluating YOLO segmentation models: road extraction from video, plus IoU and ROC test scripts.", "tech": "YOLO11-seg · evaluation" },
+            { "name": "Yolov_models", "private": true, "showDemo": false, "desc": "Workspace for training and evaluating YOLO segmentation models: road extraction from video, plus IoU and ROC test scripts.", "tech": "YOLO11-seg · evaluation" },
             { "name": "ZED2i", "url": "https://github.com/thippeswammy/ZED2i", "desc": "Stereo data capture for the ZED 2i camera: synchronized left-right images, depth and positional tracking, using threaded, memory-bounded queues.", "tech": "Stereo vision · depth" },
             { "name": "ImageProcessingCourse", "url": "https://github.com/thippeswammy/ImageProcessingCourse", "desc": "Implementations of core image and video processing topics: filtering, transforms and analysis.", "tech": "Python · OpenCV" },
             { "name": "Deep-Learning-Specialization", "url": "https://github.com/thippeswammy/Deep-Learning-Specialization", "desc": "Notes and assignments from the Deep Learning Specialization: neural networks, CNNs, sequence models and optimization.", "tech": "Coursework" }
@@ -115,6 +124,7 @@
       "featured": [
         {
           "id": "vo-benchmark",
+          "repos": ["DROID_slam", "DPVO", "ORB_SLAM3"],
           "short": "Five monocular VO methods (feature, optical-flow, deep) compared on KITTI and a new campus dataset, on a Jetson Xavier NX. IEEE DISCOVER 2026.",
           "title": "Visual Odometry Benchmark for Low-Compute Vehicles",
           "status": { "label": "IEEE DISCOVER 2026", "kind": "paper" },
@@ -135,6 +145,9 @@
         },
         {
           "id": "semantic-robot-perception",
+          "repo": "semantic-robot-perception",
+          "showDemo": false,
+          "pipeline": ["YOLO-World detection", "Centroid tracking", "Camera–LiDAR fusion", "3D persistent semantic map"],
           "short": "ROS 2 robot with YOLO-World open-vocabulary detection, camera–LiDAR fusion and a persistent 3D semantic map.",
           "title": "Semantic Robot Perception: Camera–LiDAR Fusion & Semantic Mapping",
           "status": { "label": "Private repo", "kind": "private" },
@@ -169,7 +182,7 @@
           "desc": "Mobile-robot simulation, navigation, route-network tools, driving simulation.",
           "items": [
             { "name": "LaneMappingTool", "url": "https://github.com/thippeswammy/LaneMappingTool", "desc": "Builds the road network an autonomous vehicle follows from noisy recorded paths: spline smoothing, junction logic and bidirectional lanes, exported as a graph for path planning, with editing and analysis views.", "tech": "Python · ROS" },
-            { "name": "my_bot", "url": "https://github.com/thippeswammy/my_bot", "also": [ { "name": "my_bot_2d", "private": true } ], "desc": "Differential-drive robot in ROS 2 Humble and Gazebo: URDF with camera and LiDAR, SLAM mapping, Nav2/AMCL navigation, tuned physics and one-command launchers.", "tech": "ROS 2 · Nav2 · Gazebo" },
+            { "name": "my_bot", "url": "https://github.com/thippeswammy/my_bot", "also": [ { "name": "my_bot_2d", "private": true, "showDemo": false } ], "desc": "Differential-drive robot in ROS 2 Humble and Gazebo: URDF with camera and LiDAR, SLAM mapping, Nav2/AMCL navigation, tuned physics and one-command launchers.", "tech": "ROS 2 · Nav2 · Gazebo" },
             { "name": "sdf_to_nav_mesh", "url": "https://github.com/thippeswammy/sdf_to_nav_mesh", "also": [ { "name": "3d_robot", "url": "https://github.com/thippeswammy/3d_robot" } ], "desc": "Converts Gazebo SDF worlds into navigation meshes (.ply, .dae, .h5) with terrain metadata, for 3D mesh-based navigation over uneven terrain.", "tech": "ROS 2 · mesh navigation" },
             { "name": "Carla", "url": "https://github.com/thippeswammy/Carla", "desc": "CARLA simulator scripts for traffic generation, scenario control and vehicle-behaviour experiments.", "tech": "CARLA · Python" },
             { "name": "ros2_learning", "url": "https://github.com/thippeswammy/ros2_learning", "desc": "ROS 2 practice workspace.", "tech": "ROS 2" }
@@ -237,7 +250,7 @@
         "desc": "Model-based design, HIL/SIL, CAN, microcontrollers.",
         "items": [
           { "name": "MBD-dSPACE", "url": "https://github.com/thippeswammy/MBD-dSPACE", "desc": "Vehicle control logic on dSPACE SCALEXIO, built in MATLAB/Simulink and validated with SIL and HIL workflows by comparing simulated and hardware responses.", "tech": "Simulink · HIL / SIL" },
-          { "name": "MatlabModels", "url": "https://github.com/thippeswammy/MatlabModels", "desc": "Simulink models for automotive behavioural modelling, sensor interfacing and real-time control on Arduino, Raspberry Pi and STM32.", "tech": "MATLAB · Simulink" },
+          { "name": "MatlabModels", "url": "https://github.com/thippeswammy/MatlabModels", "mediaRepos": ["MBD-dSPACE"], "desc": "Simulink models for automotive behavioural modelling, sensor interfacing and real-time control on Arduino, Raspberry Pi and STM32.", "tech": "MATLAB · Simulink" },
           { "name": "Arduino", "url": "https://github.com/thippeswammy/Arduino", "desc": "Embedded projects: CAN communication with MCP2515, camera face tracking, obstacle-avoiding car, traffic control and IoT water management.", "tech": "C++ · CAN" },
           { "name": "EceProject", "url": "https://github.com/thippeswammy/EceProject", "desc": "ECE coursework and lab projects: stereo camera processing, ESP8266 and Raspberry Pi IoT, and control systems.", "tech": "Embedded · IoT" }
         ]
@@ -248,11 +261,11 @@
         "desc": "AI desktop agent, Android and AR apps, DSA practice, early Java projects.",
         "items": [
           { "name": "JarvisControlSystem", "url": "https://github.com/thippeswammy/JarvisControlSystem", "desc": "AI desktop agent for Windows that controls apps, windows and system settings from typed, spoken or Telegram commands. It checks its own actions, learns macros and supports pluggable LLM backends (Ollama, OpenAI).", "tech": "Python · LLM agents" },
-          { "name": "connect2park", "private": true, "desc": "Smart parking app with live slot availability, booking and Google Maps navigation, on a Firebase backend.", "tech": "Android · Firebase" },
+          { "name": "connect2park", "private": true, "showDemo": false, "desc": "Smart parking app with live slot availability, booking and Google Maps navigation, on a Firebase backend.", "tech": "Android · Firebase" },
           { "name": "SpeechCalculator", "url": "https://github.com/thippeswammy/SpeechCalculator", "desc": "Android calculator that evaluates spoken expressions with a custom parser.", "tech": "Java · speech recognition" },
           { "name": "AR-Cube-Drop", "url": "https://github.com/thippeswammy/AR-Cube-Drop", "also": [ { "name": "3D Car Racing", "url": "https://github.com/thippeswammy/3D-Car-racing-game" } ], "desc": "Unity projects: an ARFoundation object-placement app and a 3D racing game.", "tech": "Unity · C#" },
           { "name": "NeetCodeProblems", "url": "https://github.com/thippeswammy/NeetCodeProblems", "desc": "Data-structures and algorithms practice in Java and Kotlin.", "tech": "DSA" },
-          { "name": "Early Java projects (~20)", "url": "https://github.com/thippeswammy?tab=repositories&language=java", "desc": "The games and desktop apps I learned to program with: Swing and Greenfoot games (Snake, Maze, Chain Reaction, Tic-Tac-Toe with AI), plus login, launcher and calculator apps.", "tech": "Java · OOP" }
+          { "name": "Early Java projects (~20)", "url": "https://github.com/thippeswammy?tab=repositories&language=java", "mediaRepos": ["Snake-GUI-game", "Maze-game", "ChainReactionGame", "SuperMarioGame", "BallonBlastGame", "BrickGame", "Flappy-bird-game", "TicTacToeGUI", "Puzzle-game", "SecureAppLocker"], "runnerRepos": ["Puzzle-game", "BasicMathCalculatorApp", "HandCricketGame", "LoginSystemWithGUI", "MultiAppRunnerLoginAuth", "NumberGuesserGame", "SimpleContactsManager", "TextBasedTicTacToe"], "desc": "The games and desktop apps I learned to program with: Swing and Greenfoot games (Snake, Maze, Chain Reaction, Tic-Tac-Toe with AI), plus login, launcher and calculator apps.", "tech": "Java · OOP" }
         ]
       }
     ]

@@ -1,0 +1,1428 @@
+{
+  "generatedAt": "2026-12-11T18:28:16Z",
+  "owner": "thippeswammy",
+  "repos": {
+    "3D-Car-racing-game": {
+      "name": "3D-Car-racing-game",
+      "private": false,
+      "archived": false,
+      "stars": 1,
+      "language": "",
+      "pushedAt": "2026-12-11",
+      "defaultBranch": "main",
+      "htmlUrl": "https://github.com/thippeswammy/3D-Car-racing-game",
+      "homepage": "",
+      "demos": [
+        {
+          "type": "video",
+          "src": "https://raw.githubusercontent.com/thippeswammy/3D-Car-racing-game/main/assets/portfolio/car_racing_gameplay_01.mp4",
+          "title": "Unity 3D Car Racing \u2014 Complete Track Run",
+          "repo": "3D-Car-racing-game",
+          "poster": "https://raw.githubusercontent.com/thippeswammy/3D-Car-racing-game/main/assets/portfolio/car_racing_gameplay_01.poster.webp",
+          "width": 852,
+          "height": 480,
+          "duration": 48.8,
+          "hasAudio": true
+        },
+        {
+          "type": "video",
+          "src": "https://raw.githubusercontent.com/thippeswammy/3D-Car-racing-game/main/assets/portfolio/car_racing_gameplay_02.mp4",
+          "title": "Unity 3D City Driving & Physics Showcase",
+          "repo": "3D-Car-racing-game",
+          "poster": "https://raw.githubusercontent.com/thippeswammy/3D-Car-racing-game/main/assets/portfolio/car_racing_gameplay_02.poster.webp",
+          "width": 1280,
+          "height": 662,
+          "duration": 45.57,
+          "hasAudio": true
+        }
+      ],
+      "runners": []
+    },
+    "3d_robot": {
+      "name": "3d_robot",
+      "private": false,
+      "archived": true,
+      "stars": 0,
+      "language": "C++",
+      "pushedAt": "2026-01-06",
+      "defaultBranch": "master",
+      "htmlUrl": "https://github.com/thippeswammy/3d_robot",
+      "homepage": "",
+      "demos": [],
+      "runners": []
+    },
+    "ADAS-for-Indian-Road-Vehicle": {
+      "name": "ADAS-for-Indian-Road-Vehicle",
+      "private": false,
+      "archived": false,
+      "stars": 3,
+      "language": "Python",
+      "pushedAt": "2026-12-11",
+      "defaultBranch": "master",
+      "htmlUrl": "https://github.com/thippeswammy/ADAS-for-Indian-Road-Vehicle",
+      "homepage": "https://thippeswammy.github.io/ADAS-for-Indian-Road-Vehicle/",
+      "demos": [
+        {
+          "type": "video",
+          "src": "https://raw.githubusercontent.com/thippeswammy/ADAS-for-Indian-Road-Vehicle/master/assets/demo_inference.mp4",
+          "title": "Real-Time YOLOv8l-Seg Drivable Road & Safe-Corridor Inference",
+          "repo": "ADAS-for-Indian-Road-Vehicle",
+          "poster": "https://raw.githubusercontent.com/thippeswammy/ADAS-for-Indian-Road-Vehicle/master/assets/portfolio/demo_inference.poster.webp",
+          "width": 852,
+          "height": 480,
+          "duration": 21.13,
+          "hasAudio": true
+        },
+        {
+          "type": "video",
+          "src": "https://raw.githubusercontent.com/thippeswammy/ADAS-for-Indian-Road-Vehicle/master/assets/portfolio/road_segmentation_full.mp4",
+          "title": "Extended Indian Highway & Urban Road Segmentation Run",
+          "repo": "ADAS-for-Indian-Road-Vehicle",
+          "poster": "https://raw.githubusercontent.com/thippeswammy/ADAS-for-Indian-Road-Vehicle/master/assets/portfolio/road_segmentation_full.poster.webp",
+          "width": 960,
+          "height": 540,
+          "duration": 94.21,
+          "hasAudio": false
+        },
+        {
+          "type": "video",
+          "src": "https://raw.githubusercontent.com/thippeswammy/ADAS-for-Indian-Road-Vehicle/master/assets/dataset_preview.mp4",
+          "title": "Paired 53.6k-Frame Dataset Preview (Original | SAM2 Mask | Overlay)",
+          "repo": "ADAS-for-Indian-Road-Vehicle",
+          "poster": "https://raw.githubusercontent.com/thippeswammy/ADAS-for-Indian-Road-Vehicle/master/assets/portfolio/dataset_preview.poster.webp",
+          "width": 1278,
+          "height": 240,
+          "duration": 8.0,
+          "hasAudio": false,
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/ADAS-for-Indian-Road-Vehicle/master/assets/portfolio/val_batch0_pred.webp",
+          "title": "Validation Batch Predictions (Including Noisy & Low-Light Frames)",
+          "repo": "ADAS-for-Indian-Road-Vehicle",
+          "width": 1400,
+          "height": 802,
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/ADAS-for-Indian-Road-Vehicle/master/assets/portfolio/training_results.webp",
+          "title": "YOLOv8l-Seg Training Loss, Precision, Recall & Mask mAP Curves",
+          "repo": "ADAS-for-Indian-Road-Vehicle",
+          "width": 1400,
+          "height": 467,
+          "fit": "contain"
+        }
+      ],
+      "runners": []
+    },
+    "AR-Cube-Drop": {
+      "name": "AR-Cube-Drop",
+      "private": false,
+      "archived": false,
+      "stars": 0,
+      "language": "C#",
+      "pushedAt": "2025-01-25",
+      "defaultBranch": "master",
+      "htmlUrl": "https://github.com/thippeswammy/AR-Cube-Drop",
+      "homepage": "",
+      "demos": [],
+      "runners": []
+    },
+    "Arduino": {
+      "name": "Arduino",
+      "private": false,
+      "archived": false,
+      "stars": 0,
+      "language": "C++",
+      "pushedAt": "2026-12-11",
+      "defaultBranch": "master",
+      "htmlUrl": "https://github.com/thippeswammy/Arduino",
+      "homepage": "",
+      "demos": [
+        {
+          "type": "video",
+          "src": "https://raw.githubusercontent.com/thippeswammy/Arduino/master/assets/portfolio/ultrasonic_obstacle_avoidance.mp4",
+          "title": "Ultrasonic Sensor Obstacle-Avoiding Car Demo",
+          "repo": "Arduino",
+          "poster": "https://raw.githubusercontent.com/thippeswammy/Arduino/master/assets/portfolio/ultrasonic_obstacle_avoidance.poster.webp",
+          "width": 1280,
+          "height": 720,
+          "duration": 20.37,
+          "hasAudio": true
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/Arduino/master/assets/portfolio/ultrasonic_hardware_01.webp",
+          "title": "Ultrasonic Ranging & Microcontroller Wiring",
+          "repo": "Arduino",
+          "width": 1400,
+          "height": 824
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/Arduino/master/assets/portfolio/iot_irrigation_01.webp",
+          "title": "IoT Automatic Irrigation & Water Management Hardware",
+          "repo": "Arduino",
+          "width": 1400,
+          "height": 1400
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/Arduino/master/assets/portfolio/iot_irrigation_02.webp",
+          "title": "Soil-Moisture Sensing & Relay Pump Assembly",
+          "repo": "Arduino",
+          "width": 1152,
+          "height": 2048
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/Arduino/master/assets/portfolio/traffic_control_01.webp",
+          "title": "Two-Way Traffic Light Controller Circuit",
+          "repo": "Arduino",
+          "width": 1400,
+          "height": 1049
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/Arduino/master/assets/portfolio/light_controller_01.webp",
+          "title": "Automated Light Controller Prototype",
+          "repo": "Arduino",
+          "width": 741,
+          "height": 512
+        }
+      ],
+      "runners": []
+    },
+    "AutoSegmentor": {
+      "name": "AutoSegmentor",
+      "private": false,
+      "archived": false,
+      "stars": 1,
+      "language": "Python",
+      "pushedAt": "2026-12-11",
+      "defaultBranch": "master",
+      "htmlUrl": "https://github.com/thippeswammy/AutoSegmentor",
+      "homepage": "https://thippeswammy.github.io/AutoSegmentor/",
+      "demos": [
+        {
+          "type": "video",
+          "src": "https://thippeswammy.github.io/AutoSegmentor/media/AutoSegmenterRoad.mp4",
+          "title": "Road Traffic: SAM2 Mask Propagation & Multi-Class YOLO Export",
+          "repo": "AutoSegmentor",
+          "poster": "https://raw.githubusercontent.com/thippeswammy/AutoSegmentor/master/assets/portfolio/road_poster.webp",
+          "width": 1920,
+          "height": 1080,
+          "duration": 36.8,
+          "hasAudio": false
+        },
+        {
+          "type": "video",
+          "src": "https://thippeswammy.github.io/AutoSegmentor/media/AutoSegmenterCat.mp4",
+          "title": "SAM2 + CoTracker3 Keypoint Pose Tracking Studio Demo",
+          "repo": "AutoSegmentor",
+          "poster": "https://raw.githubusercontent.com/thippeswammy/AutoSegmentor/master/assets/portfolio/cat_poster.webp",
+          "width": 1920,
+          "height": 1080,
+          "duration": 51.0,
+          "hasAudio": false
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/AutoSegmentor/master/assets/portfolio/synthetic_copy_paste.webp",
+          "title": "Synthetic Data Engine: Scale & Blend Copy-Paste Pipeline",
+          "repo": "AutoSegmentor",
+          "width": 1024,
+          "height": 1024,
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/AutoSegmentor/master/assets/portfolio/synthetic_geometric.webp",
+          "title": "Synthetic Data Engine: Perspective & Geometric Augmentation",
+          "repo": "AutoSegmentor",
+          "width": 1024,
+          "height": 1024,
+          "fit": "contain"
+        }
+      ],
+      "runners": []
+    },
+    "BallonBlastGame": {
+      "name": "BallonBlastGame",
+      "private": false,
+      "archived": false,
+      "stars": 0,
+      "language": "Java",
+      "pushedAt": "2026-12-11",
+      "defaultBranch": "main",
+      "htmlUrl": "https://github.com/thippeswammy/BallonBlastGame",
+      "homepage": "",
+      "demos": [
+        {
+          "type": "video",
+          "src": "https://raw.githubusercontent.com/thippeswammy/BallonBlastGame/main/assets/portfolio/balloon_blast_gameplay.mp4",
+          "title": "Balloon Blast Arcade Game \u2014 Complete Demo",
+          "repo": "BallonBlastGame",
+          "poster": "https://raw.githubusercontent.com/thippeswammy/BallonBlastGame/main/assets/portfolio/balloon_blast_gameplay.poster.webp",
+          "width": 1280,
+          "height": 720,
+          "duration": 22.57,
+          "hasAudio": true
+        }
+      ],
+      "runners": []
+    },
+    "BasicMathCalculatorApp": {
+      "name": "BasicMathCalculatorApp",
+      "private": false,
+      "archived": false,
+      "stars": 0,
+      "language": "Java",
+      "pushedAt": "2026-12-11",
+      "defaultBranch": "main",
+      "htmlUrl": "https://github.com/thippeswammy/BasicMathCalculatorApp",
+      "homepage": "",
+      "demos": [],
+      "runners": [
+        {
+          "name": "BasicMathCalculator.exe",
+          "url": "https://github.com/thippeswammy/BasicMathCalculatorApp/releases/download/portfolio-media/BasicMathCalculator.exe",
+          "size": 162411,
+          "ext": "exe"
+        },
+        {
+          "name": "BasicMathCalculator.jar",
+          "url": "https://github.com/thippeswammy/BasicMathCalculatorApp/releases/download/portfolio-media/BasicMathCalculator.jar",
+          "size": 98923,
+          "ext": "jar"
+        }
+      ]
+    },
+    "BrickGame": {
+      "name": "BrickGame",
+      "private": false,
+      "archived": false,
+      "stars": 0,
+      "language": "Java",
+      "pushedAt": "2026-12-11",
+      "defaultBranch": "main",
+      "htmlUrl": "https://github.com/thippeswammy/BrickGame",
+      "homepage": "",
+      "demos": [
+        {
+          "type": "video",
+          "src": "https://raw.githubusercontent.com/thippeswammy/BrickGame/main/assets/portfolio/brick_breaker_gameplay.mp4",
+          "title": "Brick Breaker Arcade Game \u2014 Complete Demo",
+          "repo": "BrickGame",
+          "poster": "https://raw.githubusercontent.com/thippeswammy/BrickGame/main/assets/portfolio/brick_breaker_gameplay.poster.webp",
+          "width": 1280,
+          "height": 720,
+          "duration": 7.0,
+          "hasAudio": true
+        }
+      ],
+      "runners": []
+    },
+    "Carla": {
+      "name": "Carla",
+      "private": false,
+      "archived": false,
+      "stars": 0,
+      "language": "Python",
+      "pushedAt": "2026-12-11",
+      "defaultBranch": "master",
+      "htmlUrl": "https://github.com/thippeswammy/Carla",
+      "homepage": "",
+      "demos": [
+        {
+          "type": "video",
+          "src": "https://raw.githubusercontent.com/thippeswammy/Carla/master/assets/portfolio/carla_simulation_timelapse.mp4",
+          "title": "CARLA Autonomous Traffic & Scenario Simulation",
+          "repo": "Carla",
+          "poster": "https://raw.githubusercontent.com/thippeswammy/Carla/master/assets/portfolio/carla_simulation_timelapse.poster.webp",
+          "width": 1280,
+          "height": 720,
+          "duration": 5.0,
+          "hasAudio": false
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/Carla/master/assets/portfolio/carla_scene_frame.webp",
+          "title": "CARLA Sensor Camera Simulation Frame",
+          "repo": "Carla",
+          "width": 1280,
+          "height": 720
+        }
+      ],
+      "runners": []
+    },
+    "ChainReactionGame": {
+      "name": "ChainReactionGame",
+      "private": false,
+      "archived": false,
+      "stars": 1,
+      "language": "Java",
+      "pushedAt": "2026-12-11",
+      "defaultBranch": "main",
+      "htmlUrl": "https://github.com/thippeswammy/ChainReactionGame",
+      "homepage": "",
+      "demos": [
+        {
+          "type": "video",
+          "src": "https://raw.githubusercontent.com/thippeswammy/ChainReactionGame/main/assets/portfolio/chain_reaction_gameplay.mp4",
+          "title": "Chain Reaction Strategy Game \u2014 Complete Demo",
+          "repo": "ChainReactionGame",
+          "poster": "https://raw.githubusercontent.com/thippeswammy/ChainReactionGame/main/assets/portfolio/chain_reaction_gameplay.poster.webp",
+          "width": 1280,
+          "height": 720,
+          "duration": 23.03,
+          "hasAudio": true
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/ChainReactionGame/main/assets/portfolio/chain_reaction_screen_01.webp",
+          "title": "Chain Reaction Grid State",
+          "repo": "ChainReactionGame",
+          "width": 562,
+          "height": 907,
+          "fit": "contain"
+        }
+      ],
+      "runners": []
+    },
+    "connect2park": {
+      "name": "connect2park",
+      "private": true,
+      "archived": false,
+      "stars": 0,
+      "language": "Java",
+      "pushedAt": "2025-04-15",
+      "defaultBranch": "master",
+      "htmlUrl": "",
+      "homepage": "",
+      "demos": [],
+      "runners": [],
+      "demoHiddenByDefault": true
+    },
+    "Deep-Learning-Specialization": {
+      "name": "Deep-Learning-Specialization",
+      "private": false,
+      "archived": false,
+      "stars": 0,
+      "language": "Jupyter Notebook",
+      "pushedAt": "2026-10-31",
+      "defaultBranch": "master",
+      "htmlUrl": "https://github.com/thippeswammy/Deep-Learning-Specialization",
+      "homepage": "",
+      "demos": [],
+      "runners": []
+    },
+    "DPVO": {
+      "name": "DPVO",
+      "private": false,
+      "archived": false,
+      "stars": 0,
+      "language": "C++",
+      "pushedAt": "2025-07-12",
+      "defaultBranch": "master",
+      "htmlUrl": "https://github.com/thippeswammy/DPVO",
+      "homepage": "",
+      "demos": [],
+      "runners": []
+    },
+    "DROID_slam": {
+      "name": "DROID_slam",
+      "private": false,
+      "archived": false,
+      "stars": 0,
+      "language": "Python",
+      "pushedAt": "2025-11-09",
+      "defaultBranch": "master",
+      "htmlUrl": "https://github.com/thippeswammy/DROID_slam",
+      "homepage": "",
+      "demos": [],
+      "runners": []
+    },
+    "EceProject": {
+      "name": "EceProject",
+      "private": false,
+      "archived": false,
+      "stars": 0,
+      "language": "Python",
+      "pushedAt": "2026-12-11",
+      "defaultBranch": "master",
+      "htmlUrl": "https://github.com/thippeswammy/EceProject",
+      "homepage": "",
+      "demos": [
+        {
+          "type": "video",
+          "src": "https://raw.githubusercontent.com/thippeswammy/EceProject/master/assets/portfolio/fire_tracking_demo_01.mp4",
+          "title": "Embedded Vision Fire Detection & Tracking Demo",
+          "repo": "EceProject",
+          "poster": "https://raw.githubusercontent.com/thippeswammy/EceProject/master/assets/portfolio/fire_tracking_demo_01.poster.webp",
+          "width": 1280,
+          "height": 720,
+          "duration": 36.83,
+          "hasAudio": true
+        },
+        {
+          "type": "video",
+          "src": "https://raw.githubusercontent.com/thippeswammy/EceProject/master/assets/portfolio/fire_tracking_demo_02.mp4",
+          "title": "Real-Time Flame Tracking Test Sequence",
+          "repo": "EceProject",
+          "poster": "https://raw.githubusercontent.com/thippeswammy/EceProject/master/assets/portfolio/fire_tracking_demo_02.poster.webp",
+          "width": 480,
+          "height": 270,
+          "duration": 15.85,
+          "hasAudio": false
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/EceProject/master/assets/portfolio/fire_tracking_frame_01.webp",
+          "title": "Fire Tracking Vision Pipeline Snapshot",
+          "repo": "EceProject",
+          "width": 640,
+          "height": 480
+        }
+      ],
+      "runners": []
+    },
+    "FaceRecognition": {
+      "name": "FaceRecognition",
+      "private": false,
+      "archived": false,
+      "stars": 2,
+      "language": "Python",
+      "pushedAt": "2026-12-11",
+      "defaultBranch": "master",
+      "htmlUrl": "https://github.com/thippeswammy/FaceRecognition",
+      "homepage": "",
+      "demos": [
+        {
+          "type": "video",
+          "src": "https://raw.githubusercontent.com/thippeswammy/FaceRecognition/master/assets/portfolio/face_recognition_demo.mp4",
+          "title": "Real-Time Face Recognition Inference",
+          "repo": "FaceRecognition",
+          "poster": "https://raw.githubusercontent.com/thippeswammy/FaceRecognition/master/assets/portfolio/face_recognition_demo.poster.webp",
+          "width": 1280,
+          "height": 720,
+          "duration": 10.84,
+          "hasAudio": true
+        },
+        {
+          "type": "video",
+          "src": "https://raw.githubusercontent.com/thippeswammy/FaceRecognition/master/assets/portfolio/face_recognition_auto_tagging.mp4",
+          "title": "One-Shot Auto-Tagging with Depth Sensing",
+          "repo": "FaceRecognition",
+          "poster": "https://raw.githubusercontent.com/thippeswammy/FaceRecognition/master/assets/portfolio/face_recognition_auto_tagging.poster.webp",
+          "width": 1280,
+          "height": 720,
+          "duration": 10.84,
+          "hasAudio": true
+        },
+        {
+          "type": "video",
+          "src": "https://raw.githubusercontent.com/thippeswammy/FaceRecognition/master/assets/portfolio/face_recognition_auto_training.mp4",
+          "title": "Automated Dataset Augmentation & Training",
+          "repo": "FaceRecognition",
+          "poster": "https://raw.githubusercontent.com/thippeswammy/FaceRecognition/master/assets/portfolio/face_recognition_auto_training.poster.webp",
+          "width": 1280,
+          "height": 720,
+          "duration": 10.84,
+          "hasAudio": true
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/FaceRecognition/master/assets/portfolio/training_results.webp",
+          "title": "YOLOv8 Classifier Training & Validation Curves",
+          "repo": "FaceRecognition",
+          "width": 1200,
+          "height": 1200,
+          "fit": "contain"
+        }
+      ],
+      "runners": []
+    },
+    "Flappy-bird-game": {
+      "name": "Flappy-bird-game",
+      "private": false,
+      "archived": false,
+      "stars": 0,
+      "language": "Java",
+      "pushedAt": "2026-12-11",
+      "defaultBranch": "main",
+      "htmlUrl": "https://github.com/thippeswammy/Flappy-bird-game",
+      "homepage": "",
+      "demos": [
+        {
+          "type": "video",
+          "src": "https://raw.githubusercontent.com/thippeswammy/Flappy-bird-game/main/assets/portfolio/flappy_bird_gameplay.mp4",
+          "title": "Flappy Bird Java Clone \u2014 Complete Demo",
+          "repo": "Flappy-bird-game",
+          "poster": "https://raw.githubusercontent.com/thippeswammy/Flappy-bird-game/main/assets/portfolio/flappy_bird_gameplay.poster.webp",
+          "width": 540,
+          "height": 540,
+          "duration": 7.73,
+          "hasAudio": false,
+          "fit": "contain"
+        }
+      ],
+      "runners": []
+    },
+    "HandCricketGame": {
+      "name": "HandCricketGame",
+      "private": false,
+      "archived": false,
+      "stars": 0,
+      "language": "Java",
+      "pushedAt": "2026-12-11",
+      "defaultBranch": "main",
+      "htmlUrl": "https://github.com/thippeswammy/HandCricketGame",
+      "homepage": "",
+      "demos": [],
+      "runners": [
+        {
+          "name": "HandCricketGame.exe",
+          "url": "https://github.com/thippeswammy/HandCricketGame/releases/download/portfolio-media/HandCricketGame.exe",
+          "size": 159849,
+          "ext": "exe"
+        },
+        {
+          "name": "HandCricketGame.jar",
+          "url": "https://github.com/thippeswammy/HandCricketGame/releases/download/portfolio-media/HandCricketGame.jar",
+          "size": 98921,
+          "ext": "jar"
+        }
+      ]
+    },
+    "ImageProcessingCourse": {
+      "name": "ImageProcessingCourse",
+      "private": false,
+      "archived": false,
+      "stars": 1,
+      "language": "Python",
+      "pushedAt": "2026-12-11",
+      "defaultBranch": "master",
+      "htmlUrl": "https://github.com/thippeswammy/ImageProcessingCourse",
+      "homepage": "",
+      "demos": [
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/ImageProcessingCourse/master/assets/portfolio/filtering_output_01.webp",
+          "title": "Spatial Filtering & Edge Enhancement Output",
+          "repo": "ImageProcessingCourse",
+          "width": 1400,
+          "height": 788,
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/ImageProcessingCourse/master/assets/portfolio/filtering_output_02.webp",
+          "title": "Frequency-Domain Transform & Noise Removal",
+          "repo": "ImageProcessingCourse",
+          "width": 1400,
+          "height": 788,
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/ImageProcessingCourse/master/assets/portfolio/filtering_output_03.webp",
+          "title": "Morphological & Gradient Feature Analysis",
+          "repo": "ImageProcessingCourse",
+          "width": 1400,
+          "height": 788,
+          "fit": "contain"
+        }
+      ],
+      "runners": []
+    },
+    "InfratrackAdas": {
+      "name": "InfratrackAdas",
+      "private": true,
+      "archived": false,
+      "stars": 1,
+      "language": "C++",
+      "pushedAt": "2026-12-11",
+      "defaultBranch": "master",
+      "htmlUrl": "",
+      "homepage": "",
+      "demos": [],
+      "runners": [],
+      "demoHiddenByDefault": true
+    },
+    "JarvisControlSystem": {
+      "name": "JarvisControlSystem",
+      "private": false,
+      "archived": false,
+      "stars": 4,
+      "language": "HTML",
+      "pushedAt": "2026-09-09",
+      "defaultBranch": "master",
+      "htmlUrl": "https://github.com/thippeswammy/JarvisControlSystem",
+      "homepage": "https://github.com/thippeswammy/JarvisControlSystem",
+      "demos": [],
+      "runners": []
+    },
+    "LaneLinesDetection": {
+      "name": "LaneLinesDetection",
+      "private": false,
+      "archived": false,
+      "stars": 1,
+      "language": "Jupyter Notebook",
+      "pushedAt": "2026-05-22",
+      "defaultBranch": "master",
+      "htmlUrl": "https://github.com/thippeswammy/LaneLinesDetection",
+      "homepage": "",
+      "demos": [],
+      "runners": []
+    },
+    "LaneMappingTool": {
+      "name": "LaneMappingTool",
+      "private": false,
+      "archived": false,
+      "stars": 2,
+      "language": "Python",
+      "pushedAt": "2026-12-11",
+      "defaultBranch": "master",
+      "htmlUrl": "https://github.com/thippeswammy/LaneMappingTool",
+      "homepage": "",
+      "demos": [
+        {
+          "type": "video",
+          "src": "https://raw.githubusercontent.com/thippeswammy/LaneMappingTool/master/assets/portfolio/lane_mapping_tool_v3.mp4",
+          "title": "Lane Graph v3: Spline Smoothing & Junction Logic",
+          "repo": "LaneMappingTool",
+          "poster": "https://raw.githubusercontent.com/thippeswammy/LaneMappingTool/master/assets/portfolio/lane_mapping_tool_v3.poster.webp",
+          "width": 1600,
+          "height": 900,
+          "duration": 29.42,
+          "hasAudio": true
+        },
+        {
+          "type": "video",
+          "src": "https://raw.githubusercontent.com/thippeswammy/LaneMappingTool/master/assets/portfolio/lane_visualization_editor.mp4",
+          "title": "Interactive Lane Visualization & Editing Studio",
+          "repo": "LaneMappingTool",
+          "poster": "https://raw.githubusercontent.com/thippeswammy/LaneMappingTool/master/assets/portfolio/lane_visualization_editor.poster.webp",
+          "width": 1440,
+          "height": 810,
+          "duration": 101.03,
+          "hasAudio": true
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/LaneMappingTool/master/assets/portfolio/reference_ui.webp",
+          "title": "Web Frontend Editing & Graph Inspection UI",
+          "repo": "LaneMappingTool",
+          "width": 1024,
+          "height": 546,
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/LaneMappingTool/master/assets/portfolio/hotspot_analysis.webp",
+          "title": "Curvature & Path Hotspot Analysis",
+          "repo": "LaneMappingTool",
+          "width": 1400,
+          "height": 933,
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/LaneMappingTool/master/assets/portfolio/run_comparison.webp",
+          "title": "Multi-Run Trajectory Smoothing Comparison",
+          "repo": "LaneMappingTool",
+          "width": 1400,
+          "height": 933,
+          "fit": "contain"
+        }
+      ],
+      "runners": []
+    },
+    "LoginSystemWithGUI": {
+      "name": "LoginSystemWithGUI",
+      "private": false,
+      "archived": false,
+      "stars": 0,
+      "language": "Java",
+      "pushedAt": "2026-12-11",
+      "defaultBranch": "main",
+      "htmlUrl": "https://github.com/thippeswammy/LoginSystemWithGUI",
+      "homepage": "",
+      "demos": [],
+      "runners": [
+        {
+          "name": "LoginSystemWithGUI.exe",
+          "url": "https://github.com/thippeswammy/LoginSystemWithGUI/releases/download/portfolio-media/LoginSystemWithGUI.exe",
+          "size": 162412,
+          "ext": "exe"
+        },
+        {
+          "name": "LoginSystemWithGUI.jar",
+          "url": "https://github.com/thippeswammy/LoginSystemWithGUI/releases/download/portfolio-media/LoginSystemWithGUI.jar",
+          "size": 98924,
+          "ext": "jar"
+        }
+      ]
+    },
+    "MatlabModels": {
+      "name": "MatlabModels",
+      "private": false,
+      "archived": false,
+      "stars": 0,
+      "language": "",
+      "pushedAt": "2026-05-08",
+      "defaultBranch": "main",
+      "htmlUrl": "https://github.com/thippeswammy/MatlabModels",
+      "homepage": "",
+      "demos": [],
+      "runners": []
+    },
+    "Maze-game": {
+      "name": "Maze-game",
+      "private": false,
+      "archived": false,
+      "stars": 0,
+      "language": "Java",
+      "pushedAt": "2026-12-11",
+      "defaultBranch": "main",
+      "htmlUrl": "https://github.com/thippeswammy/Maze-game",
+      "homepage": "",
+      "demos": [
+        {
+          "type": "video",
+          "src": "https://raw.githubusercontent.com/thippeswammy/Maze-game/main/assets/portfolio/maze_gameplay.mp4",
+          "title": "Greenfoot Maze Game \u2014 Complete Run",
+          "repo": "Maze-game",
+          "poster": "https://raw.githubusercontent.com/thippeswammy/Maze-game/main/assets/portfolio/maze_gameplay.poster.webp",
+          "width": 1080,
+          "height": 1080,
+          "duration": 17.07,
+          "hasAudio": true,
+          "fit": "contain"
+        }
+      ],
+      "runners": []
+    },
+    "MBD-dSPACE": {
+      "name": "MBD-dSPACE",
+      "private": false,
+      "archived": false,
+      "stars": 6,
+      "language": "LiveScript",
+      "pushedAt": "2026-12-11",
+      "defaultBranch": "master",
+      "htmlUrl": "https://github.com/thippeswammy/MBD-dSPACE",
+      "homepage": "",
+      "demos": [
+        {
+          "type": "video",
+          "src": "https://raw.githubusercontent.com/thippeswammy/MBD-dSPACE/master/assets/portfolio/dspace_motor_control.mp4",
+          "title": "dSPACE SCALEXIO Real-Time Motor Control (HIL)",
+          "repo": "MBD-dSPACE",
+          "poster": "https://raw.githubusercontent.com/thippeswammy/MBD-dSPACE/master/assets/portfolio/dspace_motor_control.poster.webp",
+          "width": 1280,
+          "height": 720,
+          "duration": 27.01,
+          "hasAudio": true
+        },
+        {
+          "type": "video",
+          "src": "https://raw.githubusercontent.com/thippeswammy/MBD-dSPACE/master/assets/portfolio/dspace_car_hardware_demo.mp4",
+          "title": "MATLAB/Simulink & dSPACE Vehicle Hardware Validation",
+          "repo": "MBD-dSPACE",
+          "poster": "https://raw.githubusercontent.com/thippeswammy/MBD-dSPACE/master/assets/portfolio/dspace_car_hardware_demo.poster.webp",
+          "width": 1280,
+          "height": 720,
+          "duration": 28.31,
+          "hasAudio": true
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/MBD-dSPACE/master/assets/portfolio/dspace_simulink_controller_01.webp",
+          "title": "Simulink Vehicle Control Logic Architecture",
+          "repo": "MBD-dSPACE",
+          "width": 1400,
+          "height": 676,
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/MBD-dSPACE/master/assets/portfolio/dspace_simulink_controller_02.webp",
+          "title": "Closed-Loop SIL / HIL Subsystem Model",
+          "repo": "MBD-dSPACE",
+          "width": 1400,
+          "height": 676,
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/MBD-dSPACE/master/assets/portfolio/dspace_hardware_01.webp",
+          "title": "dSPACE Hardware-in-the-Loop Test Bench Setup",
+          "repo": "MBD-dSPACE",
+          "width": 1156,
+          "height": 867
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/MBD-dSPACE/master/assets/portfolio/dspace_hardware_02.webp",
+          "title": "Vehicle Controller & Actuator Wiring Integration",
+          "repo": "MBD-dSPACE",
+          "width": 1156,
+          "height": 867
+        }
+      ],
+      "runners": []
+    },
+    "MultiAppRunnerLoginAuth": {
+      "name": "MultiAppRunnerLoginAuth",
+      "private": false,
+      "archived": false,
+      "stars": 0,
+      "language": "Java",
+      "pushedAt": "2026-12-11",
+      "defaultBranch": "main",
+      "htmlUrl": "https://github.com/thippeswammy/MultiAppRunnerLoginAuth",
+      "homepage": "",
+      "demos": [],
+      "runners": [
+        {
+          "name": "MultiAppRunnerLoginAuth.exe",
+          "url": "https://github.com/thippeswammy/MultiAppRunnerLoginAuth/releases/download/portfolio-media/MultiAppRunnerLoginAuth.exe",
+          "size": 159867,
+          "ext": "exe"
+        },
+        {
+          "name": "MultiAppRunnerLoginAuth.jar",
+          "url": "https://github.com/thippeswammy/MultiAppRunnerLoginAuth/releases/download/portfolio-media/MultiAppRunnerLoginAuth.jar",
+          "size": 98939,
+          "ext": "jar"
+        }
+      ]
+    },
+    "MultipleVo": {
+      "name": "MultipleVo",
+      "private": false,
+      "archived": false,
+      "stars": 0,
+      "language": "HTML",
+      "pushedAt": "2026-05-08",
+      "defaultBranch": "master",
+      "htmlUrl": "https://github.com/thippeswammy/MultipleVo",
+      "homepage": "",
+      "demos": [],
+      "runners": []
+    },
+    "my_bot": {
+      "name": "my_bot",
+      "private": false,
+      "archived": false,
+      "stars": 0,
+      "language": "Python",
+      "pushedAt": "2026-05-12",
+      "defaultBranch": "master",
+      "htmlUrl": "https://github.com/thippeswammy/my_bot",
+      "homepage": "",
+      "demos": [],
+      "runners": []
+    },
+    "my_bot_2d": {
+      "name": "my_bot_2d",
+      "private": true,
+      "archived": false,
+      "stars": 0,
+      "language": "Python",
+      "pushedAt": "2026-05-17",
+      "defaultBranch": "master",
+      "htmlUrl": "",
+      "homepage": "",
+      "demos": [],
+      "runners": [],
+      "demoHiddenByDefault": true
+    },
+    "NeetCodeProblems": {
+      "name": "NeetCodeProblems",
+      "private": false,
+      "archived": false,
+      "stars": 0,
+      "language": "Java",
+      "pushedAt": "2026-05-22",
+      "defaultBranch": "master",
+      "htmlUrl": "https://github.com/thippeswammy/NeetCodeProblems",
+      "homepage": "",
+      "demos": [],
+      "runners": []
+    },
+    "NumberGuesserGame": {
+      "name": "NumberGuesserGame",
+      "private": false,
+      "archived": true,
+      "stars": 0,
+      "language": "Java",
+      "pushedAt": "2024-02-03",
+      "defaultBranch": "main",
+      "htmlUrl": "https://github.com/thippeswammy/NumberGuesserGame",
+      "homepage": "",
+      "demos": [],
+      "runners": []
+    },
+    "ORB_SLAM2": {
+      "name": "ORB_SLAM2",
+      "private": false,
+      "archived": false,
+      "stars": 0,
+      "language": "C++",
+      "pushedAt": "2025-10-16",
+      "defaultBranch": "master",
+      "htmlUrl": "https://github.com/thippeswammy/ORB_SLAM2",
+      "homepage": "",
+      "demos": [],
+      "runners": []
+    },
+    "ORB_SLAM3": {
+      "name": "ORB_SLAM3",
+      "private": false,
+      "archived": false,
+      "stars": 0,
+      "language": "C++",
+      "pushedAt": "2026-01-19",
+      "defaultBranch": "master",
+      "htmlUrl": "https://github.com/thippeswammy/ORB_SLAM3",
+      "homepage": "",
+      "demos": [],
+      "runners": []
+    },
+    "ORB_SLAM3_ROS2": {
+      "name": "ORB_SLAM3_ROS2",
+      "private": false,
+      "archived": false,
+      "stars": 0,
+      "language": "C++",
+      "pushedAt": "2025-11-15",
+      "defaultBranch": "master",
+      "htmlUrl": "https://github.com/thippeswammy/ORB_SLAM3_ROS2",
+      "homepage": "",
+      "demos": [],
+      "runners": []
+    },
+    "Puzzle-game": {
+      "name": "Puzzle-game",
+      "private": false,
+      "archived": false,
+      "stars": 0,
+      "language": "Java",
+      "pushedAt": "2026-12-11",
+      "defaultBranch": "main",
+      "htmlUrl": "https://github.com/thippeswammy/Puzzle-game",
+      "homepage": "",
+      "demos": [
+        {
+          "type": "video",
+          "src": "https://raw.githubusercontent.com/thippeswammy/Puzzle-game/main/assets/portfolio/number_puzzle_gameplay.mp4",
+          "title": "Sliding Number Puzzle GUI \u2014 Complete Solve",
+          "repo": "Puzzle-game",
+          "poster": "https://raw.githubusercontent.com/thippeswammy/Puzzle-game/main/assets/portfolio/number_puzzle_gameplay.poster.webp",
+          "width": 640,
+          "height": 604,
+          "duration": 252.23,
+          "hasAudio": false,
+          "fit": "contain"
+        }
+      ],
+      "runners": [
+        {
+          "name": "NumberPuzzleGame.exe",
+          "url": "https://github.com/thippeswammy/Puzzle-game/releases/download/portfolio-media/NumberPuzzleGame.exe",
+          "size": 162410,
+          "ext": "exe"
+        },
+        {
+          "name": "NumberPuzzleGame.jar",
+          "url": "https://github.com/thippeswammy/Puzzle-game/releases/download/portfolio-media/NumberPuzzleGame.jar",
+          "size": 98922,
+          "ext": "jar"
+        }
+      ]
+    },
+    "RoadTagByCameraGps": {
+      "name": "RoadTagByCameraGps",
+      "private": false,
+      "archived": true,
+      "stars": 0,
+      "language": "Kotlin",
+      "pushedAt": "2025-05-07",
+      "defaultBranch": "master",
+      "htmlUrl": "https://github.com/thippeswammy/RoadTagByCameraGps",
+      "homepage": "",
+      "demos": [],
+      "runners": []
+    },
+    "ros2_learning": {
+      "name": "ros2_learning",
+      "private": false,
+      "archived": false,
+      "stars": 0,
+      "language": "Python",
+      "pushedAt": "2026-07-23",
+      "defaultBranch": "master",
+      "htmlUrl": "https://github.com/thippeswammy/ros2_learning",
+      "homepage": "",
+      "demos": [],
+      "runners": []
+    },
+    "SceneComposer": {
+      "name": "SceneComposer",
+      "private": true,
+      "archived": false,
+      "stars": 0,
+      "language": "Python",
+      "pushedAt": "2026-11-26",
+      "defaultBranch": "master",
+      "htmlUrl": "",
+      "homepage": "",
+      "demos": [],
+      "runners": [],
+      "demoHiddenByDefault": true
+    },
+    "sdf_to_nav_mesh": {
+      "name": "sdf_to_nav_mesh",
+      "private": false,
+      "archived": false,
+      "stars": 2,
+      "language": "Python",
+      "pushedAt": "2026-12-11",
+      "defaultBranch": "master",
+      "htmlUrl": "https://github.com/thippeswammy/sdf_to_nav_mesh",
+      "homepage": "",
+      "demos": [
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/sdf_to_nav_mesh/master/assets/portfolio/gazebo_world.webp",
+          "title": "Source Gazebo SDF Uneven-Terrain World",
+          "repo": "sdf_to_nav_mesh",
+          "width": 1024,
+          "height": 616,
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/sdf_to_nav_mesh/master/assets/portfolio/rviz_nav_mesh.webp",
+          "title": "Generated 3D Navigation Mesh in RViz2",
+          "repo": "sdf_to_nav_mesh",
+          "width": 1024,
+          "height": 619,
+          "fit": "contain"
+        },
+        {
+          "type": "video",
+          "src": "https://raw.githubusercontent.com/thippeswammy/sdf_to_nav_mesh/master/assets/portfolio/mesh_navigation_mppi.mp4",
+          "title": "3D Mesh-Based MPPI Navigation over Uneven Terrain",
+          "repo": "sdf_to_nav_mesh",
+          "poster": "https://raw.githubusercontent.com/thippeswammy/sdf_to_nav_mesh/master/assets/portfolio/mesh_navigation_mppi.poster.webp",
+          "width": 1280,
+          "height": 484,
+          "duration": 35.0,
+          "hasAudio": false
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/sdf_to_nav_mesh/master/assets/portfolio/elevation_mapping_overview.webp",
+          "title": "GPU Elevation Mapping & Terrain Decomposition",
+          "repo": "sdf_to_nav_mesh",
+          "width": 1400,
+          "height": 439,
+          "fit": "contain"
+        }
+      ],
+      "runners": []
+    },
+    "SecureAppLocker": {
+      "name": "SecureAppLocker",
+      "private": false,
+      "archived": false,
+      "stars": 0,
+      "language": "Java",
+      "pushedAt": "2026-12-11",
+      "defaultBranch": "main",
+      "htmlUrl": "https://github.com/thippeswammy/SecureAppLocker",
+      "homepage": "",
+      "demos": [
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/SecureAppLocker/main/assets/portfolio/secure_app_locker_01.webp",
+          "title": "Secure App Locker Authentication UI",
+          "repo": "SecureAppLocker",
+          "width": 671,
+          "height": 430,
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/SecureAppLocker/main/assets/portfolio/secure_app_locker_02.webp",
+          "title": "Locked Applications Control Panel",
+          "repo": "SecureAppLocker",
+          "width": 628,
+          "height": 538,
+          "fit": "contain"
+        }
+      ],
+      "runners": []
+    },
+    "semantic-robot-perception": {
+      "name": "semantic-robot-perception",
+      "private": true,
+      "archived": false,
+      "stars": 1,
+      "language": "Python",
+      "pushedAt": "2026-07-26",
+      "defaultBranch": "master",
+      "htmlUrl": "",
+      "homepage": "",
+      "demos": [],
+      "runners": [],
+      "demoHiddenByDefault": true
+    },
+    "SimpleContactsManager": {
+      "name": "SimpleContactsManager",
+      "private": false,
+      "archived": false,
+      "stars": 0,
+      "language": "Java",
+      "pushedAt": "2026-12-11",
+      "defaultBranch": "main",
+      "htmlUrl": "https://github.com/thippeswammy/SimpleContactsManager",
+      "homepage": "",
+      "demos": [],
+      "runners": [
+        {
+          "name": "SimpleConactsMessagesManager.exe",
+          "url": "https://github.com/thippeswammy/SimpleContactsManager/releases/download/portfolio-media/SimpleConactsMessagesManager.exe",
+          "size": 159871,
+          "ext": "exe"
+        },
+        {
+          "name": "SimpleConactsMessagesManager.jar",
+          "url": "https://github.com/thippeswammy/SimpleContactsManager/releases/download/portfolio-media/SimpleConactsMessagesManager.jar",
+          "size": 98943,
+          "ext": "jar"
+        }
+      ]
+    },
+    "Snake-GUI-game": {
+      "name": "Snake-GUI-game",
+      "private": false,
+      "archived": false,
+      "stars": 1,
+      "language": "Java",
+      "pushedAt": "2026-12-11",
+      "defaultBranch": "main",
+      "htmlUrl": "https://github.com/thippeswammy/Snake-GUI-game",
+      "homepage": "",
+      "demos": [
+        {
+          "type": "video",
+          "src": "https://raw.githubusercontent.com/thippeswammy/Snake-GUI-game/main/assets/portfolio/snake_gameplay.mp4",
+          "title": "Java Swing Snake GUI \u2014 Complete Gameplay",
+          "repo": "Snake-GUI-game",
+          "poster": "https://raw.githubusercontent.com/thippeswammy/Snake-GUI-game/main/assets/portfolio/snake_gameplay.poster.webp",
+          "width": 1280,
+          "height": 720,
+          "duration": 37.8,
+          "hasAudio": true
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/Snake-GUI-game/main/assets/portfolio/snake_screen_01.webp",
+          "title": "Snake GUI Game Board",
+          "repo": "Snake-GUI-game",
+          "width": 650,
+          "height": 672,
+          "fit": "contain"
+        }
+      ],
+      "runners": []
+    },
+    "SpeechCalculator": {
+      "name": "SpeechCalculator",
+      "private": false,
+      "archived": false,
+      "stars": 1,
+      "language": "",
+      "pushedAt": "2026-12-11",
+      "defaultBranch": "main",
+      "htmlUrl": "https://github.com/thippeswammy/SpeechCalculator",
+      "homepage": "",
+      "demos": [
+        {
+          "type": "video",
+          "src": "https://raw.githubusercontent.com/thippeswammy/SpeechCalculator/main/assets/portfolio/speech_calculator_demo.mp4",
+          "title": "Voice Expression Parsing & Calculation Demo",
+          "repo": "SpeechCalculator",
+          "poster": "https://raw.githubusercontent.com/thippeswammy/SpeechCalculator/main/assets/portfolio/speech_calculator_demo.poster.webp",
+          "width": 240,
+          "height": 426,
+          "duration": 4.27,
+          "hasAudio": false
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/SpeechCalculator/main/assets/portfolio/calculator_ui_01.webp",
+          "title": "Calculator Interface & Expression Evaluator",
+          "repo": "SpeechCalculator",
+          "width": 1080,
+          "height": 2197,
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/SpeechCalculator/main/assets/portfolio/calculator_ui_02.webp",
+          "title": "Spoken Math Input & Result Display",
+          "repo": "SpeechCalculator",
+          "width": 526,
+          "height": 296,
+          "fit": "contain"
+        }
+      ],
+      "runners": []
+    },
+    "SuperMarioGame": {
+      "name": "SuperMarioGame",
+      "private": false,
+      "archived": false,
+      "stars": 1,
+      "language": "Java",
+      "pushedAt": "2026-12-11",
+      "defaultBranch": "main",
+      "htmlUrl": "https://github.com/thippeswammy/SuperMarioGame",
+      "homepage": "",
+      "demos": [
+        {
+          "type": "video",
+          "src": "https://raw.githubusercontent.com/thippeswammy/SuperMarioGame/main/assets/portfolio/super_mario_gameplay.mp4",
+          "title": "Java 2D Platformer (Super Mario Clone) Demo",
+          "repo": "SuperMarioGame",
+          "poster": "https://raw.githubusercontent.com/thippeswammy/SuperMarioGame/main/assets/portfolio/super_mario_gameplay.poster.webp",
+          "width": 1280,
+          "height": 720,
+          "duration": 63.73,
+          "hasAudio": true
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/SuperMarioGame/main/assets/portfolio/super_mario_screen_01.webp",
+          "title": "2D Platformer Level Design",
+          "repo": "SuperMarioGame",
+          "width": 809,
+          "height": 608,
+          "fit": "contain"
+        }
+      ],
+      "runners": []
+    },
+    "TextBasedTicTacToe": {
+      "name": "TextBasedTicTacToe",
+      "private": false,
+      "archived": false,
+      "stars": 0,
+      "language": "Java",
+      "pushedAt": "2026-12-11",
+      "defaultBranch": "main",
+      "htmlUrl": "https://github.com/thippeswammy/TextBasedTicTacToe",
+      "homepage": "",
+      "demos": [],
+      "runners": [
+        {
+          "name": "TicTacToeConsoleGame.exe",
+          "url": "https://github.com/thippeswammy/TextBasedTicTacToe/releases/download/portfolio-media/TicTacToeConsoleGame.exe",
+          "size": 159852,
+          "ext": "exe"
+        },
+        {
+          "name": "TicTacToeConsoleGame.jar",
+          "url": "https://github.com/thippeswammy/TextBasedTicTacToe/releases/download/portfolio-media/TicTacToeConsoleGame.jar",
+          "size": 98924,
+          "ext": "jar"
+        }
+      ]
+    },
+    "TicTacToeGUI": {
+      "name": "TicTacToeGUI",
+      "private": false,
+      "archived": false,
+      "stars": 1,
+      "language": "Java",
+      "pushedAt": "2026-12-11",
+      "defaultBranch": "main",
+      "htmlUrl": "https://github.com/thippeswammy/TicTacToeGUI",
+      "homepage": "",
+      "demos": [
+        {
+          "type": "video",
+          "src": "https://raw.githubusercontent.com/thippeswammy/TicTacToeGUI/main/assets/portfolio/tic_tac_toe_ai_gameplay.mp4",
+          "title": "Tic-Tac-Toe GUI with AI \u2014 Complete Match",
+          "repo": "TicTacToeGUI",
+          "poster": "https://raw.githubusercontent.com/thippeswammy/TicTacToeGUI/main/assets/portfolio/tic_tac_toe_ai_gameplay.poster.webp",
+          "width": 1280,
+          "height": 720,
+          "duration": 38.51,
+          "hasAudio": true
+        }
+      ],
+      "runners": []
+    },
+    "VO2MAP": {
+      "name": "VO2MAP",
+      "private": false,
+      "archived": true,
+      "stars": 0,
+      "language": "HTML",
+      "pushedAt": "2026-05-08",
+      "defaultBranch": "master",
+      "htmlUrl": "https://github.com/thippeswammy/VO2MAP",
+      "homepage": "",
+      "demos": [],
+      "runners": []
+    },
+    "Yolov_models": {
+      "name": "Yolov_models",
+      "private": true,
+      "archived": true,
+      "stars": 0,
+      "language": "Python",
+      "pushedAt": "2025-07-19",
+      "defaultBranch": "master",
+      "htmlUrl": "",
+      "homepage": "",
+      "demos": [],
+      "runners": [],
+      "demoHiddenByDefault": true
+    },
+    "ZED2i": {
+      "name": "ZED2i",
+      "private": false,
+      "archived": false,
+      "stars": 0,
+      "language": "Jupyter Notebook",
+      "pushedAt": "2026-12-11",
+      "defaultBranch": "master",
+      "htmlUrl": "https://github.com/thippeswammy/ZED2i",
+      "homepage": "",
+      "demos": [
+        {
+          "type": "video",
+          "src": "https://raw.githubusercontent.com/thippeswammy/ZED2i/master/assets/portfolio/zed2i_stereo_capture.mp4",
+          "title": "Synchronized ZED 2i Left & Right Stereo Capture",
+          "repo": "ZED2i",
+          "poster": "https://raw.githubusercontent.com/thippeswammy/ZED2i/master/assets/portfolio/zed2i_stereo_capture.poster.webp",
+          "width": 1280,
+          "height": 360,
+          "duration": 12.43,
+          "hasAudio": false
+        }
+      ],
+      "runners": []
+    }
+  }
+}
