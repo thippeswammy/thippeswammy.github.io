@@ -1,6 +1,6 @@
 {
-  "_comment": "Declarative media standardization map for active portfolio repositories. Excludes deferred VO/SLAM repos, LaneLinesDetection (on hold), archived repos (Yolov_models, VO2MAP, RoadTagByCameraGps), private default-off repos, and unrelated local folders.",
-  "local_demo_root": "/home/thippeswamy/Downloads/project_organized/project_demo_organized",
+  "_comment": "Declarative media standardization map for active portfolio repositories (schemaVersion 2: supports in-place repoPath, Tier 1 <=14.8MB git assets, Tier 2 timelapse + full 1x HD GitHub Releases, and cross-owner repos).",
+  "local_demo_root": "/home/thippeswamy/Downloads/project_organized/project_demos",
   "local_runner_root": "/home/thippeswamy/Downloads/project_organized/project_runners",
   "repos": {
     "FaceRecognition": {
@@ -8,31 +8,17 @@
       "items": [
         {
           "type": "video",
-          "source": "local:face_recognition/face_recognition_demo.mp4",
-          "out": "face_recognition_demo.mp4",
-          "title": "Real-Time Face Recognition Inference",
-          "max_width": 1280
-        },
-        {
-          "type": "video",
           "source": "local:face_recognition/face_recognition_with_auto_tagging.mp4",
           "out": "face_recognition_auto_tagging.mp4",
-          "title": "One-Shot Auto-Tagging with Depth Sensing",
+          "title": "One-Shot Face Recognition with Auto-Tagging & Depth Sensing",
           "max_width": 1280
         },
         {
           "type": "video",
           "source": "local:face_recognition/face_recognition_with_auto_training.mp4",
           "out": "face_recognition_auto_training.mp4",
-          "title": "Automated Dataset Augmentation & Training",
+          "title": "Face Recognition — Automated Data Collection & Supervised Training",
           "max_width": 1280
-        },
-        {
-          "type": "image",
-          "source": "github:FaceRecognition/master/runs/classify/case1/results.png",
-          "out": "training_results.webp",
-          "title": "YOLOv8 Classifier Training & Validation Curves",
-          "fit": "contain"
         }
       ]
     },
@@ -54,23 +40,68 @@
       "items": [
         {
           "type": "image",
-          "source": "github:ImageProcessingCourse/master/Weeak1/Q1/G1_Output10.jpg",
-          "out": "filtering_output_01.webp",
-          "title": "Spatial Filtering & Edge Enhancement Output",
+          "repoPath": "Weeak1/Q1/ProcessedImage=256By128  ColorLevelsPerPixel=2  NumbersOfBitsPerPixel=1.jpg",
+          "title": "Week 1 · Q1: 1-Bit Intensity Quantization (2 Gray Levels)",
           "fit": "contain"
         },
         {
           "type": "image",
-          "source": "github:ImageProcessingCourse/master/Weeak1/Q1/G1_Output11.jpg",
-          "out": "filtering_output_02.webp",
-          "title": "Frequency-Domain Transform & Noise Removal",
+          "repoPath": "Weeak1/Q1/ProcessedImage=256By16  ColorLevelsPerPixel=16  NumbersOfBitsPerPixel=4.jpg",
+          "title": "Week 1 · Q1: 4-Bit Intensity Quantization (16 Gray Levels)",
           "fit": "contain"
         },
         {
           "type": "image",
-          "source": "github:ImageProcessingCourse/master/Weeak1/Q1/G1_Output12.jpg",
-          "out": "filtering_output_03.webp",
-          "title": "Morphological & Gradient Feature Analysis",
+          "repoPath": "Weeak1/Q1/ProcessedImage=256By2  ColorLevelsPerPixel=128  NumbersOfBitsPerPixel=7.jpg",
+          "title": "Week 1 · Q1: 7-Bit Intensity Quantization (128 Gray Levels)",
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "repoPath": "Weeak1/Q4/image_3x3.jpg",
+          "title": "Week 1 · Q4: Spatial Resolution Downsampling (3×3 Block Averaging)",
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "repoPath": "Weeak1/Q4/image_7x7.jpg",
+          "title": "Week 1 · Q4: Spatial Resolution Downsampling (7×7 Block Averaging)",
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "repoPath": "Weeak2/Q2/DCT_img0.png",
+          "title": "Week 2 · Q2: 2D Orthonormal Discrete Cosine Transform (DCT)",
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "repoPath": "Weeak2/Q3/QuantizedImg.png",
+          "title": "Week 2 · Q3: Uniform Coefficient Quantization (JPEG-Style)",
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "repoPath": "Weeak2/Q3/ErrorImg.png",
+          "title": "Week 2 · Q3: Quantization Residual Error Map",
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "repoPath": "Weeak2/Q3/ErrorImg-plot.png",
+          "title": "Week 2 · Q3: Quantization Error Frequency Distribution",
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "repoPath": "Weeak2/Q4/QuantizedImg.png",
+          "title": "Week 2 · Q4: Block-Wise Top-8 Largest DCT Coefficient Reconstruction",
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "repoPath": "Weeak2/Q4/ErrorImg.png",
+          "title": "Week 2 · Q4: Top-8 Block Reconstruction Residual Error",
           "fit": "contain"
         }
       ]
@@ -80,19 +111,11 @@
       "items": [
         {
           "type": "video",
-          "source": "local:lane_mapping_tool/lane_mapping_tool_v3.mp4",
+          "source": "local:Lane-Mapping/Lane_Mapping_Tool_GITAM_v3.mp4",
           "out": "lane_mapping_tool_v3.mp4",
           "title": "Lane Graph v3: Spline Smoothing & Junction Logic",
           "max_width": 1600,
           "crf": 25
-        },
-        {
-          "type": "video",
-          "source": "local:lane_mapping_tool/lane_mapping_tool_lane_visualization_editing_tool.mp4",
-          "out": "lane_visualization_editor.mp4",
-          "title": "Interactive Lane Visualization & Editing Studio",
-          "max_width": 1440,
-          "crf": 27
         },
         {
           "type": "image",
@@ -103,17 +126,355 @@
         },
         {
           "type": "image",
-          "source": "local:lane_mapping_tool/lane_mapping_tool_v3_hotspot_analysis.png",
+          "source": "local:Lane-Mapping/Lane_Mapping_Tool_GITAM_v3_Hotspot_Analysis.png",
           "out": "hotspot_analysis.webp",
           "title": "Curvature & Path Hotspot Analysis",
           "fit": "contain"
         },
         {
           "type": "image",
-          "source": "local:lane_mapping_tool/lane_mapping_tool_v3_run_comparison.png",
+          "source": "local:Lane-Mapping/Lane_Mapping_Tool_GITAM_v3_Run_Comparison.png",
           "out": "run_comparison.webp",
           "title": "Multi-Run Trajectory Smoothing Comparison",
           "fit": "contain"
+        }
+      ]
+    },
+    "Comparative-Visual-Odometry": {
+      "branch": "master",
+      "items": [
+        {
+          "type": "image",
+          "repoPath": "assets/platform/autonomous_buggy.jpg",
+          "title": "Autonomous Ground Vehicle Sensor Platform (GITAM Campus)"
+        },
+        {
+          "type": "image",
+          "repoPath": "assets/architecture/evaluation_pipeline.png",
+          "title": "Monocular VO Evaluation & Trajectory Profiling Pipeline",
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "repoPath": "assets/architecture/resource_monitor_pipeline.png",
+          "title": "Asynchronous Jetson Xavier NX Resource Monitoring Architecture",
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "repoPath": "assets/platform/gitam_seq_g00_gt.png",
+          "title": "GITAM Campus Dataset Seq-G00 RTK-GNSS Ground Truth",
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "repoPath": "assets/plots/kitti_09_dpvo.png",
+          "title": "KITTI Seq-09 Benchmark — DPVO Trajectory vs Ground Truth",
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "repoPath": "assets/plots/kitti_09_orb_slam_mono.png",
+          "title": "KITTI Seq-09 Benchmark — Monocular ORB-SLAM Trajectory",
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "repoPath": "assets/plots/gitam_g00_dpvo.png",
+          "title": "Custom GITAM Seq-G00 — DPVO Trajectory Evaluation",
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "repoPath": "assets/plots/gitam_g01_orb_slam_mono.png",
+          "title": "Custom GITAM Seq-G01 (Hard) — Monocular ORB-SLAM Evaluation",
+          "fit": "contain"
+        }
+      ]
+    },
+    "GITAM-MURTI-SDVLab/GITAM-Campus-AV": {
+      "owner": "GITAM-MURTI-SDVLab",
+      "branch": "main",
+      "items": [
+        {
+          "type": "video",
+          "source": "local:ROS-Bag/ROS_Bag_Demo_2025-10-31_18-30-24.mp4",
+          "out": "ros_bag_gitam_timelapse.mp4",
+          "title": "GITAM-Campus-AV: Synchronized RGB-D, LiDAR & Point Cloud Playback (2×)",
+          "max_width": 1280,
+          "crf": 25,
+          "speed": 2,
+          "full_release": true,
+          "full_out": "ros_bag_gitam_full_1x.mp4",
+          "full_max_width": 1280,
+          "full_crf": 26
+        },
+        {
+          "type": "image",
+          "source": "local:ROS-Bag/2025-10-31_18-37-16.png",
+          "out": "rviz_multisensor_preview.webp",
+          "title": "RViz Multi-Sensor Capture: Camera, Depth & Velodyne VLP-16",
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "repoPath": "docs/assets/buggy_overview.jpg",
+          "title": "GITAM Autonomous Ground Vehicle & Multi-Sensor Rig"
+        }
+      ]
+    },
+    "DROID_slam": {
+      "branch": "master",
+      "items": [
+        {
+          "type": "video",
+          "source": "local:DROID-SLAM/DROID_slam_gitam_map.mp4",
+          "out": "droid_slam_gitam_map.mp4",
+          "title": "DROID-SLAM Dense 3D Reconstruction — GITAM Campus",
+          "max_width": 1280,
+          "crf": 24
+        },
+        {
+          "type": "video",
+          "source": "local:DROID-SLAM/Droid_kitti_seq_01_map.mp4",
+          "out": "droid_slam_kitti_01_map.mp4",
+          "title": "DROID-SLAM Highway Trajectory & Point Cloud — KITTI Seq-01",
+          "max_width": 1280,
+          "crf": 24
+        },
+        {
+          "type": "video",
+          "source": "local:DROID-SLAM/Droid_map_kitti_9-2025-09-12_15.53.57.mp4",
+          "out": "droid_slam_kitti_09_map.mp4",
+          "title": "DROID-SLAM Urban Loop Reconstruction — KITTI Seq-09",
+          "max_width": 1280,
+          "crf": 25
+        }
+      ]
+    },
+    "ORB_SLAM3": {
+      "branch": "master",
+      "items": [
+        {
+          "type": "video",
+          "source": "local:ORB-SLAM/ORB_SLAM_GITAM_Data_03.webm",
+          "out": "orb_slam3_gitam_outdoor_loop_timelapse.mp4",
+          "title": "ORB-SLAM3 Outdoor Campus Loop — Live Map & Feature Tracking (5×)",
+          "max_width": 1280,
+          "crf": 25,
+          "speed": 5,
+          "full_release": true,
+          "full_out": "orb_slam3_gitam_outdoor_loop_full_1x.mp4",
+          "full_max_width": 1280,
+          "full_crf": 26
+        },
+        {
+          "type": "video",
+          "source": "local:ORB-SLAM/ORB_SLAM_GITAM_Data_01.webm",
+          "out": "orb_slam3_gitam_corridor_ros2_timelapse.mp4",
+          "title": "ORB-SLAM3 ROS 2 Indoor-to-Outdoor Monocular Mapping (5×)",
+          "max_width": 1280,
+          "crf": 25,
+          "speed": 5,
+          "full_release": true,
+          "full_out": "orb_slam3_gitam_corridor_ros2_full_1x.mp4",
+          "full_max_width": 1280,
+          "full_crf": 26
+        }
+      ]
+    },
+    "rtab_ws": {
+      "branch": "main",
+      "items": [
+        {
+          "type": "video",
+          "source": "local:RTAB-SLAM/RTAB_SLAM_Super_Seq01.webm",
+          "out": "rtab_slam_superpoint_seq01_timelapse.mp4",
+          "title": "RTAB-Map 3D Visual SLAM — SuperPoint & SuperGlue Pipeline (6×)",
+          "max_width": 1280,
+          "crf": 26,
+          "speed": 6,
+          "full_release": true,
+          "full_out": "rtab_slam_superpoint_seq01_full_1x.mp4",
+          "full_max_width": 1280,
+          "full_crf": 27
+        }
+      ]
+    },
+    "LaneLinesDetection": {
+      "branch": "master",
+      "items": [
+        {
+          "type": "video",
+          "repoPath": "assets/demos/hybridnets_city_driving.mp4",
+          "poster": "hybridnets_city_driving.poster.webp",
+          "title": "04 · HybridNets Multi-Task ONNX — City Driving (Road + Lanes + Vehicles)"
+        },
+        {
+          "type": "video",
+          "source": "local:lane_lines_detection/04-hybridnets-multitask-onnx/hybridnets_forest_multipanel.mp4",
+          "out": "hybridnets_forest_multipanel.mp4",
+          "title": "04 · HybridNets Multi-Task ONNX — Forest 4-Quadrant Diagnostic HUD",
+          "max_width": 1280,
+          "crf": 25
+        },
+        {
+          "type": "video",
+          "source": "local:lane_lines_detection/04-hybridnets-multitask-onnx/method_demo__bird_eye_view.gif",
+          "out": "hybridnets_bev_demo.mp4",
+          "title": "04 · HybridNets Multi-Task ONNX — Bird's-Eye View (BEV) Projection",
+          "max_width": 960,
+          "crf": 24,
+          "fit": "contain"
+        },
+        {
+          "type": "video",
+          "source": "local:lane_lines_detection/03-unet-road-segmentation/unet_road_segmentation_inference.gif",
+          "out": "unet_road_segmentation.mp4",
+          "title": "03 · U-Net Road Segmentation (ONNX) — Semantic Driveable Area Inference",
+          "max_width": 880,
+          "crf": 24
+        },
+        {
+          "type": "video",
+          "source": "local:lane_lines_detection/02-curved-lane-sliding-window/history_search__advanced_lane_finding.gif",
+          "out": "curved_lane_history_search.mp4",
+          "title": "02B · Curved Lanes (history-search) — Prior-Frame Polynomial Tracking",
+          "max_width": 960,
+          "crf": 24
+        },
+        {
+          "type": "video",
+          "source": "local:lane_lines_detection/02-curved-lane-sliding-window/hls_sobel__output_sample.gif",
+          "out": "curved_lane_hls_sobel.mp4",
+          "title": "02A · Curved Lanes (hls-sobel-interactive) — BEV Sliding Window & Polyfit",
+          "max_width": 960,
+          "crf": 24
+        },
+        {
+          "type": "image",
+          "source": "local:lane_lines_detection/02-curved-lane-sliding-window/ycrcb_queue_smoothed__lane.png",
+          "out": "curved_lane_ycrcb_queue.webp",
+          "title": "02C · Curved Lanes (ycrcb-queue-smoothed) — Shadow-Resilient Queue Smoothing",
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "repoPath": "methods/01-straight-lane-hough/laneLines_thirdPass.jpg",
+          "title": "01 · Straight Lane Hough (01-straight-lane-hough) — Canny + ROI Extrapolation",
+          "fit": "contain"
+        }
+      ]
+    },
+    "my_bot": {
+      "branch": "master",
+      "items": [
+        {
+          "type": "video",
+          "source": "local:Robot-Simulation/robot_simulation.webm",
+          "out": "my_bot_gazebo_simulation.mp4",
+          "title": "ROS 2 Humble & Gazebo Differential-Drive Robot Simulation",
+          "max_width": 1280,
+          "crf": 24
+        },
+        {
+          "type": "image",
+          "source": "local:Robot-Simulation/from 2025-10-31 18-40-03.png",
+          "out": "my_bot_lidar_camera_view.webp",
+          "title": "Gazebo Simulation: Camera Frustum & 2D LiDAR Sensor Rays",
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "source": "local:Robot-Simulation/from 2025-10-31 18-41-42.png",
+          "out": "my_bot_urdf_closeup.webp",
+          "title": "Differential-Drive Robot URDF Model with LiDAR & Camera",
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "source": "local:Robot-Simulation/from 2025-10-31 09-48-03.png",
+          "out": "my_bot_obstacle_world.webp",
+          "title": "Gazebo Obstacle Cone Course Environment",
+          "fit": "contain"
+        }
+      ]
+    },
+    "semantic-robot-perception": {
+      "branch": "master",
+      "items": [
+        {
+          "type": "video",
+          "source": "local:semantic-robot-perception/semantic-robot-perception_v1.webm",
+          "out": "semantic_robot_perception_timelapse.mp4",
+          "title": "YOLO-World Open-Vocabulary Detection, Camera–LiDAR Fusion & 3D Semantic Map (4×)",
+          "max_width": 1280,
+          "crf": 25,
+          "speed": 4,
+          "full_release": true,
+          "full_out": "semantic_robot_perception_full_1x.mp4",
+          "full_max_width": 1280,
+          "full_crf": 26
+        }
+      ]
+    },
+    "InfratrackAdas": {
+      "branch": "master",
+      "items": [
+        {
+          "type": "video",
+          "source": "local:Infrastructure-Tracking/InfratrackAdasReport.mp4",
+          "out": "infratrack_audit_report.mp4",
+          "title": "InfraStructer Road-Sign Audit & OSM Map-Matching Report",
+          "max_width": 1280,
+          "crf": 24
+        },
+        {
+          "type": "video",
+          "source": "local:Infrastructure-Tracking/InfratrackAdasRunKitti1.mp4",
+          "out": "infratrack_kitti_live_run.mp4",
+          "title": "InfraStructer C++ Pipeline — Live 10 Hz KITTI Evaluation",
+          "max_width": 1280,
+          "crf": 25
+        },
+        {
+          "type": "video",
+          "source": "local:Infrastructure-Tracking/InfratrackAdasRun.mp4",
+          "out": "infratrack_pipeline_timelapse.mp4",
+          "title": "InfraStructer Detection, Monocular Depth & GTSAM Pose Graph (3×)",
+          "max_width": 1280,
+          "crf": 25,
+          "speed": 3,
+          "full_release": true,
+          "full_out": "infratrack_pipeline_full_1x.mp4",
+          "full_max_width": 1280,
+          "full_crf": 26
+        },
+        {
+          "type": "video",
+          "source": "local:Infrastructure-Tracking/infra_Kitti_seq_0027.mp4",
+          "out": "infratrack_kitti_0027_timelapse.mp4",
+          "title": "InfraStructer Landmark Mapping — KITTI Seq-0027 (4×)",
+          "max_width": 1280,
+          "crf": 25,
+          "speed": 4,
+          "full_release": true,
+          "full_out": "infratrack_kitti_0027_full_1x.mp4",
+          "full_max_width": 1280,
+          "full_crf": 26
+        },
+        {
+          "type": "video",
+          "source": "local:Infrastructure-Tracking/infra_Kitti_seq_0035.mp4",
+          "out": "infratrack_kitti_0035_timelapse.mp4",
+          "title": "InfraStructer Landmark Mapping — KITTI Seq-0035 (4×)",
+          "max_width": 1280,
+          "crf": 25,
+          "speed": 4,
+          "full_release": true,
+          "full_out": "infratrack_kitti_0035_full_1x.mp4",
+          "full_max_width": 1280,
+          "full_crf": 26
         }
       ]
     },
@@ -172,41 +533,48 @@
       "items": [
         {
           "type": "video",
-          "source": "local:vehicle_control/vehicle_control_dspace_motor_control_1.mp4",
+          "source": "local:vehicle_control/vehicle_control_dspace_motor_control_demo_1080p.mp4",
           "out": "dspace_motor_control.mp4",
           "title": "dSPACE SCALEXIO Real-Time Motor Control (HIL)",
           "max_width": 1280
         },
         {
           "type": "video",
-          "source": "local:vehicle_control/vehicle_control_car_3d_space_project_1_recording_phone_edited.mp4",
+          "source": "local:vehicle_control/vehicle_control_car_3d_space_phone_demo_edited_1080p.mp4",
           "out": "dspace_car_hardware_demo.mp4",
           "title": "MATLAB/Simulink & dSPACE Vehicle Hardware Validation",
           "max_width": 1280
         },
         {
+          "type": "video",
+          "source": "local:vehicle_control/vehicle_control_car_by_keyboard_demo.mp4",
+          "out": "dspace_car_keyboard_demo.mp4",
+          "title": "Real-Time Keyboard Vehicle Control & Telemetry Demo",
+          "max_width": 1280
+        },
+        {
           "type": "image",
-          "source": "local:vehicle_control/vehicle_control_vehicle_controller_1.png",
+          "source": "local:vehicle_control/vehicle_control_dspace_vehicle_controller_model.png",
           "out": "dspace_simulink_controller_01.webp",
           "title": "Simulink Vehicle Control Logic Architecture",
           "fit": "contain"
         },
         {
           "type": "image",
-          "source": "local:vehicle_control/vehicle_control_vehicle_controller_2.png",
+          "source": "local:vehicle_control/vehicle_control_dspace_vehicle_bus_configuration.png",
           "out": "dspace_simulink_controller_02.webp",
-          "title": "Closed-Loop SIL / HIL Subsystem Model",
+          "title": "Closed-Loop SIL / HIL Subsystem & Bus Configuration",
           "fit": "contain"
         },
         {
           "type": "image",
-          "source": "local:vehicle_control/vehicle_control_car_3d_space_hardware_image_1.jpg",
+          "source": "local:vehicle_control/vehicle_control_hardware_setup_01.jpg",
           "out": "dspace_hardware_01.webp",
           "title": "dSPACE Hardware-in-the-Loop Test Bench Setup"
         },
         {
           "type": "image",
-          "source": "local:vehicle_control/vehicle_control_car_3d_space_hardware_image_3.jpg",
+          "source": "local:vehicle_control/vehicle_control_hardware_setup_03.jpg",
           "out": "dspace_hardware_02.webp",
           "title": "Vehicle Controller & Actuator Wiring Integration"
         }
@@ -312,16 +680,73 @@
           "type": "video",
           "source": "local:car_racing/car_racing_car_game_1.mp4",
           "out": "car_racing_gameplay_01.mp4",
-          "title": "Unity 3D Car Racing — Complete Track Run",
+          "title": "Unity 3D Car Racing — Core Track & Vehicle Controls",
           "max_width": 1280
         },
         {
           "type": "video",
-          "source": "local:car_racing/car_racing_gta_3_2024_06_14_16_10_23.mp4",
-          "out": "car_racing_gameplay_02.mp4",
-          "title": "Unity 3D City Driving & Physics Showcase",
+          "source": "local:car_racing/car_racing_gta_3_2024_06_14_15_58_36.mp4",
+          "out": "car_racing_desert_highway_timelapse.mp4",
+          "title": "Desert Highway & Stunt Ramp Showcase (2×)",
           "max_width": 1280,
-          "crf": 27
+          "crf": 25,
+          "speed": 2,
+          "full_release": true,
+          "full_out": "car_racing_desert_highway_full_1x.mp4",
+          "full_max_width": 1280,
+          "full_crf": 26
+        },
+        {
+          "type": "video",
+          "source": "local:car_racing/car_racing_gta_3_2024_06_14_16_00_30.mp4",
+          "out": "car_racing_offroad_terrain_timelapse.mp4",
+          "title": "Open-Terrain Off-Road & Stunt Physics (3×)",
+          "max_width": 1280,
+          "crf": 25,
+          "speed": 3,
+          "full_release": true,
+          "full_out": "car_racing_offroad_terrain_full_1x.mp4",
+          "full_max_width": 1280,
+          "full_crf": 26
+        },
+        {
+          "type": "video",
+          "source": "local:car_racing/car_racing_gta_3_2024_06_14_16_03_59.mp4",
+          "out": "car_racing_coastal_night_timelapse.mp4",
+          "title": "Coastal Night Palm Highway — Sports Car Run (2×)",
+          "max_width": 1280,
+          "crf": 25,
+          "speed": 2,
+          "full_release": true,
+          "full_out": "car_racing_coastal_night_full_1x.mp4",
+          "full_max_width": 1280,
+          "full_crf": 26
+        },
+        {
+          "type": "video",
+          "source": "local:car_racing/car_racing_gta_3_2024_06_14_16_07_48.mp4",
+          "out": "car_racing_tunnel_circuit_timelapse.mp4",
+          "title": "High-Speed Tunnel & City Circuit (2×)",
+          "max_width": 1280,
+          "crf": 25,
+          "speed": 2,
+          "full_release": true,
+          "full_out": "car_racing_tunnel_circuit_full_1x.mp4",
+          "full_max_width": 1280,
+          "full_crf": 26
+        },
+        {
+          "type": "video",
+          "source": "local:car_racing/car_racing_gta_3_2024_06_14_16_11_27.mp4",
+          "out": "car_racing_mountain_pass_timelapse.mp4",
+          "title": "Snowy Mountain Pass — Extended Driving Run (4×)",
+          "max_width": 1280,
+          "crf": 25,
+          "speed": 4,
+          "full_release": true,
+          "full_out": "car_racing_mountain_pass_full_1x.mp4",
+          "full_max_width": 1280,
+          "full_crf": 26
         }
       ]
     },

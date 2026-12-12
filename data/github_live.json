@@ -1,14 +1,15 @@
 {
-  "generatedAt": "2026-12-11T18:28:16Z",
+  "generatedAt": "2026-12-12T19:00:26Z",
   "owner": "thippeswammy",
   "repos": {
     "3D-Car-racing-game": {
       "name": "3D-Car-racing-game",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 1,
       "language": "",
-      "pushedAt": "2026-12-11",
+      "pushedAt": "2026-12-12",
       "defaultBranch": "main",
       "htmlUrl": "https://github.com/thippeswammy/3D-Car-racing-game",
       "homepage": "",
@@ -16,48 +17,114 @@
         {
           "type": "video",
           "src": "https://raw.githubusercontent.com/thippeswammy/3D-Car-racing-game/main/assets/portfolio/car_racing_gameplay_01.mp4",
-          "title": "Unity 3D Car Racing \u2014 Complete Track Run",
+          "title": "Unity 3D Car Racing \u2014 Core Track & Vehicle Controls",
           "repo": "3D-Car-racing-game",
           "poster": "https://raw.githubusercontent.com/thippeswammy/3D-Car-racing-game/main/assets/portfolio/car_racing_gameplay_01.poster.webp",
           "width": 852,
           "height": 480,
           "duration": 48.8,
-          "hasAudio": true
+          "hasAudio": false
         },
         {
           "type": "video",
-          "src": "https://raw.githubusercontent.com/thippeswammy/3D-Car-racing-game/main/assets/portfolio/car_racing_gameplay_02.mp4",
-          "title": "Unity 3D City Driving & Physics Showcase",
+          "src": "https://raw.githubusercontent.com/thippeswammy/3D-Car-racing-game/main/assets/portfolio/car_racing_desert_highway_timelapse.mp4",
+          "title": "Desert Highway & Stunt Ramp Showcase (2\u00d7)",
           "repo": "3D-Car-racing-game",
-          "poster": "https://raw.githubusercontent.com/thippeswammy/3D-Car-racing-game/main/assets/portfolio/car_racing_gameplay_02.poster.webp",
+          "poster": "https://raw.githubusercontent.com/thippeswammy/3D-Car-racing-game/main/assets/portfolio/car_racing_desert_highway_timelapse.poster.webp",
+          "fullUrl": "https://github.com/thippeswammy/3D-Car-racing-game/releases/download/portfolio-media/car_racing_desert_highway_full_1x.mp4",
           "width": 1280,
           "height": 662,
-          "duration": 45.57,
-          "hasAudio": true
+          "duration": 51.96,
+          "hasAudio": false,
+          "speedFactor": 2,
+          "fullDuration": 103.9,
+          "fullSizeBytes": 32819346
+        },
+        {
+          "type": "video",
+          "src": "https://raw.githubusercontent.com/thippeswammy/3D-Car-racing-game/main/assets/portfolio/car_racing_offroad_terrain_timelapse.mp4",
+          "title": "Open-Terrain Off-Road & Stunt Physics (3\u00d7)",
+          "repo": "3D-Car-racing-game",
+          "poster": "https://raw.githubusercontent.com/thippeswammy/3D-Car-racing-game/main/assets/portfolio/car_racing_offroad_terrain_timelapse.poster.webp",
+          "fullUrl": "https://github.com/thippeswammy/3D-Car-racing-game/releases/download/portfolio-media/car_racing_offroad_terrain_full_1x.mp4",
+          "width": 1280,
+          "height": 662,
+          "duration": 54.13,
+          "hasAudio": false,
+          "speedFactor": 3,
+          "fullDuration": 162.43,
+          "fullSizeBytes": 15967231
+        },
+        {
+          "type": "video",
+          "src": "https://raw.githubusercontent.com/thippeswammy/3D-Car-racing-game/main/assets/portfolio/car_racing_coastal_night_timelapse.mp4",
+          "title": "Coastal Night Palm Highway \u2014 Sports Car Run (2\u00d7)",
+          "repo": "3D-Car-racing-game",
+          "poster": "https://raw.githubusercontent.com/thippeswammy/3D-Car-racing-game/main/assets/portfolio/car_racing_coastal_night_timelapse.poster.webp",
+          "fullUrl": "https://github.com/thippeswammy/3D-Car-racing-game/releases/download/portfolio-media/car_racing_coastal_night_full_1x.mp4",
+          "width": 1280,
+          "height": 662,
+          "duration": 46.46,
+          "hasAudio": false,
+          "speedFactor": 2,
+          "fullDuration": 92.9,
+          "fullSizeBytes": 26141977
+        },
+        {
+          "type": "video",
+          "src": "https://raw.githubusercontent.com/thippeswammy/3D-Car-racing-game/main/assets/portfolio/car_racing_tunnel_circuit_timelapse.mp4",
+          "title": "High-Speed Tunnel & City Circuit (2\u00d7)",
+          "repo": "3D-Car-racing-game",
+          "poster": "https://raw.githubusercontent.com/thippeswammy/3D-Car-racing-game/main/assets/portfolio/car_racing_tunnel_circuit_timelapse.poster.webp",
+          "fullUrl": "https://github.com/thippeswammy/3D-Car-racing-game/releases/download/portfolio-media/car_racing_tunnel_circuit_full_1x.mp4",
+          "width": 1280,
+          "height": 662,
+          "duration": 41.27,
+          "hasAudio": false,
+          "speedFactor": 2,
+          "fullDuration": 82.53,
+          "fullSizeBytes": 17302803
+        },
+        {
+          "type": "video",
+          "src": "https://raw.githubusercontent.com/thippeswammy/3D-Car-racing-game/main/assets/portfolio/car_racing_mountain_pass_timelapse.mp4",
+          "title": "Snowy Mountain Pass \u2014 Extended Driving Run (4\u00d7)",
+          "repo": "3D-Car-racing-game",
+          "poster": "https://raw.githubusercontent.com/thippeswammy/3D-Car-racing-game/main/assets/portfolio/car_racing_mountain_pass_timelapse.poster.webp",
+          "fullUrl": "https://github.com/thippeswammy/3D-Car-racing-game/releases/download/portfolio-media/car_racing_mountain_pass_full_1x.mp4",
+          "width": 1280,
+          "height": 662,
+          "duration": 52.96,
+          "hasAudio": false,
+          "speedFactor": 4,
+          "fullDuration": 211.87,
+          "fullSizeBytes": 50125449
         }
       ],
       "runners": []
     },
     "3d_robot": {
-      "name": "3d_robot",
+      "name": "3d_Mesh_robot",
+      "owner": "thippeswammy",
       "private": false,
-      "archived": true,
+      "archived": false,
       "stars": 0,
       "language": "C++",
       "pushedAt": "2026-01-06",
       "defaultBranch": "master",
-      "htmlUrl": "https://github.com/thippeswammy/3d_robot",
+      "htmlUrl": "https://github.com/thippeswammy/3d_Mesh_robot",
       "homepage": "",
       "demos": [],
       "runners": []
     },
     "ADAS-for-Indian-Road-Vehicle": {
       "name": "ADAS-for-Indian-Road-Vehicle",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 3,
       "language": "Python",
-      "pushedAt": "2026-12-11",
+      "pushedAt": "2026-12-12",
       "defaultBranch": "master",
       "htmlUrl": "https://github.com/thippeswammy/ADAS-for-Indian-Road-Vehicle",
       "homepage": "https://thippeswammy.github.io/ADAS-for-Indian-Road-Vehicle/",
@@ -95,30 +162,13 @@
           "duration": 8.0,
           "hasAudio": false,
           "fit": "contain"
-        },
-        {
-          "type": "image",
-          "src": "https://raw.githubusercontent.com/thippeswammy/ADAS-for-Indian-Road-Vehicle/master/assets/portfolio/val_batch0_pred.webp",
-          "title": "Validation Batch Predictions (Including Noisy & Low-Light Frames)",
-          "repo": "ADAS-for-Indian-Road-Vehicle",
-          "width": 1400,
-          "height": 802,
-          "fit": "contain"
-        },
-        {
-          "type": "image",
-          "src": "https://raw.githubusercontent.com/thippeswammy/ADAS-for-Indian-Road-Vehicle/master/assets/portfolio/training_results.webp",
-          "title": "YOLOv8l-Seg Training Loss, Precision, Recall & Mask mAP Curves",
-          "repo": "ADAS-for-Indian-Road-Vehicle",
-          "width": 1400,
-          "height": 467,
-          "fit": "contain"
         }
       ],
       "runners": []
     },
     "AR-Cube-Drop": {
       "name": "AR-Cube-Drop",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 0,
@@ -132,6 +182,7 @@
     },
     "Arduino": {
       "name": "Arduino",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 0,
@@ -197,11 +248,12 @@
     },
     "AutoSegmentor": {
       "name": "AutoSegmentor",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 1,
       "language": "Python",
-      "pushedAt": "2026-12-11",
+      "pushedAt": "2026-12-12",
       "defaultBranch": "master",
       "htmlUrl": "https://github.com/thippeswammy/AutoSegmentor",
       "homepage": "https://thippeswammy.github.io/AutoSegmentor/",
@@ -227,30 +279,13 @@
           "height": 1080,
           "duration": 51.0,
           "hasAudio": false
-        },
-        {
-          "type": "image",
-          "src": "https://raw.githubusercontent.com/thippeswammy/AutoSegmentor/master/assets/portfolio/synthetic_copy_paste.webp",
-          "title": "Synthetic Data Engine: Scale & Blend Copy-Paste Pipeline",
-          "repo": "AutoSegmentor",
-          "width": 1024,
-          "height": 1024,
-          "fit": "contain"
-        },
-        {
-          "type": "image",
-          "src": "https://raw.githubusercontent.com/thippeswammy/AutoSegmentor/master/assets/portfolio/synthetic_geometric.webp",
-          "title": "Synthetic Data Engine: Perspective & Geometric Augmentation",
-          "repo": "AutoSegmentor",
-          "width": 1024,
-          "height": 1024,
-          "fit": "contain"
         }
       ],
       "runners": []
     },
     "BallonBlastGame": {
       "name": "BallonBlastGame",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 0,
@@ -276,6 +311,7 @@
     },
     "BasicMathCalculatorApp": {
       "name": "BasicMathCalculatorApp",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 0,
@@ -302,6 +338,7 @@
     },
     "BrickGame": {
       "name": "BrickGame",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 0,
@@ -327,6 +364,7 @@
     },
     "Carla": {
       "name": "Carla",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 0,
@@ -360,6 +398,7 @@
     },
     "ChainReactionGame": {
       "name": "ChainReactionGame",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 1,
@@ -392,8 +431,95 @@
       ],
       "runners": []
     },
+    "Comparative-Visual-Odometry": {
+      "name": "Comparative-Visual-Odometry",
+      "owner": "thippeswammy",
+      "private": false,
+      "archived": false,
+      "stars": 0,
+      "language": "HTML",
+      "pushedAt": "2026-12-12",
+      "defaultBranch": "master",
+      "htmlUrl": "https://github.com/thippeswammy/Comparative-Visual-Odometry",
+      "homepage": "",
+      "demos": [
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/Comparative-Visual-Odometry/master/assets/platform/autonomous_buggy.jpg",
+          "title": "Autonomous Ground Vehicle Sensor Platform (GITAM Campus)",
+          "repo": "Comparative-Visual-Odometry",
+          "width": 4160,
+          "height": 2508
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/Comparative-Visual-Odometry/master/assets/architecture/evaluation_pipeline.png",
+          "title": "Monocular VO Evaluation & Trajectory Profiling Pipeline",
+          "repo": "Comparative-Visual-Odometry",
+          "width": 601,
+          "height": 871,
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/Comparative-Visual-Odometry/master/assets/architecture/resource_monitor_pipeline.png",
+          "title": "Asynchronous Jetson Xavier NX Resource Monitoring Architecture",
+          "repo": "Comparative-Visual-Odometry",
+          "width": 450,
+          "height": 620,
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/Comparative-Visual-Odometry/master/assets/platform/gitam_seq_g00_gt.png",
+          "title": "GITAM Campus Dataset Seq-G00 RTK-GNSS Ground Truth",
+          "repo": "Comparative-Visual-Odometry",
+          "width": 2970,
+          "height": 1769,
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/Comparative-Visual-Odometry/master/assets/plots/kitti_09_dpvo.png",
+          "title": "KITTI Seq-09 Benchmark \u2014 DPVO Trajectory vs Ground Truth",
+          "repo": "Comparative-Visual-Odometry",
+          "width": 2970,
+          "height": 1769,
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/Comparative-Visual-Odometry/master/assets/plots/kitti_09_orb_slam_mono.png",
+          "title": "KITTI Seq-09 Benchmark \u2014 Monocular ORB-SLAM Trajectory",
+          "repo": "Comparative-Visual-Odometry",
+          "width": 2560,
+          "height": 1525,
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/Comparative-Visual-Odometry/master/assets/plots/gitam_g00_dpvo.png",
+          "title": "Custom GITAM Seq-G00 \u2014 DPVO Trajectory Evaluation",
+          "repo": "Comparative-Visual-Odometry",
+          "width": 2970,
+          "height": 1769,
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/Comparative-Visual-Odometry/master/assets/plots/gitam_g01_orb_slam_mono.png",
+          "title": "Custom GITAM Seq-G01 (Hard) \u2014 Monocular ORB-SLAM Evaluation",
+          "repo": "Comparative-Visual-Odometry",
+          "width": 2970,
+          "height": 1769,
+          "fit": "contain"
+        }
+      ],
+      "runners": []
+    },
     "connect2park": {
       "name": "connect2park",
+      "owner": "thippeswammy",
       "private": true,
       "archived": false,
       "stars": 0,
@@ -408,8 +534,9 @@
     },
     "Deep-Learning-Specialization": {
       "name": "Deep-Learning-Specialization",
+      "owner": "thippeswammy",
       "private": false,
-      "archived": false,
+      "archived": true,
       "stars": 0,
       "language": "Jupyter Notebook",
       "pushedAt": "2026-10-31",
@@ -419,39 +546,62 @@
       "demos": [],
       "runners": []
     },
-    "DPVO": {
-      "name": "DPVO",
-      "private": false,
-      "archived": false,
-      "stars": 0,
-      "language": "C++",
-      "pushedAt": "2025-07-12",
-      "defaultBranch": "master",
-      "htmlUrl": "https://github.com/thippeswammy/DPVO",
-      "homepage": "",
-      "demos": [],
-      "runners": []
-    },
     "DROID_slam": {
       "name": "DROID_slam",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 0,
       "language": "Python",
-      "pushedAt": "2025-11-09",
+      "pushedAt": "2026-12-12",
       "defaultBranch": "master",
       "htmlUrl": "https://github.com/thippeswammy/DROID_slam",
       "homepage": "",
-      "demos": [],
+      "demos": [
+        {
+          "type": "video",
+          "src": "https://raw.githubusercontent.com/thippeswammy/DROID_slam/master/assets/portfolio/droid_slam_gitam_map.mp4",
+          "title": "DROID-SLAM Dense 3D Reconstruction \u2014 GITAM Campus",
+          "repo": "DROID_slam",
+          "poster": "https://raw.githubusercontent.com/thippeswammy/DROID_slam/master/assets/portfolio/droid_slam_gitam_map.poster.webp",
+          "width": 1280,
+          "height": 720,
+          "duration": 10.8,
+          "hasAudio": false
+        },
+        {
+          "type": "video",
+          "src": "https://raw.githubusercontent.com/thippeswammy/DROID_slam/master/assets/portfolio/droid_slam_kitti_01_map.mp4",
+          "title": "DROID-SLAM Highway Trajectory & Point Cloud \u2014 KITTI Seq-01",
+          "repo": "DROID_slam",
+          "poster": "https://raw.githubusercontent.com/thippeswammy/DROID_slam/master/assets/portfolio/droid_slam_kitti_01_map.poster.webp",
+          "width": 1280,
+          "height": 720,
+          "duration": 14.93,
+          "hasAudio": false
+        },
+        {
+          "type": "video",
+          "src": "https://raw.githubusercontent.com/thippeswammy/DROID_slam/master/assets/portfolio/droid_slam_kitti_09_map.mp4",
+          "title": "DROID-SLAM Urban Loop Reconstruction \u2014 KITTI Seq-09",
+          "repo": "DROID_slam",
+          "poster": "https://raw.githubusercontent.com/thippeswammy/DROID_slam/master/assets/portfolio/droid_slam_kitti_09_map.poster.webp",
+          "width": 1280,
+          "height": 720,
+          "duration": 26.13,
+          "hasAudio": false
+        }
+      ],
       "runners": []
     },
     "EceProject": {
       "name": "EceProject",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 0,
       "language": "Python",
-      "pushedAt": "2026-12-11",
+      "pushedAt": "2026-12-12",
       "defaultBranch": "master",
       "htmlUrl": "https://github.com/thippeswammy/EceProject",
       "homepage": "",
@@ -485,68 +635,59 @@
           "repo": "EceProject",
           "width": 640,
           "height": 480
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/EceProject/master/assets/portfolio/stereo_depth_calibration.webp",
+          "title": "Stereo Camera Depth Calibration \u2014 Disparity Triangulation (30 cm & 50 cm)",
+          "repo": "EceProject",
+          "width": 1185,
+          "height": 871,
+          "fit": "contain"
         }
       ],
       "runners": []
     },
     "FaceRecognition": {
       "name": "FaceRecognition",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 2,
       "language": "Python",
-      "pushedAt": "2026-12-11",
+      "pushedAt": "2026-12-12",
       "defaultBranch": "master",
       "htmlUrl": "https://github.com/thippeswammy/FaceRecognition",
       "homepage": "",
       "demos": [
         {
           "type": "video",
-          "src": "https://raw.githubusercontent.com/thippeswammy/FaceRecognition/master/assets/portfolio/face_recognition_demo.mp4",
-          "title": "Real-Time Face Recognition Inference",
-          "repo": "FaceRecognition",
-          "poster": "https://raw.githubusercontent.com/thippeswammy/FaceRecognition/master/assets/portfolio/face_recognition_demo.poster.webp",
-          "width": 1280,
-          "height": 720,
-          "duration": 10.84,
-          "hasAudio": true
-        },
-        {
-          "type": "video",
           "src": "https://raw.githubusercontent.com/thippeswammy/FaceRecognition/master/assets/portfolio/face_recognition_auto_tagging.mp4",
-          "title": "One-Shot Auto-Tagging with Depth Sensing",
+          "title": "One-Shot Face Recognition with Auto-Tagging & Depth Sensing",
           "repo": "FaceRecognition",
           "poster": "https://raw.githubusercontent.com/thippeswammy/FaceRecognition/master/assets/portfolio/face_recognition_auto_tagging.poster.webp",
           "width": 1280,
           "height": 720,
-          "duration": 10.84,
-          "hasAudio": true
+          "duration": 10.83,
+          "hasAudio": false
         },
         {
           "type": "video",
           "src": "https://raw.githubusercontent.com/thippeswammy/FaceRecognition/master/assets/portfolio/face_recognition_auto_training.mp4",
-          "title": "Automated Dataset Augmentation & Training",
+          "title": "Face Recognition \u2014 Automated Data Collection & Supervised Training",
           "repo": "FaceRecognition",
           "poster": "https://raw.githubusercontent.com/thippeswammy/FaceRecognition/master/assets/portfolio/face_recognition_auto_training.poster.webp",
           "width": 1280,
           "height": 720,
-          "duration": 10.84,
-          "hasAudio": true
-        },
-        {
-          "type": "image",
-          "src": "https://raw.githubusercontent.com/thippeswammy/FaceRecognition/master/assets/portfolio/training_results.webp",
-          "title": "YOLOv8 Classifier Training & Validation Curves",
-          "repo": "FaceRecognition",
-          "width": 1200,
-          "height": 1200,
-          "fit": "contain"
+          "duration": 10.83,
+          "hasAudio": false
         }
       ],
       "runners": []
     },
     "Flappy-bird-game": {
       "name": "Flappy-bird-game",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 0,
@@ -571,8 +712,56 @@
       ],
       "runners": []
     },
+    "GITAM-MURTI-SDVLab/GITAM-Campus-AV": {
+      "name": "GITAM-Campus-AV",
+      "owner": "GITAM-MURTI-SDVLab",
+      "private": false,
+      "archived": false,
+      "stars": 1,
+      "language": "C",
+      "pushedAt": "2026-12-12",
+      "defaultBranch": "main",
+      "htmlUrl": "https://github.com/GITAM-MURTI-SDVLab/GITAM-Campus-AV",
+      "homepage": "https://huggingface.co/datasets/SDVLab/GITAM-Campus-AV",
+      "demos": [
+        {
+          "type": "video",
+          "src": "https://raw.githubusercontent.com/GITAM-MURTI-SDVLab/GITAM-Campus-AV/main/assets/portfolio/ros_bag_gitam_timelapse.mp4",
+          "title": "GITAM-Campus-AV: Synchronized RGB-D, LiDAR & Point Cloud Playback (2\u00d7)",
+          "repo": "GITAM-MURTI-SDVLab/GITAM-Campus-AV",
+          "poster": "https://raw.githubusercontent.com/GITAM-MURTI-SDVLab/GITAM-Campus-AV/main/assets/portfolio/ros_bag_gitam_timelapse.poster.webp",
+          "fullUrl": "https://github.com/GITAM-MURTI-SDVLab/GITAM-Campus-AV/releases/download/portfolio-media/ros_bag_gitam_full_1x.mp4",
+          "width": 1280,
+          "height": 720,
+          "duration": 52.77,
+          "hasAudio": false,
+          "speedFactor": 2,
+          "fullDuration": 105.5,
+          "fullSizeBytes": 14615066
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/GITAM-MURTI-SDVLab/GITAM-Campus-AV/main/assets/portfolio/rviz_multisensor_preview.webp",
+          "title": "RViz Multi-Sensor Capture: Camera, Depth & Velodyne VLP-16",
+          "repo": "GITAM-MURTI-SDVLab/GITAM-Campus-AV",
+          "width": 1400,
+          "height": 788,
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/GITAM-MURTI-SDVLab/GITAM-Campus-AV/main/docs/assets/buggy_overview.jpg",
+          "title": "GITAM Autonomous Ground Vehicle & Multi-Sensor Rig",
+          "repo": "GITAM-MURTI-SDVLab/GITAM-Campus-AV",
+          "width": 4160,
+          "height": 2508
+        }
+      ],
+      "runners": []
+    },
     "HandCricketGame": {
       "name": "HandCricketGame",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 0,
@@ -599,40 +788,104 @@
     },
     "ImageProcessingCourse": {
       "name": "ImageProcessingCourse",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 1,
       "language": "Python",
-      "pushedAt": "2026-12-11",
+      "pushedAt": "2026-12-12",
       "defaultBranch": "master",
       "htmlUrl": "https://github.com/thippeswammy/ImageProcessingCourse",
       "homepage": "",
       "demos": [
         {
           "type": "image",
-          "src": "https://raw.githubusercontent.com/thippeswammy/ImageProcessingCourse/master/assets/portfolio/filtering_output_01.webp",
-          "title": "Spatial Filtering & Edge Enhancement Output",
+          "src": "https://raw.githubusercontent.com/thippeswammy/ImageProcessingCourse/master/assets/portfolio/01_bit_depth_quantization.webp",
+          "title": "Week 1 \u00b7 Q1: Intensity Bit-Depth Quantization (8-Bit to 1-Bit)",
           "repo": "ImageProcessingCourse",
-          "width": 1400,
-          "height": 788,
+          "width": 1242,
+          "height": 817,
           "fit": "contain"
         },
         {
           "type": "image",
-          "src": "https://raw.githubusercontent.com/thippeswammy/ImageProcessingCourse/master/assets/portfolio/filtering_output_02.webp",
-          "title": "Frequency-Domain Transform & Noise Removal",
+          "src": "https://raw.githubusercontent.com/thippeswammy/ImageProcessingCourse/master/assets/portfolio/02_spatial_filtering_downsampling.webp",
+          "title": "Week 1 \u00b7 Q2 & Q4: Spatial Averaging & Block Resolution Downsampling",
           "repo": "ImageProcessingCourse",
-          "width": 1400,
-          "height": 788,
+          "width": 1150,
+          "height": 817,
           "fit": "contain"
         },
         {
           "type": "image",
-          "src": "https://raw.githubusercontent.com/thippeswammy/ImageProcessingCourse/master/assets/portfolio/filtering_output_03.webp",
-          "title": "Morphological & Gradient Feature Analysis",
+          "src": "https://raw.githubusercontent.com/thippeswammy/ImageProcessingCourse/master/assets/portfolio/03_geometric_transforms.webp",
+          "title": "Week 1 \u00b7 Q3: Geometric Rotation & Affine Warping (+45\u00b0 / +90\u00b0 / Scaled)",
           "repo": "ImageProcessingCourse",
-          "width": 1400,
-          "height": 788,
+          "width": 939,
+          "height": 817,
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/ImageProcessingCourse/master/assets/portfolio/04_dct_jpeg_quantization.webp",
+          "title": "Week 2 \u00b7 Q2 & Q6: 8\u00d78 Block 2D DCT Transform & JPEG Quantization Error",
+          "repo": "ImageProcessingCourse",
+          "width": 1044,
+          "height": 817,
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/ImageProcessingCourse/master/assets/portfolio/05_fft_frequency_filtering.webp",
+          "title": "Week 2 \u00b7 Q5: 2D FFT Spectrum & Low-Pass / High-Pass Frequency Filtering",
+          "repo": "ImageProcessingCourse",
+          "width": 1155,
+          "height": 817,
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/ImageProcessingCourse/master/assets/portfolio/06_prediction_error_entropy.webp",
+          "title": "Week 2 \u00b7 Q6: Spatial Prediction Error & Entropy Histogram Analysis",
+          "repo": "ImageProcessingCourse",
+          "width": 1290,
+          "height": 816,
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/ImageProcessingCourse/master/assets/portfolio/07_histogram_equalization.webp",
+          "title": "Week 3 \u00b7 Q1: CDF Histogram Equalization & Dynamic-Range Enhancement",
+          "repo": "ImageProcessingCourse",
+          "width": 1289,
+          "height": 817,
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/ImageProcessingCourse/master/assets/portfolio/08_salt_pepper_median_filter.webp",
+          "title": "Week 3 \u00b7 Q3: Salt-and-Pepper Noise & Median Filter Restoration",
+          "repo": "ImageProcessingCourse",
+          "width": 1150,
+          "height": 817,
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/ImageProcessingCourse/master/assets/portfolio/09_gaussian_nlm_denoising.webp",
+          "title": "Week 3 \u00b7 Q4 & Q5: Non-Local Means & Multi-Frame Gaussian Denoising",
+          "repo": "ImageProcessingCourse",
+          "width": 1225,
+          "height": 817,
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/ImageProcessingCourse/master/assets/portfolio/10_edge_detection_suite.webp",
+          "title": "Week 3 \u00b7 Q5: Edge Detection Suite (Sobel \u00b7 Laplacian \u00b7 Canny)",
+          "repo": "ImageProcessingCourse",
+          "width": 1150,
+          "height": 817,
           "fit": "contain"
         }
       ],
@@ -640,11 +893,12 @@
     },
     "InfratrackAdas": {
       "name": "InfratrackAdas",
+      "owner": "thippeswammy",
       "private": true,
       "archived": false,
       "stars": 1,
       "language": "C++",
-      "pushedAt": "2026-12-11",
+      "pushedAt": "2026-12-12",
       "defaultBranch": "master",
       "htmlUrl": "",
       "homepage": "",
@@ -654,6 +908,7 @@
     },
     "JarvisControlSystem": {
       "name": "JarvisControlSystem",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 4,
@@ -667,19 +922,107 @@
     },
     "LaneLinesDetection": {
       "name": "LaneLinesDetection",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 1,
       "language": "Jupyter Notebook",
-      "pushedAt": "2026-05-22",
+      "pushedAt": "2026-12-12",
       "defaultBranch": "master",
       "htmlUrl": "https://github.com/thippeswammy/LaneLinesDetection",
       "homepage": "",
-      "demos": [],
+      "demos": [
+        {
+          "type": "video",
+          "src": "https://raw.githubusercontent.com/thippeswammy/LaneLinesDetection/master/assets/demos/hybridnets_city_driving.mp4",
+          "title": "04 \u00b7 HybridNets Multi-Task ONNX \u2014 City Driving (Road + Lanes + Vehicles)",
+          "repo": "LaneLinesDetection",
+          "poster": "https://raw.githubusercontent.com/thippeswammy/LaneLinesDetection/master/assets/portfolio/hybridnets_city_driving.poster.webp",
+          "width": 1280,
+          "height": 720,
+          "duration": 11.9,
+          "hasAudio": false
+        },
+        {
+          "type": "video",
+          "src": "https://raw.githubusercontent.com/thippeswammy/LaneLinesDetection/master/assets/portfolio/hybridnets_forest_multipanel.mp4",
+          "title": "04 \u00b7 HybridNets Multi-Task ONNX \u2014 Forest 4-Quadrant Diagnostic HUD",
+          "repo": "LaneLinesDetection",
+          "poster": "https://raw.githubusercontent.com/thippeswammy/LaneLinesDetection/master/assets/portfolio/hybridnets_forest_multipanel.poster.webp",
+          "width": 960,
+          "height": 540,
+          "duration": 59.95,
+          "hasAudio": false
+        },
+        {
+          "type": "video",
+          "src": "https://raw.githubusercontent.com/thippeswammy/LaneLinesDetection/master/assets/portfolio/hybridnets_bev_demo.mp4",
+          "title": "04 \u00b7 HybridNets Multi-Task ONNX \u2014 Bird's-Eye View (BEV) Projection",
+          "repo": "LaneLinesDetection",
+          "poster": "https://raw.githubusercontent.com/thippeswammy/LaneLinesDetection/master/assets/portfolio/hybridnets_bev_demo.poster.webp",
+          "width": 888,
+          "height": 320,
+          "duration": 6.9,
+          "hasAudio": false,
+          "fit": "contain"
+        },
+        {
+          "type": "video",
+          "src": "https://raw.githubusercontent.com/thippeswammy/LaneLinesDetection/master/assets/portfolio/unet_road_segmentation.mp4",
+          "title": "03 \u00b7 U-Net Road Segmentation (ONNX) \u2014 Semantic Driveable Area Inference",
+          "repo": "LaneLinesDetection",
+          "poster": "https://raw.githubusercontent.com/thippeswammy/LaneLinesDetection/master/assets/portfolio/unet_road_segmentation.poster.webp",
+          "width": 880,
+          "height": 480,
+          "duration": 30.0,
+          "hasAudio": false
+        },
+        {
+          "type": "video",
+          "src": "https://raw.githubusercontent.com/thippeswammy/LaneLinesDetection/master/assets/portfolio/curved_lane_history_search.mp4",
+          "title": "02B \u00b7 Curved Lanes (history-search) \u2014 Prior-Frame Polynomial Tracking",
+          "repo": "LaneLinesDetection",
+          "poster": "https://raw.githubusercontent.com/thippeswammy/LaneLinesDetection/master/assets/portfolio/curved_lane_history_search.poster.webp",
+          "width": 480,
+          "height": 270,
+          "duration": 9.0,
+          "hasAudio": false
+        },
+        {
+          "type": "video",
+          "src": "https://raw.githubusercontent.com/thippeswammy/LaneLinesDetection/master/assets/portfolio/curved_lane_hls_sobel.mp4",
+          "title": "02A \u00b7 Curved Lanes (hls-sobel-interactive) \u2014 BEV Sliding Window & Polyfit",
+          "repo": "LaneLinesDetection",
+          "poster": "https://raw.githubusercontent.com/thippeswammy/LaneLinesDetection/master/assets/portfolio/curved_lane_hls_sobel.poster.webp",
+          "width": 444,
+          "height": 250,
+          "duration": 10.0,
+          "hasAudio": false
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/LaneLinesDetection/master/assets/portfolio/curved_lane_ycrcb_queue.webp",
+          "title": "02C \u00b7 Curved Lanes (ycrcb-queue-smoothed) \u2014 Shadow-Resilient Queue Smoothing",
+          "repo": "LaneLinesDetection",
+          "width": 632,
+          "height": 388,
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/LaneLinesDetection/master/methods/01-straight-lane-hough/laneLines_thirdPass.jpg",
+          "title": "01 \u00b7 Straight Lane Hough (01-straight-lane-hough) \u2014 Canny + ROI Extrapolation",
+          "repo": "LaneLinesDetection",
+          "width": 960,
+          "height": 540,
+          "fit": "contain"
+        }
+      ],
       "runners": []
     },
     "LaneMappingTool": {
       "name": "LaneMappingTool",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 2,
@@ -743,6 +1086,7 @@
     },
     "LoginSystemWithGUI": {
       "name": "LoginSystemWithGUI",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 0,
@@ -769,6 +1113,7 @@
     },
     "MatlabModels": {
       "name": "MatlabModels",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 0,
@@ -782,6 +1127,7 @@
     },
     "Maze-game": {
       "name": "Maze-game",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 0,
@@ -808,11 +1154,12 @@
     },
     "MBD-dSPACE": {
       "name": "MBD-dSPACE",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 6,
       "language": "LiveScript",
-      "pushedAt": "2026-12-11",
+      "pushedAt": "2026-12-12",
       "defaultBranch": "master",
       "htmlUrl": "https://github.com/thippeswammy/MBD-dSPACE",
       "homepage": "",
@@ -825,8 +1172,8 @@
           "poster": "https://raw.githubusercontent.com/thippeswammy/MBD-dSPACE/master/assets/portfolio/dspace_motor_control.poster.webp",
           "width": 1280,
           "height": 720,
-          "duration": 27.01,
-          "hasAudio": true
+          "duration": 27.0,
+          "hasAudio": false
         },
         {
           "type": "video",
@@ -836,8 +1183,19 @@
           "poster": "https://raw.githubusercontent.com/thippeswammy/MBD-dSPACE/master/assets/portfolio/dspace_car_hardware_demo.poster.webp",
           "width": 1280,
           "height": 720,
-          "duration": 28.31,
-          "hasAudio": true
+          "duration": 28.3,
+          "hasAudio": false
+        },
+        {
+          "type": "video",
+          "src": "https://raw.githubusercontent.com/thippeswammy/MBD-dSPACE/master/assets/portfolio/dspace_car_keyboard_demo.mp4",
+          "title": "Real-Time Keyboard Vehicle Control & Telemetry Demo",
+          "repo": "MBD-dSPACE",
+          "poster": "https://raw.githubusercontent.com/thippeswammy/MBD-dSPACE/master/assets/portfolio/dspace_car_keyboard_demo.poster.webp",
+          "width": 1280,
+          "height": 720,
+          "duration": 28.27,
+          "hasAudio": false
         },
         {
           "type": "image",
@@ -851,7 +1209,7 @@
         {
           "type": "image",
           "src": "https://raw.githubusercontent.com/thippeswammy/MBD-dSPACE/master/assets/portfolio/dspace_simulink_controller_02.webp",
-          "title": "Closed-Loop SIL / HIL Subsystem Model",
+          "title": "Closed-Loop SIL / HIL Subsystem & Bus Configuration",
           "repo": "MBD-dSPACE",
           "width": 1400,
           "height": 676,
@@ -878,6 +1236,7 @@
     },
     "MultiAppRunnerLoginAuth": {
       "name": "MultiAppRunnerLoginAuth",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 0,
@@ -902,34 +1261,62 @@
         }
       ]
     },
-    "MultipleVo": {
-      "name": "MultipleVo",
-      "private": false,
-      "archived": false,
-      "stars": 0,
-      "language": "HTML",
-      "pushedAt": "2026-05-08",
-      "defaultBranch": "master",
-      "htmlUrl": "https://github.com/thippeswammy/MultipleVo",
-      "homepage": "",
-      "demos": [],
-      "runners": []
-    },
     "my_bot": {
       "name": "my_bot",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 0,
       "language": "Python",
-      "pushedAt": "2026-05-12",
+      "pushedAt": "2026-12-12",
       "defaultBranch": "master",
       "htmlUrl": "https://github.com/thippeswammy/my_bot",
       "homepage": "",
-      "demos": [],
+      "demos": [
+        {
+          "type": "video",
+          "src": "https://raw.githubusercontent.com/thippeswammy/my_bot/master/assets/portfolio/my_bot_gazebo_simulation.mp4",
+          "title": "ROS 2 Humble & Gazebo Differential-Drive Robot Simulation",
+          "repo": "my_bot",
+          "poster": "https://raw.githubusercontent.com/thippeswammy/my_bot/master/assets/portfolio/my_bot_gazebo_simulation.poster.webp",
+          "width": 1280,
+          "height": 720,
+          "duration": 64.6,
+          "hasAudio": false
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/my_bot/master/assets/portfolio/my_bot_lidar_camera_view.webp",
+          "title": "Gazebo Simulation: Camera Frustum & 2D LiDAR Sensor Rays",
+          "repo": "my_bot",
+          "width": 1400,
+          "height": 788,
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/my_bot/master/assets/portfolio/my_bot_urdf_closeup.webp",
+          "title": "Differential-Drive Robot URDF Model with LiDAR & Camera",
+          "repo": "my_bot",
+          "width": 1400,
+          "height": 788,
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/my_bot/master/assets/portfolio/my_bot_obstacle_world.webp",
+          "title": "Gazebo Obstacle Cone Course Environment",
+          "repo": "my_bot",
+          "width": 1400,
+          "height": 788,
+          "fit": "contain"
+        }
+      ],
       "runners": []
     },
     "my_bot_2d": {
       "name": "my_bot_2d",
+      "owner": "thippeswammy",
       "private": true,
       "archived": false,
       "stars": 0,
@@ -942,21 +1329,9 @@
       "runners": [],
       "demoHiddenByDefault": true
     },
-    "NeetCodeProblems": {
-      "name": "NeetCodeProblems",
-      "private": false,
-      "archived": false,
-      "stars": 0,
-      "language": "Java",
-      "pushedAt": "2026-05-22",
-      "defaultBranch": "master",
-      "htmlUrl": "https://github.com/thippeswammy/NeetCodeProblems",
-      "homepage": "",
-      "demos": [],
-      "runners": []
-    },
     "NumberGuesserGame": {
       "name": "NumberGuesserGame",
+      "owner": "thippeswammy",
       "private": false,
       "archived": true,
       "stars": 0,
@@ -970,6 +1345,7 @@
     },
     "ORB_SLAM2": {
       "name": "ORB_SLAM2",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 0,
@@ -983,19 +1359,52 @@
     },
     "ORB_SLAM3": {
       "name": "ORB_SLAM3",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 0,
       "language": "C++",
-      "pushedAt": "2026-01-19",
+      "pushedAt": "2026-12-12",
       "defaultBranch": "master",
       "htmlUrl": "https://github.com/thippeswammy/ORB_SLAM3",
       "homepage": "",
-      "demos": [],
+      "demos": [
+        {
+          "type": "video",
+          "src": "https://raw.githubusercontent.com/thippeswammy/ORB_SLAM3/master/assets/portfolio/orb_slam3_gitam_outdoor_loop_timelapse.mp4",
+          "title": "ORB-SLAM3 Outdoor Campus Loop \u2014 Live Map & Feature Tracking (5\u00d7)",
+          "repo": "ORB_SLAM3",
+          "poster": "https://raw.githubusercontent.com/thippeswammy/ORB_SLAM3/master/assets/portfolio/orb_slam3_gitam_outdoor_loop_timelapse.poster.webp",
+          "fullUrl": "https://github.com/thippeswammy/ORB_SLAM3/releases/download/portfolio-media/orb_slam3_gitam_outdoor_loop_full_1x.mp4",
+          "width": 960,
+          "height": 540,
+          "duration": 52.38,
+          "hasAudio": false,
+          "speedFactor": 5,
+          "fullDuration": 261.9,
+          "fullSizeBytes": 72707450
+        },
+        {
+          "type": "video",
+          "src": "https://raw.githubusercontent.com/thippeswammy/ORB_SLAM3/master/assets/portfolio/orb_slam3_gitam_corridor_ros2_timelapse.mp4",
+          "title": "ORB-SLAM3 ROS 2 Indoor-to-Outdoor Monocular Mapping (5\u00d7)",
+          "repo": "ORB_SLAM3",
+          "poster": "https://raw.githubusercontent.com/thippeswammy/ORB_SLAM3/master/assets/portfolio/orb_slam3_gitam_corridor_ros2_timelapse.poster.webp",
+          "fullUrl": "https://github.com/thippeswammy/ORB_SLAM3/releases/download/portfolio-media/orb_slam3_gitam_corridor_ros2_full_1x.mp4",
+          "width": 1280,
+          "height": 720,
+          "duration": 51.83,
+          "hasAudio": false,
+          "speedFactor": 5,
+          "fullDuration": 259.09,
+          "fullSizeBytes": 30250204
+        }
+      ],
       "runners": []
     },
     "ORB_SLAM3_ROS2": {
       "name": "ORB_SLAM3_ROS2",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 0,
@@ -1009,6 +1418,7 @@
     },
     "Puzzle-game": {
       "name": "Puzzle-game",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 0,
@@ -1046,21 +1456,9 @@
         }
       ]
     },
-    "RoadTagByCameraGps": {
-      "name": "RoadTagByCameraGps",
-      "private": false,
-      "archived": true,
-      "stars": 0,
-      "language": "Kotlin",
-      "pushedAt": "2025-05-07",
-      "defaultBranch": "master",
-      "htmlUrl": "https://github.com/thippeswammy/RoadTagByCameraGps",
-      "homepage": "",
-      "demos": [],
-      "runners": []
-    },
     "ros2_learning": {
       "name": "ros2_learning",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 0,
@@ -1072,8 +1470,67 @@
       "demos": [],
       "runners": []
     },
+    "rtab_ws": {
+      "name": "rtab_ws",
+      "owner": "thippeswammy",
+      "private": false,
+      "archived": false,
+      "stars": 1,
+      "language": "Python",
+      "pushedAt": "2026-12-12",
+      "defaultBranch": "main",
+      "htmlUrl": "https://github.com/thippeswammy/rtab_ws",
+      "homepage": "",
+      "demos": [
+        {
+          "type": "video",
+          "src": "https://raw.githubusercontent.com/thippeswammy/rtab_ws/main/assets/portfolio/rtab_slam_superpoint_seq01_timelapse.mp4",
+          "title": "RTAB-Map 3D Visual SLAM \u2014 SuperPoint & SuperGlue Pipeline (6\u00d7)",
+          "repo": "rtab_ws",
+          "poster": "https://raw.githubusercontent.com/thippeswammy/rtab_ws/main/assets/portfolio/rtab_slam_superpoint_seq01_timelapse.poster.webp",
+          "fullUrl": "https://github.com/thippeswammy/rtab_ws/releases/download/portfolio-media/rtab_slam_superpoint_seq01_full_1x.mp4",
+          "width": 960,
+          "height": 540,
+          "duration": 56.88,
+          "hasAudio": false,
+          "speedFactor": 6,
+          "fullDuration": 341.27,
+          "fullSizeBytes": 51191968
+        }
+      ],
+      "runners": []
+    },
+    "rtabmap": {
+      "name": "rtabmap",
+      "owner": "thippeswammy",
+      "private": false,
+      "archived": false,
+      "stars": 0,
+      "language": "C++",
+      "pushedAt": "2026-04-21",
+      "defaultBranch": "master",
+      "htmlUrl": "https://github.com/thippeswammy/rtabmap",
+      "homepage": "",
+      "demos": [],
+      "runners": []
+    },
+    "rtabmap_ros": {
+      "name": "rtabmap_ros",
+      "owner": "thippeswammy",
+      "private": false,
+      "archived": false,
+      "stars": 0,
+      "language": "C++",
+      "pushedAt": "2026-03-02",
+      "defaultBranch": "ros2",
+      "htmlUrl": "https://github.com/thippeswammy/rtabmap_ros",
+      "homepage": "",
+      "demos": [],
+      "runners": []
+    },
     "SceneComposer": {
       "name": "SceneComposer",
+      "owner": "thippeswammy",
       "private": true,
       "archived": false,
       "stars": 0,
@@ -1088,6 +1545,7 @@
     },
     "sdf_to_nav_mesh": {
       "name": "sdf_to_nav_mesh",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 2,
@@ -1140,6 +1598,7 @@
     },
     "SecureAppLocker": {
       "name": "SecureAppLocker",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 0,
@@ -1172,20 +1631,37 @@
     },
     "semantic-robot-perception": {
       "name": "semantic-robot-perception",
+      "owner": "thippeswammy",
       "private": true,
       "archived": false,
       "stars": 1,
       "language": "Python",
-      "pushedAt": "2026-07-26",
+      "pushedAt": "2026-12-12",
       "defaultBranch": "master",
       "htmlUrl": "",
       "homepage": "",
-      "demos": [],
-      "runners": [],
-      "demoHiddenByDefault": true
+      "demos": [
+        {
+          "type": "video",
+          "src": "media/private/semantic-robot-perception/semantic_robot_perception_timelapse.mp4",
+          "title": "YOLO-World Open-Vocabulary Detection, Camera\u2013LiDAR Fusion & 3D Semantic Map (4\u00d7)",
+          "repo": "semantic-robot-perception",
+          "poster": "media/private/semantic-robot-perception/semantic_robot_perception_timelapse.poster.webp",
+          "fullUrl": "media/private/semantic-robot-perception/semantic_robot_perception_full_1x.mp4",
+          "width": 1280,
+          "height": 720,
+          "duration": 60.47,
+          "hasAudio": false,
+          "speedFactor": 4,
+          "fullDuration": 241.83,
+          "fullSizeBytes": 11131435
+        }
+      ],
+      "runners": []
     },
     "SimpleContactsManager": {
       "name": "SimpleContactsManager",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 0,
@@ -1212,6 +1688,7 @@
     },
     "Snake-GUI-game": {
       "name": "Snake-GUI-game",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 1,
@@ -1246,6 +1723,7 @@
     },
     "SpeechCalculator": {
       "name": "SpeechCalculator",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 1,
@@ -1287,8 +1765,23 @@
       ],
       "runners": []
     },
+    "SuperGluePretrainedNetwork": {
+      "name": "SuperGluePretrainedNetwork",
+      "owner": "thippeswammy",
+      "private": false,
+      "archived": false,
+      "stars": 0,
+      "language": "Python",
+      "pushedAt": "2026-01-25",
+      "defaultBranch": "master",
+      "htmlUrl": "https://github.com/thippeswammy/SuperGluePretrainedNetwork",
+      "homepage": "",
+      "demos": [],
+      "runners": []
+    },
     "SuperMarioGame": {
       "name": "SuperMarioGame",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 1,
@@ -1323,6 +1816,7 @@
     },
     "TextBasedTicTacToe": {
       "name": "TextBasedTicTacToe",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 0,
@@ -1349,6 +1843,7 @@
     },
     "TicTacToeGUI": {
       "name": "TicTacToeGUI",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 1,
@@ -1372,40 +1867,14 @@
       ],
       "runners": []
     },
-    "VO2MAP": {
-      "name": "VO2MAP",
-      "private": false,
-      "archived": true,
-      "stars": 0,
-      "language": "HTML",
-      "pushedAt": "2026-05-08",
-      "defaultBranch": "master",
-      "htmlUrl": "https://github.com/thippeswammy/VO2MAP",
-      "homepage": "",
-      "demos": [],
-      "runners": []
-    },
-    "Yolov_models": {
-      "name": "Yolov_models",
-      "private": true,
-      "archived": true,
-      "stars": 0,
-      "language": "Python",
-      "pushedAt": "2025-07-19",
-      "defaultBranch": "master",
-      "htmlUrl": "",
-      "homepage": "",
-      "demos": [],
-      "runners": [],
-      "demoHiddenByDefault": true
-    },
     "ZED2i": {
       "name": "ZED2i",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 0,
       "language": "Jupyter Notebook",
-      "pushedAt": "2026-12-11",
+      "pushedAt": "2026-12-12",
       "defaultBranch": "master",
       "htmlUrl": "https://github.com/thippeswammy/ZED2i",
       "homepage": "",
@@ -1420,6 +1889,33 @@
           "height": 360,
           "duration": 12.43,
           "hasAudio": false
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/ZED2i/master/assets/portfolio/zed2i_person_mask_depth.webp",
+          "title": "ZED 2i Mask R-CNN & Stereo Disparity \u2014 Person Depth (54.8 cm with Scale)",
+          "repo": "ZED2i",
+          "width": 1303,
+          "height": 898,
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/ZED2i/master/assets/portfolio/zed2i_phone_distance_validation.webp",
+          "title": "ZED 2i Stereo Depth \u2014 Cell Phone Scale Validation (16.7 cm & 28.2 cm)",
+          "repo": "ZED2i",
+          "width": 1303,
+          "height": 898,
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/ZED2i/master/assets/portfolio/zed2i_stereo_calibration_30_50cm.webp",
+          "title": "ZED 2i Multi-Object Stereo Calibration & Triangulation (30 cm & 50 cm)",
+          "repo": "ZED2i",
+          "width": 1234,
+          "height": 898,
+          "fit": "contain"
         }
       ],
       "runners": []

@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="connect2park Android, Firebase and Google Maps smart-parking system architecture">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070a18"/>
+      <stop offset="55%" stop-color="#0a0f24"/>
+      <stop offset="100%" stop-color="#080c1e"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+    <linearGradient id="cardGlass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#131936" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#0b0f24" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="stripGlass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f1530" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#0a0e22" stop-opacity="0.96"/>
+    </linearGradient>
+    <radialGradient id="glowCyan" cx="18%" cy="22%" r="48%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#06b6d4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowEmerald" cx="84%" cy="74%" r="46%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.13"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="gridDots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.9" fill="#94a3b8" fill-opacity="0.11"/>
+    </pattern>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#06b6d4"/>
+    </marker>
+    <marker id="arrowIndigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#818cf8"/>
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#a855f7"/>
+    </marker>
+    <marker id="arrowEmerald" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#10b981"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="540" fill="url(#bgGrad)"/>
+  <rect width="960" height="540" fill="url(#gridDots)"/>
+  <rect width="960" height="540" fill="url(#glowCyan)"/>
+  <rect width="960" height="540" fill="url(#glowEmerald)"/>
+
+  <!-- Header (centered clear of MediaStage corner pills) -->
+  <text x="480" y="32" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15.5" font-weight="700" letter-spacing="0.06em" fill="#f1f5f9">
+    CONNECT2PARK — REAL-TIME SMART PARKING ARCHITECTURE
+  </text>
+  <text x="480" y="51" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" fill="#94a3b8">
+    Dual-Role Android App  ·  Firebase Auth &amp; Firestore Real-Time Sync  ·  Google Maps &amp; Places Navigation
+  </text>
+  <line x1="24" y1="64" x2="936" y2="64" stroke="url(#accentGrad)" stroke-opacity="0.28" stroke-width="1"/>
+
+  <!-- ==================== 01 · DUAL ANDROID CLIENTS (Col 1) ==================== -->
+  <g>
+    <!-- Driver Client (Top) -->
+    <rect x="24" y="78" width="212" height="134" rx="12" fill="url(#cardGlass)" stroke="#06b6d4" stroke-opacity="0.5" stroke-width="1.4"/>
+    <rect x="24" y="78" width="212" height="4" rx="2" fill="#06b6d4"/>
+    <text x="38" y="101" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="600" fill="#22d3ee">01A · DRIVER CLIENT</text>
+    <text x="38" y="121" font-family="Inter, system-ui, sans-serif" font-size="14.2" font-weight="700" fill="#f1f5f9">Discovery &amp; Booking</text>
+    <text x="38" y="142" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#cbd5e1">Live nearby slot map</text>
+    <text x="38" y="159" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#94a3b8">Car / bike vehicle selector</text>
+    <rect x="38" y="172" width="184" height="26" rx="7" fill="#06b6d4" fill-opacity="0.14" stroke="#06b6d4" stroke-opacity="0.34"/>
+    <text x="130" y="189" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" fill="#67e8f9">Real-Time Reservation</text>
+
+    <!-- Admin Portal (Bottom) -->
+    <rect x="24" y="226" width="212" height="134" rx="12" fill="url(#cardGlass)" stroke="#6366f1" stroke-opacity="0.5" stroke-width="1.4"/>
+    <rect x="24" y="226" width="212" height="4" rx="2" fill="#6366f1"/>
+    <text x="38" y="249" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="600" fill="#a5b4fc">01B · ADMIN PORTAL</text>
+    <text x="38" y="269" font-family="Inter, system-ui, sans-serif" font-size="14.2" font-weight="700" fill="#f1f5f9">Lot &amp; Gate Operations</text>
+    <text x="38" y="290" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#cbd5e1">Register GPS lots &amp; slots</text>
+    <text x="38" y="307" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#94a3b8">Plate entry / exit logging</text>
+    <rect x="38" y="320" width="184" height="26" rx="7" fill="#6366f1" fill-opacity="0.14" stroke="#6366f1" stroke-opacity="0.34"/>
+    <text x="130" y="337" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" fill="#c7d2fe">Vehicle History &amp; Counts</text>
+  </g>
+
+  <!-- ==================== 02 · AUTH & REAL-TIME SYNC (Col 2) ==================== -->
+  <g>
+    <rect x="266" y="78" width="204" height="282" rx="12" fill="url(#cardGlass)" stroke="#6366f1" stroke-opacity="0.5" stroke-width="1.4"/>
+    <rect x="266" y="78" width="204" height="4" rx="2" fill="#6366f1"/>
+    <text x="280" y="101" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="600" fill="#a5b4fc">02 · AUTH &amp; SYNC</text>
+    <text x="280" y="121" font-family="Inter, system-ui, sans-serif" font-size="14.2" font-weight="700" fill="#f1f5f9">Firebase Gateway</text>
+
+    <rect x="278" y="134" width="180" height="66" rx="9" fill="#0d152e" stroke="#6366f1" stroke-opacity="0.28"/>
+    <text x="288" y="153" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">Firebase Auth</text>
+    <text x="288" y="170" font-family="Inter, system-ui, sans-serif" font-size="10.8" fill="#94a3b8">Email/password auth &amp;</text>
+    <text x="288" y="186" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" fill="#c7d2fe">Driver / Manager roles</text>
+
+    <rect x="278" y="209" width="180" height="66" rx="9" fill="#0d152e" stroke="#6366f1" stroke-opacity="0.28"/>
+    <text x="288" y="228" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">Live Event Listeners</text>
+    <text x="288" y="245" font-family="Inter, system-ui, sans-serif" font-size="10.8" fill="#94a3b8">Pushes instant slot count</text>
+    <text x="288" y="261" font-family="Inter, system-ui, sans-serif" font-size="10.8" fill="#94a3b8">updates to all clients</text>
+
+    <rect x="278" y="284" width="180" height="64" rx="9" fill="#0d152e" stroke="#6366f1" stroke-opacity="0.28"/>
+    <text x="288" y="303" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">Cloud Messaging</text>
+    <text x="288" y="320" font-family="Inter, system-ui, sans-serif" font-size="10.8" fill="#94a3b8">FCM booking &amp; status</text>
+    <text x="288" y="336" font-family="Inter, system-ui, sans-serif" font-size="10.8" fill="#94a3b8">notification pipeline</text>
+  </g>
+
+  <!-- ==================== 03 · CLOUD DATA MODEL (Col 3) ==================== -->
+  <g>
+    <rect x="500" y="78" width="204" height="282" rx="12" fill="url(#cardGlass)" stroke="#a855f7" stroke-opacity="0.5" stroke-width="1.4"/>
+    <rect x="500" y="78" width="204" height="4" rx="2" fill="#a855f7"/>
+    <text x="514" y="101" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="600" fill="#d8b4fe">03 · CLOUD STORAGE</text>
+    <text x="514" y="121" font-family="Inter, system-ui, sans-serif" font-size="14.2" font-weight="700" fill="#f1f5f9">Firestore &amp; RTDB</text>
+
+    <rect x="512" y="134" width="180" height="66" rx="9" fill="#0d152e" stroke="#a855f7" stroke-opacity="0.28"/>
+    <text x="522" y="153" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.8" font-weight="600" fill="#e9d5ff">Users</text>
+    <text x="522" y="170" font-family="Inter, system-ui, sans-serif" font-size="10.8" fill="#94a3b8">userId · profile · role</text>
+    <text x="522" y="186" font-family="Inter, system-ui, sans-serif" font-size="10.8" fill="#94a3b8">Access control bindings</text>
+
+    <rect x="512" y="209" width="180" height="66" rx="9" fill="#0d152e" stroke="#a855f7" stroke-opacity="0.28"/>
+    <text x="522" y="228" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.8" font-weight="600" fill="#e9d5ff">ParkingPlaces</text>
+    <text x="522" y="245" font-family="Inter, system-ui, sans-serif" font-size="10.8" fill="#94a3b8">GPS lat/lon · totalSlots</text>
+    <text x="522" y="261" font-family="Inter, system-ui, sans-serif" font-size="10.8" fill="#94a3b8">Live availableSlots count</text>
+
+    <rect x="512" y="284" width="180" height="64" rx="9" fill="#0d152e" stroke="#a855f7" stroke-opacity="0.28"/>
+    <text x="522" y="303" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.8" font-weight="600" fill="#e9d5ff">Bookings &amp; Logs</text>
+    <text x="522" y="320" font-family="Inter, system-ui, sans-serif" font-size="10.8" fill="#94a3b8">Plate numbers, timestamps</text>
+    <text x="522" y="336" font-family="Inter, system-ui, sans-serif" font-size="10.8" fill="#94a3b8">&amp; slot reservation state</text>
+  </g>
+
+  <!-- ==================== 04 · GOOGLE MAPS & NAVIGATION (Col 4) ==================== -->
+  <g>
+    <rect x="734" y="78" width="202" height="282" rx="12" fill="url(#cardGlass)" stroke="#10b981" stroke-opacity="0.5" stroke-width="1.4"/>
+    <rect x="734" y="78" width="202" height="4" rx="2" fill="#10b981"/>
+    <text x="748" y="101" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="600" fill="#34d399">04 · GEO &amp; NAV</text>
+    <text x="748" y="121" font-family="Inter, system-ui, sans-serif" font-size="14.2" font-weight="700" fill="#f1f5f9">Google Maps Stack</text>
+
+    <rect x="746" y="134" width="178" height="66" rx="9" fill="#0d152e" stroke="#10b981" stroke-opacity="0.28"/>
+    <text x="756" y="153" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">Maps SDK Pins</text>
+    <text x="756" y="170" font-family="Inter, system-ui, sans-serif" font-size="10.8" fill="#94a3b8">Renders live availability</text>
+    <text x="756" y="186" font-family="Inter, system-ui, sans-serif" font-size="10.8" fill="#94a3b8">markers across lots</text>
+
+    <rect x="746" y="209" width="178" height="66" rx="9" fill="#0d152e" stroke="#10b981" stroke-opacity="0.28"/>
+    <text x="756" y="228" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">Places &amp; Fused GPS</text>
+    <text x="756" y="245" font-family="Inter, system-ui, sans-serif" font-size="10.8" fill="#94a3b8">Location lookup &amp; nearby</text>
+    <text x="756" y="261" font-family="Inter, system-ui, sans-serif" font-size="10.8" fill="#94a3b8">parking search queries</text>
+
+    <rect x="746" y="284" width="178" height="64" rx="9" fill="#0d152e" stroke="#10b981" stroke-opacity="0.28"/>
+    <text x="756" y="303" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">Turn-by-Turn Route</text>
+    <text x="756" y="320" font-family="Inter, system-ui, sans-serif" font-size="10.8" fill="#94a3b8">Direct handoff to Google</text>
+    <text x="756" y="336" font-family="Inter, system-ui, sans-serif" font-size="10.8" fill="#94a3b8">Maps slot navigation</text>
+  </g>
+
+  <!-- ==================== DIRECTIONAL ARROWS ==================== -->
+  <!-- Driver <-> Auth/Sync -->
+  <path d="M 236 145 L 263 145" stroke="#06b6d4" stroke-width="2" fill="none" marker-end="url(#arrowCyan)" marker-start="url(#arrowCyan)"/>
+  <!-- Admin <-> Auth/Sync -->
+  <path d="M 236 293 L 263 293" stroke="#818cf8" stroke-width="2" fill="none" marker-end="url(#arrowIndigo)" marker-start="url(#arrowIndigo)"/>
+  <!-- Auth/Sync <-> Firestore/RTDB -->
+  <path d="M 470 219 L 497 219" stroke="#a855f7" stroke-width="2" fill="none" marker-end="url(#arrowPurple)" marker-start="url(#arrowPurple)"/>
+  <!-- Firestore/RTDB -> Maps Stack (GPS coords & availability) -->
+  <path d="M 704 219 L 731 219" stroke="#10b981" stroke-width="2" fill="none" marker-end="url(#arrowEmerald)"/>
+
+  <!-- ==================== VERIFIED PLATFORM STRIP (Bottom) ==================== -->
+  <g>
+    <rect x="24" y="378" width="912" height="140" rx="14" fill="url(#stripGlass)" stroke="#6366f1" stroke-opacity="0.32" stroke-width="1.2"/>
+    <text x="42" y="401" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.2" font-weight="600" letter-spacing="0.06em" fill="#22d3ee">
+      VERIFIED MOBILE &amp; CLOUD STACK
+    </text>
+    <text x="918" y="401" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" fill="#94a3b8">
+      Android SDK 24–34 (Java) · Firebase Auth / Firestore / RTDB / FCM · Google Maps &amp; Places
+    </text>
+
+    <!-- Stat 1 -->
+    <rect x="42" y="414" width="210" height="88" rx="10" fill="#0b1025" stroke="#06b6d4" stroke-opacity="0.36" stroke-width="1.1"/>
+    <text x="56" y="444" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="800" fill="#22d3ee">2 User Roles</text>
+    <text x="56" y="466" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">Driver &amp; Lot Admin</text>
+    <text x="56" y="484" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.8" fill="#94a3b8">Role-gated Android flows</text>
+
+    <!-- Stat 2 -->
+    <rect x="264" y="414" width="210" height="88" rx="10" fill="#0b1025" stroke="#6366f1" stroke-opacity="0.36" stroke-width="1.1"/>
+    <text x="278" y="444" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="800" fill="#818cf8">Firebase Sync</text>
+    <text x="278" y="466" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">Real-Time Cloud DB</text>
+    <text x="278" y="484" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.8" fill="#94a3b8">Auth · Firestore · RTDB</text>
+
+    <!-- Stat 3 -->
+    <rect x="486" y="414" width="210" height="88" rx="10" fill="#0b1025" stroke="#a855f7" stroke-opacity="0.36" stroke-width="1.1"/>
+    <text x="500" y="444" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="800" fill="#c084fc">Entry / Exit</text>
+    <text x="500" y="466" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">Plate &amp; History Log</text>
+    <text x="500" y="484" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.8" fill="#94a3b8">Live slot reconciliation</text>
+
+    <!-- Stat 4 -->
+    <rect x="708" y="414" width="210" height="88" rx="10" fill="#0b1025" stroke="#10b981" stroke-opacity="0.36" stroke-width="1.1"/>
+    <text x="722" y="444" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="800" fill="#34d399">Google Maps</text>
+    <text x="722" y="466" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">Geo &amp; Turn-by-Turn</text>
+    <text x="722" y="484" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.8" fill="#94a3b8">Places + Fused Location</text>
+  </g>
+</svg>

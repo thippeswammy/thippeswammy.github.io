@@ -63,7 +63,7 @@ CLUSTER_MAP = {
     'deep-learning': 'ai', 'machine-learning': 'ai', 'ai': 'ai', 'neural-networks': 'ai',
     'web-development': 'apps', 'react': 'apps', 'html': 'apps', 'javascript': 'apps', 'flask': 'apps',
     'game': 'games', 'unity': 'games', 'greenfoot': 'games', 'pygame': 'games',
-    'embedded': 'embedded', 'arduino': 'embedded', 'stm32': 'embedded', 'electronics': 'embedded', 'iot': 'embedded',
+    'embedded': 'embedded', 'arduino': 'embedded', 'electronics': 'embedded', 'iot': 'embedded',
     'tool': 'tools', 'research': 'tools', 'automation': 'tools', 'utility': 'tools'
 }
 

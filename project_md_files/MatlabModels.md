@@ -2,7 +2,7 @@
 
 MATLAB and Simulink-based projects focused on embedded systems, automotive behavioral modeling, real-time control systems, and hardware interfacing.
 
-This repository contains multiple practical projects developed for learning, experimentation, rapid prototyping, and real-world automotive system development using platforms such as Arduino, Raspberry Pi, STM32, and dSPACE.
+This repository contains multiple practical projects developed for learning, experimentation, rapid prototyping, and real-world automotive system development using platforms such as Arduino, Raspberry Pi, and dSPACE.
 
 ---
 
@@ -98,10 +98,6 @@ Purpose:
 
 ---
 
-## STM32 Embedded Control Projects
-
-Projects developed using STM32 microcontrollers for real-time embedded automotive systems.
-
 Main concepts:
 - Microcontroller-based control
 - Real-time processing
@@ -153,7 +149,6 @@ Purpose:
 - Simulink
 - Arduino
 - Raspberry Pi
-- STM32
 - dSPACE
 
 ---

@@ -1,0 +1,188 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="SceneComposer modular online synthetic dataset generation pipeline architecture">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070a18"/>
+      <stop offset="55%" stop-color="#0a0f24"/>
+      <stop offset="100%" stop-color="#080c1e"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+    <linearGradient id="cardGlass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#131936" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#0b0f24" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="stripGlass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f1530" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#0a0e22" stop-opacity="0.96"/>
+    </linearGradient>
+    <radialGradient id="glowIndigo" cx="18%" cy="20%" r="48%">
+      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#6366f1" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowPurple" cx="82%" cy="76%" r="46%">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.13"/>
+      <stop offset="100%" stop-color="#a855f7" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="gridDots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.9" fill="#94a3b8" fill-opacity="0.11"/>
+    </pattern>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#06b6d4"/>
+    </marker>
+    <marker id="arrowIndigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#818cf8"/>
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#a855f7"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="540" fill="url(#bgGrad)"/>
+  <rect width="960" height="540" fill="url(#gridDots)"/>
+  <rect width="960" height="540" fill="url(#glowIndigo)"/>
+  <rect width="960" height="540" fill="url(#glowPurple)"/>
+
+  <!-- Header (centered clear of MediaStage corner pills) -->
+  <text x="480" y="32" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15.5" font-weight="700" letter-spacing="0.06em" fill="#f1f5f9">
+    SCENECOMPOSER — COMPOSITIONAL SYNTHETIC DATA ENGINE
+  </text>
+  <text x="480" y="51" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.8" fill="#94a3b8">
+    Real COCO Crops  →  Context-Aware Live YOLO Composition  →  Occlusion-Safe Polygon Labels
+  </text>
+  <line x1="24" y1="64" x2="936" y2="64" stroke="url(#accentGrad)" stroke-opacity="0.28" stroke-width="1"/>
+
+  <!-- ==================== 01 · DONOR BANK ==================== -->
+  <g>
+    <rect x="24" y="78" width="204" height="284" rx="12" fill="url(#cardGlass)" stroke="#06b6d4" stroke-opacity="0.48" stroke-width="1.4"/>
+    <rect x="24" y="78" width="204" height="4" rx="2" fill="#06b6d4"/>
+    <text x="38" y="101" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="600" fill="#22d3ee">01 · DONOR BANK</text>
+    <text x="38" y="121" font-family="Inter, system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#f1f5f9">COCO Object Library</text>
+
+    <rect x="36" y="134" width="180" height="66" rx="9" fill="#0d152e" stroke="#06b6d4" stroke-opacity="0.28"/>
+    <text x="46" y="153" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">Polygon Extraction</text>
+    <text x="46" y="170" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#94a3b8">Real object crops + masks</text>
+    <text x="46" y="186" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.8" fill="#67e8f9">Cached bank · &lt;= 256 px</text>
+
+    <rect x="36" y="209" width="180" height="66" rx="9" fill="#0d152e" stroke="#06b6d4" stroke-opacity="0.28"/>
+    <text x="46" y="228" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">Quality Filtering</text>
+    <text x="46" y="245" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#94a3b8">Rejects split masks, tiny,</text>
+    <text x="46" y="261" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#94a3b8">blurry &amp; occluded donors</text>
+
+    <rect x="36" y="284" width="180" height="64" rx="9" fill="#0d152e" stroke="#06b6d4" stroke-opacity="0.28"/>
+    <text x="46" y="303" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">Edge-Cut Metadata</text>
+    <text x="46" y="320" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#94a3b8">Keeps frame-cut donors</text>
+    <text x="46" y="336" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#94a3b8">flush with scene borders</text>
+  </g>
+
+  <!-- ==================== 02 · CONTEXT & PLAN ==================== -->
+  <g>
+    <rect x="254" y="78" width="212" height="284" rx="12" fill="url(#cardGlass)" stroke="#6366f1" stroke-opacity="0.5" stroke-width="1.4"/>
+    <rect x="254" y="78" width="212" height="4" rx="2" fill="#6366f1"/>
+    <text x="268" y="101" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="600" fill="#a5b4fc">02 · CONTEXT &amp; PLAN</text>
+    <text x="268" y="121" font-family="Inter, system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#f1f5f9">Scene-Aware Planner</text>
+
+    <rect x="266" y="134" width="188" height="66" rx="9" fill="#0d152e" stroke="#6366f1" stroke-opacity="0.28"/>
+    <text x="276" y="153" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">Class Rebalancing</text>
+    <text x="276" y="170" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#94a3b8">Lifts rare classes via sqrt</text>
+    <text x="276" y="186" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.8" fill="#c7d2fe">sqrt · uniform · adaptive</text>
+
+    <rect x="266" y="209" width="188" height="66" rx="9" fill="#0d152e" stroke="#6366f1" stroke-opacity="0.28"/>
+    <text x="276" y="228" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">Context &amp; Setting</text>
+    <text x="276" y="245" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#94a3b8">Co-occurrence scoring +</text>
+    <text x="276" y="261" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#94a3b8">indoor/outdoor lighting</text>
+
+    <rect x="266" y="284" width="188" height="64" rx="9" fill="#0d152e" stroke="#6366f1" stroke-opacity="0.28"/>
+    <text x="276" y="303" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">Depth &amp; Overlap Gate</text>
+    <text x="276" y="320" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#94a3b8">Ground-line size check &amp;</text>
+    <text x="276" y="336" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.8" fill="#c7d2fe">max_occlusion &lt;= 30%</text>
+  </g>
+
+  <!-- ==================== 03 · ONLINE PASTE & HARMONIZATION ==================== -->
+  <g>
+    <rect x="492" y="78" width="212" height="284" rx="12" fill="url(#cardGlass)" stroke="#a855f7" stroke-opacity="0.5" stroke-width="1.4"/>
+    <rect x="492" y="78" width="212" height="4" rx="2" fill="#a855f7"/>
+    <text x="506" y="101" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="600" fill="#d8b4fe">03 · ONLINE PASTE (v4)</text>
+    <text x="506" y="121" font-family="Inter, system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#f1f5f9">Harmonized Compositor</text>
+
+    <rect x="504" y="134" width="188" height="66" rx="9" fill="#0d152e" stroke="#a855f7" stroke-opacity="0.28"/>
+    <text x="514" y="153" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">Per-Epoch Live Pasting</text>
+    <text x="514" y="170" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#94a3b8">In-memory inside YOLO</text>
+    <text x="514" y="186" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.8" fill="#e9d5ff">fresh pastes each epoch</text>
+
+    <rect x="504" y="209" width="188" height="66" rx="9" fill="#0d152e" stroke="#a855f7" stroke-opacity="0.28"/>
+    <text x="514" y="228" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">Anti-Shortcut Blending</text>
+    <text x="514" y="245" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#94a3b8">Random Reinhard color,</text>
+    <text x="514" y="261" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#94a3b8">soft feather &amp; hard edges</text>
+
+    <rect x="504" y="284" width="188" height="64" rx="9" fill="#0d152e" stroke="#a855f7" stroke-opacity="0.28"/>
+    <text x="514" y="303" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">YOLO Recipe Integration</text>
+    <text x="514" y="320" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#94a3b8">4-photo mosaic, affine &amp;</text>
+    <text x="514" y="336" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.8" fill="#e9d5ff">close_epochs clean tail</text>
+  </g>
+
+  <!-- ==================== 04 · LABELS & PROVENANCE ==================== -->
+  <g>
+    <rect x="730" y="78" width="206" height="284" rx="12" fill="url(#cardGlass)" stroke="#10b981" stroke-opacity="0.5" stroke-width="1.4"/>
+    <rect x="730" y="78" width="206" height="4" rx="2" fill="#10b981"/>
+    <text x="744" y="101" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="600" fill="#34d399">04 · LABELS &amp; AUDIT</text>
+    <text x="744" y="121" font-family="Inter, system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#f1f5f9">Labels + Provenance</text>
+
+    <rect x="742" y="134" width="182" height="66" rx="9" fill="#0d152e" stroke="#10b981" stroke-opacity="0.28"/>
+    <text x="752" y="153" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">Occlusion-Safe Masks</text>
+    <text x="752" y="170" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#94a3b8">Reshapes covered real</text>
+    <text x="752" y="186" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#94a3b8">polygons to visible area</text>
+
+    <rect x="742" y="209" width="182" height="66" rx="9" fill="#0d152e" stroke="#10b981" stroke-opacity="0.28"/>
+    <text x="752" y="228" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">Provenance Manifests</text>
+    <text x="752" y="245" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#94a3b8">Logs donors, blends, seeds</text>
+    <text x="752" y="261" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.8" fill="#6ee7b7">dataset/training JSON</text>
+
+    <rect x="742" y="284" width="182" height="64" rx="9" fill="#0d152e" stroke="#10b981" stroke-opacity="0.28"/>
+    <text x="752" y="303" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">Eval &amp; Diagnostics</text>
+    <text x="752" y="320" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#94a3b8">Official COCO AP, bootstrap</text>
+    <text x="752" y="336" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#94a3b8">CIs &amp; inspection browser</text>
+  </g>
+
+  <!-- ==================== DIRECTIONAL FLOW ARROWS ==================== -->
+  <path d="M 228 220 L 251 220" stroke="#06b6d4" stroke-width="2" fill="none" marker-end="url(#arrowCyan)"/>
+  <path d="M 466 220 L 489 220" stroke="#818cf8" stroke-width="2" fill="none" marker-end="url(#arrowIndigo)"/>
+  <path d="M 704 220 L 727 220" stroke="#a855f7" stroke-width="2" fill="none" marker-end="url(#arrowPurple)"/>
+
+  <!-- ==================== VERIFIED SYSTEM HIGHLIGHTS (Bottom) ==================== -->
+  <g>
+    <rect x="24" y="378" width="912" height="140" rx="14" fill="url(#stripGlass)" stroke="#6366f1" stroke-opacity="0.32" stroke-width="1.2"/>
+    <text x="42" y="401" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.2" font-weight="600" letter-spacing="0.06em" fill="#22d3ee">
+      VERIFIED ENGINEERING CAPABILITIES
+    </text>
+    <text x="918" y="401" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" fill="#94a3b8">
+      Python · PyTorch · Ultralytics YOLO · pycocotools · OpenCV · Pydantic
+    </text>
+
+    <!-- Stat 1 -->
+    <rect x="42" y="414" width="210" height="88" rx="10" fill="#0b1025" stroke="#06b6d4" stroke-opacity="0.36" stroke-width="1.1"/>
+    <text x="56" y="444" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="800" fill="#22d3ee">Online v4</text>
+    <text x="56" y="466" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">In-Dataloader Pasting</text>
+    <text x="56" y="484" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.8" fill="#94a3b8">Re-drawn every YOLO epoch</text>
+
+    <!-- Stat 2 -->
+    <rect x="264" y="414" width="210" height="88" rx="10" fill="#0b1025" stroke="#6366f1" stroke-opacity="0.36" stroke-width="1.1"/>
+    <text x="278" y="444" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="800" fill="#818cf8">2.19×</text>
+    <text x="278" y="466" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">Online CPU Speedup</text>
+    <text x="278" y="484" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.8" fill="#94a3b8">Hotspot-optimized workers</text>
+
+    <!-- Stat 3 -->
+    <rect x="486" y="414" width="210" height="88" rx="10" fill="#0b1025" stroke="#10b981" stroke-opacity="0.36" stroke-width="1.1"/>
+    <text x="500" y="444" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="800" fill="#34d399">COCO → YOLO</text>
+    <text x="500" y="466" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">Exact Polygon Labels</text>
+    <text x="500" y="484" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.8" fill="#94a3b8">1–100% stratified splits</text>
+
+    <!-- Stat 4 -->
+    <rect x="708" y="414" width="210" height="88" rx="10" fill="#0b1025" stroke="#a855f7" stroke-opacity="0.36" stroke-width="1.1"/>
+    <text x="722" y="444" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="800" fill="#c084fc">20 Suites</text>
+    <text x="722" y="466" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">Tests &amp; COCO Eval</text>
+    <text x="722" y="484" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.8" fill="#94a3b8">Bootstrap CIs + audit UI</text>
+  </g>
+</svg>

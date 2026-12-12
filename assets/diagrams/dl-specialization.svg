@@ -1,0 +1,188 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="Deep Learning Specialization 5-course architecture and implementation progression">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070a18"/>
+      <stop offset="55%" stop-color="#0a0f24"/>
+      <stop offset="100%" stop-color="#080c1e"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+    <linearGradient id="cardGlass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#131936" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#0b0f24" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="stripGlass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f1530" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#0a0e22" stop-opacity="0.96"/>
+    </linearGradient>
+    <radialGradient id="glowIndigo" cx="18%" cy="20%" r="48%">
+      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#6366f1" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowEmerald" cx="84%" cy="74%" r="46%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="gridDots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.9" fill="#94a3b8" fill-opacity="0.11"/>
+    </pattern>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#06b6d4"/>
+    </marker>
+    <marker id="arrowIndigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#818cf8"/>
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#a855f7"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="540" fill="url(#bgGrad)"/>
+  <rect width="960" height="540" fill="url(#gridDots)"/>
+  <rect width="960" height="540" fill="url(#glowIndigo)"/>
+  <rect width="960" height="540" fill="url(#glowEmerald)"/>
+
+  <!-- Header (centered clear of MediaStage overlay pills) -->
+  <text x="480" y="32" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15.5" font-weight="700" letter-spacing="0.06em" fill="#f1f5f9">
+    DEEP LEARNING SPECIALIZATION — 5-COURSE ARCHITECTURE MAP
+  </text>
+  <text x="480" y="51" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.8" fill="#94a3b8">
+    From-Scratch NumPy Math  →  Optimization  →  CNN Vision Architectures  →  Attention &amp; Transformers
+  </text>
+  <line x1="24" y1="64" x2="936" y2="64" stroke="url(#accentGrad)" stroke-opacity="0.28" stroke-width="1"/>
+
+  <!-- ==================== 01 · NEURAL NET FOUNDATIONS ==================== -->
+  <g>
+    <rect x="24" y="78" width="204" height="284" rx="12" fill="url(#cardGlass)" stroke="#06b6d4" stroke-opacity="0.48" stroke-width="1.4"/>
+    <rect x="24" y="78" width="204" height="4" rx="2" fill="#06b6d4"/>
+    <text x="38" y="101" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="600" fill="#22d3ee">COURSE 01 · CORE</text>
+    <text x="38" y="121" font-family="Inter, system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#f1f5f9">Neural Nets (NumPy)</text>
+
+    <rect x="36" y="134" width="180" height="66" rx="9" fill="#0d152e" stroke="#06b6d4" stroke-opacity="0.28"/>
+    <text x="46" y="153" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">Vectorized L-Layer Net</text>
+    <text x="46" y="170" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#94a3b8">Forward &amp; backprop in</text>
+    <text x="46" y="186" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.8" fill="#67e8f9">pure NumPy gradients</text>
+
+    <rect x="36" y="209" width="180" height="66" rx="9" fill="#0d152e" stroke="#06b6d4" stroke-opacity="0.28"/>
+    <text x="46" y="228" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">Non-Linear Classifiers</text>
+    <text x="46" y="245" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#94a3b8">Logistic, planar hidden</text>
+    <text x="46" y="261" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#94a3b8">layer &amp; deep classifiers</text>
+
+    <rect x="36" y="284" width="180" height="64" rx="9" fill="#0d152e" stroke="#06b6d4" stroke-opacity="0.28"/>
+    <text x="46" y="303" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">Math Foundations</text>
+    <text x="46" y="320" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#94a3b8">Activations, cost functions</text>
+    <text x="46" y="336" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#94a3b8">&amp; vectorized matrix ops</text>
+  </g>
+
+  <!-- ==================== 02 · OPTIMIZATION & STRUCTURING ==================== -->
+  <g>
+    <rect x="254" y="78" width="212" height="284" rx="12" fill="url(#cardGlass)" stroke="#6366f1" stroke-opacity="0.5" stroke-width="1.4"/>
+    <rect x="254" y="78" width="212" height="4" rx="2" fill="#6366f1"/>
+    <text x="268" y="101" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="600" fill="#a5b4fc">COURSES 02 &amp; 05</text>
+    <text x="268" y="121" font-family="Inter, system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#f1f5f9">Optimization &amp; Strategy</text>
+
+    <rect x="266" y="134" width="188" height="66" rx="9" fill="#0d152e" stroke="#6366f1" stroke-opacity="0.28"/>
+    <text x="276" y="153" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">Init &amp; Regularization</text>
+    <text x="276" y="170" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#94a3b8">He / Xavier initialization,</text>
+    <text x="276" y="186" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.8" fill="#c7d2fe">L2 · Dropout · GradCheck</text>
+
+    <rect x="266" y="209" width="188" height="66" rx="9" fill="#0d152e" stroke="#6366f1" stroke-opacity="0.28"/>
+    <text x="276" y="228" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">Adaptive Optimizers</text>
+    <text x="276" y="245" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#94a3b8">Mini-batch GD, Momentum,</text>
+    <text x="276" y="261" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#94a3b8">RMSProp, Adam &amp; TF graph</text>
+
+    <rect x="266" y="284" width="188" height="64" rx="9" fill="#0d152e" stroke="#6366f1" stroke-opacity="0.28"/>
+    <text x="276" y="303" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">ML Project Structuring</text>
+    <text x="276" y="320" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#94a3b8">Bias/variance diagnostics</text>
+    <text x="276" y="336" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#94a3b8">&amp; systematic error analysis</text>
+  </g>
+
+  <!-- ==================== 03 · CONVOLUTIONAL NEURAL NETWORKS ==================== -->
+  <g>
+    <rect x="492" y="78" width="212" height="284" rx="12" fill="url(#cardGlass)" stroke="#a855f7" stroke-opacity="0.5" stroke-width="1.4"/>
+    <rect x="492" y="78" width="212" height="4" rx="2" fill="#a855f7"/>
+    <text x="506" y="101" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="600" fill="#d8b4fe">COURSE 03 · VISION</text>
+    <text x="506" y="121" font-family="Inter, system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#f1f5f9">CNN Architectures</text>
+
+    <rect x="504" y="134" width="188" height="66" rx="9" fill="#0d152e" stroke="#a855f7" stroke-opacity="0.28"/>
+    <text x="514" y="153" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">Backbones &amp; Transfer</text>
+    <text x="514" y="170" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#94a3b8">Step-by-step Conv/Pooling,</text>
+    <text x="514" y="186" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.8" fill="#e9d5ff">ResNets · MobileNetV2</text>
+
+    <rect x="504" y="209" width="188" height="66" rx="9" fill="#0d152e" stroke="#a855f7" stroke-opacity="0.28"/>
+    <text x="514" y="228" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">Detection &amp; Seg</text>
+    <text x="514" y="245" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#94a3b8">Autonomous car detection</text>
+    <text x="514" y="261" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.8" fill="#e9d5ff">YOLO (Darknet) · U-Net</text>
+
+    <rect x="504" y="284" width="188" height="64" rx="9" fill="#0d152e" stroke="#a855f7" stroke-opacity="0.28"/>
+    <text x="514" y="303" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">Metric &amp; Style Vision</text>
+    <text x="514" y="320" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#94a3b8">Triplet-loss FaceNet &amp;</text>
+    <text x="514" y="336" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#94a3b8">Neural Style Transfer</text>
+  </g>
+
+  <!-- ==================== 04 · SEQUENCE MODELS & TRANSFORMERS ==================== -->
+  <g>
+    <rect x="730" y="78" width="206" height="284" rx="12" fill="url(#cardGlass)" stroke="#10b981" stroke-opacity="0.5" stroke-width="1.4"/>
+    <rect x="730" y="78" width="206" height="4" rx="2" fill="#10b981"/>
+    <text x="744" y="101" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="600" fill="#34d399">COURSE 04 · SEQUENCES</text>
+    <text x="744" y="121" font-family="Inter, system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#f1f5f9">RNNs &amp; Transformers</text>
+
+    <rect x="742" y="134" width="182" height="66" rx="9" fill="#0d152e" stroke="#10b981" stroke-opacity="0.28"/>
+    <text x="752" y="153" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">Recurrent Networks</text>
+    <text x="752" y="170" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#94a3b8">Step-by-step RNN &amp; LSTM</text>
+    <text x="752" y="186" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.8" fill="#6ee7b7">Char-LM · Jazz LSTM</text>
+
+    <rect x="742" y="209" width="182" height="66" rx="9" fill="#0d152e" stroke="#10b981" stroke-opacity="0.28"/>
+    <text x="752" y="228" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">NLP &amp; Audio Models</text>
+    <text x="752" y="245" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#94a3b8">Word vectors, Emoji LSTM</text>
+    <text x="752" y="261" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#94a3b8">&amp; Trigger-Word Detection</text>
+
+    <rect x="742" y="284" width="182" height="64" rx="9" fill="#0d152e" stroke="#10b981" stroke-opacity="0.28"/>
+    <text x="752" y="303" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">Attention &amp; Transformer</text>
+    <text x="752" y="320" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#94a3b8">Attention NMT &amp; Positional</text>
+    <text x="752" y="336" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.8" fill="#6ee7b7">Transformer · NER · QA</text>
+  </g>
+
+  <!-- ==================== DIRECTIONAL FLOW ARROWS ==================== -->
+  <path d="M 228 220 L 251 220" stroke="#06b6d4" stroke-width="2" fill="none" marker-end="url(#arrowCyan)"/>
+  <path d="M 466 220 L 489 220" stroke="#818cf8" stroke-width="2" fill="none" marker-end="url(#arrowIndigo)"/>
+  <path d="M 704 220 L 727 220" stroke="#a855f7" stroke-width="2" fill="none" marker-end="url(#arrowPurple)"/>
+
+  <!-- ==================== VERIFIED SCOPE STRIP (Bottom) ==================== -->
+  <g>
+    <rect x="24" y="378" width="912" height="140" rx="14" fill="url(#stripGlass)" stroke="#6366f1" stroke-opacity="0.32" stroke-width="1.2"/>
+    <text x="42" y="401" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.2" font-weight="600" letter-spacing="0.06em" fill="#22d3ee">
+      VERIFIED REPOSITORY SCOPE
+    </text>
+    <text x="918" y="401" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" fill="#94a3b8">
+      Python · NumPy · TensorFlow · Keras · Jupyter Notebooks
+    </text>
+
+    <!-- Stat 1 -->
+    <rect x="42" y="414" width="210" height="88" rx="10" fill="#0b1025" stroke="#06b6d4" stroke-opacity="0.36" stroke-width="1.1"/>
+    <text x="56" y="444" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="800" fill="#22d3ee">5 Courses</text>
+    <text x="56" y="466" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">Complete Specialization</text>
+    <text x="56" y="484" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.8" fill="#94a3b8">31 Jupyter notebooks</text>
+
+    <!-- Stat 2 -->
+    <rect x="264" y="414" width="210" height="88" rx="10" fill="#0b1025" stroke="#6366f1" stroke-opacity="0.36" stroke-width="1.1"/>
+    <text x="278" y="444" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="800" fill="#818cf8">From Scratch</text>
+    <text x="278" y="466" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">NumPy Core Engine</text>
+    <text x="278" y="484" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.8" fill="#94a3b8">Backprop · Adam · Conv</text>
+
+    <!-- Stat 3 -->
+    <rect x="486" y="414" width="210" height="88" rx="10" fill="#0b1025" stroke="#a855f7" stroke-opacity="0.36" stroke-width="1.1"/>
+    <text x="500" y="444" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="800" fill="#c084fc">8 Vision Labs</text>
+    <text x="500" y="466" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">Modern CNN Suite</text>
+    <text x="500" y="484" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.8" fill="#94a3b8">ResNet · YOLO · U-Net</text>
+
+    <!-- Stat 4 -->
+    <rect x="708" y="414" width="210" height="88" rx="10" fill="#0b1025" stroke="#10b981" stroke-opacity="0.36" stroke-width="1.1"/>
+    <text x="722" y="444" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="800" fill="#34d399">11 Seq Labs</text>
+    <text x="722" y="466" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">Attention &amp; NLP</text>
+    <text x="722" y="484" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.8" fill="#94a3b8">LSTM · Transformer · QA</text>
+  </g>
+</svg>

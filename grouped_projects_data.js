@@ -315,7 +315,7 @@ window.MASTER_PROJECTS = [
     name: 'Embedded Microcontroller & IoT Systems',
     cluster: 'embedded',
     tagline: 'Arduino and microcontroller workspace spanning CAN communication, tracking, and smart IoT',
-    summary: 'A comprehensive collection of embedded projects combining microcontroller hardware (Arduino, ESP8266, STM32, Raspberry Pi) with sensors, actuator loops, gesture triggers, and computer vision models.',
+    summary: 'A comprehensive collection of embedded projects combining microcontroller hardware (Arduino, ESP8266, Raspberry Pi) with sensors, actuator loops, gesture triggers, and computer vision models.',
     highlights: [
       'Arduino CAN Bus nodes for physical network communications',
       'Smart IoT systems including Water Managers and LCD nodes',
@@ -346,7 +346,7 @@ window.MASTER_PROJECTS = [
       'dSPACE real-time Hardware-in-the-Loop (HIL) concepts integration',
       'CARLA Simulator Python API workspace for autonomous vehicle controls'
     ],
-    tech: ['Arduino', 'CARLA', 'MATLAB', 'Python', 'Raspberry Pi', 'STM32', 'Simulink', 'dSPACE'],
+    tech: ['Arduino', 'CARLA', 'MATLAB', 'Python', 'Raspberry Pi', 'Simulink', 'dSPACE'],
     github: 'https://github.com/thippeswammy/MBD-dSPACE',
     repositories: [
       { name: 'mbd_dspace', role: 'MBD and Vehicle Controller dSPACE workspace', github: 'https://github.com/thippeswammy/MBD-dSPACE' },

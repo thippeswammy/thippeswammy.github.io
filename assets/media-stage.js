@@ -32,12 +32,31 @@
 
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
 
+  function formatDur(sec) {
+    if (!sec || sec <= 0) return '';
+    var s = Math.round(sec);
+    var m = Math.floor(s / 60);
+    var r = s % 60;
+    return m > 0 ? (m + 'm ' + (r < 10 ? '0' : '') + r + 's') : (r + 's');
+  }
+
+  function stageBadgeText(item, idx, total) {
+    if (item.badge) {
+      return total > 1 ? (item.badge + ' · ' + pad2(idx + 1) + '/' + pad2(total)) : item.badge;
+    }
+    var base = item.type === 'video' ? 'VIDEO' : 'IMAGE';
+    if (item.type === 'video' && item.speedFactor && item.speedFactor > 1) {
+      base += ' · ' + item.speedFactor + '×';
+    }
+    return base + ' · ' + pad2(idx + 1) + '/' + pad2(total);
+  }
+
   function shouldContain(item, stageRatio) {
     if (item.fit === 'contain') return true;
     if (item.fit === 'cover') return false;
     if (item.width && item.height) {
       var r = item.width / item.height;
-      return Math.abs(r - stageRatio) / stageRatio > 0.22;
+      return Math.abs(r - stageRatio) / stageRatio > 0.12;
     }
     return false;
   }
@@ -55,13 +74,14 @@
     var first = items[0];
     var poster = first.poster || (first.type === 'image' ? first.src : '');
     var multi = items.length > 1;
-    var badgeLabel = (first.type === 'video' ? 'VIDEO' : 'IMAGE') + ' · 01/' + pad2(items.length);
+    var badgeLabel = stageBadgeText(first, 0, items.length);
 
     var segs = items.map(function (it, i) {
       return '<button type="button" class="st-seg' + (i === 0 ? ' active' : '') + '" data-seg="' + i + '" aria-label="Slide ' + (i + 1) + ': ' + esc(it.title || '') + '"><span></span></button>';
     }).join('');
 
-    var h = '<div class="stage' + (compact ? ' stage-compact' : '') + '" data-stage-id="' + esc(opts.id) + '" data-ratio="' + esc(ratio) + '">';
+    var isSingleDiagram = !multi && !!first.badge;
+    var h = '<div class="stage' + (compact ? ' stage-compact' : '') + (isSingleDiagram ? ' stage-diagram' : '') + '" data-stage-id="' + esc(opts.id) + '" data-ratio="' + esc(ratio) + '">';
     h += '<div class="st-viewport">';
     h += '<div class="st-ambient" style="' + (poster ? 'background-image:url(\'' + esc(poster) + '\')' : '') + '" aria-hidden="true"></div>';
     h += '<div class="st-layer"></div>';
@@ -78,7 +98,7 @@
     h += '<div class="st-meta"><span class="st-caption" title="' + esc(first.title || '') + '">' + esc(first.title || '') + '</span></div>';
     h += '<div class="st-ctrls">';
     if (multi) h += '<button type="button" class="st-btn" data-act="prev" title="Previous demo" aria-label="Previous demo">' + ICON.prev + '</button>';
-    h += '<button type="button" class="st-btn" data-act="hold" title="Hold / Pause" aria-label="Hold or pause demo">' + ICON.pause + '</button>';
+    if (multi || first.type === 'video') h += '<button type="button" class="st-btn" data-act="hold" title="Hold / Pause" aria-label="Hold or pause demo">' + ICON.pause + '</button>';
     if (multi) h += '<button type="button" class="st-btn" data-act="next" title="Next demo" aria-label="Next demo">' + ICON.next + '</button>';
     h += '<button type="button" class="st-btn st-mute" data-act="mute" title="Unmute / Mute" aria-label="Toggle audio" style="display:none">' + ICON.muted + '</button>';
     h += '<button type="button" class="st-btn" data-act="expand" title="Open Cinema Lightbox" aria-label="Expand demo in Cinema Lightbox">' + ICON.expand + '</button>';
@@ -181,7 +201,7 @@
       var poster = item.poster || (item.type === 'image' ? item.src : '');
 
       ambient.style.backgroundImage = poster ? 'url("' + poster.replace(/"/g, '\\"') + '")' : '';
-      pill.textContent = (item.type === 'video' ? 'VIDEO' : 'IMAGE') + ' · ' + pad2(state.idx + 1) + '/' + pad2(items.length);
+      pill.textContent = stageBadgeText(item, state.idx, items.length);
       caption.textContent = item.title || opts.title || '';
       caption.title = caption.textContent;
       setSegFill(state.idx, 0);
@@ -369,55 +389,153 @@
     return api;
   }
 
-  /* ---------- Standalone Full-Viewport Cinema Lightbox ---------- */
+  /* ---------- Standalone Full-Viewport Cinema Lightbox + Project Details Panel ---------- */
+  function buildDetailsMarkup(details) {
+    if (!details) return '';
+    var hasSections = details.repoSections && details.repoSections.length > 0;
+    var hasAny = hasSections ||
+      (details.summary && details.summary.length) ||
+      (details.pipeline && details.pipeline.length) ||
+      (details.bullets && details.bullets.length) ||
+      (details.metrics && details.metrics.length) ||
+      (details.tags && details.tags.length) ||
+      (details.links && details.links.length) ||
+      (details.runners && details.runners.length);
+    if (!hasAny) return '';
+
+    var h = '<aside class="clb-side" data-lenis-prevent>';
+    if (details.summary) {
+      h += '<p class="clb-summary">' + details.summary + '</p>';
+    }
+    if (details.pipeline && details.pipeline.length) {
+      h += '<div class="clb-sec"><div class="clb-sec-lbl">Pipeline</div>';
+      h += '<ol class="clb-pipe">' + details.pipeline.map(function (st, i) {
+        return '<li><span>' + (i + 1) + '</span>' + esc(st) + '</li>';
+      }).join('') + '</ol></div>';
+    }
+    if (hasSections) {
+      details.repoSections.forEach(function (sec) {
+        h += '<div class="clb-rsec">';
+        h += '<div class="clb-rsec-head"><span class="clb-rsec-name">' + esc(sec.name || '') + '</span>';
+        if (sec.url) {
+          h += '<a class="clb-rsec-link" href="' + esc(sec.url) + '" target="_blank" rel="noopener">GitHub ↗</a>';
+        }
+        h += '</div>';
+        if (sec.summary) h += '<p class="clb-rsec-sum">' + sec.summary + '</p>';
+        if (sec.bullets && sec.bullets.length) {
+          h += '<ul class="clb-bullets">' + sec.bullets.map(function (b) {
+            return '<li>' + b + '</li>';
+          }).join('') + '</ul>';
+        }
+        if (sec.stats && sec.stats.length) {
+          h += '<div class="clb-metrics">' + sec.stats.map(function (m) {
+            return '<div class="clb-metric"><b>' + esc(m.value) + '</b><span>' + esc(m.label) + '</span></div>';
+          }).join('') + '</div>';
+        }
+        h += '</div>';
+      });
+    }
+    if (details.bullets && details.bullets.length) {
+      h += '<div class="clb-sec"><div class="clb-sec-lbl">Key Highlights</div>';
+      h += '<ul class="clb-bullets">' + details.bullets.map(function (b) {
+        return '<li>' + b + '</li>';
+      }).join('') + '</ul></div>';
+    }
+    if (details.metrics && details.metrics.length) {
+      h += '<div class="clb-sec"><div class="clb-sec-lbl">Metrics &amp; Scope</div>';
+      h += '<div class="clb-metrics">' + details.metrics.map(function (m) {
+        return '<div class="clb-metric"><b>' + esc(m.value) + '</b><span>' + esc(m.label) + '</span></div>';
+      }).join('') + '</div></div>';
+    }
+    if (details.tags && details.tags.length) {
+      h += '<div class="clb-sec"><div class="clb-sec-lbl">Stack &amp; Methods</div>';
+      h += '<div class="clb-tags">' + details.tags.map(function (t) {
+        return '<span class="clb-tag">' + esc(t) + '</span>';
+      }).join('') + '</div></div>';
+    }
+    if ((details.links && details.links.length) || (details.runners && details.runners.length)) {
+      h += '<div class="clb-sec"><div class="clb-sec-lbl">Links &amp; Downloads</div><div class="clb-links">';
+      (details.links || []).forEach(function (l) {
+        var extAttr = /^https?:/.test(l.url) ? ' target="_blank" rel="noopener"' : '';
+        h += '<a class="clb-link" href="' + esc(l.url) + '"' + extAttr + '>' + esc(l.label) + ' →</a>';
+      });
+      (details.runners || []).forEach(function (rn) {
+        h += '<a class="clb-link runner" href="' + esc(rn.url) + '" target="_blank" rel="noopener">' + esc(rn.name) + ' ↓</a>';
+      });
+      h += '</div></div>';
+    }
+    h += '</aside>';
+    return h;
+  }
+
   function openLightbox(opts, startIdx) {
     closeLightbox();
     stages.forEach(function (s) { s.pause(); });
 
     var items = opts.items || [];
-    if (!items.length) return;
-    var idx = (startIdx || 0) % items.length;
+    var detailsHtml = buildDetailsMarkup(opts.details);
+    var hasMedia = items.length > 0;
+    var hasDetails = detailsHtml.length > 0;
+    if (!hasMedia && !hasDetails) return;
+
+    var idx = hasMedia ? ((startIdx || 0) % items.length) : 0;
     var held = false;
 
     var ov = document.createElement('div');
     ov.className = 'cinema-lb';
     ov.setAttribute('role', 'dialog');
     ov.setAttribute('aria-modal', 'true');
-    ov.setAttribute('aria-label', opts.title || 'Demo Viewer');
+    ov.setAttribute('aria-label', opts.title || 'Project Showcase');
 
     var repoLinkHtml = opts.repoUrl
       ? '<a class="clb-repo" href="' + esc(opts.repoUrl) + '" target="_blank" rel="noopener">Open Repo ↗</a>'
       : '';
 
     var stripHtml = items.length > 1
-      ? '<div class="clb-strip">' + items.map(function (it, i) {
+      ? '<div class="clb-strip" data-lenis-prevent>' + items.map(function (it, i) {
           var thumb = it.poster || (it.type === 'image' ? it.src : '');
+          var tagLbl = it.type === 'video' ? '▶' : (it.badge ? String(it.badge).slice(0, 4) : 'IMG');
           return '<button type="button" class="clb-thumb' + (i === idx ? ' active' : '') + '" data-lb-idx="' + i + '">' +
             (thumb ? '<img src="' + esc(thumb) + '" alt="" loading="lazy">' : '<div class="clb-thumb-ph"></div>') +
-            '<span class="clb-thumb-tag">' + (it.type === 'video' ? '▶' : 'IMG') + '</span>' +
+            '<span class="clb-thumb-tag">' + esc(tagLbl) + '</span>' +
             '<span class="clb-thumb-lbl">' + pad2(i + 1) + ' · ' + esc(it.title || '') + '</span></button>';
         }).join('') + '</div>'
       : '';
 
+    var dialogCls = 'clb-dialog' +
+      (hasMedia && hasDetails ? ' has-details' : '') +
+      (!hasMedia && hasDetails ? ' clb-text-only' : '');
+
+    var mainHtml = hasMedia
+      ? '<div class="clb-main">' +
+          '<div class="clb-stage"><div class="clb-ambient"></div><div class="clb-media"></div></div>' +
+          '<div class="clb-footer">' +
+            '<div class="clb-info"><div class="clb-slide-title"></div><div class="clb-slide-sub"></div></div>' +
+            '<div class="clb-nav">' +
+              '<button type="button" class="clb-hd-btn" data-lb="toggle-hd" style="display:none" title="Toggle between fast timelapse and full 1× uncut HD stream"></button>' +
+              (items.length > 1 ? '<button type="button" class="st-btn" data-lb="prev" title="Previous (←)" aria-label="Previous">' + ICON.prev + '</button>' : '') +
+              '<button type="button" class="st-btn" data-lb="hold" title="Play / Pause (Space)" aria-label="Play or Pause">' + ICON.pause + '</button>' +
+              (items.length > 1 ? '<button type="button" class="st-btn" data-lb="next" title="Next (→)" aria-label="Next">' + ICON.next + '</button>' : '') +
+            '</div>' +
+          '</div>' +
+          stripHtml +
+        '</div>'
+      : '';
+
+    var hintText = hasMedia
+      ? (items.length > 1 ? '← / → switch · Space play / pause · Esc close' : 'Space play / pause · Esc close')
+      : 'Esc close';
+
     ov.innerHTML =
-      '<div class="clb-dialog">' +
+      '<div class="' + dialogCls + '">' +
         '<div class="clb-head">' +
           '<div class="clb-head-l"><h3 class="clb-title">' + esc(opts.title || 'Project Showcase') + '</h3>' +
           (opts.badge ? '<span class="clb-badge">' + esc(opts.badge) + '</span>' : '') + '</div>' +
-          '<div class="clb-head-r"><span class="clb-counter"></span>' + repoLinkHtml +
+          '<div class="clb-head-r">' + (hasMedia ? '<span class="clb-counter"></span>' : '') + repoLinkHtml +
           '<button type="button" class="clb-close" data-lb="close" aria-label="Close lightbox">' + ICON.close + '</button></div>' +
         '</div>' +
-        '<div class="clb-stage"><div class="clb-ambient"></div><div class="clb-media"></div></div>' +
-        '<div class="clb-footer">' +
-          '<div class="clb-info"><div class="clb-slide-title"></div><div class="clb-slide-sub"></div></div>' +
-          '<div class="clb-nav">' +
-            (items.length > 1 ? '<button type="button" class="st-btn" data-lb="prev" title="Previous (←)" aria-label="Previous">' + ICON.prev + '</button>' : '') +
-            '<button type="button" class="st-btn" data-lb="hold" title="Play / Pause (Space)" aria-label="Play or Pause">' + ICON.pause + '</button>' +
-            (items.length > 1 ? '<button type="button" class="st-btn" data-lb="next" title="Next (→)" aria-label="Next">' + ICON.next + '</button>' : '') +
-          '</div>' +
-        '</div>' +
-        stripHtml +
-        '<div class="clb-hint">← / → switch · Space play / pause · Esc close</div>' +
+        '<div class="clb-body" data-lenis-prevent>' + mainHtml + detailsHtml + '</div>' +
+        '<div class="clb-hint">' + hintText + '</div>' +
       '</div>';
 
     document.body.appendChild(ov);
@@ -430,10 +548,89 @@
     var sTitle = ov.querySelector('.clb-slide-title');
     var sSub = ov.querySelector('.clb-slide-sub');
     var holdBtn = ov.querySelector('[data-lb="hold"]');
+    var hdBtn = ov.querySelector('[data-lb="toggle-hd"]');
     var thumbs = Array.prototype.slice.call(ov.querySelectorAll('.clb-thumb'));
     var curVideo = null;
+    var usingFull = false;
+
+    function updateMeta(item) {
+      if (!sSub) return;
+      var metaParts = [];
+      if (item.type === 'video') {
+        if (usingFull && item.fullUrl) {
+          metaParts.push('Full 1× HD Stream');
+        } else if (item.speedFactor && item.speedFactor > 1) {
+          metaParts.push(item.speedFactor + '× Timelapse Preview');
+        } else {
+          metaParts.push('Video Demo');
+        }
+      } else if (item.badge) {
+        metaParts.push(item.badge);
+      } else {
+        metaParts.push('Image Preview');
+      }
+      if (item.repo) metaParts.push('Repo: ' + item.repo);
+      if (item.width && item.height) metaParts.push(item.width + '×' + item.height);
+      var dur = (usingFull && item.fullDuration) ? item.fullDuration : item.duration;
+      if (dur) metaParts.push(formatDur(dur));
+      if (usingFull && item.fullSizeBytes) {
+        metaParts.push((item.fullSizeBytes / 1048576).toFixed(1) + ' MB');
+      }
+      sSub.textContent = metaParts.join(' · ');
+
+      if (hdBtn) {
+        if (item.type === 'video' && item.fullUrl) {
+          hdBtn.style.display = '';
+          hdBtn.classList.toggle('active', usingFull);
+          if (usingFull) {
+            hdBtn.textContent = item.speedFactor ? ('⚡ Back to ' + item.speedFactor + '× Timelapse') : '⚡ Back to Preview';
+          } else {
+            var fullTag = item.fullDuration ? (' (' + formatDur(item.fullDuration) + ')') : '';
+            hdBtn.textContent = '▶ Watch Full 1× HD' + fullTag;
+          }
+        } else {
+          hdBtn.style.display = 'none';
+          hdBtn.classList.remove('active');
+        }
+      }
+    }
+
+    function mountLightboxVideo(item, poster) {
+      if (!mediaBox) return;
+      if (curVideo) {
+        try { curVideo.pause(); } catch (e) {}
+        curVideo.removeAttribute('src');
+        curVideo.load();
+        curVideo = null;
+      }
+      mediaBox.innerHTML = '';
+      var v = document.createElement('video');
+      v.src = (usingFull && item.fullUrl) ? item.fullUrl : item.src;
+      if (poster) v.poster = poster;
+      v.controls = true;
+      v.playsInline = true;
+      v.autoplay = true;
+      v.addEventListener('play', function () { held = false; if (holdBtn) holdBtn.innerHTML = ICON.pause; });
+      v.addEventListener('pause', function () { held = true; if (holdBtn) holdBtn.innerHTML = ICON.play; });
+      v.addEventListener('ended', function () {
+        if (items.length > 1 && !usingFull) show(idx + 1);
+      });
+      v.addEventListener('error', function () {
+        if (usingFull && item.src) {
+          usingFull = false;
+          updateMeta(item);
+          mountLightboxVideo(item, poster);
+        }
+      });
+      mediaBox.appendChild(v);
+      curVideo = v;
+      v.play().catch(function () {});
+      held = false;
+      if (holdBtn) holdBtn.innerHTML = ICON.pause;
+    }
 
     function show(i) {
+      if (!hasMedia) return;
       if (curVideo) {
         try { curVideo.pause(); } catch (e) {}
         curVideo.removeAttribute('src');
@@ -441,51 +638,34 @@
         curVideo = null;
       }
       idx = (i + items.length) % items.length;
+      usingFull = false;
       var item = items[idx];
       var poster = item.poster || (item.type === 'image' ? item.src : '');
-      amb.style.backgroundImage = poster ? 'url("' + poster.replace(/"/g, '\\"') + '")' : '';
-      counter.textContent = pad2(idx + 1) + ' / ' + pad2(items.length);
-      sTitle.textContent = item.title || opts.title || '';
-      var metaParts = [item.type === 'video' ? 'Video Demo' : 'Image Preview'];
-      if (item.repo) metaParts.push('Repo: ' + item.repo);
-      if (item.width && item.height) metaParts.push(item.width + '×' + item.height);
-      if (item.duration) metaParts.push(Math.round(item.duration) + 's');
-      sSub.textContent = metaParts.join(' · ');
+      if (amb) amb.style.backgroundImage = poster ? 'url("' + poster.replace(/"/g, '\\"') + '")' : '';
+      if (counter) counter.textContent = pad2(idx + 1) + ' / ' + pad2(items.length);
+      if (sTitle) sTitle.textContent = item.title || opts.title || '';
+      updateMeta(item);
 
       thumbs.forEach(function (t, ti) {
         t.classList.toggle('active', ti === idx);
         if (ti === idx && t.scrollIntoView) t.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
       });
 
-      mediaBox.innerHTML = '';
       if (item.type === 'video') {
-        var v = document.createElement('video');
-        v.src = item.src;
-        if (poster) v.poster = poster;
-        v.controls = true;
-        v.playsInline = true;
-        v.autoplay = true;
-        v.addEventListener('play', function () { held = false; holdBtn.innerHTML = ICON.pause; });
-        v.addEventListener('pause', function () { held = true; holdBtn.innerHTML = ICON.play; });
-        v.addEventListener('ended', function () {
-          if (items.length > 1) show(idx + 1);
-        });
-        mediaBox.appendChild(v);
-        curVideo = v;
-        v.play().catch(function () {});
-        held = false;
-        holdBtn.innerHTML = ICON.pause;
-      } else {
+        mountLightboxVideo(item, poster);
+      } else if (mediaBox) {
+        mediaBox.innerHTML = '';
         var img = document.createElement('img');
         img.src = item.src;
         img.alt = item.title || '';
         mediaBox.appendChild(img);
         held = true;
-        holdBtn.innerHTML = ICON.play;
+        if (holdBtn) holdBtn.innerHTML = ICON.play;
       }
     }
 
     function togglePlay() {
+      if (!hasMedia) return;
       if (curVideo) {
         if (curVideo.paused) curVideo.play().catch(function () {});
         else curVideo.pause();
@@ -498,29 +678,55 @@
       if (e.target === ov) { closeLightbox(); return; }
       var act = e.target.closest('[data-lb]');
       if (act) {
+        if (act.blur) act.blur();
         var k = act.getAttribute('data-lb');
         if (k === 'close') closeLightbox();
-        else if (k === 'prev') show(idx - 1);
-        else if (k === 'next') show(idx + 1);
-        else if (k === 'hold') togglePlay();
+        else if (k === 'prev' && hasMedia) show(idx - 1);
+        else if (k === 'next' && hasMedia) show(idx + 1);
+        else if (k === 'hold' && hasMedia) togglePlay();
+        else if (k === 'toggle-hd' && hasMedia) {
+          var curItem = items[idx];
+          if (curItem && curItem.fullUrl) {
+            usingFull = !usingFull;
+            updateMeta(curItem);
+            mountLightboxVideo(curItem, curItem.poster || '');
+          }
+        }
         return;
       }
       var th = e.target.closest('[data-lb-idx]');
-      if (th) show(Number(th.getAttribute('data-lb-idx')));
+      if (th && hasMedia) {
+        if (th.blur) th.blur();
+        show(Number(th.getAttribute('data-lb-idx')));
+      }
     });
 
     function onKey(e) {
-      if (e.key === 'Escape') closeLightbox();
-      else if (e.key === 'ArrowLeft' && items.length > 1) { e.preventDefault(); show(idx - 1); }
-      else if (e.key === 'ArrowRight' && items.length > 1) { e.preventDefault(); show(idx + 1); }
-      else if (e.key === ' ' && e.target.tagName !== 'BUTTON') { e.preventDefault(); togglePlay(); }
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        e.stopPropagation();
+        closeLightbox();
+      } else if (hasMedia && e.key === 'ArrowLeft' && items.length > 1) {
+        e.preventDefault();
+        e.stopPropagation();
+        show(idx - 1);
+      } else if (hasMedia && e.key === 'ArrowRight' && items.length > 1) {
+        e.preventDefault();
+        e.stopPropagation();
+        show(idx + 1);
+      } else if (hasMedia && (e.code === 'Space' || e.key === ' ')) {
+        // Intercept in capture phase so native <video controls> or focused buttons never double-toggle
+        e.preventDefault();
+        e.stopPropagation();
+        if (!e.repeat) togglePlay();
+      }
     }
-    document.addEventListener('keydown', onKey);
+    window.addEventListener('keydown', onKey, true);
 
     lightbox = {
       ov: ov,
       destroy: function () {
-        document.removeEventListener('keydown', onKey);
+        window.removeEventListener('keydown', onKey, true);
         if (curVideo) {
           try { curVideo.pause(); } catch (e) {}
           curVideo.removeAttribute('src');
@@ -532,7 +738,7 @@
       }
     };
 
-    show(idx);
+    if (hasMedia) show(idx);
   }
 
   function closeLightbox() {

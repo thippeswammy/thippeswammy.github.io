@@ -85,8 +85,8 @@ def build(d):
     pub = d["publication"]
     o.append("### About me\n")
     o.append(f"- 🔭 **Now:** {job['role']} at {job['org']} ({job['when']})")
-    o.append("- 🧠 **Focus:** detection, segmentation, tracking, monocular depth, visual odometry & SLAM on real camera / LiDAR / IMU / GPS data")
-    o.append(f"- 🚀 **Ship:** from labeling and training to real-time deployment with PyTorch, TensorRT, C++ and ROS 2")
+    o.append("- 🧠 **Focus:** giving machines real-world spatial intelligence—computer vision, deep learning, sensor fusion, visual odometry, SLAM & autonomous robotics")
+    o.append(f"- 🚀 **Ship:** end-to-end intelligent systems from data and training to real-time deployment with PyTorch, TensorRT, C++ and ROS 2")
     o.append(f"- 📄 **Research:** [{pub['title']}]({anchor(site, 'publication')}) · *{pub['venue']}*")
     o.append(f"- 🎓 **Education:** {edu['title']}, {edu['place']}")
     o.append(f"- 🎯 **Looking for:** {P['looking_for']}\n")
