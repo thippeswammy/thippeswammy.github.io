@@ -28,8 +28,9 @@
 
   function repoFromUrl(url) {
     if (!url) return null;
-    var m = url.match(/github\.com\/thippeswammy\/([^/?#]+)/);
-    return m ? m[1] : null;
+    var m = url.match(/github\.com\/([^/?#]+)\/([^/?#]+)/);
+    if (!m) return null;
+    return m[1] === 'thippeswammy' ? m[2] : (m[1] + '/' + m[2]);
   }
 
   function formatMonth(iso) {
@@ -81,7 +82,7 @@
   }
 
   function buildHeroReelDemos() {
-    var picks = ['AutoSegmentor', 'ADAS-for-Indian-Road-Vehicle', 'LaneMappingTool', 'MBD-dSPACE'];
+    var picks = ['AutoSegmentor', 'ADAS-for-Indian-Road-Vehicle', 'DROID_slam', 'LaneLinesDetection', 'LaneMappingTool', 'MBD-dSPACE'];
     var out = [];
     picks.forEach(function (name) {
       var r = liveRepos[name];

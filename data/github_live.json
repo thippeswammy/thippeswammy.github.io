@@ -1,9 +1,10 @@
 {
-  "generatedAt": "2026-12-11T18:28:16Z",
+  "generatedAt": "2026-12-12T15:06:05Z",
   "owner": "thippeswammy",
   "repos": {
     "3D-Car-racing-game": {
       "name": "3D-Car-racing-game",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 1,
@@ -39,20 +40,22 @@
       "runners": []
     },
     "3d_robot": {
-      "name": "3d_robot",
+      "name": "3d_Mesh_robot",
+      "owner": "thippeswammy",
       "private": false,
-      "archived": true,
+      "archived": false,
       "stars": 0,
       "language": "C++",
       "pushedAt": "2026-01-06",
       "defaultBranch": "master",
-      "htmlUrl": "https://github.com/thippeswammy/3d_robot",
+      "htmlUrl": "https://github.com/thippeswammy/3d_Mesh_robot",
       "homepage": "",
       "demos": [],
       "runners": []
     },
     "ADAS-for-Indian-Road-Vehicle": {
       "name": "ADAS-for-Indian-Road-Vehicle",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 3,
@@ -119,6 +122,7 @@
     },
     "AR-Cube-Drop": {
       "name": "AR-Cube-Drop",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 0,
@@ -132,6 +136,7 @@
     },
     "Arduino": {
       "name": "Arduino",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 0,
@@ -197,6 +202,7 @@
     },
     "AutoSegmentor": {
       "name": "AutoSegmentor",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 1,
@@ -251,6 +257,7 @@
     },
     "BallonBlastGame": {
       "name": "BallonBlastGame",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 0,
@@ -276,6 +283,7 @@
     },
     "BasicMathCalculatorApp": {
       "name": "BasicMathCalculatorApp",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 0,
@@ -302,6 +310,7 @@
     },
     "BrickGame": {
       "name": "BrickGame",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 0,
@@ -327,6 +336,7 @@
     },
     "Carla": {
       "name": "Carla",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 0,
@@ -360,6 +370,7 @@
     },
     "ChainReactionGame": {
       "name": "ChainReactionGame",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 1,
@@ -392,8 +403,95 @@
       ],
       "runners": []
     },
+    "Comparative-Visual-Odometry": {
+      "name": "Comparative-Visual-Odometry",
+      "owner": "thippeswammy",
+      "private": false,
+      "archived": false,
+      "stars": 0,
+      "language": "HTML",
+      "pushedAt": "2026-12-12",
+      "defaultBranch": "master",
+      "htmlUrl": "https://github.com/thippeswammy/Comparative-Visual-Odometry",
+      "homepage": "",
+      "demos": [
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/Comparative-Visual-Odometry/master/assets/platform/autonomous_buggy.jpg",
+          "title": "Autonomous Ground Vehicle Sensor Platform (GITAM Campus)",
+          "repo": "Comparative-Visual-Odometry",
+          "width": 4160,
+          "height": 2508
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/Comparative-Visual-Odometry/master/assets/architecture/evaluation_pipeline.png",
+          "title": "Monocular VO Evaluation & Trajectory Profiling Pipeline",
+          "repo": "Comparative-Visual-Odometry",
+          "width": 601,
+          "height": 871,
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/Comparative-Visual-Odometry/master/assets/architecture/resource_monitor_pipeline.png",
+          "title": "Asynchronous Jetson Xavier NX Resource Monitoring Architecture",
+          "repo": "Comparative-Visual-Odometry",
+          "width": 450,
+          "height": 620,
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/Comparative-Visual-Odometry/master/assets/platform/gitam_seq_g00_gt.png",
+          "title": "GITAM Campus Dataset Seq-G00 RTK-GNSS Ground Truth",
+          "repo": "Comparative-Visual-Odometry",
+          "width": 2970,
+          "height": 1769,
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/Comparative-Visual-Odometry/master/assets/plots/kitti_09_dpvo.png",
+          "title": "KITTI Seq-09 Benchmark \u2014 DPVO Trajectory vs Ground Truth",
+          "repo": "Comparative-Visual-Odometry",
+          "width": 2970,
+          "height": 1769,
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/Comparative-Visual-Odometry/master/assets/plots/kitti_09_orb_slam_mono.png",
+          "title": "KITTI Seq-09 Benchmark \u2014 Monocular ORB-SLAM Trajectory",
+          "repo": "Comparative-Visual-Odometry",
+          "width": 2560,
+          "height": 1525,
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/Comparative-Visual-Odometry/master/assets/plots/gitam_g00_dpvo.png",
+          "title": "Custom GITAM Seq-G00 \u2014 DPVO Trajectory Evaluation",
+          "repo": "Comparative-Visual-Odometry",
+          "width": 2970,
+          "height": 1769,
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/Comparative-Visual-Odometry/master/assets/plots/gitam_g01_orb_slam_mono.png",
+          "title": "Custom GITAM Seq-G01 (Hard) \u2014 Monocular ORB-SLAM Evaluation",
+          "repo": "Comparative-Visual-Odometry",
+          "width": 2970,
+          "height": 1769,
+          "fit": "contain"
+        }
+      ],
+      "runners": []
+    },
     "connect2park": {
       "name": "connect2park",
+      "owner": "thippeswammy",
       "private": true,
       "archived": false,
       "stars": 0,
@@ -408,8 +506,9 @@
     },
     "Deep-Learning-Specialization": {
       "name": "Deep-Learning-Specialization",
+      "owner": "thippeswammy",
       "private": false,
-      "archived": false,
+      "archived": true,
       "stars": 0,
       "language": "Jupyter Notebook",
       "pushedAt": "2026-10-31",
@@ -421,6 +520,7 @@
     },
     "DPVO": {
       "name": "DPVO",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 0,
@@ -434,19 +534,55 @@
     },
     "DROID_slam": {
       "name": "DROID_slam",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 0,
       "language": "Python",
-      "pushedAt": "2025-11-09",
+      "pushedAt": "2026-12-12",
       "defaultBranch": "master",
       "htmlUrl": "https://github.com/thippeswammy/DROID_slam",
       "homepage": "",
-      "demos": [],
+      "demos": [
+        {
+          "type": "video",
+          "src": "https://raw.githubusercontent.com/thippeswammy/DROID_slam/master/assets/portfolio/droid_slam_gitam_map.mp4",
+          "title": "DROID-SLAM Dense 3D Reconstruction \u2014 GITAM Campus",
+          "repo": "DROID_slam",
+          "poster": "https://raw.githubusercontent.com/thippeswammy/DROID_slam/master/assets/portfolio/droid_slam_gitam_map.poster.webp",
+          "width": 1280,
+          "height": 720,
+          "duration": 10.8,
+          "hasAudio": false
+        },
+        {
+          "type": "video",
+          "src": "https://raw.githubusercontent.com/thippeswammy/DROID_slam/master/assets/portfolio/droid_slam_kitti_01_map.mp4",
+          "title": "DROID-SLAM Highway Trajectory & Point Cloud \u2014 KITTI Seq-01",
+          "repo": "DROID_slam",
+          "poster": "https://raw.githubusercontent.com/thippeswammy/DROID_slam/master/assets/portfolio/droid_slam_kitti_01_map.poster.webp",
+          "width": 1280,
+          "height": 720,
+          "duration": 14.93,
+          "hasAudio": false
+        },
+        {
+          "type": "video",
+          "src": "https://raw.githubusercontent.com/thippeswammy/DROID_slam/master/assets/portfolio/droid_slam_kitti_09_map.mp4",
+          "title": "DROID-SLAM Urban Loop Reconstruction \u2014 KITTI Seq-09",
+          "repo": "DROID_slam",
+          "poster": "https://raw.githubusercontent.com/thippeswammy/DROID_slam/master/assets/portfolio/droid_slam_kitti_09_map.poster.webp",
+          "width": 1280,
+          "height": 720,
+          "duration": 26.13,
+          "hasAudio": false
+        }
+      ],
       "runners": []
     },
     "EceProject": {
       "name": "EceProject",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 0,
@@ -491,6 +627,7 @@
     },
     "FaceRecognition": {
       "name": "FaceRecognition",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 2,
@@ -547,6 +684,7 @@
     },
     "Flappy-bird-game": {
       "name": "Flappy-bird-game",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 0,
@@ -571,8 +709,56 @@
       ],
       "runners": []
     },
+    "GITAM-MURTI-SDVLab/GITAM-Campus-AV": {
+      "name": "GITAM-Campus-AV",
+      "owner": "GITAM-MURTI-SDVLab",
+      "private": false,
+      "archived": false,
+      "stars": 1,
+      "language": "C",
+      "pushedAt": "2026-12-12",
+      "defaultBranch": "main",
+      "htmlUrl": "https://github.com/GITAM-MURTI-SDVLab/GITAM-Campus-AV",
+      "homepage": "https://huggingface.co/datasets/SDVLab/GITAM-Campus-AV",
+      "demos": [
+        {
+          "type": "video",
+          "src": "https://raw.githubusercontent.com/GITAM-MURTI-SDVLab/GITAM-Campus-AV/main/assets/portfolio/ros_bag_gitam_timelapse.mp4",
+          "title": "GITAM-Campus-AV: Synchronized RGB-D, LiDAR & Point Cloud Playback (2\u00d7)",
+          "repo": "GITAM-MURTI-SDVLab/GITAM-Campus-AV",
+          "poster": "https://raw.githubusercontent.com/GITAM-MURTI-SDVLab/GITAM-Campus-AV/main/assets/portfolio/ros_bag_gitam_timelapse.poster.webp",
+          "fullUrl": "https://github.com/GITAM-MURTI-SDVLab/GITAM-Campus-AV/releases/download/portfolio-media/ros_bag_gitam_full_1x.mp4",
+          "width": 1280,
+          "height": 720,
+          "duration": 52.77,
+          "hasAudio": false,
+          "speedFactor": 2,
+          "fullDuration": 105.5,
+          "fullSizeBytes": 14615066
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/GITAM-MURTI-SDVLab/GITAM-Campus-AV/main/assets/portfolio/rviz_multisensor_preview.webp",
+          "title": "RViz Multi-Sensor Capture: Camera, Depth & Velodyne VLP-16",
+          "repo": "GITAM-MURTI-SDVLab/GITAM-Campus-AV",
+          "width": 1400,
+          "height": 788,
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/GITAM-MURTI-SDVLab/GITAM-Campus-AV/main/docs/assets/buggy_overview.jpg",
+          "title": "GITAM Autonomous Ground Vehicle & Multi-Sensor Rig",
+          "repo": "GITAM-MURTI-SDVLab/GITAM-Campus-AV",
+          "width": 4160,
+          "height": 2508
+        }
+      ],
+      "runners": []
+    },
     "HandCricketGame": {
       "name": "HandCricketGame",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 0,
@@ -599,6 +785,7 @@
     },
     "ImageProcessingCourse": {
       "name": "ImageProcessingCourse",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 1,
@@ -640,11 +827,12 @@
     },
     "InfratrackAdas": {
       "name": "InfratrackAdas",
+      "owner": "thippeswammy",
       "private": true,
       "archived": false,
       "stars": 1,
       "language": "C++",
-      "pushedAt": "2026-12-11",
+      "pushedAt": "2026-12-12",
       "defaultBranch": "master",
       "htmlUrl": "",
       "homepage": "",
@@ -654,6 +842,7 @@
     },
     "JarvisControlSystem": {
       "name": "JarvisControlSystem",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 4,
@@ -667,19 +856,84 @@
     },
     "LaneLinesDetection": {
       "name": "LaneLinesDetection",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 1,
       "language": "Jupyter Notebook",
-      "pushedAt": "2026-05-22",
+      "pushedAt": "2026-12-12",
       "defaultBranch": "master",
       "htmlUrl": "https://github.com/thippeswammy/LaneLinesDetection",
       "homepage": "",
-      "demos": [],
+      "demos": [
+        {
+          "type": "video",
+          "src": "https://raw.githubusercontent.com/thippeswammy/LaneLinesDetection/master/assets/demos/hybridnets_city_driving.mp4",
+          "title": "Stage 4 \u2014 HybridNets ONNX Multi-Task City Driving",
+          "repo": "LaneLinesDetection",
+          "poster": "https://raw.githubusercontent.com/thippeswammy/LaneLinesDetection/master/assets/portfolio/hybridnets_city_driving.poster.webp",
+          "width": 1280,
+          "height": 720,
+          "duration": 11.9,
+          "hasAudio": false
+        },
+        {
+          "type": "video",
+          "src": "https://raw.githubusercontent.com/thippeswammy/LaneLinesDetection/master/assets/portfolio/hybridnets_forest_multipanel.mp4",
+          "title": "Stage 4 \u2014 HybridNets Multi-Panel Drivable Area & Lane Inference",
+          "repo": "LaneLinesDetection",
+          "poster": "https://raw.githubusercontent.com/thippeswammy/LaneLinesDetection/master/assets/portfolio/hybridnets_forest_multipanel.poster.webp",
+          "width": 960,
+          "height": 540,
+          "duration": 59.95,
+          "hasAudio": false
+        },
+        {
+          "type": "video",
+          "src": "https://raw.githubusercontent.com/thippeswammy/LaneLinesDetection/master/assets/portfolio/unet_road_segmentation.mp4",
+          "title": "Stage 3 \u2014 U-Net Semantic Road Segmentation Inference",
+          "repo": "LaneLinesDetection",
+          "poster": "https://raw.githubusercontent.com/thippeswammy/LaneLinesDetection/master/assets/portfolio/unet_road_segmentation.poster.webp",
+          "width": 880,
+          "height": 480,
+          "duration": 30.0,
+          "hasAudio": false
+        },
+        {
+          "type": "video",
+          "src": "https://raw.githubusercontent.com/thippeswammy/LaneLinesDetection/master/assets/portfolio/curved_lane_sliding_window.mp4",
+          "title": "Stage 2 \u2014 Curved Lane Polynomial Fitting & Sliding Window",
+          "repo": "LaneLinesDetection",
+          "poster": "https://raw.githubusercontent.com/thippeswammy/LaneLinesDetection/master/assets/portfolio/curved_lane_sliding_window.poster.webp",
+          "width": 480,
+          "height": 270,
+          "duration": 9.0,
+          "hasAudio": false
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/LaneLinesDetection/master/assets/portfolio/hybridnets_bev_projection.webp",
+          "title": "Bird's-Eye View (BEV) Perspective & Lane Geometry",
+          "repo": "LaneLinesDetection",
+          "width": 1400,
+          "height": 504,
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/LaneLinesDetection/master/assets/portfolio/straight_lane_hough.webp",
+          "title": "Stage 1 \u2014 Classical Canny + Hough Transform Lane Detection",
+          "repo": "LaneLinesDetection",
+          "width": 960,
+          "height": 540,
+          "fit": "contain"
+        }
+      ],
       "runners": []
     },
     "LaneMappingTool": {
       "name": "LaneMappingTool",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 2,
@@ -743,6 +997,7 @@
     },
     "LoginSystemWithGUI": {
       "name": "LoginSystemWithGUI",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 0,
@@ -769,6 +1024,7 @@
     },
     "MatlabModels": {
       "name": "MatlabModels",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 0,
@@ -782,6 +1038,7 @@
     },
     "Maze-game": {
       "name": "Maze-game",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 0,
@@ -808,11 +1065,12 @@
     },
     "MBD-dSPACE": {
       "name": "MBD-dSPACE",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 6,
       "language": "LiveScript",
-      "pushedAt": "2026-12-11",
+      "pushedAt": "2026-12-12",
       "defaultBranch": "master",
       "htmlUrl": "https://github.com/thippeswammy/MBD-dSPACE",
       "homepage": "",
@@ -825,8 +1083,8 @@
           "poster": "https://raw.githubusercontent.com/thippeswammy/MBD-dSPACE/master/assets/portfolio/dspace_motor_control.poster.webp",
           "width": 1280,
           "height": 720,
-          "duration": 27.01,
-          "hasAudio": true
+          "duration": 27.0,
+          "hasAudio": false
         },
         {
           "type": "video",
@@ -836,8 +1094,19 @@
           "poster": "https://raw.githubusercontent.com/thippeswammy/MBD-dSPACE/master/assets/portfolio/dspace_car_hardware_demo.poster.webp",
           "width": 1280,
           "height": 720,
-          "duration": 28.31,
-          "hasAudio": true
+          "duration": 28.3,
+          "hasAudio": false
+        },
+        {
+          "type": "video",
+          "src": "https://raw.githubusercontent.com/thippeswammy/MBD-dSPACE/master/assets/portfolio/dspace_car_keyboard_demo.mp4",
+          "title": "Real-Time Keyboard Vehicle Control & Telemetry Demo",
+          "repo": "MBD-dSPACE",
+          "poster": "https://raw.githubusercontent.com/thippeswammy/MBD-dSPACE/master/assets/portfolio/dspace_car_keyboard_demo.poster.webp",
+          "width": 1280,
+          "height": 720,
+          "duration": 28.27,
+          "hasAudio": false
         },
         {
           "type": "image",
@@ -851,7 +1120,7 @@
         {
           "type": "image",
           "src": "https://raw.githubusercontent.com/thippeswammy/MBD-dSPACE/master/assets/portfolio/dspace_simulink_controller_02.webp",
-          "title": "Closed-Loop SIL / HIL Subsystem Model",
+          "title": "Closed-Loop SIL / HIL Subsystem & Bus Configuration",
           "repo": "MBD-dSPACE",
           "width": 1400,
           "height": 676,
@@ -878,6 +1147,7 @@
     },
     "MultiAppRunnerLoginAuth": {
       "name": "MultiAppRunnerLoginAuth",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 0,
@@ -903,33 +1173,147 @@
       ]
     },
     "MultipleVo": {
-      "name": "MultipleVo",
+      "name": "Comparative-Visual-Odometry",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 0,
       "language": "HTML",
-      "pushedAt": "2026-05-08",
+      "pushedAt": "2026-12-12",
       "defaultBranch": "master",
-      "htmlUrl": "https://github.com/thippeswammy/MultipleVo",
+      "htmlUrl": "https://github.com/thippeswammy/Comparative-Visual-Odometry",
       "homepage": "",
-      "demos": [],
+      "demos": [
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/MultipleVo/master/assets/platform/autonomous_buggy.jpg",
+          "title": "Autonomous Ground Vehicle Sensor Platform (GITAM Campus)",
+          "repo": "MultipleVo",
+          "width": 4160,
+          "height": 2508
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/MultipleVo/master/assets/architecture/evaluation_pipeline.png",
+          "title": "Monocular VO Evaluation & Trajectory Profiling Pipeline",
+          "repo": "MultipleVo",
+          "width": 601,
+          "height": 871,
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/MultipleVo/master/assets/architecture/resource_monitor_pipeline.png",
+          "title": "Asynchronous Jetson Xavier NX Resource Monitoring Architecture",
+          "repo": "MultipleVo",
+          "width": 450,
+          "height": 620,
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/MultipleVo/master/assets/platform/gitam_seq_g00_gt.png",
+          "title": "GITAM Campus Dataset Seq-G00 RTK-GNSS Ground Truth",
+          "repo": "MultipleVo",
+          "width": 2970,
+          "height": 1769,
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/MultipleVo/master/assets/plots/kitti_09_dpvo.png",
+          "title": "KITTI Seq-09 Benchmark \u2014 DPVO Trajectory vs Ground Truth",
+          "repo": "MultipleVo",
+          "width": 2970,
+          "height": 1769,
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/MultipleVo/master/assets/plots/kitti_09_orb_slam_mono.png",
+          "title": "KITTI Seq-09 Benchmark \u2014 Monocular ORB-SLAM Trajectory",
+          "repo": "MultipleVo",
+          "width": 2560,
+          "height": 1525,
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/MultipleVo/master/assets/plots/gitam_g00_dpvo.png",
+          "title": "Custom GITAM Seq-G00 \u2014 DPVO Trajectory Evaluation",
+          "repo": "MultipleVo",
+          "width": 2970,
+          "height": 1769,
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/MultipleVo/master/assets/plots/gitam_g01_orb_slam_mono.png",
+          "title": "Custom GITAM Seq-G01 (Hard) \u2014 Monocular ORB-SLAM Evaluation",
+          "repo": "MultipleVo",
+          "width": 2970,
+          "height": 1769,
+          "fit": "contain"
+        }
+      ],
       "runners": []
     },
     "my_bot": {
       "name": "my_bot",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 0,
       "language": "Python",
-      "pushedAt": "2026-05-12",
+      "pushedAt": "2026-12-12",
       "defaultBranch": "master",
       "htmlUrl": "https://github.com/thippeswammy/my_bot",
       "homepage": "",
-      "demos": [],
+      "demos": [
+        {
+          "type": "video",
+          "src": "https://raw.githubusercontent.com/thippeswammy/my_bot/master/assets/portfolio/my_bot_gazebo_simulation.mp4",
+          "title": "ROS 2 Humble & Gazebo Differential-Drive Robot Simulation",
+          "repo": "my_bot",
+          "poster": "https://raw.githubusercontent.com/thippeswammy/my_bot/master/assets/portfolio/my_bot_gazebo_simulation.poster.webp",
+          "width": 1280,
+          "height": 720,
+          "duration": 64.6,
+          "hasAudio": false
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/my_bot/master/assets/portfolio/my_bot_lidar_camera_view.webp",
+          "title": "Gazebo Simulation: Camera Frustum & 2D LiDAR Sensor Rays",
+          "repo": "my_bot",
+          "width": 1400,
+          "height": 788,
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/my_bot/master/assets/portfolio/my_bot_urdf_closeup.webp",
+          "title": "Differential-Drive Robot URDF Model with LiDAR & Camera",
+          "repo": "my_bot",
+          "width": 1400,
+          "height": 788,
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/my_bot/master/assets/portfolio/my_bot_obstacle_world.webp",
+          "title": "Gazebo Obstacle Cone Course Environment",
+          "repo": "my_bot",
+          "width": 1400,
+          "height": 788,
+          "fit": "contain"
+        }
+      ],
       "runners": []
     },
     "my_bot_2d": {
       "name": "my_bot_2d",
+      "owner": "thippeswammy",
       "private": true,
       "archived": false,
       "stars": 0,
@@ -944,6 +1328,7 @@
     },
     "NeetCodeProblems": {
       "name": "NeetCodeProblems",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 0,
@@ -957,6 +1342,7 @@
     },
     "NumberGuesserGame": {
       "name": "NumberGuesserGame",
+      "owner": "thippeswammy",
       "private": false,
       "archived": true,
       "stars": 0,
@@ -970,6 +1356,7 @@
     },
     "ORB_SLAM2": {
       "name": "ORB_SLAM2",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 0,
@@ -983,19 +1370,52 @@
     },
     "ORB_SLAM3": {
       "name": "ORB_SLAM3",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 0,
       "language": "C++",
-      "pushedAt": "2026-01-19",
+      "pushedAt": "2026-12-12",
       "defaultBranch": "master",
       "htmlUrl": "https://github.com/thippeswammy/ORB_SLAM3",
       "homepage": "",
-      "demos": [],
+      "demos": [
+        {
+          "type": "video",
+          "src": "https://raw.githubusercontent.com/thippeswammy/ORB_SLAM3/master/assets/portfolio/orb_slam3_gitam_outdoor_loop_timelapse.mp4",
+          "title": "ORB-SLAM3 Outdoor Campus Loop \u2014 Live Map & Feature Tracking (5\u00d7)",
+          "repo": "ORB_SLAM3",
+          "poster": "https://raw.githubusercontent.com/thippeswammy/ORB_SLAM3/master/assets/portfolio/orb_slam3_gitam_outdoor_loop_timelapse.poster.webp",
+          "fullUrl": "https://github.com/thippeswammy/ORB_SLAM3/releases/download/portfolio-media/orb_slam3_gitam_outdoor_loop_full_1x.mp4",
+          "width": 960,
+          "height": 540,
+          "duration": 52.38,
+          "hasAudio": false,
+          "speedFactor": 5,
+          "fullDuration": 261.9,
+          "fullSizeBytes": 72707450
+        },
+        {
+          "type": "video",
+          "src": "https://raw.githubusercontent.com/thippeswammy/ORB_SLAM3/master/assets/portfolio/orb_slam3_gitam_corridor_ros2_timelapse.mp4",
+          "title": "ORB-SLAM3 ROS 2 Indoor-to-Outdoor Monocular Mapping (5\u00d7)",
+          "repo": "ORB_SLAM3",
+          "poster": "https://raw.githubusercontent.com/thippeswammy/ORB_SLAM3/master/assets/portfolio/orb_slam3_gitam_corridor_ros2_timelapse.poster.webp",
+          "fullUrl": "https://github.com/thippeswammy/ORB_SLAM3/releases/download/portfolio-media/orb_slam3_gitam_corridor_ros2_full_1x.mp4",
+          "width": 1280,
+          "height": 720,
+          "duration": 51.83,
+          "hasAudio": false,
+          "speedFactor": 5,
+          "fullDuration": 259.09,
+          "fullSizeBytes": 30250204
+        }
+      ],
       "runners": []
     },
     "ORB_SLAM3_ROS2": {
       "name": "ORB_SLAM3_ROS2",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 0,
@@ -1009,6 +1429,7 @@
     },
     "Puzzle-game": {
       "name": "Puzzle-game",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 0,
@@ -1048,6 +1469,7 @@
     },
     "RoadTagByCameraGps": {
       "name": "RoadTagByCameraGps",
+      "owner": "thippeswammy",
       "private": false,
       "archived": true,
       "stars": 0,
@@ -1061,6 +1483,7 @@
     },
     "ros2_learning": {
       "name": "ros2_learning",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 0,
@@ -1072,8 +1495,69 @@
       "demos": [],
       "runners": []
     },
+    "rtab_ws": {
+      "name": "rtab_ws",
+      "owner": "thippeswammy",
+      "private": false,
+      "archived": false,
+      "stars": 1,
+      "language": "Python",
+      "pushedAt": "2026-12-12",
+      "defaultBranch": "main",
+      "htmlUrl": "https://github.com/thippeswammy/rtab_ws",
+      "homepage": "",
+      "demos": [
+        {
+          "type": "video",
+          "src": "https://raw.githubusercontent.com/thippeswammy/rtab_ws/main/assets/portfolio/rtab_slam_campus_demo_timelapse.mp4",
+          "title": "RTAB-Map 3D SLAM \u2014 Full Campus Mapping & Loop Closure (16\u00d7)",
+          "repo": "rtab_ws",
+          "poster": "https://raw.githubusercontent.com/thippeswammy/rtab_ws/main/assets/portfolio/rtab_slam_campus_demo_timelapse.poster.webp",
+          "fullUrl": "https://github.com/thippeswammy/rtab_ws/releases/download/portfolio-media/rtab_slam_campus_demo_full_1x.mp4",
+          "width": 1280,
+          "height": 720,
+          "duration": 67.3,
+          "hasAudio": false,
+          "speedFactor": 16,
+          "fullDuration": 1076.97,
+          "fullSizeBytes": 21953659
+        },
+        {
+          "type": "video",
+          "src": "https://raw.githubusercontent.com/thippeswammy/rtab_ws/main/assets/portfolio/rtab_slam_gftt_seq01_timelapse.mp4",
+          "title": "RTAB-Map Visual Odometry & 3D Map \u2014 GFTT Detector Seq-01 (10\u00d7)",
+          "repo": "rtab_ws",
+          "poster": "https://raw.githubusercontent.com/thippeswammy/rtab_ws/main/assets/portfolio/rtab_slam_gftt_seq01_timelapse.poster.webp",
+          "fullUrl": "https://github.com/thippeswammy/rtab_ws/releases/download/portfolio-media/rtab_slam_gftt_seq01_full_1x.mp4",
+          "width": 1280,
+          "height": 720,
+          "duration": 53.08,
+          "hasAudio": false,
+          "speedFactor": 10,
+          "fullDuration": 530.93,
+          "fullSizeBytes": 61938542
+        },
+        {
+          "type": "video",
+          "src": "https://raw.githubusercontent.com/thippeswammy/rtab_ws/main/assets/portfolio/rtab_slam_superpoint_seq01_timelapse.mp4",
+          "title": "RTAB-Map Visual Odometry & 3D Map \u2014 SuperPoint Features Seq-01 (6\u00d7)",
+          "repo": "rtab_ws",
+          "poster": "https://raw.githubusercontent.com/thippeswammy/rtab_ws/main/assets/portfolio/rtab_slam_superpoint_seq01_timelapse.poster.webp",
+          "fullUrl": "https://github.com/thippeswammy/rtab_ws/releases/download/portfolio-media/rtab_slam_superpoint_seq01_full_1x.mp4",
+          "width": 960,
+          "height": 540,
+          "duration": 56.88,
+          "hasAudio": false,
+          "speedFactor": 6,
+          "fullDuration": 341.27,
+          "fullSizeBytes": 51191968
+        }
+      ],
+      "runners": []
+    },
     "SceneComposer": {
       "name": "SceneComposer",
+      "owner": "thippeswammy",
       "private": true,
       "archived": false,
       "stars": 0,
@@ -1088,6 +1572,7 @@
     },
     "sdf_to_nav_mesh": {
       "name": "sdf_to_nav_mesh",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 2,
@@ -1140,6 +1625,7 @@
     },
     "SecureAppLocker": {
       "name": "SecureAppLocker",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 0,
@@ -1172,6 +1658,7 @@
     },
     "semantic-robot-perception": {
       "name": "semantic-robot-perception",
+      "owner": "thippeswammy",
       "private": true,
       "archived": false,
       "stars": 1,
@@ -1186,6 +1673,7 @@
     },
     "SimpleContactsManager": {
       "name": "SimpleContactsManager",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 0,
@@ -1212,6 +1700,7 @@
     },
     "Snake-GUI-game": {
       "name": "Snake-GUI-game",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 1,
@@ -1246,6 +1735,7 @@
     },
     "SpeechCalculator": {
       "name": "SpeechCalculator",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 1,
@@ -1289,6 +1779,7 @@
     },
     "SuperMarioGame": {
       "name": "SuperMarioGame",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 1,
@@ -1323,6 +1814,7 @@
     },
     "TextBasedTicTacToe": {
       "name": "TextBasedTicTacToe",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 0,
@@ -1349,6 +1841,7 @@
     },
     "TicTacToeGUI": {
       "name": "TicTacToeGUI",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 1,
@@ -1374,6 +1867,7 @@
     },
     "VO2MAP": {
       "name": "VO2MAP",
+      "owner": "thippeswammy",
       "private": false,
       "archived": true,
       "stars": 0,
@@ -1387,6 +1881,7 @@
     },
     "Yolov_models": {
       "name": "Yolov_models",
+      "owner": "thippeswammy",
       "private": true,
       "archived": true,
       "stars": 0,
@@ -1401,6 +1896,7 @@
     },
     "ZED2i": {
       "name": "ZED2i",
+      "owner": "thippeswammy",
       "private": false,
       "archived": false,
       "stars": 0,
