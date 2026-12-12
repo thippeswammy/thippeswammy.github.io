@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T16:14:09Z",
+  "generatedAt": "2026-12-12T17:17:51Z",
   "owner": "thippeswammy",
   "repos": {
     "3D-Car-racing-game": {
@@ -601,7 +601,7 @@
       "archived": false,
       "stars": 0,
       "language": "Python",
-      "pushedAt": "2026-12-11",
+      "pushedAt": "2026-12-12",
       "defaultBranch": "master",
       "htmlUrl": "https://github.com/thippeswammy/EceProject",
       "homepage": "",
@@ -635,6 +635,15 @@
           "repo": "EceProject",
           "width": 640,
           "height": 480
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/EceProject/master/assets/portfolio/stereo_depth_calibration.webp",
+          "title": "Stereo Camera Depth Calibration \u2014 Disparity Triangulation (30 cm & 50 cm)",
+          "repo": "EceProject",
+          "width": 1185,
+          "height": 871,
+          "fit": "contain"
         }
       ],
       "runners": []
@@ -654,7 +663,7 @@
         {
           "type": "video",
           "src": "https://raw.githubusercontent.com/thippeswammy/FaceRecognition/master/assets/portfolio/face_recognition_auto_tagging.mp4",
-          "title": "One-Shot Auto-Tagging with Depth Sensing",
+          "title": "One-Shot Face Recognition with Auto-Tagging & Depth Sensing",
           "repo": "FaceRecognition",
           "poster": "https://raw.githubusercontent.com/thippeswammy/FaceRecognition/master/assets/portfolio/face_recognition_auto_tagging.poster.webp",
           "width": 1280,
@@ -663,13 +672,15 @@
           "hasAudio": false
         },
         {
-          "type": "image",
-          "src": "https://raw.githubusercontent.com/thippeswammy/FaceRecognition/master/assets/portfolio/training_results.webp",
-          "title": "YOLOv8 Classifier Training & Validation Curves",
+          "type": "video",
+          "src": "https://raw.githubusercontent.com/thippeswammy/FaceRecognition/master/assets/portfolio/face_recognition_auto_training.mp4",
+          "title": "Face Recognition \u2014 Automated Data Collection & Supervised Training",
           "repo": "FaceRecognition",
-          "width": 1200,
-          "height": 1200,
-          "fit": "contain"
+          "poster": "https://raw.githubusercontent.com/thippeswammy/FaceRecognition/master/assets/portfolio/face_recognition_auto_training.poster.webp",
+          "width": 1280,
+          "height": 720,
+          "duration": 10.83,
+          "hasAudio": false
         }
       ],
       "runners": []
@@ -1473,23 +1484,8 @@
       "demos": [
         {
           "type": "video",
-          "src": "https://raw.githubusercontent.com/thippeswammy/rtab_ws/main/assets/portfolio/rtab_slam_gftt_seq01_timelapse.mp4",
-          "title": "RTAB-Map Visual Odometry & 3D Map \u2014 GFTT Detector Seq-01 (10\u00d7)",
-          "repo": "rtab_ws",
-          "poster": "https://raw.githubusercontent.com/thippeswammy/rtab_ws/main/assets/portfolio/rtab_slam_gftt_seq01_timelapse.poster.webp",
-          "fullUrl": "https://github.com/thippeswammy/rtab_ws/releases/download/portfolio-media/rtab_slam_gftt_seq01_full_1x.mp4",
-          "width": 1280,
-          "height": 720,
-          "duration": 53.08,
-          "hasAudio": false,
-          "speedFactor": 10,
-          "fullDuration": 530.93,
-          "fullSizeBytes": 61938542
-        },
-        {
-          "type": "video",
           "src": "https://raw.githubusercontent.com/thippeswammy/rtab_ws/main/assets/portfolio/rtab_slam_superpoint_seq01_timelapse.mp4",
-          "title": "RTAB-Map Visual Odometry & 3D Map \u2014 SuperPoint Features Seq-01 (6\u00d7)",
+          "title": "RTAB-Map 3D Visual SLAM \u2014 SuperPoint & SuperGlue Pipeline (6\u00d7)",
           "repo": "rtab_ws",
           "poster": "https://raw.githubusercontent.com/thippeswammy/rtab_ws/main/assets/portfolio/rtab_slam_superpoint_seq01_timelapse.poster.webp",
           "fullUrl": "https://github.com/thippeswammy/rtab_ws/releases/download/portfolio-media/rtab_slam_superpoint_seq01_full_1x.mp4",
@@ -1502,6 +1498,34 @@
           "fullSizeBytes": 51191968
         }
       ],
+      "runners": []
+    },
+    "rtabmap": {
+      "name": "rtabmap",
+      "owner": "thippeswammy",
+      "private": false,
+      "archived": false,
+      "stars": 0,
+      "language": "C++",
+      "pushedAt": "2026-04-21",
+      "defaultBranch": "master",
+      "htmlUrl": "https://github.com/thippeswammy/rtabmap",
+      "homepage": "",
+      "demos": [],
+      "runners": []
+    },
+    "rtabmap_ros": {
+      "name": "rtabmap_ros",
+      "owner": "thippeswammy",
+      "private": false,
+      "archived": false,
+      "stars": 0,
+      "language": "C++",
+      "pushedAt": "2026-03-02",
+      "defaultBranch": "ros2",
+      "htmlUrl": "https://github.com/thippeswammy/rtabmap_ros",
+      "homepage": "",
+      "demos": [],
       "runners": []
     },
     "SceneComposer": {
@@ -1724,6 +1748,20 @@
           "fit": "contain"
         }
       ],
+      "runners": []
+    },
+    "SuperGluePretrainedNetwork": {
+      "name": "SuperGluePretrainedNetwork",
+      "owner": "thippeswammy",
+      "private": false,
+      "archived": false,
+      "stars": 0,
+      "language": "Python",
+      "pushedAt": "2026-01-25",
+      "defaultBranch": "master",
+      "htmlUrl": "https://github.com/thippeswammy/SuperGluePretrainedNetwork",
+      "homepage": "",
+      "demos": [],
       "runners": []
     },
     "SuperMarioGame": {

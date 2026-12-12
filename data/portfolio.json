@@ -3,16 +3,16 @@
   "site": "https://thippeswammy.github.io/",
   "profile": {
     "name": "Thippeswamy K.S.",
-    "role": "Computer Vision & ML Engineer",
-    "eyebrow": "Computer Vision · Machine Learning · Robotics Perception",
-    "headline": "I build perception systems that let vehicles and robots understand where they are and what is around them.",
-    "summary": "Computer Vision &amp; ML engineer working on <b>detection, segmentation, tracking, monocular depth, visual odometry and SLAM</b> on real sensor data: camera, LiDAR, IMU and GPS. I take models from data and labeling, through training and evaluation, to real-time deployment with <b>PyTorch, TensorRT, C++ and ROS 2</b>. Author of an IEEE DISCOVER 2026 paper on vision-based odometry.",
+    "role": "AI, Computer Vision & Robotics Engineer",
+    "eyebrow": "Spatial Intelligence · Embodied AI · Autonomous Systems",
+    "headline": "Giving machines a true understanding of the world—so smarter robots can make life better and easier.",
+    "summary": "I build <b>intelligent machines and autonomous systems</b> that turn raw real-world data—cameras, LiDAR, IMU and GPS—into deep spatial understanding and reliable action. From data pipelines and deep learning models to real-time edge deployment with <b>PyTorch, TensorRT, C++ and ROS 2</b>, I focus on AI that works in the physical world. Author of an IEEE DISCOVER 2026 paper on vision-based odometry.",
     "avatar": "https://avatars.githubusercontent.com/u/73697198?v=4",
     "email": "thippeswamy636408@gmail.com",
     "github": "https://github.com/thippeswammy",
     "linkedin": "https://www.linkedin.com/in/thippeswamy-k-s-448019260/",
     "resume": "assets/THIPPESWAMY_KS_CV.pdf",
-    "looking_for": "Computer Vision, Machine Learning and robotics-perception roles"
+    "looking_for": "AI, Computer Vision, Machine Learning, and Autonomous Robotics roles or collaborations"
   },
   "facts": [
     { "title": "Junior Robotics Engineer", "text": "Virya Autonomous Technologies · since Sep 2025" },
@@ -25,7 +25,7 @@
       "num": "01",
       "nav": "CV & ML",
       "title": "Computer Vision & Machine Learning",
-      "intro": "Perception models trained on real data, evaluated against ground truth and run in real time. This is the work I want to keep doing.",
+      "intro": "Helping machines see, interpret, and reason about the real world—trained on real-world data, rigorously validated, and engineered to run in real time.",
       "featured": [
         {
           "id": "infrastructer",
@@ -102,7 +102,7 @@
         {
           "id": "cv-repos",
           "title": "More Computer Vision & Deep Learning",
-          "desc": "Lane perception, face recognition, segmentation training, stereo depth and coursework.",
+          "desc": "Road understanding, synthetic scene generation, face recognition, stereo depth, and visual intelligence foundations.",
           "items": [
             { "name": "SceneComposer", "private": true, "showDemo": false, "desc": "Synthetic dataset generation for detection and instance segmentation: extracts real object crops and masks from COCO-style data, composes and harmonizes them into new scenes, and regenerates clean YOLO/COCO labels with a provenance manifest.", "tech": "Python · COCO · YOLO · synthetic data" },
             { "name": "LaneLinesDetection", "url": "https://github.com/thippeswammy/LaneLinesDetection", "desc": "Classical CV and deep-learning lane and road detection compared side by side: HybridNets multitask inference in ONNX, U-Net road segmentation and curved-lane tracking.", "tech": "ONNX · U-Net · OpenCV" },
@@ -118,8 +118,8 @@
       "id": "robotics",
       "num": "02",
       "nav": "Robotics",
-      "title": "Robotics, SLAM & Localization",
-      "intro": "Knowing where the vehicle is, and placing what the camera sees in 3D: visual odometry, SLAM, sensor fusion and ROS 2.",
+      "title": "Autonomous Robotics & Spatial Intelligence",
+      "intro": "Enabling autonomous machines to localize, map, and navigate complex physical environments—uniting 3D spatial awareness, multi-sensor fusion, SLAM, and ROS 2.",
       "featured": [
         {
           "id": "vo-benchmark",
@@ -171,7 +171,7 @@
             { "name": "GITAM-Campus-AV", "repo": "GITAM-MURTI-SDVLab/GITAM-Campus-AV", "url": "https://github.com/GITAM-MURTI-SDVLab/GITAM-Campus-AV", "desc": "Multi-sensor autonomous ground vehicle campus dataset (RGB-D, Velodyne VLP-16, dual-antenna RTK-GNSS, SICK LiDAR, IMU, CAN) with C11 API/explorer, Python SDK and ROS 2 tools.", "tech": "C11 · ROS 2 · LiDAR · GNSS" },
             { "name": "DROID_slam", "url": "https://github.com/thippeswammy/DROID_slam", "desc": "Deep visual SLAM extended for monocular, stereo and RGB-D setups, with multi-GPU inference, ARM64 (Jetson) support, and trajectory reconstruction and evaluation.", "tech": "PyTorch · CUDA" },
             { "name": "ORB_SLAM3", "url": "https://github.com/thippeswammy/ORB_SLAM3", "also": [ { "name": "ROS2 wrapper", "url": "https://github.com/thippeswammy/ORB_SLAM3_ROS2" }, { "name": "ORB_SLAM2", "url": "https://github.com/thippeswammy/ORB_SLAM2" } ], "desc": "Extended ORB-SLAM with ROS 2 support for mono, stereo, RGB-D and stereo-inertial modes, KITTI and ROS bag tooling, RealSense input, Jetson builds, resource monitoring and trajectory evaluation.", "tech": "C++ · ROS 2" },
-            { "name": "rtab_ws", "url": "https://github.com/thippeswammy/rtab_ws", "desc": "RTAB-Map 3D visual and LiDAR-visual SLAM evaluation workspace with GFTT and SuperPoint feature pipelines, loop-closure mapping and custom campus runs.", "tech": "RTAB-Map · ROS 2 · 3D SLAM" }
+            { "name": "rtab_ws", "url": "https://github.com/thippeswammy/rtab_ws", "also": [ { "name": "rtabmap", "url": "https://github.com/thippeswammy/rtabmap" }, { "name": "rtabmap_ros", "url": "https://github.com/thippeswammy/rtabmap_ros" }, { "name": "SuperGlue", "url": "https://github.com/thippeswammy/SuperGluePretrainedNetwork" } ], "desc": "RTAB-Map 3D visual and LiDAR-visual SLAM evaluation workspace with GFTT and SuperPoint/SuperGlue feature pipelines, loop-closure mapping and custom campus runs.", "tech": "RTAB-Map · ROS 2 · SuperPoint · 3D SLAM" }
           ]
         },
         {
@@ -240,7 +240,7 @@
     { "title": "Languages, Tools & Sensors", "items": ["Python", "C++", "Java", "Kotlin", "MATLAB / Simulink", "Git", "Linux", "CMake", "LiDAR", "RealSense", "Stereo (ZED)", "IMU / GNSS"] }
   ],
   "more_work": {
-    "intro": "Work outside my current focus, kept here because it shows how I got here: embedded and automotive systems, apps, and the projects I learned to program with.",
+    "intro": "Broader engineering foundations across embedded control, automotive systems, AI assistants, and software—the building blocks behind how I design intelligent systems today.",
     "groups": [
       {
         "id": "embedded",

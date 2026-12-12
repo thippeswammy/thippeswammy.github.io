@@ -10,15 +10,15 @@
           "type": "video",
           "source": "local:face_recognition/face_recognition_with_auto_tagging.mp4",
           "out": "face_recognition_auto_tagging.mp4",
-          "title": "One-Shot Auto-Tagging with Depth Sensing",
+          "title": "One-Shot Face Recognition with Auto-Tagging & Depth Sensing",
           "max_width": 1280
         },
         {
-          "type": "image",
-          "source": "github:FaceRecognition/master/runs/classify/case1/results.png",
-          "out": "training_results.webp",
-          "title": "YOLOv8 Classifier Training & Validation Curves",
-          "fit": "contain"
+          "type": "video",
+          "source": "local:face_recognition/face_recognition_with_auto_training.mp4",
+          "out": "face_recognition_auto_training.mp4",
+          "title": "Face Recognition — Automated Data Collection & Supervised Training",
+          "max_width": 1280
         }
       ]
     },
@@ -288,22 +288,9 @@
       "items": [
         {
           "type": "video",
-          "source": "local:RTAB-SLAM/RTAB_SLAM_GFTT_Seq01.webm",
-          "out": "rtab_slam_gftt_seq01_timelapse.mp4",
-          "title": "RTAB-Map Visual Odometry & 3D Map — GFTT Detector Seq-01 (10×)",
-          "max_width": 1280,
-          "crf": 26,
-          "speed": 10,
-          "full_release": true,
-          "full_out": "rtab_slam_gftt_seq01_full_1x.mp4",
-          "full_max_width": 1280,
-          "full_crf": 27
-        },
-        {
-          "type": "video",
           "source": "local:RTAB-SLAM/RTAB_SLAM_Super_Seq01.webm",
           "out": "rtab_slam_superpoint_seq01_timelapse.mp4",
-          "title": "RTAB-Map Visual Odometry & 3D Map — SuperPoint Features Seq-01 (6×)",
+          "title": "RTAB-Map 3D Visual SLAM — SuperPoint & SuperGlue Pipeline (6×)",
           "max_width": 1280,
           "crf": 26,
           "speed": 6,
