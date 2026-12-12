@@ -958,14 +958,22 @@
     // header hide / progress / back-to-top / active nav
     var header = document.getElementById('header'), bar = document.getElementById('progress'), top = document.getElementById('to-top');
     var last = window.scrollY, ticking = false;
+    function syncOutlineOffset() {
+      var owSync = document.getElementById('outline-wrap');
+      if (!owSync || !header) return;
+      var hOffset = header.offsetHeight + 10;
+      owSync.style.setProperty('--ol-y', hOffset + 'px');
+      owSync.classList.toggle('header-hidden', header.classList.contains('hidden'));
+    }
+    syncOutlineOffset();
+    window.addEventListener('resize', syncOutlineOffset, { passive: true });
     top.addEventListener('click', function () { history.replaceState(null, '', location.pathname); if (lenis) lenis.scrollTo(0, { duration: 1.6 }); else window.scrollTo({ top: 0, behavior: 'smooth' }); });
     function onScroll() {
       var y = window.scrollY, max = document.documentElement.scrollHeight - window.innerHeight;
       bar.style.width = (max > 0 ? (y / max) * 100 : 0) + '%';
       if (y <= 30) header.classList.remove('hidden');
       else if (Math.abs(y - last) > 6) header.classList.toggle('hidden', y > last && y > 140);
-      var owSync = document.getElementById('outline-wrap');
-      if (owSync) owSync.classList.toggle('header-hidden', header.classList.contains('hidden'));
+      syncOutlineOffset();
       revealAboveViewport();
       header.classList.toggle('scrolled', y > 50);
       top.classList.toggle('show', y > 900);
