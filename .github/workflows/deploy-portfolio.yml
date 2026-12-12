@@ -28,6 +28,8 @@ jobs:
           python-version: "3.11"
 
       - name: Sync GitHub metadata, manifests & opted-in private demos
+        # If the GitHub API is down/rate-limited, deploy with the last committed data/github_live.json
+        continue-on-error: true
         env:
           PORTFOLIO_SYNC_TOKEN: ${{ secrets.PORTFOLIO_SYNC_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -38,7 +40,7 @@ jobs:
         run: |
           rm -rf _site
           mkdir -p _site
-          cp index.html explorer.html .nojekyll _site/
+          cp index.html explorer.html sw.js .nojekyll _site/
           cp github_components.css github_components.js grouped_projects_data.js new_projects_data.js projects_data.js _site/ 2>/dev/null || true
           cp -r assets data _site/
           if [ -d contributions ]; then cp -r contributions _site/; fi

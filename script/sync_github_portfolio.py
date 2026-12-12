@@ -23,6 +23,8 @@ import json
 import os
 import re
 import subprocess
+import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -49,7 +51,11 @@ def get_token() -> str:
         return ""
 
 
-def api_get(path: str, token: str, raw: bool = False, accept: str | None = None):
+class RateLimited(Exception):
+    pass
+
+
+def api_get(path: str, token: str, raw: bool = False, accept: str | None = None, retries: int = 3):
     url = path if path.startswith("http") else f"https://api.github.com/{path.lstrip('/')}"
     headers = {
         "User-Agent": "thippeswammy-portfolio-sync",
@@ -59,14 +65,27 @@ def api_get(path: str, token: str, raw: bool = False, accept: str | None = None)
     if token:
         headers["Authorization"] = f"Bearer {token}"
     req = urllib.request.Request(url, headers=headers)
-    try:
-        with urllib.request.urlopen(req, timeout=60) as resp:
-            data = resp.read()
-            return data if (raw or accept == "application/octet-stream") else json.loads(data.decode("utf-8"))
-    except urllib.error.HTTPError as e:
-        if e.code in (404, 403):
-            return None
-        raise
+    for attempt in range(retries):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                data = resp.read()
+                return data if (raw or accept == "application/octet-stream") else json.loads(data.decode("utf-8"))
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                return None
+            if e.code == 403 and e.headers.get("X-RateLimit-Remaining") == "0":
+                raise RateLimited(f"GitHub API rate limit exhausted fetching {url}")
+            if e.code == 403:
+                return None
+            if e.code >= 500 and attempt < retries - 1:
+                time.sleep(2 ** attempt)
+                continue
+            raise
+        except (urllib.error.URLError, TimeoutError, ConnectionError):
+            if attempt < retries - 1:
+                time.sleep(2 ** attempt)
+                continue
+            raise
 
 
 def split_owner_repo(repo_key: str) -> tuple[str, str]:
@@ -215,11 +234,30 @@ def main():
         "repos": {},
     }
 
+    # Previous good snapshot: used as a fallback so a transient API failure never wipes live data
+    prev = {}
+    prev_path = Path(args.out)
+    if prev_path.exists():
+        try:
+            prev = json.loads(prev_path.read_text(encoding="utf-8")).get("repos", {})
+        except Exception:
+            prev = {}
+
     for repo_key in sorted(all_repos, key=str.lower):
         owner, repo = split_owner_repo(repo_key)
-        info = api_get(f"repos/{owner}/{repo}", token)
+        try:
+            info = api_get(f"repos/{owner}/{repo}", token)
+        except RateLimited as e:
+            print(f"  [RATE] {e}; keeping previous snapshot for remaining repos")
+            info = None
+            rate_limited = True
+        except Exception as e:
+            print(f"  [ERR]  {repo_key}: {e}; keeping previous snapshot")
+            info = None
         if not info:
             print(f"  [MISS] {repo_key}: not accessible or not found")
+            if repo_key in prev:
+                result["repos"][repo_key] = prev[repo_key]
             continue
 
         is_private = bool(info.get("private", False))
@@ -331,8 +369,13 @@ def main():
         print(f"  [SYNC] {repo_key:36s} | demos={len(entry['demos']):2d} | runners={len(entry['runners'])} | stars={entry['stars']} | {entry['language']}")
 
     out_path = Path(args.out)
+    if not result["repos"] and prev:
+        print("ERROR: sync produced zero repos (network down or rate limited); keeping existing data file.", file=sys.stderr)
+        sys.exit(1)
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+    tmp_path = out_path.with_suffix(out_path.suffix + ".tmp")
+    tmp_path.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+    tmp_path.replace(out_path)
     print(f"Wrote {out_path} ({len(result['repos'])} repos)")
 
 

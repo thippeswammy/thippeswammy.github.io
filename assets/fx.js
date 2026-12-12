@@ -73,14 +73,20 @@
       }
     }
     size(); make();
+    var proj = new Array(N);
     var rt;
-    window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { size(); make(); }, 150); });
+    window.addEventListener('resize', function () {
+      clearTimeout(rt);
+      rt = setTimeout(function () {
+        if (COARSE && Math.abs(window.innerWidth - W) < 2) return;
+        size(); make(); proj = new Array(N);
+      }, 150);
+    });
     window.addEventListener('mousemove', function (e) { mouse.tx = e.clientX / W - .5; mouse.ty = e.clientY / H - .5; }, { passive: true });
     window.addEventListener('scroll', function () { scrollY = window.scrollY; }, { passive: true });
     document.addEventListener('visibilitychange', function () { visible = !document.hidden; if (visible && !REDUCED) loop(); });
 
-    var proj = new Array(N);
-    var slow = 0, fast = 0;
+    var slow = 0;
     function frame(t) {
       var c0 = performance.now();
       mouse.x += (mouse.tx - mouse.x) * .05; mouse.y += (mouse.ty - mouse.y) * .05;
@@ -186,9 +192,11 @@
   }
 
   /* ---------- rotating role line in the hero ---------- */
+  var roleTimer = null;
   function startRoles() {
     var el = document.querySelector('.eyebrow');
     if (!el || REDUCED) return;
+    if (roleTimer) { clearTimeout(roleTimer); roleTimer = null; }
     var roles = el.textContent.split('·').map(function (s) { return s.trim(); }).filter(Boolean);
     if (roles.length < 2) return;
     el.setAttribute('aria-label', el.textContent);
@@ -196,15 +204,21 @@
     el.textContent = '';
     var span = document.createElement('span'), cur = document.createElement('i');
     cur.className = 'caret'; el.appendChild(span); el.appendChild(cur);
-    (function type() {
+    function type() {
+      roleTimer = null;
+      if (document.hidden) return;
       var w = roles[i % roles.length];
       ch += del ? -1 : 1;
       span.textContent = w.slice(0, ch);
       var d = del ? 28 : 62;
       if (!del && ch === w.length) { del = true; d = 1500; }
       else if (del && ch === 0) { del = false; i++; d = 260; }
-      setTimeout(type, d);
-    })();
+      roleTimer = setTimeout(type, d);
+    }
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden && !roleTimer) roleTimer = setTimeout(type, 120);
+    });
+    type();
   }
 
   /* ---------- contact form: direct in-page send (FormSubmit) + Gmail / mailto fallbacks ---------- */
@@ -245,6 +259,10 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (sending || !valid()) return;
+      if (!navigator.onLine) {
+        setStatus('You appear to be offline. Use Mail app or Copy email below.', '#f87171');
+        return;
+      }
       var c = compose();
       sending = true;
       var origHtml = sendBtn ? sendBtn.innerHTML : '';
@@ -260,12 +278,23 @@
       };
       if (c.from) payload.email = c.from;
 
+      var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      var abortTimer = ctrl ? setTimeout(function () { ctrl.abort(); }, 15000) : null;
+
       fetch('https://formsubmit.co/ajax/' + encodeURIComponent(to), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(payload)
+        body: JSON.stringify(payload),
+        signal: ctrl ? ctrl.signal : undefined
       })
-        .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, data: d }; }); })
+        .then(function (r) {
+          return r.text().then(function (txt) {
+            var d = null;
+            try { d = JSON.parse(txt); } catch (parseErr) {}
+            if (!d) throw new Error('Service returned HTTP ' + r.status);
+            return { ok: r.ok, data: d };
+          });
+        })
         .then(function (res) {
           if (res.ok && (res.data.success === 'true' || res.data.success === true)) {
             form.reset();
@@ -277,16 +306,18 @@
           }
         })
         .catch(function (err) {
-          setStatus('Could not send directly (' + err.message + '). Use Gmail or Mail app below.', '#f87171');
+          var reason = (err && err.name === 'AbortError') ? 'Request timed out' : ((err && err.message) || 'Network error');
+          setStatus('Could not send directly (' + reason + '). Use Gmail or Mail app below.', '#f87171');
         })
         .finally(function () {
+          if (abortTimer) clearTimeout(abortTimer);
           sending = false;
           if (sendBtn) { sendBtn.disabled = false; sendBtn.innerHTML = origHtml; }
         });
     });
     form.querySelector('[data-send="gmail"]').addEventListener('click', function () {
       if (!valid()) return; var c = compose();
-      window.open('https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(to) + '&su=' + encodeURIComponent(c.subject) + '&body=' + encodeURIComponent(c.body), '_blank', 'noopener');
+      window.open('https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(to) + '&su=' + encodeURIComponent(c.subject) + '&body=' + encodeURIComponent(c.body), '_blank', 'noopener,noreferrer');
     });
     form.querySelector('[data-send="mailto"]').addEventListener('click', function () {
       if (!valid()) return; var c = compose();
@@ -294,16 +325,20 @@
     });
     form.querySelector('[data-send="copy"]').addEventListener('click', function () {
       var t = document.getElementById('toast');
-      function say(m) { t.textContent = m; t.classList.add('show'); setTimeout(function () { t.classList.remove('show'); }, 1800); }
+      function say(m) { if (!t) return; t.textContent = m; t.classList.add('show'); setTimeout(function () { t.classList.remove('show'); }, 1800); }
       if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(to).then(function () { say('Email copied: ' + to); }, function () { say(to); });
       else say(to);
     });
   }
 
   /* called by portfolio.js once content is rendered */
-  window.__fxAfterRender = function () { startRoles(); startContact(); startInteractions(); };
+  var interactionsBound = false;
+  window.__fxAfterRender = function () {
+    startRoles();
+    startContact();
+    if (!interactionsBound) { interactionsBound = true; startInteractions(); }
+  };
 
-  applyTheme(saved);
   buildThemePicker();
   applyTheme(saved);
   startCloud();

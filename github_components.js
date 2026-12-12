@@ -12,6 +12,27 @@ document.addEventListener('DOMContentLoaded', () => {
   initPinnedProjects();
 });
 
+function fetchWithTimeout(url, ms) {
+  const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  const t = ctrl ? setTimeout(() => ctrl.abort(), ms) : null;
+  return fetch(url, ctrl ? { signal: ctrl.signal } : {}).finally(() => { if (t) clearTimeout(t); });
+}
+
+function escHtml(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+function showCalendarOffline(container) {
+  container.classList.remove('loading-state');
+  container.innerHTML = '<div style="text-align:center;padding:40px;color:var(--text-muted);font-family:var(--font-b);">' +
+    (navigator.onLine ? 'Contribution data is temporarily unavailable.' : 'You are offline — contribution graph will load when you reconnect.') + '</div>';
+  if (!window.__ghOnlineBound) {
+    window.__ghOnlineBound = true;
+    window.addEventListener('online', () => initGitHubCalendar(), { once: true });
+    window.addEventListener('online', () => { window.__ghOnlineBound = false; }, { once: true });
+  }
+}
+
 function initGitHubCalendar() {
   const calendarContainer = document.querySelector('.calendar');
   const contributionHeader = document.querySelector('.gh-stat-number');
@@ -19,15 +40,23 @@ function initGitHubCalendar() {
 
   calendarContainer.innerHTML = '<div style="text-align: center; padding: 40px; color: var(--text-muted); font-family: var(--font-b);">Initializing neural grid...</div>';
 
-  fetch(CONTRIBUTIONS_API)
+  fetchWithTimeout(CONTRIBUTIONS_API, 10000)
     .then(response => { if (!response.ok) throw new Error('API unreachable'); return response.json(); })
     .then(data => {
       // Normalize and slice for the "last year" (last 371 days ending on today/most recent day)
       const normalizedData = normalizeContributionsForLastYear(data);
       if (!normalizedData) throw new Error('Normalization failed');
 
+      window.__ghCalData = normalizedData;
       renderCalendar(calendarContainer, normalizedData);
-      window.addEventListener('resize', () => renderCalendar(calendarContainer, normalizedData));
+      if (!window.__ghResizeBound) {
+        window.__ghResizeBound = true;
+        let rzT;
+        window.addEventListener('resize', () => {
+          clearTimeout(rzT);
+          rzT = setTimeout(() => { if (window.__ghCalData) renderCalendar(calendarContainer, window.__ghCalData); }, 200);
+        });
+      }
 
       const contributionSub = document.querySelector('.gh-stat-label');
       const ghHeroHeader = document.querySelector('.gh-hero-header');
@@ -344,7 +373,7 @@ function setupCustomTooltips(container) {
         const textCount = (!count || count === '0') ? 'No contributions' : `${count} contribution${count === '1' ? '' : 's'}`;
         tooltip.innerHTML = `<div style="font-weight:700; color:#fff; margin-bottom:4px;">${textCount}</div><div style="color:var(--text-muted); font-size:11px;">on ${formattedDate}</div>`;
         tooltip.style.display = 'block';
-        const rect = tooltip.getBoundingClientRect(), x = (e.pageX || e.touches[0].pageX), y = (e.pageY || e.touches[0].pageY);
+        const rect = tooltip.getBoundingClientRect(), pt = (e.touches && e.touches[0]) || e, x = pt.pageX, y = pt.pageY;
         tooltip.style.left = `${x - (rect.width / 2)}px`; tooltip.style.top = `${y - rect.height - 15}px`;
       }
     } else { tooltip.style.display = 'none'; }
@@ -356,14 +385,14 @@ function setupCustomTooltips(container) {
 
 function loadYearlyFallback(container, year, header) {
   const apiURL = `https://github-contributions-api.jogruber.de/v4/${GITHUB_USERNAME}?y=${year}`;
-  fetch(apiURL)
-    .then(r => r.json())
+  fetchWithTimeout(apiURL, 10000)
+    .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(data => {
       // Filter contributions for this specific year
       const yearContributions = data.contributions.filter(day => day.date.startsWith(year));
 
       // Get total count for the selected year
-      const total = data.total[year] !== undefined ? data.total[year] : yearContributions.reduce((sum, d) => sum + (d.count || 0), 0);
+      const total = (data.total && data.total[year] !== undefined) ? data.total[year] : yearContributions.reduce((sum, d) => sum + (d.count || 0), 0);
 
       const stats = normalizeContributions({
         totalContributions: total,
@@ -376,8 +405,8 @@ function loadYearlyFallback(container, year, header) {
     })
     .catch(err => {
       console.warn(`Failed to fetch dynamic fallback for year ${year}:`, err);
-      fetch(`./contributions/contributions_${year}.html`)
-        .then(r => r.text())
+      fetchWithTimeout(`./contributions/contributions_${year}.html`, 10000)
+        .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
         .then(html => {
           const stats = extractStatsFromHTML(html);
           const normalizedData = normalizeContributions(stats);
@@ -385,7 +414,7 @@ function loadYearlyFallback(container, year, header) {
           if (header) animateCountUp(header, normalizedData.totalContributions);
           updateAnalytics(normalizedData);
         })
-        .catch(e => console.warn(`Failed to load HTML fallback for year ${year}:`, e));
+        .catch(e => { console.warn(`Failed to load HTML fallback for year ${year}:`, e); showCalendarOffline(container); });
     });
 }
 
@@ -511,7 +540,7 @@ function renderPinnedProjects(pinnedProjectIds) {
     let isMaster = false;
     
     if (isGrouped) {
-      proj = window.MASTER_PROJECTS.find(p => p.id === id);
+      proj = (window.MASTER_PROJECTS || []).find(p => p.id === id);
       if (proj) {
         if (['games', 'research', 'mobile'].includes(proj.cluster)) {
           // If it falls under these clusters, we want individual repository pins!
@@ -523,7 +552,7 @@ function renderPinnedProjects(pinnedProjectIds) {
     }
     
     if (!proj) {
-      proj = window.PROJECTS.find(p => p.id === id);
+      proj = (window.PROJECTS || []).find(p => p.id === id);
       isMaster = false;
     }
     
@@ -552,7 +581,9 @@ function renderPinnedProjects(pinnedProjectIds) {
       metaHtml = `<span class="pinned-item-lang">${proj.lang ? `<span class="lang-color" style="background-color:${langColor}"></span>` : ''}${metaText}</span>`;
     }
     
-    card.innerHTML = `<div class="pinned-item-header"><div class="pinned-item-title-wrapper"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16"><path fill-rule="evenodd" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"></path></svg><a href="${proj.github}" target="_blank" class="pinned-item-title">${proj.name}</a></div><span class="pinned-item-badge">${proj.isPrivate ? 'Private' : 'Public'}</span></div><p class="pinned-item-desc">${proj.tagline || proj.summary}</p><div class="pinned-item-meta">${metaHtml}</div>`;
+    const safe = { name: escHtml(proj.name), tag: escHtml(proj.tagline || proj.summary || ''), gh: escHtml(proj.github || '#') };
+    metaHtml = metaHtml.replace(metaText, escHtml(metaText));
+    card.innerHTML = `<div class="pinned-item-header"><div class="pinned-item-title-wrapper"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16"><path fill-rule="evenodd" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"></path></svg><a href="${safe.gh}" target="_blank" rel="noopener noreferrer" class="pinned-item-title">${safe.name}</a></div><span class="pinned-item-badge">${proj.isPrivate ? 'Private' : 'Public'}</span></div><p class="pinned-item-desc">${safe.tag}</p><div class="pinned-item-meta">${metaHtml}</div>`;
     container.appendChild(card);
   });
 }

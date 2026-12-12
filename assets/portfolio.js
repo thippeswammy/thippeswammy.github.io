@@ -155,6 +155,9 @@
     var detailId = 'detail-feat-' + slug(p.id);
     var primaryRepo = p.repo || (p.repos && p.repos[0]) || null;
     var primaryUrl = (p.links && p.links.find(function (l) { return /github\.com/.test(l.url); }) || {}).url || '';
+    var featRunnerSources = (p.runnerRepos || []).slice();
+    if (primaryRepo && featRunnerSources.indexOf(primaryRepo) === -1) featRunnerSources.unshift(primaryRepo);
+    var featRunners = collectRunners(featRunnerSources);
 
     var detailCfg = {
       id: stageId,
@@ -171,6 +174,7 @@
         metrics: p.metrics || [],
         tags: p.tags || [],
         links: p.links || [],
+        runners: featRunners,
         meta: primaryRepo ? renderMetaStrip(primaryRepo) : ''
       }
     };
@@ -693,6 +697,9 @@
     for (var bi = bulletItems.length - 1; bi >= 0 && overflows(); bi--) {
       bulletItems[bi].style.display = 'none';
       hiddenBullets++;
+      if (bulletsList && hiddenBullets === bulletItems.length) {
+        bulletsList.style.display = 'none';
+      }
       if (bulletsMore) {
         bulletsMore.textContent = hiddenBullets === bulletItems.length
           ? ('+' + hiddenBullets + ' highlights · Read full details →')
@@ -700,22 +707,19 @@
         bulletsMore.style.display = 'inline-flex';
       }
     }
-    if (bulletsList && hiddenBullets === bulletItems.length) {
-      bulletsList.style.display = 'none';
-    }
 
     // Phase 2: If still taller than stage (e.g. narrow laptop viewport), fold trailing metric cells cleanly
     if (overflows() && metricItems.length > 0) {
       for (var ki = metricItems.length - 1; ki >= 0 && overflows(); ki--) {
         metricItems[ki].style.display = 'none';
         hiddenMetrics++;
+        if (metricsList && hiddenMetrics === metricItems.length) {
+          metricsList.style.display = 'none';
+        }
         if (metricsMore) {
           metricsMore.textContent = '+' + hiddenMetrics + ' more ' + (hiddenMetrics === 1 ? 'metric' : 'metrics');
           metricsMore.style.display = 'inline-flex';
         }
-      }
-      if (metricsList && hiddenMetrics === metricItems.length) {
-        metricsList.style.display = 'none';
       }
     }
 
@@ -729,6 +733,7 @@
   }
 
   var splitResizeObserver = null;
+  var splitResizeListenerBound = false;
   var fitRaf = null;
   function scheduleFitSplitCards() {
     if (fitRaf) cancelAnimationFrame(fitRaf);
@@ -746,7 +751,10 @@
         splitResizeObserver.observe(el);
       });
     }
-    window.addEventListener('resize', scheduleFitSplitCards, { passive: true });
+    if (!splitResizeListenerBound) {
+      splitResizeListenerBound = true;
+      window.addEventListener('resize', scheduleFitSplitCards, { passive: true });
+    }
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(scheduleFitSplitCards);
     }
@@ -805,6 +813,8 @@
     }
   }
 
+  var groupMidTimer = null;
+  var groupEndTimer = null;
   function toggleGroup(g, force) {
     var open = typeof force === 'boolean' ? force : !g.classList.contains('open');
     g.classList.toggle('open', open);
@@ -813,10 +823,16 @@
     if (lbl) lbl.textContent = open ? 'Hide' : 'Explore';
     syncGroupTabs(g);
     if (open) {
-      requestAnimationFrame(fitAllSplitCards);
-      setTimeout(fitAllSplitCards, 260);
+      scheduleFitSplitCards();
+      clearTimeout(groupMidTimer);
+      groupMidTimer = setTimeout(fitAllSplitCards, 260);
     }
-    setTimeout(function () { fitAllSplitCards(); if (lenis) lenis.resize(); if (HAS_GSAP) ScrollTrigger.refresh(); }, 600);
+    clearTimeout(groupEndTimer);
+    groupEndTimer = setTimeout(function () {
+      fitAllSplitCards();
+      if (lenis) lenis.resize();
+      if (HAS_GSAP) ScrollTrigger.refresh();
+    }, 600);
   }
 
   var toastTimer;
@@ -1056,23 +1072,56 @@
     });
   }
 
-  Promise.all([
-    fetch('data/portfolio.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }),
-    fetch('data/github_live.json').then(function (r) { return r.ok ? r.json() : { repos: {} }; }).catch(function () { return { repos: {} }; })
-  ])
-    .then(function (results) {
-      var data = results[0];
-      liveRepos = (results[1] && results[1].repos) || {};
-      render(data);
-      bindEvents();
-      initMotion();
-      if (window.__fxAfterRender) window.__fxAfterRender();
-      if (location.hash) {
-        revealAllNow();
-        requestAnimationFrame(function () { goToHash(location.hash, { instant: true }); });
-      }
-    })
-    .catch(function (err) {
-      document.getElementById('app').innerHTML = '<div class="loading"><div class="loading-card"><div class="loading-title">Unable to load portfolio</div><div class="loading-sub">Offline or slow connection (' + esc(err.message) + ')</div><button type="button" class="btn primary" onclick="location.reload()">Retry Reload</button></div></div>';
-    });
+  var booted = false;
+  var eventsBound = false;
+  var FETCH_OPTS = { mode: 'cors', credentials: 'omit' };
+
+  function bootPortfolio() {
+    if (booted) return;
+    Promise.all([
+      fetch('data/portfolio.json', FETCH_OPTS).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }),
+      fetch('data/github_live.json', FETCH_OPTS).then(function (r) { return r.ok ? r.json() : { repos: {} }; }).catch(function () { return { repos: {} }; })
+    ])
+      .then(function (results) {
+        booted = true;
+        var data = results[0];
+        liveRepos = (results[1] && results[1].repos) || {};
+        render(data);
+        if (!eventsBound) {
+          eventsBound = true;
+          bindEvents();
+        }
+        initMotion();
+        if (window.__fxAfterRender) window.__fxAfterRender();
+        if (location.hash) {
+          revealAllNow();
+          requestAnimationFrame(function () { goToHash(location.hash, { instant: true }); });
+        }
+      })
+      .catch(function (err) {
+        var appEl = document.getElementById('app');
+        if (!appEl) return;
+        appEl.innerHTML = '<div class="loading"><div class="loading-card"><div class="loading-title">Unable to load portfolio</div><div class="loading-sub">' +
+          (!navigator.onLine ? 'No internet connection — will load automatically once online' : ('Connection issue (' + esc(err && err.message ? err.message : 'failed') + ')')) +
+          '</div><button type="button" class="btn primary" id="retry-boot-btn">Retry Now</button></div></div>';
+        var retryBtn = document.getElementById('retry-boot-btn');
+        if (retryBtn) {
+          retryBtn.addEventListener('click', function () {
+            appEl.innerHTML = '<div class="loading" role="status" aria-live="polite"><div class="loading-card"><span class="spin-ring" aria-hidden="true"></span><div class="loading-title">Reconnecting…</div></div></div>';
+            bootPortfolio();
+          });
+        }
+      });
+  }
+
+  window.addEventListener('online', function () {
+    if (!booted) bootPortfolio();
+    var brandImg = document.querySelector('.brand img.img-err');
+    if (brandImg) {
+      brandImg.classList.remove('img-err');
+      brandImg.src = brandImg.getAttribute('src');
+    }
+  });
+
+  bootPortfolio();
 })();

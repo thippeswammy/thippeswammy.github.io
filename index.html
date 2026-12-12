@@ -13,16 +13,17 @@
   <meta property="og:image" content="https://avatars.githubusercontent.com/u/73697198?v=4">
   <meta property="og:url" content="https://thippeswammy.github.io/">
   <meta name="twitter:card" content="summary">
+  <link rel="preload" href="assets/fx.js" as="script">
   <link rel="preload" href="assets/media-stage.js" as="script">
   <link rel="preload" href="assets/portfolio.js" as="script">
   <link rel="dns-prefetch" href="https://avatars.githubusercontent.com">
   <link rel="dns-prefetch" href="https://raw.githubusercontent.com">
   <link rel="canonical" href="https://thippeswammy.github.io/">
   <link rel="icon" href="https://avatars.githubusercontent.com/u/73697198?v=4">
-  <link rel="preload" href="data/portfolio.json" as="fetch" crossorigin>
+  <link rel="preload" href="data/portfolio.json" as="fetch" crossorigin="anonymous">
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link rel="preconnect" href="https://unpkg.com" crossorigin>
-  <link rel="preload" href="data/github_live.json" as="fetch" crossorigin>
+  <link rel="preload" href="data/github_live.json" as="fetch" crossorigin="anonymous">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
@@ -93,7 +94,10 @@
     header.top.hidden { transform: translate(-50%, -160%); }
     header.top.scrolled { background: var(--glass-strong); }
     .brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-h); font-weight: 700; color: var(--text); white-space: nowrap; font-size: 17px; }
-    .brand img { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--border-hi); }
+    .brand img { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--border-hi); object-fit: cover; }
+    .brand img.img-err { display: none; }
+    .st-offline-fallback, .clb-offline-fallback { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 18px; text-align: center; color: var(--muted); font-family: var(--mono); font-size: 11.5px; width: 100%; height: 100%; background: radial-gradient(circle at 50% 40%, rgba(var(--accent-rgb), .12), rgba(4, 5, 12, .94)); }
+    .st-offline-fallback b, .clb-offline-fallback b { font-family: var(--font-h); font-size: 13.5px; color: var(--text); font-weight: 600; }
     nav.links { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
     nav.links::-webkit-scrollbar { display: none; }
     nav.links a { color: var(--muted); font-size: 14px; font-weight: 500; padding: 7px 13px; border-radius: 12px; white-space: nowrap; transition: color .25s, background .25s; }
@@ -706,7 +710,7 @@
   <div class="vignette" aria-hidden="true"></div>
 
   <header class="top" id="header">
-    <a class="brand" href="#top"><img src="https://avatars.githubusercontent.com/u/73697198?v=4" alt=""><span>Thippeswamy K.S.</span></a>
+    <a class="brand" href="#top"><img src="https://avatars.githubusercontent.com/u/73697198?v=4" alt="" width="28" height="28" decoding="async" onerror="this.classList.add('img-err')"><span>Thippeswamy K.S.</span></a>
     <nav class="links" id="nav"></nav>
   </header>
 
@@ -734,5 +738,12 @@
   <script defer src="assets/fx.js"></script>
   <script defer src="assets/media-stage.js"></script>
   <script defer src="assets/portfolio.js"></script>
+  <script>
+    if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('sw.js').catch(function () {});
+      });
+    }
+  </script>
 </body>
 </html>
