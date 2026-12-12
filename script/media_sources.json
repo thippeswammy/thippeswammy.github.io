@@ -400,6 +400,24 @@
         }
       ]
     },
+    "semantic-robot-perception": {
+      "branch": "master",
+      "items": [
+        {
+          "type": "video",
+          "source": "local:semantic-robot-perception/semantic-robot-perception_v1.webm",
+          "out": "semantic_robot_perception_timelapse.mp4",
+          "title": "YOLO-World Open-Vocabulary Detection, Camera–LiDAR Fusion & 3D Semantic Map (4×)",
+          "max_width": 1280,
+          "crf": 25,
+          "speed": 4,
+          "full_release": true,
+          "full_out": "semantic_robot_perception_full_1x.mp4",
+          "full_max_width": 1280,
+          "full_crf": 26
+        }
+      ]
+    },
     "InfratrackAdas": {
       "branch": "master",
       "items": [

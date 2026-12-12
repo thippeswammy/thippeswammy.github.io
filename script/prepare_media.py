@@ -71,7 +71,15 @@ def probe(path: Path) -> dict:
 
 def fetch_source(spec: str, local_root: Path, cache_dir: Path, default_owner: str = DEFAULT_OWNER) -> Path:
     if spec.startswith("local:"):
-        p = local_root / spec[len("local:"):]
+        rel = spec[len("local:"):]
+        p = local_root / rel
+        if not p.exists():
+            # Resilient fallback if a local folder has trailing whitespace/newline in its name
+            parts = Path(rel).parts
+            if parts:
+                cand_dir = next((d for d in local_root.iterdir() if d.is_dir() and d.name.strip() == parts[0]), None)
+                if cand_dir:
+                    p = cand_dir.joinpath(*parts[1:])
         if not p.exists():
             raise FileNotFoundError(f"Missing local source: {p}")
         return p

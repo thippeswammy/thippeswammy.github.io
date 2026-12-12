@@ -157,8 +157,38 @@ def sync_private_release_asset(owner: str, repo: str, rel_obj: dict | None, asse
     asset = next((a for a in rel_obj.get("assets", []) if a.get("name") == asset_name), None)
     if not asset or int(asset.get("size", 0)) > MAX_PRIVATE_MIRROR_BYTES:
         return None
-    raw = api_get(f"repos/{owner}/{repo}/releases/assets/{asset['id']}", token, accept="application/octet-stream")
-    if raw is None:
+
+    class _NoRedirect(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, req, fp, code, msg, headers, newurl):
+            return None
+
+    api_url = f"https://api.github.com/repos/{owner}/{repo}/releases/assets/{asset['id']}"
+    headers = {
+        "User-Agent": "thippeswammy-portfolio-sync",
+        "Accept": "application/octet-stream",
+        "X-GitHub-Api-Version": "2022-11-28",
+    }
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    opener = urllib.request.build_opener(_NoRedirect)
+    req = urllib.request.Request(api_url, headers=headers)
+    signed_url = None
+    try:
+        with opener.open(req, timeout=30) as resp:
+            raw = resp.read()
+    except urllib.error.HTTPError as e:
+        if e.code in (301, 302, 303, 307, 308) and e.headers.get("Location"):
+            signed_url = e.headers["Location"]
+            raw = None
+        else:
+            return None
+
+    if signed_url:
+        # Download signed CDN URL without forwarding the GitHub Bearer token
+        cdn_req = urllib.request.Request(signed_url, headers={"User-Agent": "thippeswammy-portfolio-sync"})
+        with urllib.request.urlopen(cdn_req, timeout=120) as resp:
+            raw = resp.read()
+    if not raw:
         return None
     slug = repo if owner == DEFAULT_OWNER else f"{owner}__{repo}"
     dest = media_out / "private" / slug / asset_name
