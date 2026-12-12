@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T15:06:05Z",
+  "generatedAt": "2026-12-12T15:37:33Z",
   "owner": "thippeswammy",
   "repos": {
     "3D-Car-racing-game": {
@@ -9,7 +9,7 @@
       "archived": false,
       "stars": 1,
       "language": "",
-      "pushedAt": "2026-12-11",
+      "pushedAt": "2026-12-12",
       "defaultBranch": "main",
       "htmlUrl": "https://github.com/thippeswammy/3D-Car-racing-game",
       "homepage": "",
@@ -17,24 +17,88 @@
         {
           "type": "video",
           "src": "https://raw.githubusercontent.com/thippeswammy/3D-Car-racing-game/main/assets/portfolio/car_racing_gameplay_01.mp4",
-          "title": "Unity 3D Car Racing \u2014 Complete Track Run",
+          "title": "Unity 3D Car Racing \u2014 Core Track & Vehicle Controls",
           "repo": "3D-Car-racing-game",
           "poster": "https://raw.githubusercontent.com/thippeswammy/3D-Car-racing-game/main/assets/portfolio/car_racing_gameplay_01.poster.webp",
           "width": 852,
           "height": 480,
           "duration": 48.8,
-          "hasAudio": true
+          "hasAudio": false
         },
         {
           "type": "video",
-          "src": "https://raw.githubusercontent.com/thippeswammy/3D-Car-racing-game/main/assets/portfolio/car_racing_gameplay_02.mp4",
-          "title": "Unity 3D City Driving & Physics Showcase",
+          "src": "https://raw.githubusercontent.com/thippeswammy/3D-Car-racing-game/main/assets/portfolio/car_racing_desert_highway_timelapse.mp4",
+          "title": "Desert Highway & Stunt Ramp Showcase (2\u00d7)",
           "repo": "3D-Car-racing-game",
-          "poster": "https://raw.githubusercontent.com/thippeswammy/3D-Car-racing-game/main/assets/portfolio/car_racing_gameplay_02.poster.webp",
+          "poster": "https://raw.githubusercontent.com/thippeswammy/3D-Car-racing-game/main/assets/portfolio/car_racing_desert_highway_timelapse.poster.webp",
+          "fullUrl": "https://github.com/thippeswammy/3D-Car-racing-game/releases/download/portfolio-media/car_racing_desert_highway_full_1x.mp4",
           "width": 1280,
           "height": 662,
-          "duration": 45.57,
-          "hasAudio": true
+          "duration": 51.96,
+          "hasAudio": false,
+          "speedFactor": 2,
+          "fullDuration": 103.9,
+          "fullSizeBytes": 32819346
+        },
+        {
+          "type": "video",
+          "src": "https://raw.githubusercontent.com/thippeswammy/3D-Car-racing-game/main/assets/portfolio/car_racing_offroad_terrain_timelapse.mp4",
+          "title": "Open-Terrain Off-Road & Stunt Physics (3\u00d7)",
+          "repo": "3D-Car-racing-game",
+          "poster": "https://raw.githubusercontent.com/thippeswammy/3D-Car-racing-game/main/assets/portfolio/car_racing_offroad_terrain_timelapse.poster.webp",
+          "fullUrl": "https://github.com/thippeswammy/3D-Car-racing-game/releases/download/portfolio-media/car_racing_offroad_terrain_full_1x.mp4",
+          "width": 1280,
+          "height": 662,
+          "duration": 54.13,
+          "hasAudio": false,
+          "speedFactor": 3,
+          "fullDuration": 162.43,
+          "fullSizeBytes": 15967231
+        },
+        {
+          "type": "video",
+          "src": "https://raw.githubusercontent.com/thippeswammy/3D-Car-racing-game/main/assets/portfolio/car_racing_coastal_night_timelapse.mp4",
+          "title": "Coastal Night Palm Highway \u2014 Sports Car Run (2\u00d7)",
+          "repo": "3D-Car-racing-game",
+          "poster": "https://raw.githubusercontent.com/thippeswammy/3D-Car-racing-game/main/assets/portfolio/car_racing_coastal_night_timelapse.poster.webp",
+          "fullUrl": "https://github.com/thippeswammy/3D-Car-racing-game/releases/download/portfolio-media/car_racing_coastal_night_full_1x.mp4",
+          "width": 1280,
+          "height": 662,
+          "duration": 46.46,
+          "hasAudio": false,
+          "speedFactor": 2,
+          "fullDuration": 92.9,
+          "fullSizeBytes": 26141977
+        },
+        {
+          "type": "video",
+          "src": "https://raw.githubusercontent.com/thippeswammy/3D-Car-racing-game/main/assets/portfolio/car_racing_tunnel_circuit_timelapse.mp4",
+          "title": "High-Speed Tunnel & City Circuit (2\u00d7)",
+          "repo": "3D-Car-racing-game",
+          "poster": "https://raw.githubusercontent.com/thippeswammy/3D-Car-racing-game/main/assets/portfolio/car_racing_tunnel_circuit_timelapse.poster.webp",
+          "fullUrl": "https://github.com/thippeswammy/3D-Car-racing-game/releases/download/portfolio-media/car_racing_tunnel_circuit_full_1x.mp4",
+          "width": 1280,
+          "height": 662,
+          "duration": 41.27,
+          "hasAudio": false,
+          "speedFactor": 2,
+          "fullDuration": 82.53,
+          "fullSizeBytes": 17302803
+        },
+        {
+          "type": "video",
+          "src": "https://raw.githubusercontent.com/thippeswammy/3D-Car-racing-game/main/assets/portfolio/car_racing_mountain_pass_timelapse.mp4",
+          "title": "Snowy Mountain Pass \u2014 Extended Driving Run (4\u00d7)",
+          "repo": "3D-Car-racing-game",
+          "poster": "https://raw.githubusercontent.com/thippeswammy/3D-Car-racing-game/main/assets/portfolio/car_racing_mountain_pass_timelapse.poster.webp",
+          "fullUrl": "https://github.com/thippeswammy/3D-Car-racing-game/releases/download/portfolio-media/car_racing_mountain_pass_full_1x.mp4",
+          "width": 1280,
+          "height": 662,
+          "duration": 52.96,
+          "hasAudio": false,
+          "speedFactor": 4,
+          "fullDuration": 211.87,
+          "fullSizeBytes": 50125449
         }
       ],
       "runners": []
@@ -60,7 +124,7 @@
       "archived": false,
       "stars": 3,
       "language": "Python",
-      "pushedAt": "2026-12-11",
+      "pushedAt": "2026-12-12",
       "defaultBranch": "master",
       "htmlUrl": "https://github.com/thippeswammy/ADAS-for-Indian-Road-Vehicle",
       "homepage": "https://thippeswammy.github.io/ADAS-for-Indian-Road-Vehicle/",
@@ -97,24 +161,6 @@
           "height": 240,
           "duration": 8.0,
           "hasAudio": false,
-          "fit": "contain"
-        },
-        {
-          "type": "image",
-          "src": "https://raw.githubusercontent.com/thippeswammy/ADAS-for-Indian-Road-Vehicle/master/assets/portfolio/val_batch0_pred.webp",
-          "title": "Validation Batch Predictions (Including Noisy & Low-Light Frames)",
-          "repo": "ADAS-for-Indian-Road-Vehicle",
-          "width": 1400,
-          "height": 802,
-          "fit": "contain"
-        },
-        {
-          "type": "image",
-          "src": "https://raw.githubusercontent.com/thippeswammy/ADAS-for-Indian-Road-Vehicle/master/assets/portfolio/training_results.webp",
-          "title": "YOLOv8l-Seg Training Loss, Precision, Recall & Mask mAP Curves",
-          "repo": "ADAS-for-Indian-Road-Vehicle",
-          "width": 1400,
-          "height": 467,
           "fit": "contain"
         }
       ],
@@ -207,7 +253,7 @@
       "archived": false,
       "stars": 1,
       "language": "Python",
-      "pushedAt": "2026-12-11",
+      "pushedAt": "2026-12-12",
       "defaultBranch": "master",
       "htmlUrl": "https://github.com/thippeswammy/AutoSegmentor",
       "homepage": "https://thippeswammy.github.io/AutoSegmentor/",
@@ -233,24 +279,6 @@
           "height": 1080,
           "duration": 51.0,
           "hasAudio": false
-        },
-        {
-          "type": "image",
-          "src": "https://raw.githubusercontent.com/thippeswammy/AutoSegmentor/master/assets/portfolio/synthetic_copy_paste.webp",
-          "title": "Synthetic Data Engine: Scale & Blend Copy-Paste Pipeline",
-          "repo": "AutoSegmentor",
-          "width": 1024,
-          "height": 1024,
-          "fit": "contain"
-        },
-        {
-          "type": "image",
-          "src": "https://raw.githubusercontent.com/thippeswammy/AutoSegmentor/master/assets/portfolio/synthetic_geometric.webp",
-          "title": "Synthetic Data Engine: Perspective & Geometric Augmentation",
-          "repo": "AutoSegmentor",
-          "width": 1024,
-          "height": 1024,
-          "fit": "contain"
         }
       ],
       "runners": []
@@ -869,7 +897,7 @@
         {
           "type": "video",
           "src": "https://raw.githubusercontent.com/thippeswammy/LaneLinesDetection/master/assets/demos/hybridnets_city_driving.mp4",
-          "title": "Stage 4 \u2014 HybridNets ONNX Multi-Task City Driving",
+          "title": "04 \u00b7 HybridNets Multi-Task ONNX \u2014 City Driving (Road + Lanes + Vehicles)",
           "repo": "LaneLinesDetection",
           "poster": "https://raw.githubusercontent.com/thippeswammy/LaneLinesDetection/master/assets/portfolio/hybridnets_city_driving.poster.webp",
           "width": 1280,
@@ -880,7 +908,7 @@
         {
           "type": "video",
           "src": "https://raw.githubusercontent.com/thippeswammy/LaneLinesDetection/master/assets/portfolio/hybridnets_forest_multipanel.mp4",
-          "title": "Stage 4 \u2014 HybridNets Multi-Panel Drivable Area & Lane Inference",
+          "title": "04 \u00b7 HybridNets Multi-Task ONNX \u2014 Forest 4-Quadrant Diagnostic HUD",
           "repo": "LaneLinesDetection",
           "poster": "https://raw.githubusercontent.com/thippeswammy/LaneLinesDetection/master/assets/portfolio/hybridnets_forest_multipanel.poster.webp",
           "width": 960,
@@ -890,8 +918,20 @@
         },
         {
           "type": "video",
+          "src": "https://raw.githubusercontent.com/thippeswammy/LaneLinesDetection/master/assets/portfolio/hybridnets_bev_demo.mp4",
+          "title": "04 \u00b7 HybridNets Multi-Task ONNX \u2014 Bird's-Eye View (BEV) Projection",
+          "repo": "LaneLinesDetection",
+          "poster": "https://raw.githubusercontent.com/thippeswammy/LaneLinesDetection/master/assets/portfolio/hybridnets_bev_demo.poster.webp",
+          "width": 888,
+          "height": 320,
+          "duration": 6.9,
+          "hasAudio": false,
+          "fit": "contain"
+        },
+        {
+          "type": "video",
           "src": "https://raw.githubusercontent.com/thippeswammy/LaneLinesDetection/master/assets/portfolio/unet_road_segmentation.mp4",
-          "title": "Stage 3 \u2014 U-Net Semantic Road Segmentation Inference",
+          "title": "03 \u00b7 U-Net Road Segmentation (ONNX) \u2014 Semantic Driveable Area Inference",
           "repo": "LaneLinesDetection",
           "poster": "https://raw.githubusercontent.com/thippeswammy/LaneLinesDetection/master/assets/portfolio/unet_road_segmentation.poster.webp",
           "width": 880,
@@ -901,28 +941,39 @@
         },
         {
           "type": "video",
-          "src": "https://raw.githubusercontent.com/thippeswammy/LaneLinesDetection/master/assets/portfolio/curved_lane_sliding_window.mp4",
-          "title": "Stage 2 \u2014 Curved Lane Polynomial Fitting & Sliding Window",
+          "src": "https://raw.githubusercontent.com/thippeswammy/LaneLinesDetection/master/assets/portfolio/curved_lane_history_search.mp4",
+          "title": "02B \u00b7 Curved Lanes (history-search) \u2014 Prior-Frame Polynomial Tracking",
           "repo": "LaneLinesDetection",
-          "poster": "https://raw.githubusercontent.com/thippeswammy/LaneLinesDetection/master/assets/portfolio/curved_lane_sliding_window.poster.webp",
+          "poster": "https://raw.githubusercontent.com/thippeswammy/LaneLinesDetection/master/assets/portfolio/curved_lane_history_search.poster.webp",
           "width": 480,
           "height": 270,
           "duration": 9.0,
           "hasAudio": false
         },
         {
-          "type": "image",
-          "src": "https://raw.githubusercontent.com/thippeswammy/LaneLinesDetection/master/assets/portfolio/hybridnets_bev_projection.webp",
-          "title": "Bird's-Eye View (BEV) Perspective & Lane Geometry",
+          "type": "video",
+          "src": "https://raw.githubusercontent.com/thippeswammy/LaneLinesDetection/master/assets/portfolio/curved_lane_hls_sobel.mp4",
+          "title": "02A \u00b7 Curved Lanes (hls-sobel-interactive) \u2014 BEV Sliding Window & Polyfit",
           "repo": "LaneLinesDetection",
-          "width": 1400,
-          "height": 504,
+          "poster": "https://raw.githubusercontent.com/thippeswammy/LaneLinesDetection/master/assets/portfolio/curved_lane_hls_sobel.poster.webp",
+          "width": 444,
+          "height": 250,
+          "duration": 10.0,
+          "hasAudio": false
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/LaneLinesDetection/master/assets/portfolio/curved_lane_ycrcb_queue.webp",
+          "title": "02C \u00b7 Curved Lanes (ycrcb-queue-smoothed) \u2014 Shadow-Resilient Queue Smoothing",
+          "repo": "LaneLinesDetection",
+          "width": 632,
+          "height": 388,
           "fit": "contain"
         },
         {
           "type": "image",
-          "src": "https://raw.githubusercontent.com/thippeswammy/LaneLinesDetection/master/assets/portfolio/straight_lane_hough.webp",
-          "title": "Stage 1 \u2014 Classical Canny + Hough Transform Lane Detection",
+          "src": "https://raw.githubusercontent.com/thippeswammy/LaneLinesDetection/master/methods/01-straight-lane-hough/laneLines_thirdPass.jpg",
+          "title": "01 \u00b7 Straight Lane Hough (01-straight-lane-hough) \u2014 Canny + ROI Extrapolation",
           "repo": "LaneLinesDetection",
           "width": 960,
           "height": 540,
@@ -1507,21 +1558,6 @@
       "htmlUrl": "https://github.com/thippeswammy/rtab_ws",
       "homepage": "",
       "demos": [
-        {
-          "type": "video",
-          "src": "https://raw.githubusercontent.com/thippeswammy/rtab_ws/main/assets/portfolio/rtab_slam_campus_demo_timelapse.mp4",
-          "title": "RTAB-Map 3D SLAM \u2014 Full Campus Mapping & Loop Closure (16\u00d7)",
-          "repo": "rtab_ws",
-          "poster": "https://raw.githubusercontent.com/thippeswammy/rtab_ws/main/assets/portfolio/rtab_slam_campus_demo_timelapse.poster.webp",
-          "fullUrl": "https://github.com/thippeswammy/rtab_ws/releases/download/portfolio-media/rtab_slam_campus_demo_full_1x.mp4",
-          "width": 1280,
-          "height": 720,
-          "duration": 67.3,
-          "hasAudio": false,
-          "speedFactor": 16,
-          "fullDuration": 1076.97,
-          "fullSizeBytes": 21953659
-        },
         {
           "type": "video",
           "src": "https://raw.githubusercontent.com/thippeswammy/rtab_ws/main/assets/portfolio/rtab_slam_gftt_seq01_timelapse.mp4",

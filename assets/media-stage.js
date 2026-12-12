@@ -571,6 +571,7 @@
       if (e.target === ov) { closeLightbox(); return; }
       var act = e.target.closest('[data-lb]');
       if (act) {
+        if (act.blur) act.blur();
         var k = act.getAttribute('data-lb');
         if (k === 'close') closeLightbox();
         else if (k === 'prev') show(idx - 1);
@@ -587,21 +588,38 @@
         return;
       }
       var th = e.target.closest('[data-lb-idx]');
-      if (th) show(Number(th.getAttribute('data-lb-idx')));
+      if (th) {
+        if (th.blur) th.blur();
+        show(Number(th.getAttribute('data-lb-idx')));
+      }
     });
 
     function onKey(e) {
-      if (e.key === 'Escape') closeLightbox();
-      else if (e.key === 'ArrowLeft' && items.length > 1) { e.preventDefault(); show(idx - 1); }
-      else if (e.key === 'ArrowRight' && items.length > 1) { e.preventDefault(); show(idx + 1); }
-      else if (e.key === ' ' && e.target.tagName !== 'BUTTON') { e.preventDefault(); togglePlay(); }
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        e.stopPropagation();
+        closeLightbox();
+      } else if (e.key === 'ArrowLeft' && items.length > 1) {
+        e.preventDefault();
+        e.stopPropagation();
+        show(idx - 1);
+      } else if (e.key === 'ArrowRight' && items.length > 1) {
+        e.preventDefault();
+        e.stopPropagation();
+        show(idx + 1);
+      } else if (e.code === 'Space' || e.key === ' ') {
+        // Intercept in capture phase so native <video controls> or focused buttons never double-toggle
+        e.preventDefault();
+        e.stopPropagation();
+        if (!e.repeat) togglePlay();
+      }
     }
-    document.addEventListener('keydown', onKey);
+    window.addEventListener('keydown', onKey, true);
 
     lightbox = {
       ov: ov,
       destroy: function () {
-        document.removeEventListener('keydown', onKey);
+        window.removeEventListener('keydown', onKey, true);
         if (curVideo) {
           try { curVideo.pause(); } catch (e) {}
           curVideo.removeAttribute('src');

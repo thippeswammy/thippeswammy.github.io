@@ -257,19 +257,6 @@
       "items": [
         {
           "type": "video",
-          "source": "local:RTAB-SLAM/RTAB_SLAM_Demo.mp4",
-          "out": "rtab_slam_campus_demo_timelapse.mp4",
-          "title": "RTAB-Map 3D SLAM — Full Campus Mapping & Loop Closure (16×)",
-          "max_width": 1280,
-          "crf": 26,
-          "speed": 16,
-          "full_release": true,
-          "full_out": "rtab_slam_campus_demo_full_1x.mp4",
-          "full_max_width": 1280,
-          "full_crf": 27
-        },
-        {
-          "type": "video",
           "source": "local:RTAB-SLAM/RTAB_SLAM_GFTT_Seq01.webm",
           "out": "rtab_slam_gftt_seq01_timelapse.mp4",
           "title": "RTAB-Map Visual Odometry & 3D Map — GFTT Detector Seq-01 (10×)",
@@ -303,44 +290,60 @@
           "type": "video",
           "repoPath": "assets/demos/hybridnets_city_driving.mp4",
           "poster": "hybridnets_city_driving.poster.webp",
-          "title": "Stage 4 — HybridNets ONNX Multi-Task City Driving"
+          "title": "04 · HybridNets Multi-Task ONNX — City Driving (Road + Lanes + Vehicles)"
         },
         {
           "type": "video",
           "source": "local:lane_lines_detection/04-hybridnets-multitask-onnx/hybridnets_forest_multipanel.mp4",
           "out": "hybridnets_forest_multipanel.mp4",
-          "title": "Stage 4 — HybridNets Multi-Panel Drivable Area & Lane Inference",
+          "title": "04 · HybridNets Multi-Task ONNX — Forest 4-Quadrant Diagnostic HUD",
           "max_width": 1280,
           "crf": 25
         },
         {
           "type": "video",
+          "source": "local:lane_lines_detection/04-hybridnets-multitask-onnx/method_demo__bird_eye_view.gif",
+          "out": "hybridnets_bev_demo.mp4",
+          "title": "04 · HybridNets Multi-Task ONNX — Bird's-Eye View (BEV) Projection",
+          "max_width": 960,
+          "crf": 24,
+          "fit": "contain"
+        },
+        {
+          "type": "video",
           "source": "local:lane_lines_detection/03-unet-road-segmentation/unet_road_segmentation_inference.gif",
           "out": "unet_road_segmentation.mp4",
-          "title": "Stage 3 — U-Net Semantic Road Segmentation Inference",
+          "title": "03 · U-Net Road Segmentation (ONNX) — Semantic Driveable Area Inference",
           "max_width": 880,
           "crf": 24
         },
         {
           "type": "video",
           "source": "local:lane_lines_detection/02-curved-lane-sliding-window/history_search__advanced_lane_finding.gif",
-          "out": "curved_lane_sliding_window.mp4",
-          "title": "Stage 2 — Curved Lane Polynomial Fitting & Sliding Window",
+          "out": "curved_lane_history_search.mp4",
+          "title": "02B · Curved Lanes (history-search) — Prior-Frame Polynomial Tracking",
+          "max_width": 960,
+          "crf": 24
+        },
+        {
+          "type": "video",
+          "source": "local:lane_lines_detection/02-curved-lane-sliding-window/hls_sobel__output_sample.gif",
+          "out": "curved_lane_hls_sobel.mp4",
+          "title": "02A · Curved Lanes (hls-sobel-interactive) — BEV Sliding Window & Polyfit",
           "max_width": 960,
           "crf": 24
         },
         {
           "type": "image",
-          "source": "local:lane_lines_detection/04-hybridnets-multitask-onnx/method_demo__bird_eye_view.png",
-          "out": "hybridnets_bev_projection.webp",
-          "title": "Bird's-Eye View (BEV) Perspective & Lane Geometry",
+          "source": "local:lane_lines_detection/02-curved-lane-sliding-window/ycrcb_queue_smoothed__lane.png",
+          "out": "curved_lane_ycrcb_queue.webp",
+          "title": "02C · Curved Lanes (ycrcb-queue-smoothed) — Shadow-Resilient Queue Smoothing",
           "fit": "contain"
         },
         {
           "type": "image",
-          "source": "local:lane_lines_detection/01-straight-lane-hough/solidYellowCurve_annotated.jpg",
-          "out": "straight_lane_hough.webp",
-          "title": "Stage 1 — Classical Canny + Hough Transform Lane Detection",
+          "repoPath": "methods/01-straight-lane-hough/laneLines_thirdPass.jpg",
+          "title": "01 · Straight Lane Hough (01-straight-lane-hough) — Canny + ROI Extrapolation",
           "fit": "contain"
         }
       ]
@@ -641,16 +644,73 @@
           "type": "video",
           "source": "local:car_racing/car_racing_car_game_1.mp4",
           "out": "car_racing_gameplay_01.mp4",
-          "title": "Unity 3D Car Racing — Complete Track Run",
+          "title": "Unity 3D Car Racing — Core Track & Vehicle Controls",
           "max_width": 1280
         },
         {
           "type": "video",
-          "source": "local:car_racing/car_racing_gta_3_2024_06_14_16_10_23.mp4",
-          "out": "car_racing_gameplay_02.mp4",
-          "title": "Unity 3D City Driving & Physics Showcase",
+          "source": "local:car_racing/car_racing_gta_3_2024_06_14_15_58_36.mp4",
+          "out": "car_racing_desert_highway_timelapse.mp4",
+          "title": "Desert Highway & Stunt Ramp Showcase (2×)",
           "max_width": 1280,
-          "crf": 27
+          "crf": 25,
+          "speed": 2,
+          "full_release": true,
+          "full_out": "car_racing_desert_highway_full_1x.mp4",
+          "full_max_width": 1280,
+          "full_crf": 26
+        },
+        {
+          "type": "video",
+          "source": "local:car_racing/car_racing_gta_3_2024_06_14_16_00_30.mp4",
+          "out": "car_racing_offroad_terrain_timelapse.mp4",
+          "title": "Open-Terrain Off-Road & Stunt Physics (3×)",
+          "max_width": 1280,
+          "crf": 25,
+          "speed": 3,
+          "full_release": true,
+          "full_out": "car_racing_offroad_terrain_full_1x.mp4",
+          "full_max_width": 1280,
+          "full_crf": 26
+        },
+        {
+          "type": "video",
+          "source": "local:car_racing/car_racing_gta_3_2024_06_14_16_03_59.mp4",
+          "out": "car_racing_coastal_night_timelapse.mp4",
+          "title": "Coastal Night Palm Highway — Sports Car Run (2×)",
+          "max_width": 1280,
+          "crf": 25,
+          "speed": 2,
+          "full_release": true,
+          "full_out": "car_racing_coastal_night_full_1x.mp4",
+          "full_max_width": 1280,
+          "full_crf": 26
+        },
+        {
+          "type": "video",
+          "source": "local:car_racing/car_racing_gta_3_2024_06_14_16_07_48.mp4",
+          "out": "car_racing_tunnel_circuit_timelapse.mp4",
+          "title": "High-Speed Tunnel & City Circuit (2×)",
+          "max_width": 1280,
+          "crf": 25,
+          "speed": 2,
+          "full_release": true,
+          "full_out": "car_racing_tunnel_circuit_full_1x.mp4",
+          "full_max_width": 1280,
+          "full_crf": 26
+        },
+        {
+          "type": "video",
+          "source": "local:car_racing/car_racing_gta_3_2024_06_14_16_11_27.mp4",
+          "out": "car_racing_mountain_pass_timelapse.mp4",
+          "title": "Snowy Mountain Pass — Extended Driving Run (4×)",
+          "max_width": 1280,
+          "crf": 25,
+          "speed": 4,
+          "full_release": true,
+          "full_out": "car_racing_mountain_pass_full_1x.mp4",
+          "full_max_width": 1280,
+          "full_crf": 26
         }
       ]
     },
