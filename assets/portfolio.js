@@ -9,6 +9,7 @@
   var HEADER_OFFSET = -96;
   var lenis = null;
   var stageRegistry = {};
+  var detailRegistry = {};
   var liveRepos = {};
 
   var ICON = {
@@ -45,6 +46,39 @@
     if (obj.private) return true;
     if (obj.status && obj.status.kind === 'private') return true;
     return false;
+  }
+
+  function isMediaAllowed(obj, priv) {
+    if (obj.showDemo === false) return false;
+    if (priv && obj.showDemo !== true) return false;
+    return true;
+  }
+
+  function buildDiagramSlides(diagram, fallbackTitle) {
+    if (!diagram) return [];
+    var list = Array.isArray(diagram) ? diagram : [diagram];
+    return list.map(function (dg) {
+      return {
+        type: 'image',
+        src: dg.src,
+        title: dg.title || fallbackTitle,
+        fit: dg.fit || 'contain',
+        badge: dg.badge || 'ARCHITECTURE'
+      };
+    });
+  }
+
+  function parseTechTags(techStr) {
+    if (!techStr) return [];
+    return String(techStr).split(/\s*·\s*/).map(function (s) { return s.trim(); }).filter(Boolean);
+  }
+
+  function renderFeatureTechLine(list, max) {
+    if (!list || !list.length) return '';
+    var shown = max && list.length > max ? list.slice(0, max) : list;
+    var extra = list.length - shown.length;
+    var text = shown.map(esc).join(' · ') + (extra > 0 ? ' · <span class="f-tech-more">+' + extra + ' more</span>' : '');
+    return '<div class="f-tech">' + text + '</div>';
   }
 
   function collectDemos(repoNames, allowPrivate) {
@@ -98,60 +132,97 @@
   /* ---------- render ---------- */
   function renderFeature(p, idx) {
     var priv = isPrivateEntry(p);
-    var allowPriv = p.showDemo === true;
+    var allowMedia = isMediaAllowed(p, priv);
+    var allowPriv = priv && allowMedia;
     var repoList = [];
     if (p.repo) repoList.push(p.repo);
     if (p.repos) repoList = repoList.concat(p.repos);
     if (p.mediaRepos) repoList = repoList.concat(p.mediaRepos);
 
-    var demos = (priv && !allowPriv) ? [] : collectDemos(repoList, allowPriv);
-    // Fallback to static portfolio.json media only if not private-disabled and no synced demos exist
-    if (!demos.length && p.media && (!priv || allowPriv)) {
+    var demos = allowMedia ? collectDemos(repoList, allowPriv) : [];
+    // Fallback to static portfolio.json media only when media is allowed and no synced demos exist
+    if (allowMedia && !demos.length && p.media) {
       demos = [{ type: 'image', src: p.media.src, title: p.media.caption || p.media.alt || p.title, fit: 'contain' }];
     }
+    // Include architecture/pipeline diagram slide(s) ONLY when media/demos are enabled (never when showDemo is false)
+    if (allowMedia && p.diagram) {
+      demos = demos.concat(buildDiagramSlides(p.diagram, p.title));
+    }
+    var isDiagramOnly = demos.length > 0 && demos.every(function (d) { return !!d.badge; });
 
     var hasStage = demos.length > 0 && window.MediaStage;
     var stageId = 'stage-feat-' + slug(p.id);
+    var detailId = 'detail-feat-' + slug(p.id);
     var primaryRepo = p.repo || (p.repos && p.repos[0]) || null;
     var primaryUrl = (p.links && p.links.find(function (l) { return /github\.com/.test(l.url); }) || {}).url || '';
 
+    var detailCfg = {
+      id: stageId,
+      title: p.title,
+      badge: p.status ? p.status.label : '',
+      repoUrl: primaryUrl,
+      items: demos,
+      ratio: '16/10',
+      compact: false,
+      details: {
+        summary: p.tagline || p.short || '',
+        pipeline: p.pipeline || [],
+        bullets: p.bullets || [],
+        metrics: p.metrics || [],
+        tags: p.tags || [],
+        links: p.links || [],
+        meta: primaryRepo ? renderMetaStrip(primaryRepo) : ''
+      }
+    };
+    detailRegistry[detailId] = detailCfg;
     if (hasStage) {
-      stageRegistry[stageId] = {
-        id: stageId,
-        title: p.title,
-        badge: p.status ? p.status.label : '',
-        repoUrl: primaryUrl,
-        items: demos,
-        ratio: '16/10',
-        compact: false
-      };
+      stageRegistry[stageId] = detailCfg;
     }
 
-    var h = '<article class="card feature reveal' + (hasStage ? ' has-stage' + (idx % 2 === 1 ? ' alt' : '') : '') + '" id="' + esc(p.id) + '">';
+    var hasBullets = p.bullets && p.bullets.length > 0;
+    var bulletsHtml = hasBullets
+      ? '<ul class="f-bullets" data-fit-list="points">' + p.bullets.map(function (b) {
+          return '<li>' + b + '</li>';
+        }).join('') + '</ul><button type="button" class="fit-more-chip" data-fit-more="points" data-open-detail="' + esc(detailId) + '" style="display:none"></button>'
+      : '';
+
+    var hasMetrics = p.metrics && p.metrics.length > 0;
+    var metricsHtml = hasMetrics
+      ? '<div class="metrics" data-count="' + Math.min(p.metrics.length, 4) + '" data-fit-list="metrics">' + p.metrics.slice(0, 4).map(function (m) {
+          return '<div class="metric" title="' + esc(m.value + ' — ' + m.label) + '"><b>' + esc(m.value) + '</b><span>' + esc(m.label) + '</span></div>';
+        }).join('') + '</div><button type="button" class="fit-more-chip" data-fit-more="metrics" data-open-detail="' + esc(detailId) + '" style="display:none"></button>'
+      : '';
+
+    var noStageSplit = !hasStage && hasMetrics;
+    var h = '<article class="card feature reveal' +
+      (hasStage ? ' has-stage' + (idx % 2 === 1 ? ' alt' : '') : (' no-stage' + (noStageSplit ? ' no-stage-split' : ''))) +
+      '" id="' + esc(p.id) + '" data-card-detail="' + esc(detailId) + '">';
     h += '<div class="f-copy">';
     h += '<div class="f-top"><h3 class="f-title">' + esc(p.title) + '</h3><div class="f-actions">';
     if (p.status) h += '<span class="badge ' + esc(p.status.kind) + '">' + esc(p.status.label) + '</span>';
     h += renderMetaStrip(primaryRepo);
     h += copyBtn(p.id, p.title) + '</div></div>';
-    h += '<p class="tagline">' + p.tagline + '</p>';
-    if (p.pipeline && p.pipeline.length) {
-      h += '<ol class="pipe" aria-label="Pipeline stages">' + p.pipeline.map(function (st, i) { return '<li style="--i:' + i + '"><span>' + (i + 1) + '</span>' + esc(st) + '</li>'; }).join('') + '</ol>';
+    h += '<p class="tagline">' + (p.tagline || p.short || '') + '</p>';
+    if (hasStage && hasBullets) {
+      h += bulletsHtml;
     }
-    h += '<ul>' + p.bullets.map(function (b) { return '<li>' + b + '</li>'; }).join('') + '</ul>';
-    if (p.metrics && p.metrics.length) {
-      h += '<div class="metrics">' + p.metrics.map(function (m) { return '<div class="metric"><b>' + esc(m.value) + '</b>' + esc(m.label) + '</div>'; }).join('') + '</div>';
+    if (hasStage && hasMetrics) {
+      h += metricsHtml;
     }
-    h += tags(p.tags);
-    if ((p.links && p.links.length) || hasStage) {
-      h += '<div class="f-links">';
-      (p.links || []).forEach(function (l) { h += '<a href="' + esc(l.url) + '"' + ext(l.url) + '>' + esc(l.label) + '</a>'; });
-      if (hasStage) h += '<button type="button" class="link-btn" data-open-stage="' + esc(stageId) + '">Watch Demos (' + demos.length + ')</button>';
-      h += '</div>';
-    }
+    h += renderFeatureTechLine(p.tags, 6);
+    h += '<div class="f-links">';
+    var detailLbl = hasStage
+      ? (isDiagramOnly ? (demos.length > 1 ? 'Architecture & Details (' + demos.length + ')' : 'Architecture & Details') : ('Demos & Details (' + demos.length + ')'))
+      : 'Read Full Details';
+    h += '<button type="button" class="link-btn primary-detail" data-open-detail="' + esc(detailId) + '">' + detailLbl + '</button>';
+    (p.links || []).forEach(function (l) { h += '<a href="' + esc(l.url) + '"' + ext(l.url) + '>' + esc(l.label) + '</a>'; });
+    h += '</div>';
     h += '</div>';
 
     if (hasStage) {
       h += '<div class="f-stage">' + window.MediaStage.renderMarkup(stageRegistry[stageId]) + '</div>';
+    } else if (noStageSplit) {
+      h += '<div class="f-kpi-col">' + metricsHtml + '</div>';
     }
     return h + '</article>';
   }
@@ -162,9 +233,10 @@
     return n;
   }
 
-  function renderRepoCard(it) {
+  function prepareRepoCard(it) {
     var priv = !!it.private;
-    var allowPriv = it.showDemo === true;
+    var allowMedia = isMediaAllowed(it, priv);
+    var allowPriv = priv && allowMedia;
     var mainRepo = repoFromUrl(it.url) || it.repo || (it.name && it.name.indexOf(' ') === -1 ? it.name : null);
     var mediaRepos = [];
     if (mainRepo) mediaRepos.push(mainRepo);
@@ -174,60 +246,169 @@
     });
     if (it.mediaRepos) mediaRepos = mediaRepos.concat(it.mediaRepos);
 
-    var demos = (priv && !allowPriv) ? [] : collectDemos(mediaRepos, allowPriv);
+    var demos = allowMedia ? collectDemos(mediaRepos, allowPriv) : [];
+    // Include diagram slide(s) ONLY when media/demos are enabled (strictly disabled when showDemo is false)
+    if (allowMedia && it.diagram) {
+      demos = demos.concat(buildDiagramSlides(it.diagram, it.name));
+    }
+    var isDiagramOnly = demos.length > 0 && demos.every(function (d) { return !!d.badge; });
+
     var runnerSources = (it.runnerRepos || []).slice();
     if (mainRepo && runnerSources.indexOf(mainRepo) === -1) runnerSources.unshift(mainRepo);
     var runners = collectRunners(runnerSources);
 
     var stageId = 'stage-repo-' + slug(it.name);
+    var detailId = 'detail-repo-' + slug(it.name);
     var hasStage = demos.length > 0 && window.MediaStage;
     var live = mainRepo && liveRepos[mainRepo];
 
+    var repoLinks = [];
+    if (it.url) repoLinks.push({ label: it.name, url: it.url });
+    (it.also || []).forEach(function (a) {
+      if (a.url) repoLinks.push({ label: a.name, url: a.url });
+    });
+
+    var badgeText = priv
+      ? (allowPriv ? 'Private · Demo Enabled' : 'Private')
+      : (isDiagramOnly ? 'Public · Architecture' : (live && live.language ? 'Public · ' + live.language : 'Public'));
+
+    var detailCfg = {
+      id: stageId,
+      title: it.name + ((it.also && it.also.length) ? ' · ' + it.also.map(function (a) { return a.name; }).join(' · ') : ''),
+      badge: badgeText,
+      repoUrl: it.url || '',
+      items: demos,
+      ratio: '16/9',
+      compact: true,
+      details: {
+        summary: it.desc || '',
+        pipeline: it.pipeline || [],
+        repoSections: it.repoSections || [],
+        bullets: it.bullets || [],
+        metrics: (it.stats || []).map(function (s) { return { value: s.value, label: s.label }; }),
+        tags: parseTechTags(it.tech),
+        links: repoLinks.map(function (rl) { return { label: rl.label + ' (GitHub)', url: rl.url }; }),
+        runners: runners
+      }
+    };
+    detailRegistry[detailId] = detailCfg;
     if (hasStage) {
-      stageRegistry[stageId] = {
-        id: stageId,
-        title: it.name,
-        badge: live && live.language ? 'Public · ' + live.language : 'Public',
-        repoUrl: it.url || '',
-        items: demos,
-        ratio: '16/9',
-        compact: true
-      };
+      stageRegistry[stageId] = detailCfg;
     }
 
-    var h = '<article class="repo-card" id="repo-' + slug(it.name) + '">';
-    if (hasStage) {
-      h += '<div class="rc-media">' + window.MediaStage.renderMarkup(stageRegistry[stageId]) + '</div>';
+    return {
+      it: it,
+      priv: priv,
+      allowPriv: allowPriv,
+      demos: demos,
+      isDiagramOnly: isDiagramOnly,
+      runners: runners,
+      repoLinks: repoLinks,
+      stageId: stageId,
+      detailId: detailId,
+      hasStage: hasStage,
+      live: live
+    };
+  }
+
+  function renderPreparedRepoCard(ctx, extraClass) {
+    var it = ctx.it;
+    var isWide = extraClass === 'span-wide';
+    var hasRichDetails = (it.repoSections && it.repoSections.length) || (it.bullets && it.bullets.length) || (it.pipeline && it.pipeline.length) || (it.stats && it.stats.length) || (it.desc && it.desc.length > 140);
+
+    var cls = 'repo-card ' + (ctx.hasStage ? 'has-media' : 'text-only') + (extraClass ? ' ' + extraClass : '');
+    var h = '<article class="' + cls + '" id="repo-' + slug(it.name) + '" data-card-detail="' + esc(ctx.detailId) + '">';
+    if (ctx.hasStage) {
+      h += '<div class="rc-media">' + window.MediaStage.renderMarkup(stageRegistry[ctx.stageId]) + '</div>';
     }
     h += '<div class="rc-body">';
     h += '<div class="rc-head"><div class="i-name">' + repoName(it);
     (it.also || []).forEach(function (a) { h += '<span class="sep">·</span>' + repoName(a); });
     h += '</div><div class="rc-pills">';
-    if (live && !live.private && live.language) h += '<span class="rc-pill">' + esc(live.language) + '</span>';
-    if (live && live.stars > 0) h += '<span class="rc-pill">★ ' + live.stars + '</span>';
-    if (live && live.archived) h += '<span class="rc-pill">Archived</span>';
-    if (priv && !allowPriv) h += '<span class="rc-pill priv-note">Demo hidden by default</span>';
+    if (it.repoSections && it.repoSections.length > 1) h += '<span class="rc-pill">' + it.repoSections.length + ' paired repos</span>';
+    if (ctx.live && !ctx.live.private && ctx.live.language) h += '<span class="rc-pill">' + esc(ctx.live.language) + '</span>';
+    if (ctx.live && ctx.live.stars > 0) h += '<span class="rc-pill">★ ' + ctx.live.stars + '</span>';
+    if (ctx.live && ctx.live.archived) h += '<span class="rc-pill">Archived</span>';
+    if (ctx.priv && !ctx.allowPriv) h += '<span class="rc-pill priv-note">Demo hidden</span>';
     h += '</div></div>';
 
-    h += '<div class="i-desc">' + it.desc + '</div>';
-    if (it.tech) h += '<span class="i-tech">' + esc(it.tech) + '</span>';
+    h += '<div class="i-desc' + (isWide ? '' : ' clamp-3') + '">' + it.desc + '</div>';
 
-    if (it.url || hasStage || runners.length) {
-      var drawerId = 'runners-' + slug(it.name);
-      h += '<div class="rc-actions">';
-      if (it.url) h += '<a class="rc-btn" href="' + esc(it.url) + '"' + ext(it.url) + '>GitHub →</a>';
-      if (hasStage) h += '<button type="button" class="rc-btn" data-open-stage="' + esc(stageId) + '">Watch Demos (' + demos.length + ')</button>';
-      if (runners.length === 1) {
-        h += '<a class="rc-btn runner" href="' + esc(runners[0].url) + '" target="_blank" rel="noopener">Download .' + esc(runners[0].ext) + ' ↓</a>';
-      } else if (runners.length > 1) {
-        h += '<button type="button" class="rc-btn runner" data-toggle-runners="' + esc(drawerId) + '">Download Runners (' + runners.length + ') ↓</button>';
+    // For 1:1 horizontal spotlight cards, show top-aligned bullet points & KPIs that auto-fit to stage height (+N more if overflowing)
+    if (isWide) {
+      var wideBullets = [];
+      if (it.bullets && it.bullets.length) {
+        wideBullets = it.bullets.slice();
+      } else if (it.repoSections && it.repoSections.length) {
+        it.repoSections.forEach(function (sec) {
+          (sec.bullets || []).forEach(function (b) {
+            wideBullets.push('<span class="rc-sec-tag">' + esc(sec.name) + '</span> ' + b);
+          });
+        });
       }
-      h += '</div>';
-      if (runners.length > 1) {
-        h += '<div class="runner-drawer" id="' + esc(drawerId) + '">' + runners.map(function (rn) {
-          return '<a class="runner-chip" href="' + esc(rn.url) + '" target="_blank" rel="noopener" title="' + esc(rn.repo) + '">' + esc(rn.name) + ' ↓</a>';
+      if (wideBullets.length) {
+        h += '<ul class="rc-bullets" data-fit-list="points">' + wideBullets.map(function (b) {
+          return '<li>' + b + '</li>';
+        }).join('') + '</ul>';
+        h += '<button type="button" class="fit-more-chip" data-fit-more="points" data-open-detail="' + esc(ctx.detailId) + '" style="display:none"></button>';
+      }
+
+      var wideStats = [];
+      if (it.stats && it.stats.length) {
+        wideStats = it.stats.slice(0, 4);
+      } else if (it.repoSections && it.repoSections.length) {
+        it.repoSections.forEach(function (sec) {
+          (sec.stats || []).slice(0, 2).forEach(function (s) { wideStats.push(s); });
+        });
+      }
+      if (wideStats.length) {
+        h += '<div class="metrics rc-fit-metrics" data-count="' + Math.min(wideStats.length, 4) + '" data-fit-list="metrics">' + wideStats.slice(0, 4).map(function (s) {
+          return '<div class="metric" title="' + esc(s.value + ' — ' + s.label) + '"><b>' + esc(s.value) + '</b><span>' + esc(s.label) + '</span></div>';
+        }).join('') + '</div>';
+        h += '<button type="button" class="fit-more-chip" data-fit-more="metrics" data-open-detail="' + esc(ctx.detailId) + '" style="display:none"></button>';
+      }
+    } else if (ctx.hasStage) {
+      // Standard 2x2 catalog cards: consistent single-row compact KPI bar + clickable "+N highlights" chip matching 1:1 split cards
+      var cardBulletCount = (it.bullets && it.bullets.length) || 0;
+      if (!cardBulletCount && it.repoSections && it.repoSections.length) {
+        it.repoSections.forEach(function (sec) { cardBulletCount += (sec.bullets ? sec.bullets.length : 0); });
+      }
+      if (cardBulletCount > 0) {
+        h += '<button type="button" class="fit-more-chip" data-open-detail="' + esc(ctx.detailId) + '">+' + cardBulletCount + ' ' + (cardBulletCount === 1 ? 'highlight' : 'highlights') + ' · Full details →</button>';
+      }
+      if (it.stats && it.stats.length) {
+        var rowStats = it.stats.slice(0, 3);
+        h += '<div class="rc-kpis" data-count="' + rowStats.length + '">' + rowStats.map(function (s) {
+          return '<div class="metric" title="' + esc(s.value + ' — ' + s.label) + '"><b>' + esc(s.value) + '</b><span>' + esc(s.label) + '</span></div>';
         }).join('') + '</div>';
       }
+    }
+
+    if (it.tech) h += '<span class="i-tech">' + esc(it.tech) + '</span>';
+
+    var drawerId = 'runners-' + slug(it.name);
+    h += '<div class="rc-actions">';
+    var rcLbl = ctx.hasStage
+      ? (ctx.isDiagramOnly ? (ctx.demos.length > 1 ? 'Architecture & Details (' + ctx.demos.length + ')' : 'Architecture & Details') : ('Demos & Details (' + ctx.demos.length + ')'))
+      : (hasRichDetails ? 'Project Details' : 'View Overview');
+    h += '<button type="button" class="rc-btn primary-detail" data-open-detail="' + esc(ctx.detailId) + '">' + rcLbl + '</button>';
+    if (ctx.repoLinks.length === 1) {
+      h += '<a class="rc-btn" href="' + esc(ctx.repoLinks[0].url) + '"' + ext(ctx.repoLinks[0].url) + '>GitHub →</a>';
+    } else if (ctx.repoLinks.length > 1) {
+      ctx.repoLinks.forEach(function (rl) {
+        h += '<a class="rc-btn" href="' + esc(rl.url) + '"' + ext(rl.url) + '>' + esc(rl.label) + ' →</a>';
+      });
+    }
+    if (ctx.runners.length === 1) {
+      h += '<a class="rc-btn runner" href="' + esc(ctx.runners[0].url) + '" target="_blank" rel="noopener">.' + esc(ctx.runners[0].ext) + ' ↓</a>';
+    } else if (ctx.runners.length > 1) {
+      h += '<button type="button" class="rc-btn runner" data-toggle-runners="' + esc(drawerId) + '">Runners (' + ctx.runners.length + ') ↓</button>';
+    }
+    h += '</div>';
+    if (ctx.runners.length > 1) {
+      h += '<div class="runner-drawer" id="' + esc(drawerId) + '">' + ctx.runners.map(function (rn) {
+        return '<a class="runner-chip" href="' + esc(rn.url) + '" target="_blank" rel="noopener" title="' + esc(rn.repo) + '">' + esc(rn.name) + ' ↓</a>';
+      }).join('') + '</div>';
     }
 
     return h + '</div></article>';
@@ -235,12 +416,54 @@
 
   function renderGroup(g, open) {
     var count = g.items.reduce(function (n, it) { return n + 1 + (it.also ? it.also.length : 0); }, 0);
+    var previewNames = [];
+    g.items.forEach(function (it) {
+      previewNames.push(it.name);
+      (it.also || []).forEach(function (a) { previewNames.push(a.name); });
+    });
+    var prepared = g.items.map(prepareRepoCard);
+    var mediaCards = prepared.filter(function (c) { return c.hasStage; });
+    var textOnlyCards = prepared.filter(function (c) { return !c.hasStage; });
+
     var h = '<div class="card group reveal' + (open ? ' open' : '') + '" id="' + esc(g.id) + '">';
-    h += '<button class="g-head" aria-expanded="' + (open ? 'true' : 'false') + '"><div><div class="g-title">' + esc(g.title) + '</div><div class="g-desc">' + esc(g.desc) + '</div></div>';
-    h += '<div class="g-meta"><span class="g-count">' + count + ' repos</span><span class="chev">' + ICON.chev + '</span></div></button>';
+    h += '<button class="g-head" aria-expanded="' + (open ? 'true' : 'false') + '">';
+    h += '<div class="g-info"><div class="g-title">' + esc(g.title) + '</div><div class="g-desc">' + esc(g.desc) + '</div>';
+    if (previewNames.length) {
+      h += '<div class="g-preview">' + previewNames.map(function (nm) {
+        return '<span class="g-prev-chip">' + esc(nm) + '</span>';
+      }).join('') + '</div>';
+    }
+    h += '</div>';
+    h += '<div class="g-meta"><span class="g-count">' + count + ' ' + (count === 1 ? 'repo' : 'repos') + '</span>';
+    h += '<span class="g-toggle-pill"><span class="g-toggle-lbl">' + (open ? 'Hide' : 'Explore') + '</span><span class="chev">' + ICON.chev + '</span></span></div></button>';
     h += '<div class="g-body"><div class="g-inner"><div class="items">';
-    g.items.forEach(function (it) { h += renderRepoCard(it); });
+    var oddMedia = mediaCards.length % 2 === 1 && mediaCards.length >= 3;
+    mediaCards.forEach(function (ctx, idx) {
+      h += renderPreparedRepoCard(ctx, (oddMedia && idx === 0) ? 'span-wide' : '');
+    });
+    textOnlyCards.forEach(function (ctx) {
+      h += renderPreparedRepoCard(ctx, 'text-only-strip');
+    });
     return h + '</div></div></div></div>';
+  }
+
+  function renderGroupsBlock(groups) {
+    if (!groups || !groups.length) return '';
+    var h = '';
+    if (groups.length > 1) {
+      h += '<div class="group-tabs reveal" role="tablist" aria-label="Project categories">';
+      groups.forEach(function (g, i) {
+        var count = g.items.reduce(function (n, it) { return n + 1 + (it.also ? it.also.length : 0); }, 0);
+        h += '<button type="button" class="gtab' + (i === 0 ? ' active' : '') + '" data-group-tab="' + esc(g.id) + '" aria-pressed="' + (i === 0 ? 'true' : 'false') + '">';
+        h += '<span class="gtab-title">' + esc(g.title) + '</span>';
+        h += '<span class="gtab-count">' + count + ' repos</span>';
+        h += '</button>';
+      });
+      h += '<button type="button" class="gtab gtab-all" data-group-expand-all="1">Show all</button>';
+      h += '</div>';
+    }
+    h += '<div class="groups">' + groups.map(function (g, i) { return renderGroup(g, i === 0); }).join('') + '</div>';
+    return h;
   }
 
   function partHead(num, kicker, title, id, intro, jumps) {
@@ -256,6 +479,7 @@
 
   function render(d) {
     stageRegistry = {};
+    detailRegistry = {};
     var P = d.profile, h = '';
     var n = 0;
     function next() { n += 1; return (n < 10 ? '0' : '') + n; }
@@ -292,7 +516,6 @@
     h += '<div class="scroll-hint h-anim"><i></i>scroll to explore</div></div>';
 
     h += '<div class="hero-right">';
-    h += '<div class="hero-top-right h-anim"><div class="avatar-ring"><img src="' + esc(P.avatar) + '" alt="' + esc(P.name) + '"></div></div>';
     if (hasHeroReel) {
       h += '<div class="hero-reel h-anim">' + window.MediaStage.renderMarkup(stageRegistry['stage-hero-reel']) + '</div>';
     }
@@ -319,7 +542,7 @@
         if (stageRegistry['stage-feat-' + slug(f.id)]) stageCount += 1;
       });
       if (part.groups.length) {
-        h += '<div class="groups">' + part.groups.map(function (g, i) { return renderGroup(g, i === 0); }).join('') + '</div>';
+        h += renderGroupsBlock(part.groups);
       }
       h += '</section>';
     });
@@ -329,7 +552,13 @@
     h += '<section class="part" id="publication">' + partHead(next(), 'Research', 'Publication', 'publication');
     h += '<article class="card pub reveal"><span class="badge paper">' + esc(pub.venue) + '</span>';
     h += '<h3 class="p-title">' + (pub.url ? '<a href="' + esc(pub.url) + '" target="_blank" rel="noopener">' + esc(pub.title) + '</a>' : esc(pub.title)) + '</h3>';
-    h += '<div class="p-venue">' + pub.authors + '</div><p class="p-abs">' + esc(pub.abstract) + '</p></article></section>';
+    h += '<div class="p-venue">' + pub.authors + '</div><p class="p-abs">' + esc(pub.abstract) + '</p>';
+    if (pub.links && pub.links.length) {
+      h += '<div class="f-links">' + pub.links.map(function (l) {
+        return '<a href="' + esc(l.url) + '"' + ext(l.url) + '>' + esc(l.label) + '</a>';
+      }).join('') + '</div>';
+    }
+    h += '</article></section>';
 
     // Skills
     h += '<section class="part" id="skills">' + partHead(next(), 'Toolbox', 'Skills', 'skills');
@@ -339,10 +568,10 @@
     h += '<section class="part" id="education">' + partHead(next(), 'Background', 'Education', 'education');
     h += '<div class="edu">' + d.education.map(function (e) { return '<div class="card reveal"><div><b>' + esc(e.title) + '</b><br><span>' + esc(e.place) + '</span></div><span>' + esc(e.when) + '</span></div>'; }).join('') + '</div></section>';
 
-    // More work (default open first group so visitors immediately see embedded & software demos)
+    // More work (default open first group + prominent category tabs so visitors never miss Software & Apps)
     var mw = d.more_work;
     h += '<section class="part" id="more-work">' + partHead(next(), 'Beyond the focus', 'More work', 'more-work', esc(mw.intro), mw.groups.map(function (g) { return { id: g.id, label: g.title }; }));
-    h += '<div class="groups">' + mw.groups.map(function (g, idx) { return renderGroup(g, idx === 0); }).join('') + '</div></section>';
+    h += renderGroupsBlock(mw.groups) + '</section>';
 
     // Contact
     h += '<section class="part" id="contact"><div class="card contact reveal"><div class="c-side"><h2>Let\'s talk</h2><p>I\'m looking for ' + esc(P.looking_for) + '. Write a message and it opens ready to send in Gmail, or in your mail app.</p><div class="c-links">';
@@ -373,6 +602,127 @@
 
     if (window.MediaStage) {
       window.MediaStage.mountAll(stageRegistry);
+    }
+    requestAnimationFrame(function () {
+      fitAllSplitCards();
+      observeSplitCardStages();
+    });
+  }
+
+  /* ---------- Dynamic Stage-Height Fitting (+N more folding on 1:1 split cards) ---------- */
+  function fitOneSplitCard(card) {
+    var isFeat = card.classList.contains('feature');
+    var stage = card.querySelector(isFeat ? '.f-stage' : '.rc-media');
+    var copy = card.querySelector(isFeat ? '.f-copy' : '.rc-body');
+    if (!stage || !copy) return;
+
+    var bulletsList = copy.querySelector('[data-fit-list="points"]');
+    var bulletsMore = copy.querySelector('[data-fit-more="points"]');
+    var metricsList = copy.querySelector('[data-fit-list="metrics"]');
+    var metricsMore = copy.querySelector('[data-fit-more="metrics"]');
+
+    var bulletItems = bulletsList ? Array.prototype.slice.call(bulletsList.children) : [];
+    var metricItems = metricsList ? Array.prototype.slice.call(metricsList.children) : [];
+
+    // Reset to natural full content before measuring
+    copy.style.minHeight = '';
+    bulletItems.forEach(function (el) { el.style.display = ''; });
+    metricItems.forEach(function (el) { el.style.display = ''; });
+    if (bulletsList) bulletsList.style.display = '';
+    if (metricsList) metricsList.style.display = '';
+    if (bulletsMore) bulletsMore.style.display = 'none';
+    if (metricsMore) metricsMore.style.display = 'none';
+
+    var stageRect = stage.getBoundingClientRect();
+    var copyRect = copy.getBoundingClientRect();
+    if (stageRect.height < 60) return; // hidden inside collapsed group
+
+    var sideBySide = Math.abs(stageRect.left - copyRect.left) > 120;
+    if (!sideBySide) {
+      // Stacked mobile/tablet mode: show up to 2 concise points + "+N more" chip
+      if (bulletItems.length > 2) {
+        var hiddenMob = 0;
+        for (var mi = 2; mi < bulletItems.length; mi++) {
+          bulletItems[mi].style.display = 'none';
+          hiddenMob++;
+        }
+        if (bulletsMore && hiddenMob > 0) {
+          bulletsMore.textContent = '+' + hiddenMob + ' more ' + (hiddenMob === 1 ? 'point' : 'points') + ' →';
+          bulletsMore.style.display = 'inline-flex';
+        }
+      }
+      return;
+    }
+
+    // Side-by-side 1:1 mode: fit text cleanly from the TOP within the media stage height
+    var budget = Math.floor(stageRect.height);
+    var hiddenBullets = 0;
+    var hiddenMetrics = 0;
+
+    function overflows() {
+      return Math.ceil(copy.getBoundingClientRect().height) > budget + 4;
+    }
+
+    // Phase 1: Fold trailing bullet points cleanly into "+N more"
+    for (var bi = bulletItems.length - 1; bi >= 0 && overflows(); bi--) {
+      bulletItems[bi].style.display = 'none';
+      hiddenBullets++;
+      if (bulletsMore) {
+        bulletsMore.textContent = hiddenBullets === bulletItems.length
+          ? ('+' + hiddenBullets + ' highlights · Read full details →')
+          : ('+' + hiddenBullets + ' more ' + (hiddenBullets === 1 ? 'point' : 'points') + ' →');
+        bulletsMore.style.display = 'inline-flex';
+      }
+    }
+    if (bulletsList && hiddenBullets === bulletItems.length) {
+      bulletsList.style.display = 'none';
+    }
+
+    // Phase 2: If still taller than stage (e.g. narrow laptop viewport), fold trailing metric cells cleanly
+    if (overflows() && metricItems.length > 0) {
+      for (var ki = metricItems.length - 1; ki >= 0 && overflows(); ki--) {
+        metricItems[ki].style.display = 'none';
+        hiddenMetrics++;
+        if (metricsMore) {
+          metricsMore.textContent = '+' + hiddenMetrics + ' more ' + (hiddenMetrics === 1 ? 'metric' : 'metrics');
+          metricsMore.style.display = 'inline-flex';
+        }
+      }
+      if (metricsList && hiddenMetrics === metricItems.length) {
+        metricsList.style.display = 'none';
+      }
+    }
+
+    // Lock column min-height to stage height so action buttons align flush with stage bottom while header stays anchored at TOP
+    copy.style.minHeight = budget + 'px';
+  }
+
+  function fitAllSplitCards() {
+    var cards = document.querySelectorAll('.feature.has-stage, .repo-card.span-wide');
+    Array.prototype.forEach.call(cards, fitOneSplitCard);
+  }
+
+  var splitResizeObserver = null;
+  var fitRaf = null;
+  function scheduleFitSplitCards() {
+    if (fitRaf) cancelAnimationFrame(fitRaf);
+    fitRaf = requestAnimationFrame(function () {
+      fitRaf = null;
+      fitAllSplitCards();
+    });
+  }
+
+  function observeSplitCardStages() {
+    if (splitResizeObserver) splitResizeObserver.disconnect();
+    if ('ResizeObserver' in window) {
+      splitResizeObserver = new ResizeObserver(scheduleFitSplitCards);
+      document.querySelectorAll('.feature.has-stage .f-stage, .repo-card.span-wide .rc-media').forEach(function (el) {
+        splitResizeObserver.observe(el);
+      });
+    }
+    window.addEventListener('resize', scheduleFitSplitCards, { passive: true });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(scheduleFitSplitCards);
     }
   }
 
@@ -409,11 +759,38 @@
     }, el.closest('.group') ? 320 : 0);
   }
 
+  function syncGroupTabs(groupEl) {
+    var sec = groupEl && groupEl.closest('section.part');
+    if (!sec) return;
+    var tabBar = sec.querySelector('.group-tabs');
+    if (!tabBar) return;
+    var allGroups = Array.prototype.slice.call(sec.querySelectorAll('.group'));
+    var allOpen = allGroups.length > 0 && allGroups.every(function (x) { return x.classList.contains('open'); });
+    tabBar.querySelectorAll('[data-group-tab]').forEach(function (btn) {
+      var target = document.getElementById(btn.getAttribute('data-group-tab'));
+      var isOpen = !!(target && target.classList.contains('open'));
+      btn.classList.toggle('active', isOpen);
+      btn.setAttribute('aria-pressed', String(isOpen));
+    });
+    var allBtn = tabBar.querySelector('[data-group-expand-all]');
+    if (allBtn) {
+      allBtn.textContent = allOpen ? 'Collapse all' : 'Show all';
+      allBtn.classList.toggle('active', allOpen);
+    }
+  }
+
   function toggleGroup(g, force) {
     var open = typeof force === 'boolean' ? force : !g.classList.contains('open');
     g.classList.toggle('open', open);
     g.querySelector('.g-head').setAttribute('aria-expanded', String(open));
-    setTimeout(function () { if (lenis) lenis.resize(); if (HAS_GSAP) ScrollTrigger.refresh(); }, 600);
+    var lbl = g.querySelector('.g-toggle-lbl');
+    if (lbl) lbl.textContent = open ? 'Hide' : 'Explore';
+    syncGroupTabs(g);
+    if (open) {
+      requestAnimationFrame(fitAllSplitCards);
+      setTimeout(fitAllSplitCards, 260);
+    }
+    setTimeout(function () { fitAllSplitCards(); if (lenis) lenis.resize(); if (HAS_GSAP) ScrollTrigger.refresh(); }, 600);
   }
 
   var toastTimer;
@@ -433,6 +810,13 @@
 
   function bindEvents() {
     document.addEventListener('click', function (e) {
+      var od = e.target.closest('[data-open-detail]');
+      if (od && window.MediaStage) {
+        e.preventDefault();
+        var did = od.getAttribute('data-open-detail');
+        if (detailRegistry[did]) window.MediaStage.openLightbox(detailRegistry[did], 0);
+        return;
+      }
       var os = e.target.closest('[data-open-stage]');
       if (os && window.MediaStage) {
         e.preventDefault();
@@ -450,6 +834,34 @@
         }
         return;
       }
+      var gtab = e.target.closest('[data-group-tab]');
+      if (gtab) {
+        e.preventDefault();
+        var targetId = gtab.getAttribute('data-group-tab');
+        var sec = gtab.closest('section.part');
+        var targetGroup = document.getElementById(targetId);
+        if (sec && targetGroup) {
+          // Focus clicked tab's group (open it, collapse sibling groups so switching feels instant like real tabs)
+          sec.querySelectorAll('.group').forEach(function (gr) {
+            toggleGroup(gr, gr === targetGroup);
+          });
+          setTimeout(function () { scrollToEl(targetGroup); }, 60);
+        }
+        return;
+      }
+      var gall = e.target.closest('[data-group-expand-all]');
+      if (gall) {
+        e.preventDefault();
+        var secAll = gall.closest('section.part');
+        if (secAll) {
+          var groups = Array.prototype.slice.call(secAll.querySelectorAll('.group'));
+          var allOpen = groups.every(function (gr) { return gr.classList.contains('open'); });
+          groups.forEach(function (gr, idx) {
+            toggleGroup(gr, allOpen ? (idx === 0) : true);
+          });
+        }
+        return;
+      }
       var c = e.target.closest('[data-copy]');
       if (c) { e.preventDefault(); copyLink(c.getAttribute('data-copy')); return; }
       var gh = e.target.closest('.g-head');
@@ -461,6 +873,18 @@
         e.preventDefault();
         history.pushState(null, '', hash);
         goToHash(hash);
+        return;
+      }
+      // Clicking the non-interactive surface of a compact project card expands its full details/demos modal
+      if (!e.target.closest('a, button, .stage, .runner-drawer, input, textarea') && window.MediaStage) {
+        var card = e.target.closest('[data-card-detail]');
+        if (card) {
+          var sel = window.getSelection && window.getSelection().toString();
+          if (!sel) {
+            var cid = card.getAttribute('data-card-detail');
+            if (detailRegistry[cid]) window.MediaStage.openLightbox(detailRegistry[cid], 0);
+          }
+        }
       }
     });
     window.addEventListener('popstate', function () { goToHash(location.hash); });

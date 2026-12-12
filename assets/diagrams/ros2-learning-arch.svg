@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="ROS 2 multi-package workspace overview covering interfaces, actions, TF2, pluginlib, launch systems and URDF">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070a18"/>
+      <stop offset="55%" stop-color="#0a0f24"/>
+      <stop offset="100%" stop-color="#080c1e"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+    <linearGradient id="cardGlass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#131936" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#0b0f24" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="stripGlass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f1530" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#0a0e22" stop-opacity="0.96"/>
+    </linearGradient>
+    <radialGradient id="glowCyan" cx="18%" cy="22%" r="48%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#06b6d4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowPurple" cx="82%" cy="74%" r="46%">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#a855f7" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="gridDots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.9" fill="#94a3b8" fill-opacity="0.11"/>
+    </pattern>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="540" fill="url(#bgGrad)"/>
+  <rect width="960" height="540" fill="url(#gridDots)"/>
+  <rect width="960" height="540" fill="url(#glowCyan)"/>
+  <rect width="960" height="540" fill="url(#glowPurple)"/>
+
+  <!-- Header (centered clear of MediaStage corner pills) -->
+  <text x="480" y="32" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15.5" font-weight="700" letter-spacing="0.06em" fill="#f1f5f9">
+    ROS 2 WORKSPACE — MIDDLEWARE PATTERNS &amp; PACKAGES
+  </text>
+  <text x="480" y="51" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.6" fill="#94a3b8">
+    11 Colcon Packages  ·  C++ (rclcpp) &amp; Python (rclpy)  ·  Interfaces, Actions, TF2, pluginlib &amp; Launch
+  </text>
+  <line x1="24" y1="64" x2="936" y2="64" stroke="url(#accentGrad)" stroke-opacity="0.28" stroke-width="1"/>
+
+  <!-- ==================== 01 · TOPICS, SERVICES & PARAMS ==================== -->
+  <g>
+    <rect x="24" y="78" width="214" height="284" rx="12" fill="url(#cardGlass)" stroke="#06b6d4" stroke-opacity="0.48" stroke-width="1.4"/>
+    <rect x="24" y="78" width="214" height="4" rx="2" fill="#06b6d4"/>
+    <text x="38" y="101" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="600" fill="#22d3ee">01 · MESSAGING</text>
+    <text x="38" y="121" font-family="Inter, system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#f1f5f9">Topics &amp; Services</text>
+
+    <rect x="36" y="134" width="190" height="66" rx="9" fill="#0d152e" stroke="#06b6d4" stroke-opacity="0.28"/>
+    <text x="46" y="153" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.8" font-weight="600" fill="#67e8f9">py_pubsub</text>
+    <text x="46" y="170" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#cbd5e1">Pub/Sub &amp; Service/Client</text>
+    <text x="46" y="186" font-family="Inter, system-ui, sans-serif" font-size="10.8" fill="#94a3b8">Standard &amp; custom msgs</text>
+
+    <rect x="36" y="209" width="190" height="66" rx="9" fill="#0d152e" stroke="#06b6d4" stroke-opacity="0.28"/>
+    <text x="46" y="228" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.8" font-weight="600" fill="#67e8f9">tutorial_interfaces</text>
+    <text x="46" y="245" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#cbd5e1">Num.msg &amp; Sphere.msg</text>
+    <text x="46" y="261" font-family="Inter, system-ui, sans-serif" font-size="10.8" fill="#94a3b8">AddThreeInts.srv bindings</text>
+
+    <rect x="36" y="284" width="190" height="64" rx="9" fill="#0d152e" stroke="#06b6d4" stroke-opacity="0.28"/>
+    <text x="46" y="303" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.8" font-weight="600" fill="#67e8f9">python_parameters</text>
+    <text x="46" y="320" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#cbd5e1">Dynamic node parameters</text>
+    <text x="46" y="336" font-family="Inter, system-ui, sans-serif" font-size="10.8" fill="#94a3b8">&amp; launch-time overrides</text>
+  </g>
+
+  <!-- ==================== 02 · ASYNC ACTIONS ==================== -->
+  <g>
+    <rect x="254" y="78" width="214" height="284" rx="12" fill="url(#cardGlass)" stroke="#6366f1" stroke-opacity="0.5" stroke-width="1.4"/>
+    <rect x="254" y="78" width="214" height="4" rx="2" fill="#6366f1"/>
+    <text x="268" y="101" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="600" fill="#a5b4fc">02 · ASYNC ACTIONS</text>
+    <text x="268" y="121" font-family="Inter, system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#f1f5f9">C++ &amp; Python Actions</text>
+
+    <rect x="266" y="134" width="190" height="66" rx="9" fill="#0d152e" stroke="#6366f1" stroke-opacity="0.28"/>
+    <text x="276" y="153" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.8" font-weight="600" fill="#c7d2fe">action_tutorials_cpp</text>
+    <text x="276" y="170" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#cbd5e1">C++ rclcpp action server</text>
+    <text x="276" y="186" font-family="Inter, system-ui, sans-serif" font-size="10.8" fill="#94a3b8">Goal, cancel &amp; feedback</text>
+
+    <rect x="266" y="209" width="190" height="66" rx="9" fill="#0d152e" stroke="#6366f1" stroke-opacity="0.28"/>
+    <text x="276" y="228" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="600" fill="#c7d2fe">action_interfaces</text>
+    <text x="276" y="245" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#cbd5e1">Custom Fibonacci.action</text>
+    <text x="276" y="261" font-family="Inter, system-ui, sans-serif" font-size="10.8" fill="#94a3b8">Generated C++ / Py types</text>
+
+    <rect x="266" y="284" width="190" height="64" rx="9" fill="#0d152e" stroke="#6366f1" stroke-opacity="0.28"/>
+    <text x="276" y="303" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.8" font-weight="600" fill="#c7d2fe">py_pubsub actions</text>
+    <text x="276" y="320" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#cbd5e1">Async rclpy action client</text>
+    <text x="276" y="336" font-family="Inter, system-ui, sans-serif" font-size="10.8" fill="#94a3b8">&amp; feedback streaming</text>
+  </g>
+
+  <!-- ==================== 03 · TF2 & PLUGINLIB ==================== -->
+  <g>
+    <rect x="484" y="78" width="214" height="284" rx="12" fill="url(#cardGlass)" stroke="#a855f7" stroke-opacity="0.5" stroke-width="1.4"/>
+    <rect x="484" y="78" width="214" height="4" rx="2" fill="#a855f7"/>
+    <text x="498" y="101" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="600" fill="#d8b4fe">03 · SPATIAL &amp; PLUGINS</text>
+    <text x="498" y="121" font-family="Inter, system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#f1f5f9">TF2 &amp; C++ pluginlib</text>
+
+    <rect x="496" y="134" width="190" height="66" rx="9" fill="#0d152e" stroke="#a855f7" stroke-opacity="0.28"/>
+    <text x="506" y="153" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.8" font-weight="600" fill="#e9d5ff">learning_tf2_py</text>
+    <text x="506" y="170" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#cbd5e1">Static &amp; dynamic TF2</text>
+    <text x="506" y="186" font-family="Inter, system-ui, sans-serif" font-size="10.8" fill="#94a3b8">Broadcasters &amp; listeners</text>
+
+    <rect x="496" y="209" width="190" height="66" rx="9" fill="#0d152e" stroke="#a855f7" stroke-opacity="0.28"/>
+    <text x="506" y="228" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.8" font-weight="600" fill="#e9d5ff">polygon_base</text>
+    <text x="506" y="245" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#cbd5e1">Abstract C++ plugin API</text>
+    <text x="506" y="261" font-family="Inter, system-ui, sans-serif" font-size="10.8" fill="#94a3b8">RegularPolygon interface</text>
+
+    <rect x="496" y="284" width="190" height="64" rx="9" fill="#0d152e" stroke="#a855f7" stroke-opacity="0.28"/>
+    <text x="506" y="303" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.8" font-weight="600" fill="#e9d5ff">polygon_plugins</text>
+    <text x="506" y="320" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#cbd5e1">Dynamic class loading</text>
+    <text x="506" y="336" font-family="Inter, system-ui, sans-serif" font-size="10.8" fill="#94a3b8">XML-exported shared lib</text>
+  </g>
+
+  <!-- ==================== 04 · LAUNCH & URDF ==================== -->
+  <g>
+    <rect x="714" y="78" width="222" height="284" rx="12" fill="url(#cardGlass)" stroke="#10b981" stroke-opacity="0.5" stroke-width="1.4"/>
+    <rect x="714" y="78" width="222" height="4" rx="2" fill="#10b981"/>
+    <text x="728" y="101" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="600" fill="#34d399">04 · LAUNCH &amp; URDF</text>
+    <text x="728" y="121" font-family="Inter, system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#f1f5f9">Orchestration &amp; Viz</text>
+
+    <rect x="726" y="134" width="198" height="66" rx="9" fill="#0d152e" stroke="#10b981" stroke-opacity="0.28"/>
+    <text x="736" y="153" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.8" font-weight="600" fill="#6ee7b7">launch_tutorial</text>
+    <text x="736" y="170" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#cbd5e1">Event handlers, mimic &amp;</text>
+    <text x="736" y="186" font-family="Inter, system-ui, sans-serif" font-size="10.8" fill="#94a3b8">YAML launch substitutions</text>
+
+    <rect x="726" y="209" width="198" height="66" rx="9" fill="#0d152e" stroke="#10b981" stroke-opacity="0.28"/>
+    <text x="736" y="228" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.8" font-weight="600" fill="#6ee7b7">py_launch_example</text>
+    <text x="736" y="245" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#cbd5e1">Modular Python launch</text>
+    <text x="736" y="261" font-family="Inter, system-ui, sans-serif" font-size="10.8" fill="#94a3b8">composition &amp; tests</text>
+
+    <rect x="726" y="284" width="198" height="64" rx="9" fill="#0d152e" stroke="#10b981" stroke-opacity="0.28"/>
+    <text x="736" y="303" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.8" font-weight="600" fill="#6ee7b7">urdf_tutorial</text>
+    <text x="736" y="320" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#cbd5e1">URDF kinematic modeling</text>
+    <text x="736" y="336" font-family="Inter, system-ui, sans-serif" font-size="10.8" fill="#94a3b8">&amp; RViz display launcher</text>
+  </g>
+
+  <!-- ==================== VERIFIED WORKSPACE STRIP (Bottom) ==================== -->
+  <g>
+    <rect x="24" y="378" width="912" height="140" rx="14" fill="url(#stripGlass)" stroke="#6366f1" stroke-opacity="0.32" stroke-width="1.2"/>
+    <text x="42" y="401" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.2" font-weight="600" letter-spacing="0.06em" fill="#22d3ee">
+      VERIFIED COLCON WORKSPACE SCOPE
+    </text>
+    <text x="918" y="401" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" fill="#94a3b8">
+      C++ (rclcpp) · Python (rclpy) · ament_cmake · ament_python · RViz2
+    </text>
+
+    <!-- Stat 1 -->
+    <rect x="42" y="414" width="210" height="88" rx="10" fill="#0b1025" stroke="#06b6d4" stroke-opacity="0.36" stroke-width="1.1"/>
+    <text x="56" y="444" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="800" fill="#22d3ee">11 Packages</text>
+    <text x="56" y="466" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">C++ &amp; Python Stack</text>
+    <text x="56" y="484" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.8" fill="#94a3b8">ament_cmake &amp; ament_py</text>
+
+    <!-- Stat 2 -->
+    <rect x="264" y="414" width="210" height="88" rx="10" fill="#0b1025" stroke="#6366f1" stroke-opacity="0.36" stroke-width="1.1"/>
+    <text x="278" y="444" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="800" fill="#818cf8">Msg/Srv/Act</text>
+    <text x="278" y="466" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">Custom Interfaces</text>
+    <text x="278" y="484" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.8" fill="#94a3b8">Num · Sphere · Fibonacci</text>
+
+    <!-- Stat 3 -->
+    <rect x="486" y="414" width="210" height="88" rx="10" fill="#0b1025" stroke="#a855f7" stroke-opacity="0.36" stroke-width="1.1"/>
+    <text x="500" y="444" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="800" fill="#c084fc">TF2 + Plugins</text>
+    <text x="500" y="466" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">Spatial &amp; Extensible</text>
+    <text x="500" y="484" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.8" fill="#94a3b8">Broadcasters &amp; pluginlib</text>
+
+    <!-- Stat 4 -->
+    <rect x="708" y="414" width="210" height="88" rx="10" fill="#0b1025" stroke="#10b981" stroke-opacity="0.36" stroke-width="1.1"/>
+    <text x="722" y="444" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="800" fill="#34d399">Event Launch</text>
+    <text x="722" y="466" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">YAML &amp; URDF Viz</text>
+    <text x="722" y="484" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.8" fill="#94a3b8">Substitutions &amp; RViz2</text>
+  </g>
+</svg>

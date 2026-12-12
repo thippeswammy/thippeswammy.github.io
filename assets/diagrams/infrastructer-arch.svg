@@ -1,0 +1,251 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-label="InfraStructer v2.0 C++17 single-camera perception and mapping architecture with 118-drive regression benchmarks">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070a18"/>
+      <stop offset="55%" stop-color="#0a0f24"/>
+      <stop offset="100%" stop-color="#080c1e"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+    <linearGradient id="cardGlass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#131936" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#0b0f24" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="stripGlass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f1530" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#0a0e22" stop-opacity="0.96"/>
+    </linearGradient>
+    <radialGradient id="glowIndigo" cx="20%" cy="22%" r="48%">
+      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#6366f1" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowCyan" cx="84%" cy="76%" r="46%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#06b6d4" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="gridDots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.9" fill="#94a3b8" fill-opacity="0.11"/>
+    </pattern>
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#06b6d4"/>
+    </marker>
+    <marker id="arrowIndigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#818cf8"/>
+    </marker>
+    <marker id="arrowEmerald" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#10b981"/>
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#a855f7"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="600" fill="url(#bgGrad)"/>
+  <rect width="960" height="600" fill="url(#gridDots)"/>
+  <rect width="960" height="600" fill="url(#glowIndigo)"/>
+  <rect width="960" height="600" fill="url(#glowCyan)"/>
+
+  <!-- Header (centered to stay clear of MediaStage top-left & top-right overlay pills) -->
+  <text x="480" y="34" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700" letter-spacing="0.06em" fill="#f1f5f9">
+    INFRASTRUCTER v2.0 — C++17 PIPELINE ARCHITECTURE
+  </text>
+  <text x="480" y="54" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" fill="#94a3b8">
+    Single Monocular Camera + Phone GPS  ·  No LiDAR  ·  No RTK  ·  Decoupled Multi-Threaded Engine
+  </text>
+  <line x1="24" y1="68" x2="936" y2="68" stroke="url(#accentGrad)" stroke-opacity="0.28" stroke-width="1"/>
+
+  <!-- Subtle Track Labels -->
+  <text x="216" y="86" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" font-weight="600" letter-spacing="0.08em" fill="#818cf8">
+    SEMANTIC PERCEPTION TRACK (GPU THREADS)
+  </text>
+  <text x="216" y="248" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" font-weight="600" letter-spacing="0.08em" fill="#22d3ee">
+    METRIC GEOMETRY &amp; LOCALIZATION
+  </text>
+
+  <!-- ==================== 01 · SENSOR INPUT (Left Column) ==================== -->
+  <g>
+    <rect x="24" y="94" width="162" height="288" rx="12" fill="url(#cardGlass)" stroke="#06b6d4" stroke-opacity="0.45" stroke-width="1.4"/>
+    <rect x="24" y="94" width="162" height="4" rx="2" fill="#06b6d4"/>
+    <text x="38" y="117" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="600" fill="#22d3ee">01 · INPUT</text>
+    <text x="38" y="137" font-family="Inter, system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#f1f5f9">Sensor Stream</text>
+
+    <!-- Camera sub-block -->
+    <rect x="36" y="150" width="138" height="84" rx="9" fill="#0d152e" stroke="#06b6d4" stroke-opacity="0.3" stroke-width="1"/>
+    <text x="46" y="169" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#e2e8f0">Monocular Camera</text>
+    <text x="46" y="187" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#94a3b8">Front RGB dashcam</text>
+    <text x="46" y="203" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#94a3b8">or phone video</text>
+    <rect x="46" y="211" width="76" height="17" rx="5" fill="#06b6d4" fill-opacity="0.16" stroke="#06b6d4" stroke-opacity="0.35"/>
+    <text x="84" y="223" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" fill="#67e8f9">10 Hz Live</text>
+
+    <!-- GPS sub-block -->
+    <rect x="36" y="244" width="138" height="84" rx="9" fill="#0d152e" stroke="#6366f1" stroke-opacity="0.3" stroke-width="1"/>
+    <text x="46" y="263" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#e2e8f0">Phone GPS</text>
+    <text x="46" y="281" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#94a3b8">Start / end fixes</text>
+    <text x="46" y="297" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#94a3b8">No initial heading</text>
+    <rect x="46" y="305" width="96" height="17" rx="5" fill="#6366f1" fill-opacity="0.16" stroke="#6366f1" stroke-opacity="0.35"/>
+    <text x="94" y="317" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" fill="#c7d2fe">No LiDAR / RTK</text>
+
+    <!-- Footer tag -->
+    <rect x="36" y="340" width="138" height="28" rx="7" fill="#1e293b" fill-opacity="0.6" stroke="#475569" stroke-opacity="0.4"/>
+    <text x="105" y="358" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" fill="#cbd5e1">Rate-Driven Capture</text>
+  </g>
+
+  <!-- ==================== 02 · DETECTION (Top Col 2) ==================== -->
+  <g>
+    <rect x="214" y="94" width="236" height="126" rx="12" fill="url(#cardGlass)" stroke="#6366f1" stroke-opacity="0.5" stroke-width="1.4"/>
+    <rect x="214" y="94" width="236" height="4" rx="2" fill="#6366f1"/>
+    <text x="228" y="116" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="600" fill="#a5b4fc">02 · DETECTION</text>
+    <text x="228" y="137" font-family="Inter, system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#f1f5f9">YOLOv8 Sign &amp; Object</text>
+    <text x="228" y="157" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#cbd5e1">Multi-model traffic sign + COCO</text>
+    <text x="228" y="174" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#94a3b8">Trained on GTSDB &amp; CCTSDB2021</text>
+
+    <rect x="228" y="187" width="84" height="21" rx="6" fill="#6366f1" fill-opacity="0.16" stroke="#6366f1" stroke-opacity="0.38"/>
+    <text x="270" y="201" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.8" fill="#c7d2fe">LibTorch</text>
+    <rect x="319" y="187" width="117" height="21" rx="6" fill="#06b6d4" fill-opacity="0.14" stroke="#06b6d4" stroke-opacity="0.35"/>
+    <text x="377.5" y="201" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.8" fill="#67e8f9">ONNX / TRT FP16</text>
+  </g>
+
+  <!-- ==================== 03 · TRACKING + RE-ID (Top Col 3) ==================== -->
+  <g>
+    <rect x="482" y="94" width="236" height="126" rx="12" fill="url(#cardGlass)" stroke="#a855f7" stroke-opacity="0.5" stroke-width="1.4"/>
+    <rect x="482" y="94" width="236" height="4" rx="2" fill="#a855f7"/>
+    <text x="496" y="116" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="600" fill="#d8b4fe">03 · TRACKING + RE-ID</text>
+    <text x="496" y="137" font-family="Inter, system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#f1f5f9">Multi-Object Tracker</text>
+    <text x="496" y="157" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#cbd5e1">MARS appearance re-identification</text>
+    <text x="496" y="174" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#94a3b8">Metric depth → 3D sign projection</text>
+
+    <rect x="496" y="187" width="102" height="21" rx="6" fill="#a855f7" fill-opacity="0.16" stroke="#a855f7" stroke-opacity="0.38"/>
+    <text x="547" y="201" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.8" fill="#e9d5ff">mars-small128</text>
+    <rect x="605" y="187" width="99" height="21" rx="6" fill="#6366f1" fill-opacity="0.16" stroke="#6366f1" stroke-opacity="0.35"/>
+    <text x="654.5" y="201" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.8" fill="#c7d2fe">3D Landmarks</text>
+  </g>
+
+  <!-- ==================== 04 · DEPTH & VISUAL ODOMETRY (Bottom Col 2) ==================== -->
+  <g>
+    <rect x="214" y="256" width="236" height="126" rx="12" fill="url(#cardGlass)" stroke="#06b6d4" stroke-opacity="0.5" stroke-width="1.4"/>
+    <rect x="214" y="256" width="236" height="4" rx="2" fill="#06b6d4"/>
+    <text x="228" y="278" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="600" fill="#22d3ee">04 · DEPTH &amp; ODOMETRY</text>
+    <text x="228" y="299" font-family="Inter, system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#f1f5f9">Depth Anything 3 + VO</text>
+    <text x="228" y="319" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#cbd5e1">DA3 Metric-Large (560×168 FP16)</text>
+    <text x="228" y="336" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#94a3b8">Depth-scaled PnP visual odometry</text>
+
+    <rect x="228" y="349" width="110" height="21" rx="6" fill="#06b6d4" fill-opacity="0.16" stroke="#06b6d4" stroke-opacity="0.38"/>
+    <text x="283" y="363" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.8" fill="#67e8f9">TensorRT FP16</text>
+    <rect x="345" y="349" width="91" height="21" rx="6" fill="#6366f1" fill-opacity="0.16" stroke="#6366f1" stroke-opacity="0.35"/>
+    <text x="390.5" y="363" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.8" fill="#c7d2fe">F2F / F2M VO</text>
+  </g>
+
+  <!-- ==================== 05 · GTSAM + OSM MAP MATCHING (Bottom Col 3) ==================== -->
+  <g>
+    <rect x="482" y="256" width="236" height="126" rx="12" fill="url(#cardGlass)" stroke="#10b981" stroke-opacity="0.5" stroke-width="1.4"/>
+    <rect x="482" y="256" width="236" height="4" rx="2" fill="#10b981"/>
+    <text x="496" y="278" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="600" fill="#34d399">05 · GRAPH &amp; MAP MATCH</text>
+    <text x="496" y="299" font-family="Inter, system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#f1f5f9">GTSAM + OSM Correction</text>
+    <text x="496" y="319" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#cbd5e1">Pose-graph &amp; scale optimization</text>
+    <text x="496" y="336" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#94a3b8">OSM road + SUMO junction paths</text>
+
+    <rect x="496" y="349" width="76" height="21" rx="6" fill="#10b981" fill-opacity="0.16" stroke="#10b981" stroke-opacity="0.38"/>
+    <text x="534" y="363" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.8" fill="#6ee7b7">GTSAM</text>
+    <rect x="579" y="349" width="125" height="21" rx="6" fill="#06b6d4" fill-opacity="0.14" stroke="#06b6d4" stroke-opacity="0.35"/>
+    <text x="641.5" y="363" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.8" fill="#67e8f9">Heading-Free Start</text>
+  </g>
+
+  <!-- ==================== 06 · VERIFIED LANDMARK MAP (Right Column) ==================== -->
+  <g>
+    <rect x="750" y="94" width="186" height="288" rx="12" fill="url(#cardGlass)" stroke="#10b981" stroke-opacity="0.5" stroke-width="1.4"/>
+    <rect x="750" y="94" width="186" height="4" rx="2" fill="url(#accentGrad)"/>
+    <text x="764" y="117" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="600" fill="#34d399">06 · OUTPUT</text>
+    <text x="764" y="137" font-family="Inter, system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#f1f5f9">Landmark Map</text>
+
+    <!-- Sub-card 1: Georeferenced Sign Map -->
+    <rect x="762" y="150" width="162" height="72" rx="9" fill="#0d152e" stroke="#10b981" stroke-opacity="0.3" stroke-width="1"/>
+    <text x="772" y="169" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#e2e8f0">Road-Sign Audit</text>
+    <text x="772" y="187" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#94a3b8">Georeferenced signs</text>
+    <text x="772" y="203" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#94a3b8">checked against OSM</text>
+
+    <!-- Sub-card 2: 3D Viewer -->
+    <rect x="762" y="232" width="162" height="66" rx="9" fill="#0d152e" stroke="#6366f1" stroke-opacity="0.3" stroke-width="1"/>
+    <text x="772" y="251" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#e2e8f0">Qt5 / VTK Viewer</text>
+    <text x="772" y="269" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#94a3b8">Live 3D trajectory,</text>
+    <text x="772" y="285" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#94a3b8">OSM roads &amp; signs</text>
+
+    <!-- Sub-card 3: Regression Suite -->
+    <rect x="762" y="308" width="162" height="60" rx="9" fill="#0d152e" stroke="#a855f7" stroke-opacity="0.3" stroke-width="1"/>
+    <text x="772" y="327" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#e2e8f0">Regression Suite</text>
+    <text x="772" y="344" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#94a3b8">Stored baselines &amp; CI</text>
+    <text x="772" y="359" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#94a3b8">run-by-run diffing</text>
+  </g>
+
+  <!-- ==================== DIRECTIONAL FLOW ARROWS ==================== -->
+  <!-- Input -> Detection (Top) -->
+  <path d="M 186 157 L 211 157" stroke="#818cf8" stroke-width="2" fill="none" marker-end="url(#arrowIndigo)"/>
+  <!-- Input -> Depth & VO (Bottom) -->
+  <path d="M 186 319 L 211 319" stroke="#06b6d4" stroke-width="2" fill="none" marker-end="url(#arrowCyan)"/>
+  <!-- Detection -> Tracking -->
+  <path d="M 450 157 L 479 157" stroke="#a855f7" stroke-width="2" fill="none" marker-end="url(#arrowPurple)"/>
+  <!-- Depth & VO -> GTSAM + OSM -->
+  <path d="M 450 319 L 479 319" stroke="#10b981" stroke-width="2" fill="none" marker-end="url(#arrowEmerald)"/>
+  <!-- Tracking -> Output -->
+  <path d="M 718 157 L 747 157" stroke="#a855f7" stroke-width="2" fill="none" marker-end="url(#arrowPurple)"/>
+  <!-- GTSAM + OSM -> Output -->
+  <path d="M 718 319 L 747 319" stroke="#10b981" stroke-width="2" fill="none" marker-end="url(#arrowEmerald)"/>
+
+  <!-- Cross-track Depth feed (DA3 metric depth -> 3D sign projection in Tracking) -->
+  <path d="M 432 256 L 432 238 L 578 238 L 578 223" stroke="#06b6d4" stroke-width="1.5" stroke-dasharray="4 3" fill="none" marker-end="url(#arrowCyan)"/>
+  <rect x="457" y="229" width="96" height="17" rx="5" fill="#091026" stroke="#06b6d4" stroke-opacity="0.4"/>
+  <text x="505" y="241" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9" fill="#67e8f9">metric depth</text>
+
+  <!-- Subtle GPS endpoint prior line (Input bottom -> GTSAM+OSM bottom) -->
+  <path d="M 105 382 L 105 395 L 600 395 L 600 385" stroke="#818cf8" stroke-width="1.4" stroke-dasharray="4 3" fill="none" marker-end="url(#arrowIndigo)"/>
+  <rect x="304" y="387" width="164" height="16" rx="5" fill="#091026" stroke="#6366f1" stroke-opacity="0.4"/>
+  <text x="386" y="398.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9" fill="#c7d2fe">start / end GPS fixes</text>
+
+  <!-- ==================== VERIFIED BENCHMARK STRIP (Bottom) ==================== -->
+  <g>
+    <rect x="24" y="416" width="912" height="160" rx="14" fill="url(#stripGlass)" stroke="#6366f1" stroke-opacity="0.32" stroke-width="1.2"/>
+    <text x="42" y="440" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="600" letter-spacing="0.06em" fill="#22d3ee">
+      VERIFIED REGRESSION BENCHMARK (v6 BASELINE)
+    </text>
+    <text x="918" y="440" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" fill="#94a3b8">
+      RTX 3050 Laptop (4 GB, AC) · Heading-Free Start/End GPS · 420 Live Runs
+    </text>
+
+    <!-- Metric 1: 10 Hz -->
+    <rect x="42" y="454" width="210" height="106" rx="11" fill="#0b1025" stroke="#06b6d4" stroke-opacity="0.36" stroke-width="1.1"/>
+    <text x="56" y="489" font-family="Inter, system-ui, sans-serif" font-size="27" font-weight="800" fill="#22d3ee">10 Hz</text>
+    <text x="56" y="512" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#e2e8f0">Live on Laptop GPU</text>
+    <text x="56" y="530" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" fill="#94a3b8">0 dropped frames</text>
+    <text x="56" y="546" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" fill="#64748b">222,600 frames · 1.8 GB RAM</text>
+
+    <!-- Metric 2: 118 Drives -->
+    <rect x="264" y="454" width="210" height="106" rx="11" fill="#0b1025" stroke="#6366f1" stroke-opacity="0.36" stroke-width="1.1"/>
+    <text x="278" y="489" font-family="Inter, system-ui, sans-serif" font-size="27" font-weight="800" fill="#818cf8">118 Drives</text>
+    <text x="278" y="512" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#e2e8f0">4 Public Datasets</text>
+    <text x="278" y="530" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" fill="#94a3b8">KITTI (23) · nuScenes (93)</text>
+    <text x="278" y="546" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" fill="#64748b">Oxford (1) · IDD (1)</text>
+
+    <!-- Metric 3: 2.3 m ATE -->
+    <rect x="486" y="454" width="210" height="106" rx="11" fill="#0b1025" stroke="#10b981" stroke-opacity="0.36" stroke-width="1.1"/>
+    <text x="500" y="489" font-family="Inter, system-ui, sans-serif" font-size="27" font-weight="800" fill="#34d399">2.3 m</text>
+    <text x="500" y="512" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#e2e8f0">Median Final ATE</text>
+    <text x="500" y="530" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" fill="#94a3b8">0.83 m median cross-track</text>
+    <text x="500" y="546" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" fill="#64748b">Start/end GPS fixes only</text>
+
+    <!-- Metric 4: 89.6% Map Match -->
+    <rect x="708" y="454" width="210" height="106" rx="11" fill="#0b1025" stroke="#a855f7" stroke-opacity="0.36" stroke-width="1.1"/>
+    <text x="722" y="489" font-family="Inter, system-ui, sans-serif" font-size="27" font-weight="800" fill="#c084fc">89.6%</text>
+    <text x="722" y="512" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#e2e8f0">Live Map-Matching</text>
+    <text x="722" y="530" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" fill="#94a3b8">97.2% median (no yaw)</text>
+    <text x="722" y="546" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" fill="#64748b">99.0% final road match</text>
+  </g>
+</svg>

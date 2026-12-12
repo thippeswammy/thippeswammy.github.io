@@ -31,22 +31,27 @@
           "id": "infrastructer",
           "repo": "InfratrackAdas",
           "showDemo": false,
+          "diagram": {
+            "src": "assets/diagrams/infrastructer-arch.svg",
+            "title": "InfraStructer v2.0 — C++17 10 Hz Single-Camera Pipeline & 118-Drive Regression Benchmarks",
+            "badge": "ARCHITECTURE"
+          },
           "pipeline": ["Detection", "Tracking + re-ID", "Monocular depth", "Visual odometry", "OSM map matching", "Landmark map"],
-          "short": "Dashcam + phone GPS → road-sign map checked against OpenStreetMap. C++, live at 10 Hz on a laptop GPU, 3.2 m median ATE over 33 KITTI / nuScenes / Oxford drives.",
+          "short": "Dashcam + phone GPS → road-sign map checked against OpenStreetMap. C++17, live at 10 Hz on a 4 GB laptop GPU, 2.3 m median ATE across 118 KITTI / nuScenes / Oxford / IDD drives.",
           "title": "InfraStructer: Road-Infrastructure Audit from a Single Camera",
           "status": { "label": "Private repo · in active development", "kind": "private" },
           "tagline": "Turns dashcam or phone footage plus phone GPS into a map of road signs, checked against OpenStreetMap, with no LiDAR and no RTK.",
           "bullets": [
-            "An end-to-end perception pipeline: object and traffic-sign <b>detection</b> → multi-object <b>tracking</b> with appearance re-identification → <b>monocular metric depth</b> → <b>visual odometry</b> → OpenStreetMap <b>map matching</b> → landmark map.",
-            "Rewrote the original ROS 2 / Python prototype as a C++ pipeline (v2.0). It runs <b>live at 10 Hz on a single laptop GPU</b> without dropping frames.",
-            "Deployed models as TorchScript, ONNX and TensorRT FP16 engines: YOLOv8 sign detectors trained on GTSDB and CCTSDB2021, and Depth Anything 3 metric depth. Pose graph and trajectory correction use GTSAM.",
-            "Every code change runs a regression benchmark on 33 real drives from <b>KITTI, Oxford RobotCar and nuScenes</b>. Each run is stored as a baseline so the next change can be compared against it, run by run."
+            "End-to-end <b>C++17 perception &amp; mapping pipeline</b>: object and traffic-sign <b>detection</b> → multi-object <b>tracking</b> with appearance re-ID (MARS) → <b>monocular metric depth</b> → <b>visual odometry</b> → OpenStreetMap <b>map matching</b> → verified landmark map.",
+            "Rewrote the original ROS 2 / Python prototype as a decoupled, multi-threaded <b>C++17 engine (v2.0)</b> with a <b>Qt5 / VTK viewer</b>—running <b>live at 10 Hz on a 4 GB RTX 3050 laptop GPU</b> with zero dropped frames.",
+            "Deployed <b>YOLOv8</b> detectors (COCO, GTSDB, CCTSDB2021) and <b>Depth Anything 3</b> metric depth via <b>LibTorch, ONNX and TensorRT FP16</b>, with <b>GTSAM</b> pose-graph optimization and OSM / SUMO junction-aware trajectory correction.",
+            "Every code change is gated against stored regression baselines across <b>118 real drives from 4 public datasets</b> (KITTI, nuScenes, Oxford RobotCar, IDD), tracking trajectory error, cross-track lane error, sign F1 and latency run by run."
           ],
           "metrics": [
-            { "value": "10 Hz", "label": "live on a laptop GPU" },
-            { "value": "33 drives", "label": "3 public datasets" },
-            { "value": "3.2 m", "label": "median trajectory error (ATE), camera + start/end GPS fixes only" },
-            { "value": "~75%", "label": "live map-matching rate" }
+            { "value": "10 Hz", "label": "live on RTX 3050 Laptop (0 dropped frames)" },
+            { "value": "118 drives", "label": "4 public datasets (KITTI, nuScenes, Oxford, IDD)" },
+            { "value": "2.3 m", "label": "median final ATE (0.83 m cross-track), start/end GPS fixes only" },
+            { "value": "89.6%", "label": "mean live map-matching (97.2% median, heading-free)" }
           ],
           "tags": ["C++17", "LibTorch", "TensorRT", "YOLOv8", "Depth Anything 3", "Multi-object tracking", "Visual odometry", "GTSAM", "OpenStreetMap", "Qt / VTK"],
           "links": []
@@ -104,12 +109,116 @@
           "title": "More Computer Vision & Deep Learning",
           "desc": "Road understanding, synthetic scene generation, face recognition, stereo depth, and visual intelligence foundations.",
           "items": [
-            { "name": "SceneComposer", "private": true, "showDemo": false, "desc": "Synthetic dataset generation for detection and instance segmentation: extracts real object crops and masks from COCO-style data, composes and harmonizes them into new scenes, and regenerates clean YOLO/COCO labels with a provenance manifest.", "tech": "Python · COCO · YOLO · synthetic data" },
-            { "name": "LaneLinesDetection", "url": "https://github.com/thippeswammy/LaneLinesDetection", "desc": "Classical CV and deep-learning lane and road detection compared side by side: HybridNets multitask inference in ONNX, U-Net road segmentation and curved-lane tracking.", "tech": "ONNX · U-Net · OpenCV" },
-            { "name": "FaceRecognition", "url": "https://github.com/thippeswammy/FaceRecognition", "desc": "Face recognition with two engines: one-shot auto-tagging with depth sensing, and a YOLOv8 detect-and-classify model trained on a custom augmented dataset. Deployed on a Raspberry Pi.", "tech": "YOLOv8 · one-shot learning" },
-            { "name": "ZED2i", "url": "https://github.com/thippeswammy/ZED2i", "desc": "Stereo data capture for the ZED 2i camera: synchronized left-right images, depth and positional tracking, using threaded, memory-bounded queues.", "tech": "Stereo vision · depth" },
-            { "name": "ImageProcessingCourse", "url": "https://github.com/thippeswammy/ImageProcessingCourse", "desc": "Implementations of core image and video processing topics: filtering, transforms and analysis.", "tech": "Python · OpenCV" },
-            { "name": "Deep-Learning-Specialization", "url": "https://github.com/thippeswammy/Deep-Learning-Specialization", "desc": "Notes and assignments from the Deep Learning Specialization: neural networks, CNNs, sequence models and optimization.", "tech": "Coursework" }
+            {
+              "name": "SceneComposer",
+              "private": true,
+              "showDemo": true,
+              "diagram": {
+                "src": "assets/diagrams/scenecomposer-arch.svg",
+                "title": "SceneComposer — Online Compositional Synthetic Data Pipeline",
+                "badge": "ARCHITECTURE"
+              },
+              "desc": "Compositional synthetic data engine for detection and instance segmentation—extracting real COCO crops into a filtered donor bank, pasting and harmonizing them live inside YOLO's dataloader, and regenerating occlusion-safe polygon labels with full provenance.",
+              "pipeline": ["Donor Bank", "Context Placement", "Harmonized Paste", "Labels + Provenance"],
+              "bullets": [
+                "<b>Online in-dataloader composition (v4):</b> re-draws context-aware pastes on every epoch inside Ultralytics YOLO alongside 4-photo mosaic, with a <b>2.19× CPU hotspot speedup</b>.",
+                "<b>Geometry &amp; blend fidelity:</b> enforces co-occurrence, indoor/outdoor lighting affinity, ground-line depth checks, randomized <b>Reinhard / feather / hard blending</b>, and visible-mask polygon reshaping for occluded real objects.",
+                "<b>Provenance &amp; evaluation harness:</b> emits deterministic dataset/training manifests, stratified COCO budget splits (1–100%), an inspection browser, <b>20 unit test suites</b>, and official <b>COCO AP + bootstrap CIs</b>."
+              ],
+              "stats": [
+                { "value": "Online v4", "label": "per-epoch YOLO pasting" },
+                { "value": "2.19×", "label": "online CPU speedup" },
+                { "value": "COCO → YOLO", "label": "polygon + box provenance" }
+              ],
+              "tech": "Python · PyTorch · Ultralytics YOLO · COCO · OpenCV"
+            },
+            {
+              "name": "LaneLinesDetection",
+              "url": "https://github.com/thippeswammy/LaneLinesDetection",
+              "desc": "Iterative perception exploration transitioning from classical CV lane heuristics to optimized deep learning—combining color-space and temporal queue stabilization experiments with ONNX acceleration and a custom frame-stabilized HybridNets CUDA pipeline.",
+              "pipeline": ["Classical CV & BEV", "Color & Queue Tuning", "U-Net → ONNX", "Stabilized HybridNets"],
+              "bullets": [
+                "<b>Classical CV &amp; stabilization exploration (Stages 1–2):</b> evolved from Canny/Hough lines to calibrated BEV 2nd-order polynomial tracking—benchmarking HLS/YCrCb/Sobel color spaces, prior-frame search margins and temporal queue smoothing to diagnose failures under shadows and unmarked roads.",
+                "<b>Deep-learning transition &amp; ONNX optimization (Stage 3):</b> switched to a <b>U-Net</b> semantic road segmenter trained on South Indian dashcam masks expanded <b>100 → 7,000 samples</b>, converting Keras to <b>ONNX</b> to cut CPU latency from <b>~300 ms to ~80 ms</b>.",
+                "<b>Custom neural-mask stabilization engine (Stage 4):</b> built temporal post-processing over raw <b>HybridNets ONNX</b> masks—combining connected-component filtering, sudden-change outlier gating, <b>15-frame occlusion hold/blend recovery</b>, 2nd-order curve refitting and <b>50-frame position telemetry</b>.",
+                "<b>CUDA graph optimization &amp; ADAS diagnostics:</b> pruned unused ONNX nodes for <b>60+ FPS (CUDA)</b> joint road, lane and vehicle perception, adding BEV projection, optional YOLO pedestrian/crosswalk fusion, a <b>4-quadrant HUD</b> and frame-wise IoU validation."
+              ],
+              "stats": [
+                { "value": "CV → Deep DL", "label": "4 stages · 6 methods" },
+                { "value": "60+ FPS CUDA", "label": "ONNX + temporal filter" },
+                { "value": "3.7× Faster", "label": "U-Net ONNX (~300→80 ms)" }
+              ],
+              "tech": "Python · ONNX Runtime · CUDA · HybridNets · U-Net · OpenCV"
+            },
+            {
+              "name": "FaceRecognition",
+              "url": "https://github.com/thippeswammy/FaceRecognition",
+              "desc": "Dual-engine face recognition system combining zero-training Intel RealSense RGB-D one-shot auto-tagging with an automated YOLOv8 detect-and-classify pipeline for physical access control.",
+              "bullets": [
+                "<b>Dynamic one-shot auto-tagging:</b> pairs <b>128D ResNet embeddings</b> (dlib) with aligned <b>Intel RealSense D400</b> depth gating to auto-enroll nearby unknowns, stabilized by a <b>4-state Kalman filter</b> and threaded TTS greetings.",
+                "<b>Supervised YOLOv8 pipeline:</b> CLI automates face-crop capture, 80/10/10 splitting, augmentation, and 100-epoch fine-tuning using <b>yolov8m-face</b> detection and <b>yolov8n-cls</b> identification.",
+                "<b>Edge hardware actuation:</b> confirms persistent identity tracks over <b>50+ consecutive frames</b> before triggering physical access outputs over <b>Raspberry Pi GPIO / serial</b>."
+              ],
+              "stats": [
+                { "value": "2 Engines", "label": "one-shot + YOLOv8-cls" },
+                { "value": "RGB-D + 128D", "label": "RealSense auto-tagging" },
+                { "value": "Raspberry Pi", "label": "GPIO / serial actuation" }
+              ],
+              "tech": "Python · YOLOv8 · dlib · Intel RealSense · OpenCV · Raspberry Pi"
+            },
+            {
+              "name": "ZED2i",
+              "url": "https://github.com/thippeswammy/ZED2i",
+              "desc": "StereoLabs ZED 2i and Intel RealSense D435i perception and data-acquisition suite combining Mask R-CNN stereo object ranging with synchronized multi-camera, depth and 6-DoF IMU capture.",
+              "bullets": [
+                "<b>Mask R-CNN stereo ranging:</b> segments objects on left/right pairs with <b>Mask R-CNN ResNet50 FPN V2</b>, solves cross-view pairing via <b>Hungarian matching</b> (epipolar vertical, disparity and area cost), and triangulates cm-level distances validated against physical scales.",
+                "<b>Dual-camera synchronized engine:</b> coordinates <b>ZED 2i</b> and <b>Intel RealSense D435i</b> with threaded event listeners and memory-bounded queues to log RGB, depth, IR, positional tracking and <b>6-DoF IMU</b> streams.",
+                "<b>Configurable capture profiles:</b> 4 recording profiles (All, ColorImages, RGBDepth, IMU) across HD720/HD1080/HD2K (15–120 FPS) with OpenCV threading and depth texture-confidence filtering."
+              ],
+              "stats": [
+                { "value": "ZED 2i + D435i", "label": "synced stereo & RGB-D" },
+                { "value": "Mask R-CNN", "label": "Hungarian stereo ranging" },
+                { "value": "4 Profiles", "label": "RGB · depth · IR · 6-DoF" }
+              ],
+              "tech": "Python · PyTorch · Mask R-CNN · ZED SDK · RealSense · OpenCV · SciPy"
+            },
+            {
+              "name": "ImageProcessingCourse",
+              "url": "https://github.com/thippeswammy/ImageProcessingCourse",
+              "desc": "From-scratch Python and OpenCV implementations of core digital image processing algorithms spanning spatial transforms, frequency-domain compression, restoration and edge detection.",
+              "bullets": [
+                "<b>Spatial &amp; geometric ops:</b> intensity bit-depth quantization (8-bit to 1-bit), spatial averaging, block resolution downsampling and affine rotation/scaling transforms.",
+                "<b>Frequency &amp; compression analysis:</b> 8×8 block <b>2D DCT</b> with JPEG quantization error measurement, <b>2D FFT</b> low-pass/high-pass spectral filtering, and spatial prediction-error entropy analysis.",
+                "<b>Restoration &amp; edge detection:</b> CDF histogram equalization, salt-and-pepper median filtering, <b>Non-Local Means</b> and multi-frame Gaussian denoising, plus <b>Sobel, Laplacian and Canny</b> operators."
+              ],
+              "stats": [
+                { "value": "3 Modules", "label": "spatial · FFT · edges" },
+                { "value": "DCT & FFT", "label": "8×8 JPEG & frequency ops" },
+                { "value": "10 Visuals", "label": "side-by-side experiments" }
+              ],
+              "tech": "Python · OpenCV · NumPy · Matplotlib"
+            },
+            {
+              "name": "Deep-Learning-Specialization",
+              "url": "https://github.com/thippeswammy/Deep-Learning-Specialization",
+              "diagram": {
+                "src": "assets/diagrams/dl-specialization.svg",
+                "title": "Deep Learning Specialization — 5-Course Architecture & Implementation Map",
+                "badge": "OVERVIEW"
+              },
+              "desc": "Hands-on Deep Learning Specialization implementations across all 5 courses—building vectorized NumPy neural networks, modern CNN vision architectures, and attention/Transformer sequence models in TensorFlow/Keras.",
+              "bullets": [
+                "<b>From-scratch neural nets &amp; optimization:</b> implemented vectorized L-layer forward/backprop in NumPy, He/Xavier initialization, L2 &amp; Dropout regularization, numerical gradient checking, and <b>Momentum / RMSProp / Adam</b> optimizers.",
+                "<b>Computer vision architectures (8 labs):</b> built conv/pooling layers, <b>ResNets</b>, <b>MobileNet</b> transfer learning, <b>YOLO</b> autonomous car detection, <b>U-Net</b> image segmentation, triplet-loss face recognition and Neural Style Transfer.",
+                "<b>Sequence models &amp; Transformers (11 labs):</b> implemented step-by-step <b>RNN / LSTM</b> cells, word embeddings, <b>Attention NMT</b>, trigger-word detection, and a <b>Transformer</b> with positional encoding for NER and QA."
+              ],
+              "stats": [
+                { "value": "5 Courses", "label": "31 hands-on notebooks" },
+                { "value": "CNN Suite", "label": "ResNet · YOLO · U-Net" },
+                { "value": "Transformers", "label": "RNN · Attention · NER/QA" }
+              ],
+              "tech": "Python · NumPy · TensorFlow · Keras · CNNs · Transformers"
+            }
           ]
         }
       ]
@@ -124,40 +233,57 @@
         {
           "id": "vo-benchmark",
           "repo": "Comparative-Visual-Odometry",
-          "short": "Five monocular VO methods (feature, optical-flow, deep) compared on KITTI and a new campus dataset, on a Jetson Xavier NX. IEEE DISCOVER 2026.",
-          "title": "Visual Odometry Benchmark for Low-Compute Vehicles",
-          "status": { "label": "IEEE DISCOVER 2026", "kind": "paper" },
-          "tagline": "How well do feature-based, optical-flow and deep-learning visual odometry methods work on an embedded computer, outside the benchmark?",
+          "short": "IEEE DISCOVER 2026 paper & unified codebase: five monocular VO paradigms (ORB, LK Optical Flow, DPVO, DF-VO, ORB-SLAM) evaluated on KITTI and our new RTK-GNSS GITAM Campus dataset on Jetson Xavier NX (7.98 m best campus ATE).",
+          "title": "Vision-Based Odometry: Comparative Analysis (IEEE DISCOVER 2026)",
+          "status": { "label": "IEEE DISCOVER 2026 · Paper & Code", "kind": "paper" },
+          "tagline": "Official IEEE DISCOVER 2026 paper and unified evaluation codebase comparing classical, optical-flow, deep-learning and map-enabled monocular visual odometry on embedded vehicle hardware.",
           "bullets": [
-            "Compared <b>five monocular VO approaches</b> (feature-based, optical-flow-based and deep-learning-based) on KITTI and on a new <b>campus-scale GITAM dataset</b>. The dataset was recorded on an autonomous ground vehicle with camera, LiDAR and GNSS.",
-            "Validated trajectories against RTK-GNSS. Measured accuracy, drift and compute cost on an <b>NVIDIA Jetson Xavier NX</b>.",
-            "Integrated, extended and evaluated DROID-SLAM, DPVO, ORB-SLAM2/3, stereo SOFT and dense optical-flow VO. This included Jetson (ARM64) builds, ROS 2 wrappers and resource monitoring."
+            "Evaluated <b>five monocular VO paradigms</b>—ORB feature-based, GFTT/Lucas-Kanade optical flow, <b>DPVO</b>, <b>DF-VO</b> and <b>ORB-SLAM (Mono)</b>—via unified runners and <b>kitti-odom-eval 7DoF Umeyama alignment</b> (ATE, 100–800 m RPE, t_rel, r_rel, drift) across KITTI (Seq-01/09) and our new <b>Custom GITAM Campus Dataset</b> (1.2 km, 8,966 frames).",
+            "Collected synchronized campus sequences on an autonomous ground vehicle (Intel RealSense D435i, Velodyne VLP-16, dual-antenna <b>CUAV C-RTK 2HP GNSS</b> ground truth) and released the dataset publicly alongside the paper codebase.",
+            "Built an asynchronous <b>1 Hz PID-scoped Jetson Xavier NX profiler (monitor.py)</b> via psutil/pynvml/tegrastats—showing classical frame-to-frame VO stays under <b>130 MB RAM</b> but drifts to ~66 m campus ATE, while deep <b>DPVO</b> uses <b>2.65–2.79 GB RAM</b> at 1.25–1.84 FPS.",
+            "Demonstrated that map-enabled tracking with loop closure (<b>ORB-SLAM Mono</b>) achieves the only sub-10 m campus accuracy (<b>7.98 m ATE</b> at 3.69 FPS, 1.28 GB RAM), motivating frame-to-map sliding-window architectures for resource-limited vehicles."
           ],
-          "metrics": [],
-          "tags": ["Visual odometry", "SLAM", "DROID-SLAM", "DPVO", "ORB-SLAM3", "Jetson", "KITTI"],
+          "metrics": [
+            { "value": "5 Methods", "label": "classical, optical flow, deep & SLAM" },
+            { "value": "7.98 m", "label": "best campus ATE (ORB-SLAM Mono)" },
+            { "value": "1.2 km", "label": "RTK-GNSS GITAM dataset (8,966 frames)" },
+            { "value": "Jetson NX", "label": "1 Hz ARM64 FPS, CPU & RAM profiling" }
+          ],
+          "tags": ["Visual odometry", "SLAM", "DPVO", "DF-VO", "ORB-SLAM", "Jetson Xavier NX", "RTK-GNSS", "KITTI"],
           "links": [
-            { "label": "Paper details", "url": "#publication" },
+            { "label": "Paper section", "url": "#publication" },
             { "label": "IEEE Xplore", "url": "https://ieeexplore.ieee.org/abstract/document/11766505/" },
-            { "label": "Comparative VO", "url": "https://github.com/thippeswammy/Comparative-Visual-Odometry" },
-            { "label": "GITAM-Campus-AV", "url": "https://github.com/GITAM-MURTI-SDVLab/GITAM-Campus-AV" }
+            { "label": "Paper Codebase (Comparative-Visual-Odometry)", "url": "https://github.com/thippeswammy/Comparative-Visual-Odometry" },
+            { "label": "Dataset (GITAM-Campus-AV)", "url": "https://github.com/GITAM-MURTI-SDVLab/GITAM-Campus-AV" }
           ]
         },
         {
           "id": "semantic-robot-perception",
           "repo": "semantic-robot-perception",
-          "showDemo": false,
-          "pipeline": ["YOLO-World detection", "Centroid tracking", "Camera–LiDAR fusion", "3D persistent semantic map"],
-          "short": "ROS 2 robot with YOLO-World open-vocabulary detection, camera–LiDAR fusion and a persistent 3D semantic map.",
+          "showDemo": true,
+          "diagram": {
+            "src": "assets/diagrams/semantic-robot-perception-arch.svg",
+            "title": "Semantic Robot Perception — ROS 2 Humble Node Graph & Camera–LiDAR 3D Fusion Architecture",
+            "badge": "ARCHITECTURE"
+          },
+          "pipeline": ["YOLO-World detection", "Centroid tracking", "Camera–LiDAR TF2 fusion", "EMA 3D semantic map"],
+          "short": "Modular 4-package ROS 2 Humble stack with YOLO-World open-vocabulary detection, pinhole Camera–LiDAR TF2 fusion, EMA-smoothed 3D semantic mapping, and Gazebo/Nav2 simulation.",
           "title": "Semantic Robot Perception: Camera–LiDAR Fusion & Semantic Mapping",
           "status": { "label": "Private repo", "kind": "private" },
-          "tagline": "A mobile robot that detects objects, places them in 3D and builds a persistent semantic map (ROS 2 Humble + Gazebo).",
+          "tagline": "A mobile robot that detects arbitrary target classes zero-shot, fuses camera bearings with LiDAR range into 3D, and maintains a persistent semantic map in ROS 2 Humble + Gazebo.",
           "bullets": [
-            "<b>Open-vocabulary detection with YOLO-World</b> plus a centroid tracker, so the target classes are set from a config file without retraining.",
-            "<b>Camera–LiDAR fusion</b> back-projects each tracked detection through the pinhole model and fuses it with LiDAR range to give a 3D object position.",
-            "A semantic map manager registers objects in a database and publishes persistent RViz markers. The pipeline runs as modular ROS 2 packages with custom message interfaces."
+            "<b>Open-vocabulary detection &amp; tracking (vision_perception):</b> wraps <b>YOLO-World (yolov8s-world)</b> for config-driven zero-shot text prompts (e.g., forklift, pallet, rack) paired with a class-consistent nearest-neighbor <b>centroid tracker</b> with occlusion tolerance.",
+            "<b>Pinhole Camera–LiDAR 3D fusion (semantic_mapping):</b> computes object bearing rays from camera intrinsics (fx, cx), transforms them via <b>TF2</b> into the LiDAR frame to intersect /scan range sweeps, and projects 3D position and heading into the global map frame.",
+            "<b>Persistent EMA semantic map:</b> associates incoming 3D detections within a configurable spatial radius (0.5 m), smooths noisy poses with an <b>Exponential Moving Average (EMA)</b> filter, and publishes persistent 3-layer RViz markers (class cylinder, yaw arrow, observation count).",
+            "<b>Modular ROS 2 Humble stack:</b> structured across <b>4 colcon packages</b> (my_bot, vision_perception, vision_interfaces, semantic_mapping) with <b>6 custom ROS 2 message types</b>, SLAM Toolbox / Nav2 / AMCL navigation, and 8 Gazebo worlds."
           ],
-          "metrics": [],
-          "tags": ["YOLO-World", "Sensor fusion", "Tracking", "ROS 2", "Gazebo", "Nav2"],
+          "metrics": [
+            { "value": "4 Packages", "label": "modular ROS 2 Humble colcon stack" },
+            { "value": "6 Custom Msgs", "label": "typed C++/Python vision_interfaces" },
+            { "value": "Zero-Shot", "label": "YAML-configurable YOLO-World prompts" },
+            { "value": "RGB + LiDAR", "label": "TF2 pinhole fusion + EMA 3D map" }
+          ],
+          "tags": ["ROS 2 Humble", "YOLO-World", "Camera–LiDAR Fusion", "TF2", "Semantic Mapping", "SLAM Toolbox", "Nav2", "Gazebo", "RViz"],
           "links": []
         }
       ],
@@ -165,13 +291,82 @@
         {
           "id": "slam-repos",
           "title": "Visual Odometry & SLAM",
-          "desc": "Classical and deep visual SLAM, VO benchmarking, camera-plus-GPS data collection.",
+          "desc": "Classical and deep visual SLAM, multi-sensor campus datasets, and 3D loop-closure mapping.",
           "items": [
-            { "name": "Comparative-Visual-Odometry", "url": "https://github.com/thippeswammy/Comparative-Visual-Odometry", "desc": "Companion codebase and evaluation framework for the IEEE DISCOVER 2026 paper comparing five monocular VO methods on KITTI and the Custom GITAM dataset on Jetson Xavier NX.", "tech": "Python · KITTI · Jetson" },
-            { "name": "GITAM-Campus-AV", "repo": "GITAM-MURTI-SDVLab/GITAM-Campus-AV", "url": "https://github.com/GITAM-MURTI-SDVLab/GITAM-Campus-AV", "desc": "Multi-sensor autonomous ground vehicle campus dataset (RGB-D, Velodyne VLP-16, dual-antenna RTK-GNSS, SICK LiDAR, IMU, CAN) with C11 API/explorer, Python SDK and ROS 2 tools.", "tech": "C11 · ROS 2 · LiDAR · GNSS" },
-            { "name": "DROID_slam", "url": "https://github.com/thippeswammy/DROID_slam", "desc": "Deep visual SLAM extended for monocular, stereo and RGB-D setups, with multi-GPU inference, ARM64 (Jetson) support, and trajectory reconstruction and evaluation.", "tech": "PyTorch · CUDA" },
-            { "name": "ORB_SLAM3", "url": "https://github.com/thippeswammy/ORB_SLAM3", "also": [ { "name": "ROS2 wrapper", "url": "https://github.com/thippeswammy/ORB_SLAM3_ROS2" }, { "name": "ORB_SLAM2", "url": "https://github.com/thippeswammy/ORB_SLAM2" } ], "desc": "Extended ORB-SLAM with ROS 2 support for mono, stereo, RGB-D and stereo-inertial modes, KITTI and ROS bag tooling, RealSense input, Jetson builds, resource monitoring and trajectory evaluation.", "tech": "C++ · ROS 2" },
-            { "name": "rtab_ws", "url": "https://github.com/thippeswammy/rtab_ws", "also": [ { "name": "rtabmap", "url": "https://github.com/thippeswammy/rtabmap" }, { "name": "rtabmap_ros", "url": "https://github.com/thippeswammy/rtabmap_ros" }, { "name": "SuperGlue", "url": "https://github.com/thippeswammy/SuperGluePretrainedNetwork" } ], "desc": "RTAB-Map 3D visual and LiDAR-visual SLAM evaluation workspace with GFTT and SuperPoint/SuperGlue feature pipelines, loop-closure mapping and custom campus runs.", "tech": "RTAB-Map · ROS 2 · SuperPoint · 3D SLAM" }
+            {
+              "name": "GITAM-Campus-AV",
+              "repo": "GITAM-MURTI-SDVLab/GITAM-Campus-AV",
+              "url": "https://github.com/GITAM-MURTI-SDVLab/GITAM-Campus-AV",
+              "desc": "Open campus-scale multi-sensor autonomous vehicle dataset (hosted on Hugging Face) with centimeter-level RTK-GNSS ground truth, a zero-ROS pure C11 explorer API, Python SDK and ROS 2 Jazzy MCAP tooling.",
+              "bullets": [
+                "<b>6-modality AV sensor rig (5 drives, 22.8k frames):</b> synchronized RealSense D435i RGB-D+IMU, <b>Velodyne VLP-16</b>, dual bumper <b>SICK LiDARs</b>, CAN speed/steering, and dual-antenna <b>CUAV C-RTK 2HP</b> ground truth (σ ≈ 1.1–1.4 cm).",
+                "<b>Zero-ROS pure C11 API &amp; web viewer:</b> reads extracted folders, SQLite .db3 and zstd-compressed .mcap directly via libsqlite3/libzstd with CLI slicing, CSV/JSON export and an embedded HTTP REST explorer.",
+                "<b>Dual formats &amp; Python/ROS 2 SDK:</b> distributes extracted folders + zstd ROS 2 Jazzy MCAP bags on Hugging Face with selective downloads, PyTorch/NumPy loaders and SE(3)/Sim(3) trajectory evaluation."
+              ],
+              "stats": [
+                { "value": "5 Drives", "label": "22.8k frames · 6 sensors" },
+                { "value": "~1.2 cm GT", "label": "dual-antenna RTK-GNSS" },
+                { "value": "Pure C11 API", "label": "zero-ROS MCAP + HTTP UI" }
+              ],
+              "tech": "C11 · Python · ROS 2 Jazzy · MCAP · Velodyne VLP-16 · RTK-GNSS"
+            },
+            {
+              "name": "DROID_slam",
+              "url": "https://github.com/thippeswammy/DROID_slam",
+              "desc": "Deep visual SLAM (monocular, stereo and RGB-D) ported to ARM64 NVIDIA Jetson Xavier NX with custom sm_72 CUDA builds, a ROS pose-publishing wrapper, resource monitoring and dense 3D reconstruction.",
+              "bullets": [
+                "<b>ARM64 Jetson Xavier NX port:</b> rebuilt custom CUDA kernels (<b>lietorch</b>, <b>pytorch_scatter</b> and <b>droid_backends</b>) targeting Volta <b>sm_72</b> with C++11 ABI compatibility for embedded deployment.",
+                "<b>ROS wrapper &amp; edge telemetry:</b> added a ROS pose-publishing node, YAML runtime configuration and Jetson-compatible <b>resource_monitor.py</b> tracking live CPU, RAM and GPU usage.",
+                "<b>Dense 3D reconstruction &amp; eval:</b> runs monocular, stereo, RGB-D and async multi-GPU modes, validated with trajectory and point-cloud reconstructions on <b>KITTI (Seq-01/09)</b> and <b>GITAM Campus</b> drives."
+              ],
+              "stats": [
+                { "value": "Jetson sm_72", "label": "ARM64 CUDA kernel port" },
+                { "value": "3 Modalities", "label": "mono · stereo · RGB-D" },
+                { "value": "ROS + Monitor", "label": "pose wrapper & telemetry" }
+              ],
+              "tech": "Python · PyTorch · CUDA (sm_72) · lietorch · ROS · Jetson ARM64"
+            },
+            {
+              "name": "ORB_SLAM3",
+              "url": "https://github.com/thippeswammy/ORB_SLAM3",
+              "also": [
+                { "name": "ROS2 wrapper", "url": "https://github.com/thippeswammy/ORB_SLAM3_ROS2" },
+                { "name": "ORB_SLAM2", "url": "https://github.com/thippeswammy/ORB_SLAM2" }
+              ],
+              "desc": "Customized ORB-SLAM2/3 and ROS 2 visual-inertial SLAM stack supporting monocular, stereo, RGB-D and stereo-inertial modes with custom campus runners, ROS 2 bag/GNSS extraction and Jetson telemetry.",
+              "bullets": [
+                "<b>ROS 2 &amp; campus SLAM tooling:</b> colcon C++ nodes for <b>mono, stereo, RGB-D and stereo-inertial</b> modes, custom <b>mono_buggy</b> campus runner, and <b>ros2_bag_to_kitti_gnss.py</b> for bag/calibration conversion.",
+                "<b>Embedded Jetson builds:</b> hardened OpenCV 4, CMake and Pangolin v0.5/FFmpeg build recipes for Ubuntu and <b>NVIDIA Jetson (Lenovo SE70)</b> with in-tree DBoW2, g2o and Sophus.",
+                "<b>Edge profiling &amp; map export:</b> integrated <b>tegrastats</b> GPU/CPU/RAM resource monitoring into KITTI runners, plus KeyFrame trajectory/map-point export and pose visualization scripts."
+              ],
+              "stats": [
+                { "value": "4 SLAM Modes", "label": "mono · stereo · RGBD/VI" },
+                { "value": "ROS 2 + Bags", "label": "colcon nodes & GNSS prep" },
+                { "value": "Jetson + Stats", "label": "tegrastats & Pangolin" }
+              ],
+              "tech": "C++ · ROS 2 · OpenCV · g2o · DBoW2 · Sophus · Jetson"
+            },
+            {
+              "name": "rtab_ws",
+              "url": "https://github.com/thippeswammy/rtab_ws",
+              "also": [
+                { "name": "rtabmap", "url": "https://github.com/thippeswammy/rtabmap" },
+                { "name": "rtabmap_ros", "url": "https://github.com/thippeswammy/rtabmap_ros" },
+                { "name": "SuperGlue", "url": "https://github.com/thippeswammy/SuperGluePretrainedNetwork" }
+              ],
+              "desc": "AI-accelerated RTAB-Map 3D visual and LiDAR-visual SLAM workspace compiling RTAB-Map against LibTorch (C++11 ABI) to benchmark learned SuperPoint/SuperGlue features against classical descriptors in ROS 2.",
+              "bullets": [
+                "<b>LibTorch + SuperPoint/SuperGlue build:</b> compiled <b>RTAB-Map</b> from source with <b>LibTorch (CXX11 ABI)</b> and Python bindings, wiring TorchScript <b>SuperPoint</b> extraction with the <b>SuperGlue</b> matcher inside ROS 2.",
+                "<b>Custom ROS 2 bringup &amp; LiDAR filtering:</b> authored <b>rtabmap_bringup</b> launch workflows (live bringup, bag replay) and <b>velodyne_filter.py</b> for 3D visual and LiDAR-visual loop-closure mapping.",
+                "<b>Feature/matcher benchmarking:</b> structured evaluation scripts comparing <b>SuperPoint + SuperGlue</b> against ORB, GFTT/BRIEF, FAST, BRISK, KAZE and SIFT on KITTI and campus RGB-D/GNSS runs via <b>evo_ape</b>."
+              ],
+              "stats": [
+                { "value": "LibTorch C++", "label": "SuperPoint + SuperGlue" },
+                { "value": "RGB-D + LiDAR", "label": "3D loop-closure SLAM" },
+                { "value": "7 Extractors", "label": "learned vs classical" }
+              ],
+              "tech": "C++ · LibTorch · RTAB-Map · ROS 2 · SuperPoint · SuperGlue · LiDAR"
+            }
           ]
         },
         {
@@ -179,11 +374,95 @@
           "title": "ROS 2, Navigation & Autonomous Driving",
           "desc": "Mobile-robot simulation, navigation, route-network tools, driving simulation.",
           "items": [
-            { "name": "LaneMappingTool", "url": "https://github.com/thippeswammy/LaneMappingTool", "desc": "Builds the road network an autonomous vehicle follows from noisy recorded paths: spline smoothing, junction logic and bidirectional lanes, exported as a graph for path planning, with editing and analysis views.", "tech": "Python · ROS" },
-            { "name": "my_bot", "url": "https://github.com/thippeswammy/my_bot", "also": [ { "name": "my_bot_2d", "private": true, "showDemo": false } ], "desc": "Differential-drive robot in ROS 2 Humble and Gazebo: URDF with camera and LiDAR, SLAM mapping, Nav2/AMCL navigation, tuned physics and one-command launchers.", "tech": "ROS 2 · Nav2 · Gazebo" },
-            { "name": "sdf_to_nav_mesh", "url": "https://github.com/thippeswammy/sdf_to_nav_mesh", "also": [ { "name": "3d_robot", "url": "https://github.com/thippeswammy/3d_robot" } ], "desc": "Converts Gazebo SDF worlds into navigation meshes (.ply, .dae, .h5) with terrain metadata, for 3D mesh-based navigation over uneven terrain.", "tech": "ROS 2 · mesh navigation" },
-            { "name": "Carla", "url": "https://github.com/thippeswammy/Carla", "desc": "CARLA simulator scripts for traffic generation, scenario control and vehicle-behaviour experiments.", "tech": "CARLA · Python" },
-            { "name": "ros2_learning", "url": "https://github.com/thippeswammy/ros2_learning", "desc": "ROS 2 practice workspace.", "tech": "ROS 2" }
+            {
+              "name": "LaneMappingTool",
+              "url": "https://github.com/thippeswammy/LaneMappingTool",
+              "desc": "Full-stack React/Flask lane-network editor and ROS analysis suite that turns noisy recorded vehicle paths into B-spline-smoothed, yaw-aligned bidirectional road graphs for autonomous path planning.",
+              "bullets": [
+                "<b>Interactive React + Flask graph studio:</b> Chart.js canvas editor supporting multi-file .npy merging, junction logic, box/shortest-path selection, bulk zone tagging, saved-graph overlays and undo/redo history.",
+                "<b>B-Spline smoothing &amp; yaw recalculation:</b> refines bidirectional lanes with weighted B-spline interpolation while recomputing node heading (yaw) to eliminate steering jerk, with live direction validation.",
+                "<b>AV deployment &amp; ROS run diagnostics:</b> exports NetworkX road graphs (JSON → pickle) to the vehicle stack and compares recorded <b>/ndt_pose</b> and <b>/mpc/steer_angle</b> runs via hotspot and trajectory analysis."
+              ],
+              "stats": [
+                { "value": "React + Flask", "label": "interactive graph studio" },
+                { "value": "B-Spline + Yaw", "label": "jerk-free heading smooth" },
+                { "value": "ROS Analysis", "label": "/ndt_pose & MPC diffs" }
+              ],
+              "tech": "Python · Flask · React · Vite · Chart.js · NetworkX · ROS"
+            },
+            {
+              "name": "my_bot",
+              "url": "https://github.com/thippeswammy/my_bot",
+              "also": [
+                { "name": "my_bot_2d", "private": true, "showDemo": false }
+              ],
+              "desc": "End-to-end ROS 2 Humble and Gazebo differential-drive mobile robot stack featuring modular Xacro sensors, 2D SLAM Toolbox / Nav2 navigation, and a 3D LiDAR SLAM & pose-graph mapping package.",
+              "bullets": [
+                "<b>Modular Xacro robot &amp; control:</b> switchable <b>ros2_control</b> / Gazebo diff-drive chassis with <b>twist_mux</b>, RGB &amp; depth cameras, 2D LiDAR, <b>Velodyne VLP-16</b> and Xsens MTi IMU models.",
+                "<b>2D &amp; 3D SLAM + Nav2 stack:</b> pairs online async <b>SLAM Toolbox</b> and <b>Nav2 / AMCL</b> with a <b>my_bot_3d_nav</b> package running 3D scan-matching and graph-based SLAM (map.pcd + pose_graph.g2o).",
+                "<b>Procedural terrain &amp; test automation:</b> custom Gazebo worlds (obstacle courses, heightmaps, ramps) generated via Python scripts, alongside smooth teleop, mapping and autonomous navigation test runners."
+              ],
+              "stats": [
+                { "value": "2D + 3D SLAM", "label": "SLAM Toolbox & LiDAR g2o" },
+                { "value": "5 Sensors", "label": "RGB-D · VLP-16 · IMU" },
+                { "value": "ros2_control", "label": "Nav2 · AMCL · twist_mux" }
+              ],
+              "tech": "ROS 2 Humble · Gazebo · Nav2 · SLAM Toolbox · Xacro · ros2_control"
+            },
+            {
+              "name": "sdf_to_nav_mesh",
+              "url": "https://github.com/thippeswammy/sdf_to_nav_mesh",
+              "also": [
+                { "name": "3d_robot", "url": "https://github.com/thippeswammy/3d_robot" }
+              ],
+              "desc": "ROS 2 3D uneven-terrain navigation suite pairing an automated Gazebo SDF-to-navigation-mesh compiler (.ply, .dae, .h5) with a full Move Base Flex, mesh_navigation and GPU elevation-mapping stack.",
+              "bullets": [
+                "<b>SDF-to-mesh geometry compiler:</b> parses Gazebo .sdf/.world scenes into subdivided, manifold-cleaned triangle meshes with ground-normal alignment, boundary stitching and steep-face filtering (<b>trimesh, shapely, h5py</b>).",
+                "<b>Terrain attribute export &amp; CLIs:</b> generates <b>.ply</b>, Collada <b>.dae</b> and LVR2 <b>HDF5 (.h5)</b> maps encoding surface normals, roughness and steepness via <b>sdf_to_mesh</b> and <b>inspect_h5</b>.",
+                "<b>3D rough-terrain navigation (3d_robot):</b> integrates <b>Move Base Flex</b>, <b>mesh_navigation</b> (MPPI), <b>elevation_mapping_cupy</b> and <b>lidarslam_ros2</b> for autonomous planning over uneven terrain."
+              ],
+              "stats": [
+                { "value": ".ply .dae .h5", "label": "normal · rough · steep" },
+                { "value": "3D Mesh MPPI", "label": "Move Base Flex + LVR2" },
+                { "value": "GPU Elevation", "label": "CuPy + lidarslam_ros2" }
+              ],
+              "tech": "ROS 2 Humble · Python · C++ · trimesh · LVR2 · Move Base Flex · Gazebo"
+            },
+            {
+              "name": "Carla",
+              "url": "https://github.com/thippeswammy/Carla",
+              "desc": "CARLA autonomous driving simulation workspace for multi-actor traffic generation, camera/LiDAR sensor capture and navigation agent experiments via the CARLA PythonAPI.",
+              "bullets": [
+                "<b>Traffic &amp; scenario scripting:</b> customized <b>generate_traffic.py</b> and actor-positioning notebooks to spawn multi-agent traffic, capture RGB sensor sequences and evaluate driving scenarios.",
+                "<b>Navigation &amp; sensor tooling:</b> leverages CARLA PythonAPI workflows spanning <b>behavior/route planning agents</b>, synchronous multi-sensor capture, <b>LiDAR-to-camera projection</b> and Open3D point-cloud visualization."
+              ],
+              "stats": [
+                { "value": "CARLA Sim", "label": "traffic & sensor capture" },
+                { "value": "PythonAPI", "label": "agents · LiDAR · weather" }
+              ],
+              "tech": "Python · CARLA · Open3D · Simulation"
+            },
+            {
+              "name": "ros2_learning",
+              "url": "https://github.com/thippeswammy/ros2_learning",
+              "diagram": {
+                "src": "assets/diagrams/ros2-learning-arch.svg",
+                "title": "ROS 2 Engineering Workspace — 11 Packages & Middleware Patterns",
+                "badge": "OVERVIEW"
+              },
+              "desc": "Multi-package C++ and Python ROS 2 engineering workspace implementing core robotics middleware patterns—custom messages/services/actions, TF2 transforms, C++ pluginlib, event-driven launchers and URDF visualization.",
+              "bullets": [
+                "<b>Messaging, services &amp; actions (C++ / Python):</b> built publishers/subscribers, services and async <b>Fibonacci action servers/clients</b> backed by custom <b>.msg, .srv and .action</b> interface packages.",
+                "<b>TF2 transforms &amp; C++ pluginlib:</b> implemented static and dynamic <b>TF2 broadcasters/listeners</b> for frame tracking alongside C++ <b>pluginlib</b> dynamic class loading (polygon_base / polygon_plugins).",
+                "<b>Launch orchestration &amp; URDF:</b> authored Python launch pipelines with substitutions, event handlers, YAML parameters and RViz <b>URDF</b> display launchers across <b>11 ROS 2 packages</b>."
+              ],
+              "stats": [
+                { "value": "11 Packages", "label": "C++ (rclcpp) & Python" },
+                { "value": "Msg/Srv/Act", "label": "custom ROS 2 interfaces" },
+                { "value": "TF2 + Plugins", "label": "pluginlib & launch ops" }
+              ],
+              "tech": "ROS 2 · C++ (rclcpp) · Python (rclpy) · TF2 · pluginlib · URDF"
+            }
           ]
         }
       ]
@@ -215,7 +494,13 @@
     "authors": "N Sai Pranay Kumar, <b>Thippeswamy K S</b>, Dr. Prithvi Sekhar Pagala",
     "venue": "2026 IEEE DISCOVER, Puttur",
     "url": "https://ieeexplore.ieee.org/abstract/document/11766505/",
-    "abstract": "Introduces the Custom GITAM Dataset, a campus-scale visual odometry benchmark recorded on an autonomous ground vehicle with camera, LiDAR and GNSS. The paper compares five monocular VO approaches (feature-based, optical-flow and deep-learning) on KITTI and on this dataset. It measures trajectory accuracy, drift and compute cost on an NVIDIA Jetson Xavier NX, using RTK-GNSS as the reference."
+    "abstract": "Introduces the Custom GITAM Dataset, a campus-scale visual odometry benchmark recorded on an autonomous ground vehicle with camera, LiDAR and GNSS. The paper compares five monocular VO approaches (feature-based, optical-flow and deep-learning) on KITTI and on this dataset. It measures trajectory accuracy, drift and compute cost on an NVIDIA Jetson Xavier NX, using RTK-GNSS as the reference.",
+    "links": [
+      { "label": "IEEE Xplore", "url": "https://ieeexplore.ieee.org/abstract/document/11766505/" },
+      { "label": "Results & Demos", "url": "#vo-benchmark" },
+      { "label": "Paper Codebase", "url": "https://github.com/thippeswammy/Comparative-Visual-Odometry" },
+      { "label": "GITAM-Campus-AV Dataset", "url": "https://github.com/GITAM-MURTI-SDVLab/GITAM-Campus-AV" }
+    ]
   },
   "stack": [
     { "name": "Python", "logo": "python", "color": "3776AB" },
@@ -247,10 +532,79 @@
         "title": "Embedded & Automotive Systems",
         "desc": "Model-based design, HIL/SIL, CAN, microcontrollers.",
         "items": [
-          { "name": "MBD-dSPACE", "url": "https://github.com/thippeswammy/MBD-dSPACE", "desc": "Vehicle control logic on dSPACE SCALEXIO, built in MATLAB/Simulink and validated with SIL and HIL workflows by comparing simulated and hardware responses.", "tech": "Simulink · HIL / SIL" },
-          { "name": "MatlabModels", "url": "https://github.com/thippeswammy/MatlabModels", "mediaRepos": ["MBD-dSPACE"], "desc": "Simulink models for automotive behavioural modelling, sensor interfacing and real-time control on Arduino and Raspberry Pi.", "tech": "MATLAB · Simulink" },
-          { "name": "Arduino", "url": "https://github.com/thippeswammy/Arduino", "desc": "Embedded projects: CAN communication with MCP2515, camera face tracking, obstacle-avoiding car, traffic control and IoT water management.", "tech": "C++ · CAN" },
-          { "name": "EceProject", "url": "https://github.com/thippeswammy/EceProject", "desc": "ECE coursework and lab projects: stereo camera processing, ESP8266 and Raspberry Pi IoT, and control systems.", "tech": "Embedded · IoT" }
+          {
+            "name": "MBD-dSPACE",
+            "url": "https://github.com/thippeswammy/MBD-dSPACE",
+            "also": [
+              { "name": "MatlabModels", "url": "https://github.com/thippeswammy/MatlabModels" }
+            ],
+            "desc": "Paired automotive Model-Based Design (MBD) workflow combining a 39-model MATLAB/Simulink control library (MatlabModels) with end-to-end SIL → real-time HIL validation and CAN-controlled Skateboard EV actuation on dSPACE SCALEXIO (MBD-dSPACE).",
+            "repoSections": [
+              {
+                "name": "MBD-dSPACE",
+                "url": "https://github.com/thippeswammy/MBD-dSPACE",
+                "summary": "End-to-end automotive Model-Based Design (MBD) suite on dSPACE SCALEXIO—taking MATLAB/Simulink vehicle behavior models and a CAN-controlled Skateboard EV drive system from SIL verification to real-time HIL actuation.",
+                "bullets": [
+                  "<b>Vehicle behavioral modeling (SIL → HIL):</b> modeled 7 vehicle subsystems (ignition, gearbox, throttle, brake/handbrake override, ±27.8° steering, indicators) in Simulink and validated on <b>dSPACE SCALEXIO</b> with an <b>Arduino Mega</b> prototype ECU.",
+                  "<b>Skateboard EV controller &amp; CAN emulation:</b> actuated a physical EV motor over <b>bit-level CAN bus</b> from dSPACE SCALEXIO using virtual sensor injection and live telemetry loopback in <b>ControlDesk</b>.",
+                  "<b>Full dSPACE toolchain workflow:</b> built <b>ConfigurationDesk</b> I/O hardware maps (.htfx), real-time <b>ControlDesk</b> test dashboards (.CDE), and analog/digital signal-generation benches."
+                ],
+                "stats": [
+                  { "value": "SCALEXIO HIL", "label": "real-time dSPACE target" },
+                  { "value": "SIL → HIL", "label": "7 vehicle logic modules" },
+                  { "value": "CAN + ECU", "label": "Skateboard EV & Mega" }
+                ]
+              },
+              {
+                "name": "MatlabModels",
+                "url": "https://github.com/thippeswammy/MatlabModels",
+                "summary": "Multi-target MATLAB/Simulink library of 39 embedded and automotive control models—porting vehicle behavioral logic, interactive HMI dashboards and sensor/actuator loops across Arduino, Raspberry Pi and dSPACE.",
+                "bullets": [
+                  "<b>Multi-target automotive I/O models:</b> ported iterative vehicle behavioral models (steering, throttle, braking, indicators) across <b>Arduino, Raspberry Pi and dSPACE</b> hardware targets.",
+                  "<b>Interactive Simulink HMI dashboards:</b> built 12 dashboard simulation models visualizing real-time vehicle states, driver inputs and warning signals tied to hardware pin interfaces.",
+                  "<b>Embedded sensor &amp; actuator loops:</b> implemented Simulink control models for ultrasonic-driven motor/light automation, potentiometer servo positioning and PWM intensity control."
+                ],
+                "stats": [
+                  { "value": "39 Models", "label": "Simulink (.slx) library" },
+                  { "value": "3 Targets", "label": "Arduino · RPi · dSPACE" },
+                  { "value": "HMI + I/O", "label": "dashboards & PWM loops" }
+                ]
+              }
+            ],
+            "tech": "MATLAB · Simulink · dSPACE SCALEXIO · ControlDesk · CAN · Arduino · Raspberry Pi · HIL / SIL"
+          },
+          {
+            "name": "Arduino",
+            "url": "https://github.com/thippeswammy/Arduino",
+            "desc": "Nine hands-on microcontroller and mechatronics builds spanning 500 kbps MCP2515 CAN bus communication, OpenCV-to-Arduino pan/tilt face tracking, ultrasonic robotics and Arduino IoT Cloud automation.",
+            "bullets": [
+              "<b>Automotive CAN &amp; CV mechatronics:</b> implemented <b>500 kbps MCP2515 CAN</b> messaging over SPI and a real-time 2-axis <b>OpenCV + PySerial</b> pan/tilt face-tracking servo gimbal.",
+              "<b>Ultrasonic robotics &amp; sensing:</b> built a 4-motor <b>HC-SR04</b> obstacle-avoidance car (Adafruit Motor Shield), ultrasonic object counter and servo actuation controllers.",
+              "<b>IoT automation &amp; peripheral drivers:</b> engineered an <b>Arduino IoT Cloud</b> smart water manager (DHT11, water sensor, relay pump, 16×2 I2C LCD), two-way traffic controller and parallel/I2C LCD interfaces."
+            ],
+            "stats": [
+              { "value": "9 Projects", "label": "C++ MCU & mechatronics" },
+              { "value": "500k CAN", "label": "MCP2515 SPI bus comms" },
+              { "value": "CV + IoT", "label": "OpenCV gimbal & Cloud" }
+            ],
+            "tech": "C++ · Arduino · CAN (MCP2515) · SPI / I2C · OpenCV · IoT Cloud"
+          },
+          {
+            "name": "EceProject",
+            "url": "https://github.com/thippeswammy/EceProject",
+            "desc": "Embedded computer vision and electronics lab suite pairing Python perception pipelines (YOLOv8, MediaPipe, OpenCV stereo) with real-time Arduino Uno, ESP8266 and Raspberry Pi hardware actuation.",
+            "bullets": [
+              "<b>YOLOv8 &amp; HSV fire tracking:</b> real-time flame detection and target-locking (<b>FireModel.pt</b> + HSV contour baseline) sending serial actuation commands to <b>Arduino Uno</b> firmware.",
+              "<b>MediaPipe gesture &amp; face control:</b> maps 1–5 finger <b>MediaPipe</b> hand landmarks to Arduino LED banks and streams Haar-cascade face deltas (X/Y) for pan/tilt centering.",
+              "<b>Stereo depth &amp; IoT prototypes:</b> dual-camera stereo disparity triangulation calibrated at <b>30 cm &amp; 50 cm</b> scales, alongside <b>ESP8266</b> Wi-Fi and <b>Raspberry Pi</b> lab nodes."
+            ],
+            "stats": [
+              { "value": "YOLOv8 + MP", "label": "fire & hand-gesture CV" },
+              { "value": "Stereo Depth", "label": "30 & 50 cm calibration" },
+              { "value": "3 Platforms", "label": "Arduino · ESP8266 · RPi" }
+            ],
+            "tech": "Python · YOLOv8 · MediaPipe · OpenCV · Arduino · ESP8266 · Raspberry Pi"
+          }
         ]
       },
       {
@@ -258,11 +612,102 @@
         "title": "Software, Apps & Games",
         "desc": "AI desktop agent, Android and AR apps, DSA practice, early Java projects.",
         "items": [
-          { "name": "JarvisControlSystem", "url": "https://github.com/thippeswammy/JarvisControlSystem", "desc": "AI desktop agent for Windows that controls apps, windows and system settings from typed, spoken or Telegram commands. It checks its own actions, learns macros and supports pluggable LLM backends (Ollama, OpenAI).", "tech": "Python · LLM agents" },
-          { "name": "connect2park", "private": true, "showDemo": false, "desc": "Smart parking app with live slot availability, booking and Google Maps navigation, on a Firebase backend.", "tech": "Android · Firebase" },
-          { "name": "SpeechCalculator", "url": "https://github.com/thippeswammy/SpeechCalculator", "desc": "Android calculator that evaluates spoken expressions with a custom parser.", "tech": "Java · speech recognition" },
-          { "name": "AR-Cube-Drop", "url": "https://github.com/thippeswammy/AR-Cube-Drop", "also": [ { "name": "3D Car Racing", "url": "https://github.com/thippeswammy/3D-Car-racing-game" } ], "desc": "Unity projects: an ARFoundation object-placement app and a 3D racing game.", "tech": "Unity · C#" },
-          { "name": "Early Java projects (~20)", "url": "https://github.com/thippeswammy?tab=repositories&language=java", "mediaRepos": ["Snake-GUI-game", "Maze-game", "ChainReactionGame", "SuperMarioGame", "BallonBlastGame", "BrickGame", "Flappy-bird-game", "TicTacToeGUI", "Puzzle-game", "SecureAppLocker"], "runnerRepos": ["Puzzle-game", "BasicMathCalculatorApp", "HandCricketGame", "LoginSystemWithGUI", "MultiAppRunnerLoginAuth", "NumberGuesserGame", "SimpleContactsManager", "TextBasedTicTacToe"], "desc": "The games and desktop apps I learned to program with: Swing and Greenfoot games (Snake, Maze, Chain Reaction, Tic-Tac-Toe with AI), plus login, launcher and calculator apps.", "tech": "Java · OOP" }
+          {
+            "name": "JarvisControlSystem",
+            "url": "https://github.com/thippeswammy/JarvisControlSystem",
+            "diagram": {
+              "src": "assets/diagrams/jarvis-arch.svg",
+              "title": "JarvisControlSystem — Multi-Modal OODA Desktop Agent & MCP Architecture",
+              "badge": "ARCHITECTURE"
+            },
+            "desc": "Autonomous Windows AI desktop agent combining multi-modal CLI, faster-whisper voice and Telegram inputs with an OODA verification loop, MCP tool bus, pluggable LLM routing and self-learning UI macros.",
+            "pipeline": ["CLI / Voice / Telegram", "Memory & LLM Router", "OODA + MCP Agents", "Windows UIA + Verify"],
+            "bullets": [
+              "<b>Multi-modal gateway &amp; pluggable LLM router:</b> ingests CLI, <b>faster-whisper</b> voice and remote <b>Telegram</b> commands through tiered routing (Graph DB recall → NLU fast-map → health-checked <b>Ollama / OpenAI / NVIDIA</b> failover).",
+              "<b>Closed-loop OODA &amp; MCP tool bus:</b> orchestrates built-in agents (planner, Windows UI, browser, aggregator) over an <b>MCP stdio/HTTP bus</b> and native <b>Windows UIAutomation</b> (get_ui_tree) with a safety layer, verification loop and recovery engine.",
+              "<b>5-layer memory &amp; self-learning macros:</b> caches verified multi-step action sequences as state-bound reflexes in a <b>SQLite/Graph DB</b> with preference routing, RAG context and <b>A* UI-state pathfinding</b>."
+            ],
+            "stats": [
+              { "value": "3 Input Modes", "label": "CLI · Whisper · Telegram" },
+              { "value": "OODA + MCP", "label": "Windows UIA & self-check" },
+              { "value": "5-Layer Mem", "label": "Graph DB & macro cache" }
+            ],
+            "tech": "Python · LLM Agents · MCP · Ollama · OpenAI · faster-whisper · Windows UIA"
+          },
+          {
+            "name": "connect2park",
+            "private": true,
+            "showDemo": true,
+            "diagram": {
+              "src": "assets/diagrams/connect2park-arch.svg",
+              "title": "connect2park — Android, Firebase & Google Maps Smart-Parking Architecture",
+              "badge": "ARCHITECTURE"
+            },
+            "desc": "Role-based Android smart-parking app connecting drivers and lot managers via Firebase Authentication, live Firestore/Realtime DB slot tracking, vehicle entry/exit logging and Google Maps navigation.",
+            "pipeline": ["Firebase Auth Roles", "Live Slot Discovery", "Booking & Entry/Exit", "Google Maps Nav"],
+            "bullets": [
+              "<b>Driver map discovery &amp; navigation:</b> integrates <b>Google Maps, Places and Fused Location APIs</b> so drivers locate nearby lots, inspect live car/bike slot availability and launch turn-by-turn navigation.",
+              "<b>Admin lot &amp; gate operations:</b> role-gated manager portal to register GPS-tagged parking lots, configure capacities, log vehicle plate entry/exit events and inspect historical occupancy records.",
+              "<b>Real-time Firebase backend:</b> synchronizes Users, ParkingPlaces and Bookings across <b>Firebase Auth, Firestore and Realtime Database</b> with push notification support (FCM)."
+            ],
+            "stats": [
+              { "value": "2 User Roles", "label": "driver & lot-admin flows" },
+              { "value": "Firebase Sync", "label": "Auth · Firestore · RTDB" },
+              { "value": "Google Maps", "label": "Places · live GPS nav" }
+            ],
+            "tech": "Android (Java) · Firebase Auth · Firestore · Google Maps API · Places"
+          },
+          {
+            "name": "SpeechCalculator",
+            "url": "https://github.com/thippeswammy/SpeechCalculator",
+            "desc": "Hands-free Android voice calculator built from scratch in Java and published on Google Play, pairing speech recognition with a custom ArrayList operator-precedence expression evaluator.",
+            "bullets": [
+              "<b>Custom precedence expression engine:</b> tokenizes and evaluates multi-operator arithmetic expressions from scratch in Java using <b>ArrayList</b> operator-priority resolution.",
+              "<b>Voice-to-math Android release:</b> pairs Android <b>speech recognition</b> for hands-free spoken math with a custom touch UI, packaged as a signed release bundle (<b>.aab</b>) originally shipped to <b>Google Play</b>."
+            ],
+            "stats": [
+              { "value": "Voice + Touch", "label": "custom precedence parser" },
+              { "value": "Android Java", "label": "shipped on Google Play" }
+            ],
+            "tech": "Java · Android Studio · Speech Recognition · Expression Parser"
+          },
+          {
+            "name": "AR-Cube-Drop",
+            "url": "https://github.com/thippeswammy/AR-Cube-Drop",
+            "also": [
+              { "name": "3D Car Racing", "url": "https://github.com/thippeswammy/3D-Car-racing-game" }
+            ],
+            "desc": "Unity and C# spatial-computing and 3D simulation projects pairing an ARFoundation mobile object-placement & frame-capture app with a cross-platform 3D car racing and free-roam driving game.",
+            "bullets": [
+              "<b>ARFoundation mobile placement (AR-Cube-Drop):</b> spawns randomly colored 3D cubes 2 m ahead of the AR camera on screen tap and automatically captures an AR scene snapshot 10 frames post-placement on Android/iOS.",
+              "<b>3D vehicle &amp; character simulation (3D Car Racing):</b> features selectable supercars, on-foot character control, navigation HUD overlays, sound effects and automatic multi-resolution UI scaling.",
+              "<b>Diverse 3D environments:</b> spans 5+ playable tracks—desert stunt highway, off-road terrain, coastal night highway, high-speed tunnel circuit and snowy mountain pass—targeted for Windows and Android."
+            ],
+            "stats": [
+              { "value": "ARFoundation", "label": "tap-to-place + AR snap" },
+              { "value": "5+ 3D Tracks", "label": "desert · off-road · snow" },
+              { "value": "Win + Android", "label": "Unity C# cross-platform" }
+            ],
+            "tech": "Unity · C# · ARFoundation · 3D Physics · Android · Windows"
+          },
+          {
+            "name": "Early Java projects (~20)",
+            "url": "https://github.com/thippeswammy?tab=repositories&language=java",
+            "mediaRepos": ["Snake-GUI-game", "Maze-game", "ChainReactionGame", "SuperMarioGame", "BallonBlastGame", "BrickGame", "Flappy-bird-game", "TicTacToeGUI", "Puzzle-game", "SecureAppLocker"],
+            "runnerRepos": ["Puzzle-game", "BasicMathCalculatorApp", "HandCricketGame", "LoginSystemWithGUI", "MultiAppRunnerLoginAuth", "NumberGuesserGame", "SimpleContactsManager", "TextBasedTicTacToe"],
+            "desc": "Foundational collection of ~20 object-oriented Java Swing, Greenfoot and console applications spanning 2D arcade games, desktop authentication utilities and packaged standalone executables.",
+            "bullets": [
+              "<b>Event-driven 2D games (Swing &amp; Greenfoot):</b> built 9 interactive games—Snake, Maze, Chain Reaction, Super Mario platformer, Balloon Blast, Brick Breaker, Flappy Bird, Sliding Number Puzzle and strategic AI Tic-Tac-Toe.",
+              "<b>Desktop utilities &amp; access control:</b> developed <b>SecureAppLocker</b>, <b>MultiAppRunnerLoginAuth</b>, <b>LoginSystemWithGUI</b>, <b>SimpleContactsManager</b> and calculator tools practicing OOP and GUI event loops.",
+              "<b>Standalone desktop distribution:</b> packaged <b>14 downloadable builds (7 .jar + 7 .exe)</b> via GitHub Releases alongside <b>14 recorded gameplay and UI demos</b>."
+            ],
+            "stats": [
+              { "value": "~20 Repos", "label": "Java OOP & GUI portfolio" },
+              { "value": "9 2D Games", "label": "Swing & Greenfoot arcade" },
+              { "value": "14 Runners", "label": "downloadable .jar & .exe" }
+            ],
+            "tech": "Java · Swing · Greenfoot · OOP · .jar / .exe Desktop Builds"
+          }
         ]
       }
     ]
