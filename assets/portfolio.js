@@ -560,18 +560,18 @@
     h += renderGroupsBlock(mw.groups) + '</section>';
 
     // Contact
-    h += '<section class="part" id="contact"><div class="card contact reveal"><div class="c-side"><h2>Let\'s talk</h2><p>I\'m looking for ' + esc(P.looking_for) + '. Write a message and it opens ready to send in Gmail, or in your mail app.</p><div class="c-links">';
+    h += '<section class="part" id="contact"><div class="card contact reveal"><div class="c-side"><h2>Let\'s talk</h2><p>I\'m looking for ' + esc(P.looking_for) + '. Send a message directly from this page (no email required), or use Gmail / your mail app.</p><div class="c-links">';
     h += '<a class="btn" href="mailto:' + esc(P.email) + '">' + ICON.mail + esc(P.email) + '</a>';
     h += '<a class="btn" href="' + esc(P.linkedin) + '" target="_blank" rel="noopener">' + ICON.linkedin + 'LinkedIn</a>';
     h += '<a class="btn" href="' + esc(P.github) + '" target="_blank" rel="noopener">' + ICON.github + 'GitHub</a>';
     h += '<a class="btn" href="' + esc(P.resume) + '" target="_blank" rel="noopener">' + ICON.resume + 'Resume</a></div></div>';
     h += '<form class="cform" id="contact-form" data-to="' + esc(P.email) + '" novalidate>';
-    h += '<label>Your name<input name="name" autocomplete="name" placeholder="Jane Doe"></label>';
-    h += '<label>Your email (so I can reply)<input name="email" type="email" autocomplete="email" placeholder="jane@company.com"></label>';
+    h += '<label>Your name (optional)<input name="name" autocomplete="name" placeholder="Jane Doe"></label>';
+    h += '<label>Your email (optional — if you\'d like a reply)<input name="email" type="email" autocomplete="email" placeholder="jane@company.com"></label>';
     h += '<label>Message<textarea name="message" required placeholder="Hi Thippeswamy, I\'d love to connect about a project, collaboration, or idea..."></textarea></label>';
-    h += '<div class="btns"><button type="button" class="btn primary" data-send="gmail">' + ICON.mail + 'Open in Gmail</button>';
-    h += '<button type="button" class="btn" data-send="mailto">Mail app</button><button type="button" class="btn" data-send="copy">Copy email</button></div>';
-    h += '<p class="hint">Nothing is sent from this page; your mail client opens with the message filled in.</p></form></div></section>';
+    h += '<div class="btns"><button type="submit" class="btn primary" data-send="direct">' + ICON.mail + 'Send message</button>';
+    h += '<button type="button" class="btn" data-send="gmail">Gmail</button><button type="button" class="btn" data-send="mailto">Mail app</button><button type="button" class="btn" data-send="copy">Copy email</button></div>';
+    h += '<p class="hint" id="contact-status" role="status" aria-live="polite">Sends directly to my inbox from thippeswammy.github.io — no mail app required.</p></form></div></section>';
 
     document.getElementById('app').innerHTML = h;
 

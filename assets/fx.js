@@ -207,24 +207,76 @@
     })();
   }
 
-  /* ---------- contact form: opens Gmail / default mail app, prefilled ---------- */
+  /* ---------- contact form: direct in-page send (FormSubmit) + Gmail / mailto fallbacks ---------- */
   function startContact() {
     var form = document.getElementById('contact-form');
     if (!form) return;
     var to = form.dataset.to;
+    var statusEl = document.getElementById('contact-status');
+    var sendBtn = form.querySelector('[data-send="direct"]');
+    var sending = false;
+
+    function setStatus(msg, color) {
+      if (!statusEl) return;
+      statusEl.textContent = msg;
+      statusEl.style.color = color || '';
+    }
     function compose() {
       var f = new FormData(form);
       var name = (f.get('name') || '').toString().trim(), from = (f.get('email') || '').toString().trim(), msg = (f.get('message') || '').toString().trim();
-      var subject = 'Portfolio enquiry' + (name ? ' from ' + name : '');
-      var body = msg + (name || from ? '\n\n— ' + [name, from].filter(Boolean).join(' · ') : '');
-      return { subject: subject, body: body };
+      var origin = 'https://thippeswammy.github.io/';
+      var pageUrl = (location.origin && location.origin.indexOf('http') === 0) ? location.href : origin;
+      var subject = 'Portfolio message' + (name ? ' from ' + name : '') + ' · thippeswammy.github.io';
+      var footer = '\n\n---\nSent from: ' + pageUrl + (name || from ? '\nSender: ' + [name, from].filter(Boolean).join(' · ') : '\nSender: Anonymous visitor');
+      return { name: name, from: from, msg: msg, pageUrl: pageUrl, subject: subject, body: msg + footer };
     }
     function valid() {
       var m = form.elements.message;
       if (!m.value.trim()) { m.focus(); m.classList.add('err'); setTimeout(function () { m.classList.remove('err'); }, 900); return false; }
       return true;
     }
-    form.addEventListener('submit', function (e) { e.preventDefault(); });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (sending || !valid()) return;
+      var c = compose();
+      sending = true;
+      var origHtml = sendBtn ? sendBtn.innerHTML : '';
+      if (sendBtn) { sendBtn.disabled = true; sendBtn.textContent = 'Sending…'; }
+      setStatus('Sending message to ' + to + '…', '#93c5fd');
+
+      var payload = {
+        _subject: c.subject,
+        _template: 'table',
+        name: c.name || 'Anonymous visitor',
+        source: c.pageUrl,
+        message: c.body
+      };
+      if (c.from) payload.email = c.from;
+
+      fetch('https://formsubmit.co/ajax/' + encodeURIComponent(to), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
+      })
+        .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, data: d }; }); })
+        .then(function (res) {
+          if (res.ok && (res.data.success === 'true' || res.data.success === true)) {
+            form.reset();
+            setStatus('Message sent directly! Thanks for reaching out.', '#34d399');
+            var t = document.getElementById('toast');
+            if (t) { t.textContent = 'Message sent!'; t.classList.add('show'); setTimeout(function () { t.classList.remove('show'); }, 2200); }
+          } else {
+            throw new Error((res.data && res.data.message) || 'Send failed');
+          }
+        })
+        .catch(function (err) {
+          setStatus('Could not send directly (' + err.message + '). Use Gmail or Mail app below.', '#f87171');
+        })
+        .finally(function () {
+          sending = false;
+          if (sendBtn) { sendBtn.disabled = false; sendBtn.innerHTML = origHtml; }
+        });
+    });
     form.querySelector('[data-send="gmail"]').addEventListener('click', function () {
       if (!valid()) return; var c = compose();
       window.open('https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(to) + '&su=' + encodeURIComponent(c.subject) + '&body=' + encodeURIComponent(c.body), '_blank', 'noopener');
