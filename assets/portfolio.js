@@ -560,14 +560,15 @@
     h += renderGroupsBlock(mw.groups) + '</section>';
 
     // Contact
-    h += '<section class="part" id="contact"><div class="card contact reveal"><div class="c-side"><h2>Let\'s talk</h2><p>I\'m looking for ' + esc(P.looking_for) + '. Send a message directly from this page (no email required), or use Gmail / your mail app.</p><div class="c-links">';
+    var emailReq = !!P.contact_email_required;
+    h += '<section class="part" id="contact"><div class="card contact reveal"><div class="c-side"><h2>Let\'s talk</h2><p>I\'m looking for ' + esc(P.looking_for) + '. Send a message directly from this page' + (emailReq ? '' : ' (no email required)') + ', or use Gmail / your mail app.</p><div class="c-links">';
     h += '<a class="btn" href="mailto:' + esc(P.email) + '">' + ICON.mail + esc(P.email) + '</a>';
     h += '<a class="btn" href="' + esc(P.linkedin) + '" target="_blank" rel="noopener">' + ICON.linkedin + 'LinkedIn</a>';
     h += '<a class="btn" href="' + esc(P.github) + '" target="_blank" rel="noopener">' + ICON.github + 'GitHub</a>';
     h += '<a class="btn" href="' + esc(P.resume) + '" target="_blank" rel="noopener">' + ICON.resume + 'Resume</a></div></div>';
-    h += '<form class="cform" id="contact-form" data-to="' + esc(P.email) + '" novalidate>';
+    h += '<form class="cform" id="contact-form" data-to="' + esc(P.email) + '" data-email-required="' + (emailReq ? '1' : '0') + '" novalidate>';
     h += '<label>Your name (optional)<input name="name" autocomplete="name" placeholder="Jane Doe"></label>';
-    h += '<label>Your email (optional — if you\'d like a reply)<input name="email" type="email" autocomplete="email" placeholder="jane@company.com"></label>';
+    h += '<label>Your email ' + (emailReq ? '(required)' : '(optional — if you\'d like a reply)') + '<input name="email" type="email" autocomplete="email"' + (emailReq ? ' required' : '') + ' placeholder="jane@company.com"></label>';
     h += '<label>Message<textarea name="message" required placeholder="Hi Thippeswamy, I\'d love to connect about a project, collaboration, or idea..."></textarea></label>';
     h += '<div class="btns"><button type="submit" class="btn primary" data-send="direct">' + ICON.mail + 'Send message</button>';
     h += '<button type="button" class="btn" data-send="gmail">Gmail</button><button type="button" class="btn" data-send="mailto">Mail app</button><button type="button" class="btn" data-send="copy">Copy email</button></div>';

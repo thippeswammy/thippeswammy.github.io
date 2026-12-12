@@ -231,6 +231,13 @@
       return { name: name, from: from, msg: msg, pageUrl: pageUrl, subject: subject, body: msg + footer };
     }
     function valid() {
+      var emailReq = form.dataset.emailRequired === '1';
+      var em = form.elements.email;
+      if (emailReq && (!em.value.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim()))) {
+        em.focus(); em.classList.add('err'); setTimeout(function () { em.classList.remove('err'); }, 900);
+        setStatus('Please enter a valid email address.', '#f87171');
+        return false;
+      }
       var m = form.elements.message;
       if (!m.value.trim()) { m.focus(); m.classList.add('err'); setTimeout(function () { m.classList.remove('err'); }, 900); return false; }
       return true;

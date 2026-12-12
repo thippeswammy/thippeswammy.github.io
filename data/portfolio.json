@@ -9,6 +9,7 @@
     "summary": "I build <b>intelligent machines and autonomous systems</b> that turn raw real-world data—cameras, LiDAR, IMU and GPS—into deep spatial understanding and reliable action. From data pipelines and deep learning models to real-time edge deployment with <b>PyTorch, TensorRT, C++ and ROS 2</b>, I focus on AI that works in the physical world. Author of an IEEE DISCOVER 2026 paper on vision-based odometry.",
     "avatar": "https://avatars.githubusercontent.com/u/73697198?v=4",
     "email": "thippeswamy636408@gmail.com",
+    "contact_email_required": false,
     "github": "https://github.com/thippeswammy",
     "linkedin": "https://www.linkedin.com/in/thippeswamy-k-s-448019260/",
     "resume": "assets/THIPPESWAMY_KS_CV.pdf",
