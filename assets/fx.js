@@ -253,7 +253,11 @@
         return false;
       }
       var m = form.elements.message;
-      if (!m.value.trim()) { m.focus(); m.classList.add('err'); setTimeout(function () { m.classList.remove('err'); }, 900); return false; }
+      if (!m.value.trim()) {
+        m.focus(); m.classList.add('err'); setTimeout(function () { m.classList.remove('err'); }, 900);
+        setStatus('Please enter a message before sending.', '#f87171');
+        return false;
+      }
       return true;
     }
     form.addEventListener('submit', function (e) {

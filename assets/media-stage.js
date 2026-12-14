@@ -508,6 +508,7 @@
 
     var idx = hasMedia ? ((startIdx || 0) % items.length) : 0;
     var held = false;
+    var canPlayOrCycle = hasMedia && (items.length > 1 || items[0].type === 'video');
 
     var ov = document.createElement('div');
     ov.className = 'cinema-lb';
@@ -542,7 +543,7 @@
             '<div class="clb-nav">' +
               '<button type="button" class="clb-hd-btn" data-lb="toggle-hd" style="display:none" title="Toggle between fast timelapse and full 1× uncut HD stream"></button>' +
               (items.length > 1 ? '<button type="button" class="st-btn" data-lb="prev" title="Previous (←)" aria-label="Previous">' + ICON.prev + '</button>' : '') +
-              '<button type="button" class="st-btn" data-lb="hold" title="Play / Pause (Space)" aria-label="Play or Pause">' + ICON.pause + '</button>' +
+              (canPlayOrCycle ? '<button type="button" class="st-btn" data-lb="hold" title="Play / Pause (Space)" aria-label="Play or Pause">' + ICON.pause + '</button>' : '') +
               (items.length > 1 ? '<button type="button" class="st-btn" data-lb="next" title="Next (→)" aria-label="Next">' + ICON.next + '</button>' : '') +
             '</div>' +
           '</div>' +
@@ -551,7 +552,7 @@
       : '';
 
     var hintText = hasMedia
-      ? (items.length > 1 ? '← / → switch · Space play / pause · Esc close' : 'Space play / pause · Esc close')
+      ? (items.length > 1 ? '← / → switch · Space play / pause · Esc close' : (canPlayOrCycle ? 'Space play / pause · Esc close' : 'Esc close'))
       : 'Esc close';
 
     ov.innerHTML =

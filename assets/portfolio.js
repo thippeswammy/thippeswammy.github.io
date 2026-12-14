@@ -1074,13 +1074,16 @@
 
   var booted = false;
   var eventsBound = false;
-  var FETCH_OPTS = { mode: 'cors', credentials: 'omit' };
 
   function bootPortfolio() {
     if (booted) return;
+    var pre = window.__BOOT_FETCH;
+    window.__BOOT_FETCH = null;
+    var pPortfolio = (pre && pre[0]) ? pre[0] : fetch('data/portfolio.json');
+    var pLive = (pre && pre[1]) ? pre[1] : fetch('data/github_live.json');
     Promise.all([
-      fetch('data/portfolio.json', FETCH_OPTS).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }),
-      fetch('data/github_live.json', FETCH_OPTS).then(function (r) { return r.ok ? r.json() : { repos: {} }; }).catch(function () { return { repos: {} }; })
+      pPortfolio.then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }),
+      pLive.then(function (r) { return r.ok ? r.json() : { repos: {} }; }).catch(function () { return { repos: {} }; })
     ])
       .then(function (results) {
         booted = true;
