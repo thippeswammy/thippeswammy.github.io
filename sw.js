@@ -5,7 +5,7 @@
    - Skips non-GET requests, cross-origin API POSTs, and HTTP Range video streams (preserving native 206 streaming). */
 'use strict';
 
-var CACHE_NAME = 'portfolio-shell-v1';
+var CACHE_NAME = 'portfolio-shell-v2';
 var PRECACHE_URLS = [
   './',
   './index.html',

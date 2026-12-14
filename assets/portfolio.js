@@ -11,6 +11,10 @@
   var stageRegistry = {};
   var detailRegistry = {};
   var liveRepos = {};
+  var liveContribs = null;
+  var ghActiveYear = 'last';
+  var ghReplayRaf = null;
+  var ghCountRaf = null;
 
   var ICON = {
     link: '<svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 007.5.5l3-3a5 5 0 00-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 00-7.5-.5l-3 3a5 5 0 007 7l1.7-1.7"/></svg>',
@@ -113,6 +117,338 @@
     if (r.pushedAt) bits.push('Updated ' + esc(formatMonth(r.pushedAt)));
     if (!bits.length) return '';
     return '<span class="gh-meta-strip">' + bits.join(' · ') + '</span>';
+  }
+
+  /* ---------- GitHub Activity & Contributions Calendar (0ms synced + offline-ready) ---------- */
+  var GH_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var GH_DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+  function unpackContribPeriod(packed) {
+    if (!packed || !packed.from) return null;
+    var counts = Array.isArray(packed.counts)
+      ? packed.counts
+      : String(packed.counts || '').split(',').map(function (x) { return parseInt(x, 10) || 0; });
+    var levels = String(packed.levels || '');
+    var parts = packed.from.split('-');
+    var y0 = parseInt(parts[0], 10), m0 = parseInt(parts[1], 10) - 1, d0 = parseInt(parts[2], 10);
+    var days = [];
+    for (var i = 0; i < counts.length; i++) {
+      var dt = new Date(Date.UTC(y0, m0, d0 + i));
+      var iso = dt.toISOString().slice(0, 10);
+      days.push({
+        date: iso,
+        dow: dt.getUTCDay(),
+        month: dt.getUTCMonth(),
+        year: dt.getUTCFullYear(),
+        day: dt.getUTCDate(),
+        count: counts[i] || 0,
+        level: levels.charAt(i) || '0'
+      });
+    }
+    var weeks = [];
+    var cur = [];
+    days.forEach(function (d, idx) {
+      if (d.dow === 0 && cur.length) {
+        weeks.push(cur);
+        cur = [];
+      }
+      if (idx === 0 && d.dow > 0) {
+        for (var p = 0; p < d.dow; p++) cur.push({ pad: true });
+      }
+      cur.push(d);
+    });
+    if (cur.length) {
+      while (cur.length < 7) cur.push({ pad: true });
+      weeks.push(cur);
+    }
+
+    var longestStreak = 0, runStreak = 0, activeDays = 0;
+    var peak = { count: 0, date: '' };
+    days.forEach(function (d) {
+      if (d.count > 0) {
+        activeDays++;
+        runStreak++;
+        if (runStreak > longestStreak) longestStreak = runStreak;
+        if (d.count >= peak.count) peak = { count: d.count, date: d.date };
+      } else {
+        runStreak = 0;
+      }
+    });
+    var total = typeof packed.total === 'number'
+      ? packed.total
+      : days.reduce(function (s, d) { return s + d.count; }, 0);
+    var weeklyAvg = weeks.length ? (total / weeks.length) : 0;
+
+    return {
+      total: total,
+      from: packed.from,
+      to: packed.to || (days.length ? days[days.length - 1].date : packed.from),
+      days: days,
+      weeks: weeks,
+      longestStreak: longestStreak,
+      activeDays: activeDays,
+      peak: peak,
+      weeklyAvg: weeklyAvg
+    };
+  }
+
+  function formatShortDate(iso) {
+    if (!iso || iso.length < 10) return '';
+    var p = iso.split('-');
+    var m = parseInt(p[1], 10) - 1;
+    var d = parseInt(p[2], 10);
+    return (GH_MONTHS[m] || '') + ' ' + d + ', ' + p[0];
+  }
+
+  function formatFullDay(iso) {
+    if (!iso || iso.length < 10) return '';
+    var p = iso.split('-');
+    var dt = new Date(Date.UTC(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10)));
+    return GH_DOW[dt.getUTCDay()] + ', ' + GH_MONTHS[dt.getUTCMonth()] + ' ' + dt.getUTCDate() + ', ' + dt.getUTCFullYear();
+  }
+
+  function getContribYearKeys() {
+    if (!liveContribs || !liveContribs.years) return [];
+    return Object.keys(liveContribs.years).sort(function (a, b) { return Number(b) - Number(a); });
+  }
+
+  function renderActivitySection(githubUrl) {
+    if (!liveContribs || !liveContribs.lastYear) return '';
+    var yearKeys = getContribYearKeys();
+    var h = '<section class="part activity-part" id="activity">';
+    h += '<div class="card gh-card reveal">';
+    h += '<div class="gh-top">';
+    h += '<div class="gh-head-l">';
+    h += '<div class="gh-kicker"><span class="gh-live-dot" aria-hidden="true"></span><span>GitHub Activity · Commits &amp; Contributions</span></div>';
+    h += '<div class="gh-stat-row">';
+    h += '<span class="gh-total" id="gh-total">0</span>';
+    h += '<span class="gh-stat-lbl" id="gh-stat-lbl">contributions in the last year</span>';
+    h += '<span class="gh-period" id="gh-period"></span>';
+    h += copyBtn('activity', 'GitHub Activity');
+    h += '</div></div>';
+
+    h += '<div class="gh-controls">';
+    h += '<div class="gh-years" role="tablist" aria-label="Contribution period">';
+    h += '<button type="button" class="gh-yr active" role="tab" aria-selected="true" data-gh-year="last">Last Year</button>';
+    yearKeys.forEach(function (yr) {
+      h += '<button type="button" class="gh-yr" role="tab" aria-selected="false" data-gh-year="' + esc(yr) + '">' + esc(yr) + '</button>';
+    });
+    h += '</div>';
+    h += '<button type="button" class="gh-replay" data-gh-replay title="Replay activity timeline" aria-label="Replay activity timeline">▶ Replay</button>';
+    h += '</div></div>';
+
+    h += '<div class="gh-cal-scroll" id="gh-cal-scroll" data-lenis-prevent></div>';
+
+    h += '<div class="gh-foot">';
+    h += '<div class="gh-kpis" id="gh-kpis"></div>';
+    h += '<div class="gh-legend-wrap">';
+    h += '<div class="gh-legend" aria-label="Contribution intensity legend"><span>Less</span>' +
+      '<i class="gh-leg" data-level="0"></i><i class="gh-leg" data-level="1"></i><i class="gh-leg" data-level="2"></i><i class="gh-leg" data-level="3"></i><i class="gh-leg" data-level="4"></i>' +
+      '<span>More</span></div>';
+    if (githubUrl) {
+      h += '<a class="gh-prof-link" href="' + esc(githubUrl) + '" target="_blank" rel="noopener">GitHub Profile ↗</a>';
+    }
+    h += '</div></div>';
+    h += '</div></section>';
+    return h;
+  }
+
+  function animateGhNumber(el, target, durMs) {
+    if (!el) return;
+    if (ghCountRaf) { cancelAnimationFrame(ghCountRaf); ghCountRaf = null; }
+    if (REDUCED || !durMs || durMs <= 0) {
+      el.textContent = target.toLocaleString();
+      return;
+    }
+    var t0 = performance.now();
+    function step(now) {
+      var p = Math.min(1, (now - t0) / durMs);
+      var eased = p === 1 ? 1 : 1 - Math.pow(2, -10 * p);
+      el.textContent = Math.round(eased * target).toLocaleString();
+      if (p < 1) ghCountRaf = requestAnimationFrame(step);
+      else ghCountRaf = null;
+    }
+    ghCountRaf = requestAnimationFrame(step);
+  }
+
+  function cancelGhReplay() {
+    if (ghReplayRaf) { cancelAnimationFrame(ghReplayRaf); ghReplayRaf = null; }
+    var dimmed = document.querySelectorAll('.gh-day.replay-dim');
+    for (var i = 0; i < dimmed.length; i++) dimmed[i].classList.remove('replay-dim');
+  }
+
+  function mountActivityPeriod(yearKey, opts) {
+    opts = opts || {};
+    if (!liveContribs) return;
+    cancelGhReplay();
+    ghActiveYear = yearKey || 'last';
+    var packed = ghActiveYear === 'last'
+      ? liveContribs.lastYear
+      : (liveContribs.years && liveContribs.years[ghActiveYear]);
+    if (!packed) return;
+    var parsed = unpackContribPeriod(packed);
+    if (!parsed) return;
+
+    var totalEl = document.getElementById('gh-total');
+    var lblEl = document.getElementById('gh-stat-lbl');
+    var periodEl = document.getElementById('gh-period');
+    var scrollEl = document.getElementById('gh-cal-scroll');
+    var kpisEl = document.getElementById('gh-kpis');
+    if (!scrollEl) return;
+
+    document.querySelectorAll('[data-gh-year]').forEach(function (btn) {
+      var act = btn.getAttribute('data-gh-year') === ghActiveYear;
+      btn.classList.toggle('active', act);
+      btn.setAttribute('aria-selected', String(act));
+    });
+
+    if (lblEl) {
+      lblEl.textContent = ghActiveYear === 'last'
+        ? 'contributions in the last year'
+        : ('contributions in ' + ghActiveYear);
+    }
+    if (periodEl) {
+      periodEl.textContent = formatShortDate(parsed.from) + ' – ' + formatShortDate(parsed.to);
+    }
+    animateGhNumber(totalEl, parsed.total, opts.animate ? 900 : 0);
+
+    var W = parsed.weeks.length;
+    var g = '<div class="gh-grid" style="--gh-weeks:' + W + '">';
+    g += '<span class="gh-dow" style="grid-column:1;grid-row:3">Mon</span>';
+    g += '<span class="gh-dow" style="grid-column:1;grid-row:5">Wed</span>';
+    g += '<span class="gh-dow" style="grid-column:1;grid-row:7">Fri</span>';
+
+    var lastMonth = -1;
+    var lastMonthCol = -99;
+    parsed.weeks.forEach(function (wk, wi) {
+      var col = wi + 2;
+      var firstDay = null;
+      for (var di = 0; di < wk.length; di++) {
+        if (!wk[di].pad) { firstDay = wk[di]; break; }
+      }
+      if (firstDay && firstDay.month !== lastMonth) {
+        if (col - lastMonthCol >= 3) {
+          g += '<span class="gh-month" style="grid-row:1;grid-column:' + col + '">' + GH_MONTHS[firstDay.month] + '</span>';
+          lastMonthCol = col;
+        }
+        lastMonth = firstDay.month;
+      }
+      wk.forEach(function (cell, ri) {
+        if (cell.pad) {
+          g += '<span class="gh-day is-pad" style="grid-row:' + (ri + 2) + ';grid-column:' + col + '"></span>';
+        } else {
+          g += '<span class="gh-day" style="grid-row:' + (ri + 2) + ';grid-column:' + col + '" data-level="' + cell.level + '" data-date="' + cell.date + '" data-count="' + cell.count + '" data-week="' + wi + '"></span>';
+        }
+      });
+    });
+    g += '</div>';
+    scrollEl.innerHTML = g;
+
+    if (kpisEl) {
+      var pct = parsed.days.length ? Math.round((parsed.activeDays / parsed.days.length) * 100) : 0;
+      var peakSub = parsed.peak.count > 0 ? formatShortDate(parsed.peak.date) : 'No commits recorded';
+      kpisEl.innerHTML =
+        '<div class="gh-kpi"><b>' + parsed.longestStreak + ' ' + (parsed.longestStreak === 1 ? 'day' : 'days') + '</b><span>Longest streak</span></div>' +
+        '<div class="gh-kpi"><b>' + parsed.activeDays + ' / ' + parsed.days.length + '</b><span>Active days (' + pct + '%)</span></div>' +
+        '<div class="gh-kpi"><b>' + parsed.peak.count + (parsed.peak.count === 1 ? ' contribution' : ' contributions') + '</b><span>Peak · ' + esc(peakSub) + '</span></div>' +
+        '<div class="gh-kpi"><b>' + parsed.weeklyAvg.toFixed(1) + ' / wk</b><span>Weekly average</span></div>';
+    }
+
+    // On narrow mobile screens, anchor horizontal scroll to the latest recent months
+    if (window.innerWidth <= 860 && (ghActiveYear === 'last' || ghActiveYear === String(new Date().getFullYear()))) {
+      requestAnimationFrame(function () {
+        scrollEl.scrollLeft = scrollEl.scrollWidth;
+      });
+    }
+  }
+
+  function replayActivityPeriod() {
+    if (!liveContribs) return;
+    var packed = ghActiveYear === 'last'
+      ? liveContribs.lastYear
+      : (liveContribs.years && liveContribs.years[ghActiveYear]);
+    if (!packed) return;
+    var parsed = unpackContribPeriod(packed);
+    if (!parsed) return;
+    cancelGhReplay();
+    var totalEl = document.getElementById('gh-total');
+    if (REDUCED) {
+      if (totalEl) totalEl.textContent = parsed.total.toLocaleString();
+      return;
+    }
+    var byWeek = [];
+    var weekSums = [];
+    for (var w = 0; w < parsed.weeks.length; w++) { byWeek.push([]); weekSums.push(0); }
+    document.querySelectorAll('#gh-cal-scroll .gh-day:not(.is-pad)').forEach(function (el) {
+      el.classList.add('replay-dim');
+      var wi = parseInt(el.getAttribute('data-week'), 10) || 0;
+      if (byWeek[wi]) {
+        byWeek[wi].push(el);
+        weekSums[wi] += parseInt(el.getAttribute('data-count'), 10) || 0;
+      }
+    });
+    var W = byWeek.length;
+    if (!W) return;
+    if (totalEl) totalEl.textContent = '0';
+    var dur = 1350;
+    var t0 = performance.now();
+    var revealedUpTo = -1;
+    var runningTotal = 0;
+    function tick(now) {
+      var p = Math.min(1, (now - t0) / dur);
+      var targetWeek = Math.min(W - 1, Math.floor(p * W));
+      while (revealedUpTo < targetWeek) {
+        revealedUpTo++;
+        var cells = byWeek[revealedUpTo];
+        for (var c = 0; c < cells.length; c++) cells[c].classList.remove('replay-dim');
+        runningTotal += weekSums[revealedUpTo];
+      }
+      if (totalEl) totalEl.textContent = (p >= 1 ? parsed.total : runningTotal).toLocaleString();
+      if (p < 1) {
+        ghReplayRaf = requestAnimationFrame(tick);
+      } else {
+        ghReplayRaf = null;
+        for (var r = revealedUpTo + 1; r < W; r++) {
+          for (var k = 0; k < byWeek[r].length; k++) byWeek[r][k].classList.remove('replay-dim');
+        }
+        if (totalEl) totalEl.textContent = parsed.total.toLocaleString();
+      }
+    }
+    ghReplayRaf = requestAnimationFrame(tick);
+  }
+
+  function ensureGhTooltip() {
+    var tip = document.getElementById('gh-tip');
+    if (!tip) {
+      tip = document.createElement('div');
+      tip.id = 'gh-tip';
+      tip.className = 'gh-tip';
+      tip.setAttribute('role', 'tooltip');
+      document.body.appendChild(tip);
+    }
+    return tip;
+  }
+
+  function showGhTooltip(dayEl) {
+    var date = dayEl.getAttribute('data-date');
+    if (!date) return;
+    var count = parseInt(dayEl.getAttribute('data-count'), 10) || 0;
+    var tip = ensureGhTooltip();
+    var countTxt = count === 0 ? 'No contributions' : (count.toLocaleString() + (count === 1 ? ' contribution' : ' contributions'));
+    tip.innerHTML = '<b>' + esc(countTxt) + '</b> <span>· ' + esc(formatFullDay(date)) + '</span>';
+    tip.classList.add('show');
+    var r = dayEl.getBoundingClientRect();
+    var tr = tip.getBoundingClientRect();
+    var vw = document.documentElement.clientWidth;
+    var left = Math.round(r.left + r.width / 2 - tr.width / 2);
+    left = Math.max(8, Math.min(vw - tr.width - 8, left));
+    var top = r.top >= tr.height + 16 ? Math.round(r.top - tr.height - 8) : Math.round(r.bottom + 8);
+    tip.style.transform = 'translate3d(' + left + 'px,' + top + 'px,0)';
+  }
+
+  function hideGhTooltip() {
+    var tip = document.getElementById('gh-tip');
+    if (tip) tip.classList.remove('show');
   }
 
   function buildHeroReelDemos() {
@@ -511,6 +847,12 @@
     }
     h += '</div></section>';
 
+    // GitHub Activity & Contributions (top dashboard right below Hero)
+    var hasActivity = !!(liveContribs && liveContribs.lastYear);
+    if (hasActivity) {
+      h += renderActivitySection(P.github);
+    }
+
     // Experience
     h += '<section class="part" id="experience">' + partHead(next(), 'Career', 'Experience', 'experience');
     h += '<div class="timeline">' + d.experience.map(function (j) {
@@ -581,7 +923,8 @@
     document.getElementById('app').innerHTML = h;
 
     // Nav
-    var nav = [{ id: 'experience', label: 'Experience' }]
+    var nav = (hasActivity ? [{ id: 'activity', label: 'Activity' }] : [])
+      .concat([{ id: 'experience', label: 'Experience' }])
       .concat(d.parts.map(function (p) { return { id: p.id, label: p.nav }; }))
       .concat([{ id: 'publication', label: 'Publication' }, { id: 'skills', label: 'Skills' },
         { id: 'education', label: 'Education' }, { id: 'more-work', label: 'More work' }]);
@@ -589,12 +932,14 @@
       '<a href="#contact" class="cta-nav" data-nav="contact">Contact</a>';
 
     document.getElementById('footer').innerHTML = '© ' + new Date().getFullYear() + ' ' + esc(P.name) +
-      ' · <a href="explorer.html">Browse every repository and GitHub activity →</a>';
+      (hasActivity ? ' · <a href="#activity">GitHub activity</a>' : '') +
+      ' · <a href="' + esc(P.github) + '?tab=repositories" target="_blank" rel="noopener">Browse all repositories on GitHub →</a>';
 
     // Collapsible Page Outline / Skeleton Navigator
     var oldOl = document.getElementById('outline-wrap');
     if (oldOl) oldOl.remove();
-    var olItems = [{ id: 'experience', label: 'Experience', children: [] }];
+    var olItems = (hasActivity ? [{ id: 'activity', label: 'GitHub Activity', children: [] }] : [])
+      .concat([{ id: 'experience', label: 'Experience', children: [] }]);
     d.parts.forEach(function (part) {
       var kids = part.featured.map(function (f) { return { id: f.id, label: shortTitle(f.title) }; })
         .concat(part.groups.map(function (g) { return { id: g.id, label: g.title }; }));
@@ -630,6 +975,9 @@
     olWrap.innerHTML = olHtml;
     document.body.appendChild(olWrap);
 
+    if (hasActivity) {
+      mountActivityPeriod('last', { animate: true });
+    }
     if (window.MediaStage) {
       window.MediaStage.mountAll(stageRegistry);
     }
@@ -852,6 +1200,18 @@
 
   function bindEvents() {
     document.addEventListener('click', function (e) {
+      var ghy = e.target.closest('[data-gh-year]');
+      if (ghy) {
+        e.preventDefault();
+        mountActivityPeriod(ghy.getAttribute('data-gh-year'), { animate: true });
+        return;
+      }
+      var ghr = e.target.closest('[data-gh-replay]');
+      if (ghr) {
+        e.preventDefault();
+        replayActivityPeriod();
+        return;
+      }
       var od = e.target.closest('[data-open-detail]');
       if (od && window.MediaStage) {
         e.preventDefault();
@@ -963,13 +1323,21 @@
       }
     });
 
-    // mouse glow
+    // mouse glow + contribution heatmap hover tooltip
     document.addEventListener('mousemove', function (e) {
+      var ghDay = e.target.closest && e.target.closest('.gh-day:not(.is-pad)');
+      if (ghDay) showGhTooltip(ghDay);
+      else hideGhTooltip();
       var card = e.target.closest && e.target.closest('.card');
       if (!card) return;
       var r = card.getBoundingClientRect();
       card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
       card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    }, { passive: true });
+    document.addEventListener('touchstart', function (e) {
+      var ghDay = e.target.closest && e.target.closest('.gh-day:not(.is-pad)');
+      if (ghDay) showGhTooltip(ghDay);
+      else hideGhTooltip();
     }, { passive: true });
 
     // header hide / progress / back-to-top / active nav
@@ -993,10 +1361,22 @@
       }
       owSync.classList.toggle('header-hidden', header.classList.contains('hidden'));
     }
+    var wasMobileCal = window.innerWidth <= 860;
     syncOutlineOffset();
-    window.addEventListener('resize', syncOutlineOffset, { passive: true });
+    window.addEventListener('resize', function () {
+      syncOutlineOffset();
+      var nowMobileCal = window.innerWidth <= 860;
+      if (nowMobileCal && !wasMobileCal) {
+        var sc = document.getElementById('gh-cal-scroll');
+        if (sc && (ghActiveYear === 'last' || ghActiveYear === String(new Date().getFullYear()))) {
+          sc.scrollLeft = sc.scrollWidth;
+        }
+      }
+      wasMobileCal = nowMobileCal;
+    }, { passive: true });
     top.addEventListener('click', function () { history.replaceState(null, '', location.pathname); if (lenis) lenis.scrollTo(0, { duration: 1.6 }); else window.scrollTo({ top: 0, behavior: 'smooth' }); });
     function onScroll() {
+      hideGhTooltip();
       var y = window.scrollY, max = document.documentElement.scrollHeight - window.innerHeight;
       bar.style.width = (max > 0 ? (y / max) * 100 : 0) + '%';
       if (y <= 30) header.classList.remove('hidden');
@@ -1089,6 +1469,7 @@
         booted = true;
         var data = results[0];
         liveRepos = (results[1] && results[1].repos) || {};
+        liveContribs = (results[1] && results[1].contributions) || null;
         render(data);
         if (!eventsBound) {
           eventsBound = true;

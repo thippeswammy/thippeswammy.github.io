@@ -22,6 +22,7 @@ import datetime
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -123,7 +124,7 @@ def collect_repos(portfolio: dict) -> tuple[set[str], set[str]]:
         for f in part.get("featured", []):
             sd = bool(f.get("showDemo") is True)
             register(f.get("repo"), sd)
-            for r in f.get("repos", []) + f.get("mediaRepos", []):
+            for r in f.get("repos", []) + f.get("mediaRepos", []) + f.get("runnerRepos", []):
                 register(r, sd)
             for l in f.get("links", []):
                 register(extract_repo_from_url(l.get("url", "")), sd)
@@ -132,8 +133,10 @@ def collect_repos(portfolio: dict) -> tuple[set[str], set[str]]:
                 sd = bool(it.get("showDemo") is True)
                 rname = extract_repo_from_url(it.get("url", "")) or it.get("repo") or (it.get("name") if " " not in it.get("name", "") else None)
                 register(rname, sd)
-                for r in it.get("mediaRepos", []):
+                for r in it.get("mediaRepos", []) + it.get("runnerRepos", []):
                     register(r, sd)
+                for sec in it.get("repoSections", []):
+                    register(extract_repo_from_url(sec.get("url", "")), sd)
                 for a in it.get("also", []):
                     aname = extract_repo_from_url(a.get("url", "")) or a.get("repo") or (a.get("name") if " " not in a.get("name", "") else None)
                     register(aname, bool(a.get("showDemo") is True))
@@ -216,6 +219,129 @@ def sync_private_release_asset(owner: str, repo: str, rel_obj: dict | None, asse
     return f"media/private/{slug}/{urllib.parse.quote(asset_name)}"
 
 
+LEVEL_MAP = {
+    "NONE": "0",
+    "FIRST_QUARTILE": "1",
+    "SECOND_QUARTILE": "2",
+    "THIRD_QUARTILE": "3",
+    "FOURTH_QUARTILE": "4",
+}
+
+
+def _pack_calendar_days(total: int, raw_days: list[dict]) -> dict | None:
+    by_date: dict[str, tuple[int, str]] = {}
+    for d in raw_days:
+        dt = d.get("date")
+        if not dt:
+            continue
+        cnt = int(d.get("contributionCount", d.get("count", 0)) or 0)
+        raw_lvl = d.get("contributionLevel", d.get("level", 0))
+        lvl = LEVEL_MAP.get(str(raw_lvl), str(raw_lvl) if str(raw_lvl) in "01234" else "0")
+        by_date[dt] = (cnt, lvl)
+    if not by_date:
+        return None
+    start_s = min(by_date)
+    end_s = max(by_date)
+    cur = datetime.date.fromisoformat(start_s)
+    end_d = datetime.date.fromisoformat(end_s)
+    counts: list[int] = []
+    levels: list[str] = []
+    while cur <= end_d:
+        cnt, lvl = by_date.get(cur.isoformat(), (0, "0"))
+        counts.append(cnt)
+        levels.append(lvl)
+        cur += datetime.timedelta(days=1)
+    return {
+        "total": int(total),
+        "from": start_s,
+        "to": end_s,
+        "counts": ",".join(str(c) for c in counts),
+        "levels": "".join(levels),
+    }
+
+
+def sync_contributions(owner: str, token: str, prev_contribs: dict | None = None, start_year: int = 2020) -> dict | None:
+    """Sync rolling last-year + per-year contribution calendars via GitHub GraphQL (zero private names/URLs)."""
+    now = datetime.datetime.now(datetime.timezone.utc)
+    cur_year = now.year
+    years = list(range(start_year, cur_year + 1))
+
+    if token:
+        fields = [
+            "lastYear: contributionsCollection { contributionCalendar { totalContributions weeks { contributionDays { date contributionCount contributionLevel } } } }"
+        ]
+        for y in years:
+            f_iso = f"{y}-01-01T00:00:00Z"
+            t_iso = now.strftime("%Y-%m-%dT23:59:59Z") if y == cur_year else f"{y}-12-31T23:59:59Z"
+            fields.append(
+                f'y{y}: contributionsCollection(from: "{f_iso}", to: "{t_iso}") {{ contributionCalendar {{ totalContributions weeks {{ contributionDays {{ date contributionCount contributionLevel }} }} }} }}'
+            )
+        query = "query($login: String!) { user(login: $login) {\n" + "\n".join(fields) + "\n} }"
+        req = urllib.request.Request(
+            "https://api.github.com/graphql",
+            data=json.dumps({"query": query, "variables": {"login": owner}}).encode("utf-8"),
+            headers={
+                "Authorization": f"Bearer {token}",
+                "Content-Type": "application/json",
+                "User-Agent": "thippeswammy-portfolio-sync",
+            },
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=45) as resp:
+                payload = json.loads(resp.read().decode("utf-8"))
+            user_node = (payload.get("data") or {}).get("user") or {}
+            if user_node:
+                def extract(node: dict) -> dict | None:
+                    cal = (node or {}).get("contributionCalendar") or {}
+                    flat = [d for w in cal.get("weeks", []) for d in w.get("contributionDays", [])]
+                    return _pack_calendar_days(int(cal.get("totalContributions", 0)), flat)
+
+                last_packed = extract(user_node.get("lastYear"))
+                years_packed = {}
+                for y in years:
+                    yp = extract(user_node.get(f"y{y}"))
+                    if yp:
+                        years_packed[str(y)] = yp
+                if last_packed and years_packed:
+                    print(f"  [CONTRIB] GraphQL synced lastYear={last_packed['total']} across {len(years_packed)} years ({start_year}-{cur_year})")
+                    return {
+                        "startYear": start_year,
+                        "lastYear": last_packed,
+                        "years": years_packed,
+                    }
+        except Exception as e:
+            print(f"  [WARN] GraphQL contributions sync failed ({e}); falling back")
+
+    # Public unauthenticated fallback via jogruber API if token missing/lacks GraphQL access
+    try:
+        url = f"https://github-contributions-api.jogruber.de/v4/{owner}"
+        req = urllib.request.Request(url, headers={"User-Agent": "thippeswammy-portfolio-sync"})
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            pub = json.loads(resp.read().decode("utf-8"))
+        all_days = pub.get("contributions") or []
+        totals = pub.get("total") or {}
+        today_s = now.strftime("%Y-%m-%d")
+        past_days = sorted([d for d in all_days if d.get("date", "") <= today_s], key=lambda x: x["date"])
+        last_slice = past_days[-371:]
+        last_packed = _pack_calendar_days(sum(int(d.get("count", 0)) for d in last_slice), last_slice)
+        years_packed = {}
+        for y in years:
+            ys = str(y)
+            ydays = [d for d in past_days if d.get("date", "").startswith(ys)]
+            if ydays:
+                ytot = int(totals.get(ys, sum(int(d.get("count", 0)) for d in ydays)))
+                yp = _pack_calendar_days(ytot, ydays)
+                if yp:
+                    years_packed[ys] = yp
+        if last_packed:
+            print(f"  [CONTRIB] Public fallback synced lastYear={last_packed['total']}")
+            return {"startYear": start_year, "lastYear": last_packed, "years": years_packed}
+    except Exception as e:
+        print(f"  [WARN] Public contributions fallback failed ({e})")
+
+    return prev_contribs
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--portfolio", default=str(PORTFOLIO_PATH))
@@ -236,12 +362,31 @@ def main():
 
     # Previous good snapshot: used as a fallback so a transient API failure never wipes live data
     prev = {}
+    prev_contribs = None
     prev_path = Path(args.out)
     if prev_path.exists():
         try:
-            prev = json.loads(prev_path.read_text(encoding="utf-8")).get("repos", {})
+            prev_doc = json.loads(prev_path.read_text(encoding="utf-8"))
+            prev = prev_doc.get("repos", {})
+            prev_contribs = prev_doc.get("contributions")
         except Exception:
             prev = {}
+
+    # Purge stale mirrored private media directories for any repo no longer opted in
+    priv_root = media_out / "private"
+    if priv_root.exists():
+        allowed_slugs = {
+            (rk if split_owner_repo(rk)[0] == DEFAULT_OWNER else f"{split_owner_repo(rk)[0]}__{split_owner_repo(rk)[1]}")
+            for rk in opted_in_private
+        }
+        for child in priv_root.iterdir():
+            if child.is_dir() and child.name not in allowed_slugs:
+                shutil.rmtree(child, ignore_errors=True)
+                print(f"  [CLEAN] Removed revoked private media mirror: {child}")
+
+    contribs = sync_contributions(DEFAULT_OWNER, token, prev_contribs=prev_contribs)
+    if contribs:
+        result["contributions"] = contribs
 
     for repo_key in sorted(all_repos, key=str.lower):
         owner, repo = split_owner_repo(repo_key)
