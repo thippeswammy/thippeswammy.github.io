@@ -12,13 +12,6 @@
           "out": "face_recognition_auto_tagging.mp4",
           "title": "One-Shot Face Recognition with Auto-Tagging & Depth Sensing",
           "max_width": 1280
-        },
-        {
-          "type": "video",
-          "source": "local:face_recognition/face_recognition_with_auto_training.mp4",
-          "out": "face_recognition_auto_training.mp4",
-          "title": "Face Recognition — Automated Data Collection & Supervised Training",
-          "max_width": 1280
         }
       ]
     },
@@ -317,52 +310,6 @@
           "title": "04 · HybridNets Multi-Task ONNX — Forest 4-Quadrant Diagnostic HUD",
           "max_width": 1280,
           "crf": 25
-        },
-        {
-          "type": "video",
-          "source": "local:lane_lines_detection/04-hybridnets-multitask-onnx/method_demo__bird_eye_view.gif",
-          "out": "hybridnets_bev_demo.mp4",
-          "title": "04 · HybridNets Multi-Task ONNX — Bird's-Eye View (BEV) Projection",
-          "max_width": 960,
-          "crf": 24,
-          "fit": "contain"
-        },
-        {
-          "type": "video",
-          "source": "local:lane_lines_detection/03-unet-road-segmentation/unet_road_segmentation_inference.gif",
-          "out": "unet_road_segmentation.mp4",
-          "title": "03 · U-Net Road Segmentation (ONNX) — Semantic Driveable Area Inference",
-          "max_width": 880,
-          "crf": 24
-        },
-        {
-          "type": "video",
-          "source": "local:lane_lines_detection/02-curved-lane-sliding-window/history_search__advanced_lane_finding.gif",
-          "out": "curved_lane_history_search.mp4",
-          "title": "02B · Curved Lanes (history-search) — Prior-Frame Polynomial Tracking",
-          "max_width": 960,
-          "crf": 24
-        },
-        {
-          "type": "video",
-          "source": "local:lane_lines_detection/02-curved-lane-sliding-window/hls_sobel__output_sample.gif",
-          "out": "curved_lane_hls_sobel.mp4",
-          "title": "02A · Curved Lanes (hls-sobel-interactive) — BEV Sliding Window & Polyfit",
-          "max_width": 960,
-          "crf": 24
-        },
-        {
-          "type": "image",
-          "source": "local:lane_lines_detection/02-curved-lane-sliding-window/ycrcb_queue_smoothed__lane.png",
-          "out": "curved_lane_ycrcb_queue.webp",
-          "title": "02C · Curved Lanes (ycrcb-queue-smoothed) — Shadow-Resilient Queue Smoothing",
-          "fit": "contain"
-        },
-        {
-          "type": "image",
-          "repoPath": "methods/01-straight-lane-hough/laneLines_thirdPass.jpg",
-          "title": "01 · Straight Lane Hough (01-straight-lane-hough) — Canny + ROI Extrapolation",
-          "fit": "contain"
         }
       ]
     },
@@ -494,20 +441,6 @@
           "out": "rviz_nav_mesh.webp",
           "title": "Generated 3D Navigation Mesh in RViz2",
           "fit": "contain"
-        },
-        {
-          "type": "video",
-          "source": "github:3d_robot/master/mesh_navigation/docs/images/controllers/mesh_mppi.gif",
-          "out": "mesh_navigation_mppi.mp4",
-          "title": "3D Mesh-Based MPPI Navigation over Uneven Terrain",
-          "max_width": 1280
-        },
-        {
-          "type": "image",
-          "source": "github:3d_robot/master/elevation_mapping_cupy/docs/media/overview.png",
-          "out": "elevation_mapping_overview.webp",
-          "title": "GPU Elevation Mapping & Terrain Decomposition",
-          "fit": "contain"
         }
       ]
     },
@@ -624,28 +557,7 @@
     },
     "EceProject": {
       "branch": "master",
-      "items": [
-        {
-          "type": "video",
-          "source": "github:EceProject/master/Arduino Uno/FireTracking/assets/video1.mp4",
-          "out": "fire_tracking_demo_01.mp4",
-          "title": "Embedded Vision Fire Detection & Tracking Demo",
-          "max_width": 1280
-        },
-        {
-          "type": "video",
-          "source": "github:EceProject/master/Arduino Uno/Resources/Media/fire2.mp4",
-          "out": "fire_tracking_demo_02.mp4",
-          "title": "Real-Time Flame Tracking Test Sequence",
-          "max_width": 1280
-        },
-        {
-          "type": "image",
-          "source": "github:EceProject/master/Arduino Uno/FireTracking/assets/Images/fireImages1.png",
-          "out": "fire_tracking_frame_01.webp",
-          "title": "Fire Tracking Vision Pipeline Snapshot"
-        }
-      ]
+      "items": []
     },
     "SpeechCalculator": {
       "branch": "main",
