@@ -260,59 +260,78 @@ def _pack_calendar_days(total: int, raw_days: list[dict]) -> dict | None:
     }
 
 
-def sync_contributions(owner: str, token: str, prev_contribs: dict | None = None, start_year: int = 2020) -> dict | None:
-    """Sync rolling last-year + per-year contribution calendars via GitHub GraphQL (zero private names/URLs)."""
+def sync_contributions(owner: str, token: str, prev_contribs: dict | None = None) -> dict | None:
+    """Sync rolling last-year + per-year contribution calendars dynamically (no hardcoded years)."""
     now = datetime.datetime.now(datetime.timezone.utc)
     cur_year = now.year
-    years = list(range(start_year, cur_year + 1))
 
     if token:
-        fields = [
-            "lastYear: contributionsCollection { contributionCalendar { totalContributions weeks { contributionDays { date contributionCount contributionLevel } } } }"
-        ]
-        for y in years:
-            f_iso = f"{y}-01-01T00:00:00Z"
-            t_iso = now.strftime("%Y-%m-%dT23:59:59Z") if y == cur_year else f"{y}-12-31T23:59:59Z"
-            fields.append(
-                f'y{y}: contributionsCollection(from: "{f_iso}", to: "{t_iso}") {{ contributionCalendar {{ totalContributions weeks {{ contributionDays {{ date contributionCount contributionLevel }} }} }} }}'
-            )
-        query = "query($login: String!) { user(login: $login) {\n" + "\n".join(fields) + "\n} }"
-        req = urllib.request.Request(
-            "https://api.github.com/graphql",
-            data=json.dumps({"query": query, "variables": {"login": owner}}).encode("utf-8"),
-            headers={
-                "Authorization": f"Bearer {token}",
-                "Content-Type": "application/json",
-                "User-Agent": "thippeswammy-portfolio-sync",
-            },
-        )
+        # Step 1: Discover active contributionYears dynamically from GitHub GraphQL
+        yr_query = "query($login: String!) { user(login: $login) { contributionsCollection { contributionYears } } }"
+        years: list[int] = []
         try:
-            with urllib.request.urlopen(req, timeout=45) as resp:
-                payload = json.loads(resp.read().decode("utf-8"))
-            user_node = (payload.get("data") or {}).get("user") or {}
-            if user_node:
-                def extract(node: dict) -> dict | None:
-                    cal = (node or {}).get("contributionCalendar") or {}
-                    flat = [d for w in cal.get("weeks", []) for d in w.get("contributionDays", [])]
-                    return _pack_calendar_days(int(cal.get("totalContributions", 0)), flat)
-
-                last_packed = extract(user_node.get("lastYear"))
-                years_packed = {}
-                for y in years:
-                    yp = extract(user_node.get(f"y{y}"))
-                    if yp:
-                        years_packed[str(y)] = yp
-                if last_packed and years_packed:
-                    print(f"  [CONTRIB] GraphQL synced lastYear={last_packed['total']} across {len(years_packed)} years ({start_year}-{cur_year})")
-                    return {
-                        "startYear": start_year,
-                        "lastYear": last_packed,
-                        "years": years_packed,
-                    }
+            yr_req = urllib.request.Request(
+                "https://api.github.com/graphql",
+                data=json.dumps({"query": yr_query, "variables": {"login": owner}}).encode("utf-8"),
+                headers={
+                    "Authorization": f"Bearer {token}",
+                    "Content-Type": "application/json",
+                    "User-Agent": "thippeswammy-portfolio-sync",
+                },
+            )
+            with urllib.request.urlopen(yr_req, timeout=30) as resp:
+                yr_payload = json.loads(resp.read().decode("utf-8"))
+            raw_years = (((yr_payload.get("data") or {}).get("user") or {}).get("contributionsCollection") or {}).get("contributionYears") or []
+            years = sorted({int(y) for y in raw_years} | {cur_year})
         except Exception as e:
-            print(f"  [WARN] GraphQL contributions sync failed ({e}); falling back")
+            print(f"  [WARN] Could not query contributionYears ({e})")
 
-    # Public unauthenticated fallback via jogruber API if token missing/lacks GraphQL access
+        if years:
+            fields = [
+                "lastYear: contributionsCollection { contributionCalendar { totalContributions weeks { contributionDays { date contributionCount contributionLevel } } } }"
+            ]
+            for y in years:
+                f_iso = f"{y}-01-01T00:00:00Z"
+                t_iso = now.strftime("%Y-%m-%dT23:59:59Z") if y == cur_year else f"{y}-12-31T23:59:59Z"
+                fields.append(
+                    f'y{y}: contributionsCollection(from: "{f_iso}", to: "{t_iso}") {{ contributionCalendar {{ totalContributions weeks {{ contributionDays {{ date contributionCount contributionLevel }} }} }} }}'
+                )
+            query = "query($login: String!) { user(login: $login) {\n" + "\n".join(fields) + "\n} }"
+            req = urllib.request.Request(
+                "https://api.github.com/graphql",
+                data=json.dumps({"query": query, "variables": {"login": owner}}).encode("utf-8"),
+                headers={
+                    "Authorization": f"Bearer {token}",
+                    "Content-Type": "application/json",
+                    "User-Agent": "thippeswammy-portfolio-sync",
+                },
+            )
+            try:
+                with urllib.request.urlopen(req, timeout=45) as resp:
+                    payload = json.loads(resp.read().decode("utf-8"))
+                user_node = (payload.get("data") or {}).get("user") or {}
+                if user_node:
+                    def extract(node: dict) -> dict | None:
+                        cal = (node or {}).get("contributionCalendar") or {}
+                        flat = [d for w in cal.get("weeks", []) for d in w.get("contributionDays", [])]
+                        return _pack_calendar_days(int(cal.get("totalContributions", 0)), flat)
+
+                    last_packed = extract(user_node.get("lastYear"))
+                    years_packed = {}
+                    for y in years:
+                        yp = extract(user_node.get(f"y{y}"))
+                        if yp:
+                            years_packed[str(y)] = yp
+                    if last_packed and years_packed:
+                        print(f"  [CONTRIB] GraphQL synced lastYear={last_packed['total']} across {len(years_packed)} dynamic years ({min(years)}-{max(years)})")
+                        return {
+                            "lastYear": last_packed,
+                            "years": years_packed,
+                        }
+            except Exception as e:
+                print(f"  [WARN] GraphQL contributions sync failed ({e}); falling back")
+
+    # Public unauthenticated fallback via jogruber API (discovers all years dynamically from response)
     try:
         url = f"https://github-contributions-api.jogruber.de/v4/{owner}"
         req = urllib.request.Request(url, headers={"User-Agent": "thippeswammy-portfolio-sync"})
@@ -322,11 +341,12 @@ def sync_contributions(owner: str, token: str, prev_contribs: dict | None = None
         totals = pub.get("total") or {}
         today_s = now.strftime("%Y-%m-%d")
         past_days = sorted([d for d in all_days if d.get("date", "") <= today_s], key=lambda x: x["date"])
-        last_slice = past_days[-371:]
+        last_cutoff = (now.date() - datetime.timedelta(days=365)).isoformat()
+        last_slice = [d for d in past_days if d.get("date", "") >= last_cutoff]
         last_packed = _pack_calendar_days(sum(int(d.get("count", 0)) for d in last_slice), last_slice)
+        dyn_years = sorted({d["date"][:4] for d in past_days if len(d.get("date", "")) >= 4})
         years_packed = {}
-        for y in years:
-            ys = str(y)
+        for ys in dyn_years:
             ydays = [d for d in past_days if d.get("date", "").startswith(ys)]
             if ydays:
                 ytot = int(totals.get(ys, sum(int(d.get("count", 0)) for d in ydays)))
@@ -335,7 +355,7 @@ def sync_contributions(owner: str, token: str, prev_contribs: dict | None = None
                     years_packed[ys] = yp
         if last_packed:
             print(f"  [CONTRIB] Public fallback synced lastYear={last_packed['total']}")
-            return {"startYear": start_year, "lastYear": last_packed, "years": years_packed}
+            return {"lastYear": last_packed, "years": years_packed}
     except Exception as e:
         print(f"  [WARN] Public contributions fallback failed ({e})")
 
