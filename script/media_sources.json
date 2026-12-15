@@ -310,6 +310,52 @@
           "title": "04 · HybridNets Multi-Task ONNX — Forest 4-Quadrant Diagnostic HUD",
           "max_width": 1280,
           "crf": 25
+        },
+        {
+          "type": "video",
+          "source": "local:lane_lines_detection/04-hybridnets-multitask-onnx/method_demo__bird_eye_view.gif",
+          "out": "hybridnets_bev_demo.mp4",
+          "title": "04 · HybridNets bird's-eye view: upstream demo from ibaiGorordo's ONNX-HybridNets",
+          "max_width": 960,
+          "crf": 24,
+          "fit": "contain"
+        },
+        {
+          "type": "video",
+          "source": "local:lane_lines_detection/03-unet-road-segmentation/unet_road_segmentation_inference.gif",
+          "out": "unet_road_segmentation.mp4",
+          "title": "03 · U-Net road segmentation: demo from the upstream U-Net project",
+          "max_width": 880,
+          "crf": 24
+        },
+        {
+          "type": "video",
+          "source": "local:lane_lines_detection/02-curved-lane-sliding-window/history_search__advanced_lane_finding.gif",
+          "out": "curved_lane_history_search.mp4",
+          "title": "02B · Curved lanes, history search: demo from OanaGaskey's Lane-Lines-Detection",
+          "max_width": 960,
+          "crf": 24
+        },
+        {
+          "type": "video",
+          "source": "local:lane_lines_detection/02-curved-lane-sliding-window/hls_sobel__output_sample.gif",
+          "out": "curved_lane_hls_sobel.mp4",
+          "title": "02A · Curved lanes, HLS and Sobel: upstream demo",
+          "max_width": 960,
+          "crf": 24
+        },
+        {
+          "type": "image",
+          "source": "local:lane_lines_detection/02-curved-lane-sliding-window/ycrcb_queue_smoothed__lane.png",
+          "out": "curved_lane_ycrcb_queue.webp",
+          "title": "02C · Curved lanes, YCrCb queue smoothing: output from UjjwalSaxena's project",
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "repoPath": "methods/01-straight-lane-hough/laneLines_thirdPass.jpg",
+          "title": "01 · Straight lanes with Hough: sample image from the Udacity starter project",
+          "fit": "contain"
         }
       ]
     },
@@ -558,20 +604,6 @@
     "EceProject": {
       "branch": "master",
       "items": [
-        {
-          "type": "video",
-          "source": "github:EceProject/master/Arduino Uno/FireTracking/assets/video1.mp4",
-          "out": "fire_tracking_demo_01.mp4",
-          "title": "Fire test clip (downloaded visual-effects video) used with the fire scripts",
-          "max_width": 1280
-        },
-        {
-          "type": "video",
-          "source": "github:EceProject/master/Arduino Uno/Resources/Media/fire2.mp4",
-          "out": "fire_tracking_demo_02.mp4",
-          "title": "Bonfire test clip (downloaded stock footage) used with the fire scripts",
-          "max_width": 1280
-        },
         {
           "type": "image",
           "source": "github:EceProject/master/Arduino Uno/FireTracking/assets/Images/fireImages1.png",
