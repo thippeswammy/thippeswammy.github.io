@@ -557,7 +557,28 @@
     },
     "EceProject": {
       "branch": "master",
-      "items": []
+      "items": [
+        {
+          "type": "video",
+          "source": "github:EceProject/master/Arduino Uno/FireTracking/assets/video1.mp4",
+          "out": "fire_tracking_demo_01.mp4",
+          "title": "Fire test clip (downloaded visual-effects video) used with the fire scripts",
+          "max_width": 1280
+        },
+        {
+          "type": "video",
+          "source": "github:EceProject/master/Arduino Uno/Resources/Media/fire2.mp4",
+          "out": "fire_tracking_demo_02.mp4",
+          "title": "Bonfire test clip (downloaded stock footage) used with the fire scripts",
+          "max_width": 1280
+        },
+        {
+          "type": "image",
+          "source": "github:EceProject/master/Arduino Uno/FireTracking/assets/Images/fireImages1.png",
+          "out": "fire_tracking_frame_01.webp",
+          "title": "Fire test pictures loaded by FireByImages.py"
+        }
+      ]
     },
     "SpeechCalculator": {
       "branch": "main",

@@ -605,7 +605,38 @@
       "defaultBranch": "master",
       "htmlUrl": "https://github.com/thippeswammy/EceProject",
       "homepage": "",
-      "demos": [],
+      "demos": [
+        {
+          "type": "video",
+          "src": "https://raw.githubusercontent.com/thippeswammy/EceProject/master/assets/portfolio/fire_tracking_demo_01.mp4",
+          "title": "Fire test clip (downloaded visual-effects video) used with the fire scripts",
+          "repo": "EceProject",
+          "poster": "https://raw.githubusercontent.com/thippeswammy/EceProject/master/assets/portfolio/fire_tracking_demo_01.poster.webp",
+          "width": 1280,
+          "height": 720,
+          "duration": 36.83,
+          "hasAudio": true
+        },
+        {
+          "type": "video",
+          "src": "https://raw.githubusercontent.com/thippeswammy/EceProject/master/assets/portfolio/fire_tracking_demo_02.mp4",
+          "title": "Bonfire test clip (downloaded stock footage) used with the fire scripts",
+          "repo": "EceProject",
+          "poster": "https://raw.githubusercontent.com/thippeswammy/EceProject/master/assets/portfolio/fire_tracking_demo_02.poster.webp",
+          "width": 480,
+          "height": 270,
+          "duration": 15.85,
+          "hasAudio": false
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/EceProject/master/assets/portfolio/fire_tracking_frame_01.webp",
+          "title": "Fire test pictures loaded by FireByImages.py",
+          "repo": "EceProject",
+          "width": 640,
+          "height": 480
+        }
+      ],
       "runners": []
     },
     "FaceRecognition": {
