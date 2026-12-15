@@ -85,10 +85,20 @@
     return '<div class="f-tech">' + text + '</div>';
   }
 
+  // Look up live repo data by key, or by the repo's current GitHub name (handles renamed repos)
+  function getLiveRepo(name) {
+    if (!name) return null;
+    if (liveRepos[name]) return liveRepos[name];
+    for (var k in liveRepos) {
+      if (Object.prototype.hasOwnProperty.call(liveRepos, k) && liveRepos[k] && liveRepos[k].name === name) return liveRepos[k];
+    }
+    return null;
+  }
+
   function collectDemos(repoNames, allowPrivate) {
     var out = [];
     (repoNames || []).forEach(function (name) {
-      var r = liveRepos[name];
+      var r = getLiveRepo(name);
       if (!r || !r.demos || !r.demos.length) return;
       if (r.private && !allowPrivate) return;
       r.demos.forEach(function (d) { out.push(d); });
@@ -99,7 +109,7 @@
   function collectRunners(repoNames) {
     var out = [];
     (repoNames || []).forEach(function (name) {
-      var r = liveRepos[name];
+      var r = getLiveRepo(name);
       if (!r || r.private || !r.runners || !r.runners.length) return;
       r.runners.forEach(function (a) {
         out.push({ repo: name, name: a.name, url: a.url, ext: a.ext, size: a.size });
@@ -109,7 +119,7 @@
   }
 
   function renderMetaStrip(repoName) {
-    var r = repoName && liveRepos[repoName];
+    var r = repoName && getLiveRepo(repoName);
     if (!r) return '';
     var bits = [];
     if (r.stars > 0) bits.push('<span class="star">★ ' + r.stars + '</span>');
@@ -657,7 +667,7 @@
     var picks = ['AutoSegmentor', 'ADAS-for-Indian-Road-Vehicle', 'DROID_slam', 'LaneLinesDetection', 'LaneMappingTool', 'MBD-dSPACE'];
     var out = [];
     picks.forEach(function (name) {
-      var r = liveRepos[name];
+      var r = getLiveRepo(name);
       if (!r || r.private || !r.demos || !r.demos.length) return;
       var firstVid = r.demos.find(function (d) { return d.type === 'video'; }) || r.demos[0];
       if (firstVid) {
@@ -802,12 +812,18 @@
     var stageId = 'stage-repo-' + slug(it.name);
     var detailId = 'detail-repo-' + slug(it.name);
     var hasStage = demos.length > 0 && window.MediaStage;
-    var live = mainRepo && liveRepos[mainRepo];
+    var live = mainRepo && getLiveRepo(mainRepo);
 
     var repoLinks = [];
     if (it.url) repoLinks.push({ label: it.name, url: it.url });
     (it.also || []).forEach(function (a) {
       if (a.url) repoLinks.push({ label: a.name, url: a.url });
+    });
+    // Optional standalone project pages (GitHub Pages) for the main repo and paired repos
+    var pageLinks = [];
+    if (it.page) pageLinks.push({ label: it.name, url: it.page });
+    (it.also || []).forEach(function (a) {
+      if (a.page) pageLinks.push({ label: a.name, url: a.page });
     });
 
     var badgeText = priv
@@ -829,7 +845,8 @@
         bullets: it.bullets || [],
         metrics: (it.stats || []).map(function (s) { return { value: s.value, label: s.label }; }),
         tags: parseTechTags(it.tech),
-        links: repoLinks.map(function (rl) { return { label: rl.label + ' (GitHub)', url: rl.url }; }),
+        links: pageLinks.map(function (pl) { return { label: pl.label + ' (project page)', url: pl.url }; })
+          .concat(repoLinks.map(function (rl) { return { label: rl.label + ' (GitHub)', url: rl.url }; })),
         runners: runners
       }
     };
@@ -846,6 +863,7 @@
       isDiagramOnly: isDiagramOnly,
       runners: runners,
       repoLinks: repoLinks,
+      pageLinks: pageLinks,
       stageId: stageId,
       detailId: detailId,
       hasStage: hasStage,
@@ -934,6 +952,13 @@
       ? (ctx.isDiagramOnly ? (ctx.demos.length > 1 ? 'Architecture & Details (' + ctx.demos.length + ')' : 'Architecture & Details') : ('Demos & Details (' + ctx.demos.length + ')'))
       : (hasRichDetails ? 'Project Details' : 'View Overview');
     h += '<button type="button" class="rc-btn primary-detail" data-open-detail="' + esc(ctx.detailId) + '">' + rcLbl + '</button>';
+    if (ctx.pageLinks.length === 1) {
+      h += '<a class="rc-btn" href="' + esc(ctx.pageLinks[0].url) + '"' + ext(ctx.pageLinks[0].url) + '>Project page →</a>';
+    } else if (ctx.pageLinks.length > 1) {
+      ctx.pageLinks.forEach(function (pl) {
+        h += '<a class="rc-btn" href="' + esc(pl.url) + '"' + ext(pl.url) + '>' + esc(pl.label) + ' page →</a>';
+      });
+    }
     if (ctx.repoLinks.length === 1) {
       h += '<a class="rc-btn" href="' + esc(ctx.repoLinks[0].url) + '"' + ext(ctx.repoLinks[0].url) + '>GitHub →</a>';
     } else if (ctx.repoLinks.length > 1) {

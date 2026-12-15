@@ -4,7 +4,7 @@
 The website (index.html + assets/portfolio.js) and the profile README read the same data file,
 so a change in data/portfolio.json updates both.
 
-The README is deliberately short (who I am, what I'm looking for, 5 featured projects, stack, links):
+The README is deliberately short (who I am, what I'm looking for, 5 featured projects, project pages, stack, links):
 a profile is skimmed in seconds, so the full detail lives on the website and every title links there.
 
 Usage:
@@ -63,6 +63,31 @@ def code_link(p):
     return "🔒 private" if p.get("status", {}).get("kind") == "private" else ""
 
 
+def page_link(p):
+    """Link to a featured project's own page (GitHub Pages), if it has one."""
+    for l in p.get("links", []):
+        if l.get("label") in ("Project page", "Docs") and l["url"].startswith("https://"):
+            return f"[page]({l['url']})"
+    return ""
+
+
+def project_pages(d):
+    """(area, [(name, page_url)]) for every catalog repo that has its own project page."""
+    areas = []
+    sources = [(part.get("nav", ""), part.get("groups", [])) for part in d["parts"]]
+    sources.append(("More work", d.get("more_work", {}).get("groups", [])))
+    for nav, groups in sources:
+        pages = []
+        for g in groups:
+            for it in g.get("items", []):
+                for entry in [it] + it.get("also", []):
+                    if entry.get("page") and not entry.get("private"):
+                        pages.append((entry["name"], entry["page"]))
+        if pages:
+            areas.append((nav, pages))
+    return areas
+
+
 def build(d):
     site, P = d["site"], d["profile"]
     facts = {f["title"]: f["text"] for f in d["facts"]}
@@ -98,7 +123,8 @@ def build(d):
     for part in d["parts"]:
         for p in part["featured"]:
             name = p["title"].split(":")[0]
-            o.append(f"| **[{name}]({anchor(site, p['id'])})** | {md(p.get('short') or p['tagline'], site)} | {code_link(p)} |")
+            links = " · ".join(x for x in (code_link(p), page_link(p)) if x)
+            o.append(f"| **[{name}]({anchor(site, p['id'])})** | {md(p.get('short') or p['tagline'], site)} | {links} |")
     o.append("")
 
     media = [p for part in d["parts"] for p in part["featured"] if p.get("media")]
@@ -108,6 +134,15 @@ def build(d):
             m = p["media"]
             o.append(f'  <a href="{anchor(site, p["id"])}"><img src="{m["src"]}" alt="{html.escape(m["alt"])}" width="49%"></a>')
         o.append("</p>\n")
+
+    # project pages: one standalone page per repo, built from that repo's own README, code and images
+    areas = project_pages(d)
+    if areas:
+        o.append("### 📘 Project pages\n")
+        o.append("Each of these repos has its own page with the write-up, figures and demos from that repo.\n")
+        for nav, pages in areas:
+            o.append(f"- **{nav}:** " + " · ".join(f"[{n}]({u})" for n, u in pages))
+        o.append("")
 
     # stack
     o.append("### 🛠️ Tech stack\n")
@@ -119,8 +154,13 @@ def build(d):
     o.append("### 🗂️ Explore\n")
     o.append(" · ".join(links) + "\n")
 
-    o.append("<sub>🔒 = private repository, code available on request. "
-             f"Generated from the same data as [{site.replace('https://', '').rstrip('/')}]({site}).</sub>\n")
+    site_repo = "https://github.com/thippeswammy/thippeswammy.github.io"
+    o.append("<sub>🔒 = private repository, code available on request.<br>"
+             f"Where this comes from: the text, numbers and project list are generated from "
+             f"[data/portfolio.json]({site_repo}/blob/master/data/portfolio.json) by "
+             f"[script/build_profile_readme.py]({site_repo}/blob/master/script/build_profile_readme.py), "
+             f"the same data that drives [{site.replace('https://', '').rstrip('/')}]({site}). "
+             "Images and demos come from each project's own repository.</sub>\n")
     return "\n".join(o)
 
 

@@ -136,6 +136,7 @@
             {
               "name": "LaneLinesDetection",
               "url": "https://github.com/thippeswammy/LaneLinesDetection",
+              "page": "https://thippeswammy.github.io/LaneLinesDetection/",
               "desc": "Iterative perception exploration transitioning from classical CV lane heuristics to optimized deep learning—combining color-space and temporal queue stabilization experiments with ONNX acceleration and a custom frame-stabilized HybridNets CUDA pipeline.",
               "pipeline": ["Classical CV & BEV", "Color & Queue Tuning", "U-Net → ONNX", "Stabilized HybridNets"],
               "bullets": [
@@ -154,6 +155,7 @@
             {
               "name": "FaceRecognition",
               "url": "https://github.com/thippeswammy/FaceRecognition",
+              "page": "https://thippeswammy.github.io/FaceRecognition/",
               "desc": "Dual-engine face recognition system combining zero-training Intel RealSense RGB-D one-shot auto-tagging with an automated YOLOv8 detect-and-classify pipeline for physical access control.",
               "bullets": [
                 "<b>Dynamic one-shot auto-tagging:</b> pairs <b>128D ResNet embeddings</b> (dlib) with aligned <b>Intel RealSense D400</b> depth gating to auto-enroll nearby unknowns, stabilized by a <b>4-state Kalman filter</b> and threaded TTS greetings.",
@@ -254,6 +256,7 @@
           "links": [
             { "label": "Paper section", "url": "#publication" },
             { "label": "IEEE Xplore", "url": "https://ieeexplore.ieee.org/abstract/document/11766505/" },
+            { "label": "Project page", "url": "https://thippeswammy.github.io/Comparative-Visual-Odometry/" },
             { "label": "Paper Codebase (Comparative-Visual-Odometry)", "url": "https://github.com/thippeswammy/Comparative-Visual-Odometry" },
             { "label": "Dataset (GITAM-Campus-AV)", "url": "https://github.com/GITAM-MURTI-SDVLab/GITAM-Campus-AV" }
           ]
@@ -378,6 +381,7 @@
             {
               "name": "LaneMappingTool",
               "url": "https://github.com/thippeswammy/LaneMappingTool",
+              "page": "https://thippeswammy.github.io/LaneMappingTool/",
               "desc": "Full-stack React/Flask lane-network editor and ROS analysis suite that turns noisy recorded vehicle paths into B-spline-smoothed, yaw-aligned bidirectional road graphs for autonomous path planning.",
               "bullets": [
                 "<b>Interactive React + Flask graph studio:</b> Chart.js canvas editor supporting multi-file .npy merging, junction logic, box/shortest-path selection, bulk zone tagging, saved-graph overlays and undo/redo history.",
@@ -394,6 +398,7 @@
             {
               "name": "my_bot",
               "url": "https://github.com/thippeswammy/my_bot",
+              "page": "https://thippeswammy.github.io/my_bot/",
               "also": [
                 { "name": "my_bot_2d", "private": true, "showDemo": false }
               ],
@@ -413,14 +418,15 @@
             {
               "name": "sdf_to_nav_mesh",
               "url": "https://github.com/thippeswammy/sdf_to_nav_mesh",
+              "page": "https://thippeswammy.github.io/sdf_to_nav_mesh/",
               "also": [
-                { "name": "3d_robot", "url": "https://github.com/thippeswammy/3d_robot" }
+                { "name": "3d_Mesh_robot", "url": "https://github.com/thippeswammy/3d_Mesh_robot", "page": "https://thippeswammy.github.io/3d_Mesh_robot/" }
               ],
               "desc": "ROS 2 3D uneven-terrain navigation suite pairing an automated Gazebo SDF-to-navigation-mesh compiler (.ply, .dae, .h5) with a full Move Base Flex, mesh_navigation and GPU elevation-mapping stack.",
               "bullets": [
                 "<b>SDF-to-mesh geometry compiler:</b> parses Gazebo .sdf/.world scenes into subdivided, manifold-cleaned triangle meshes with ground-normal alignment, boundary stitching and steep-face filtering (<b>trimesh, shapely, h5py</b>).",
                 "<b>Terrain attribute export &amp; CLIs:</b> generates <b>.ply</b>, Collada <b>.dae</b> and LVR2 <b>HDF5 (.h5)</b> maps encoding surface normals, roughness and steepness via <b>sdf_to_mesh</b> and <b>inspect_h5</b>.",
-                "<b>3D rough-terrain navigation (3d_robot):</b> integrates <b>Move Base Flex</b>, <b>mesh_navigation</b> (MPPI), <b>elevation_mapping_cupy</b> and <b>lidarslam_ros2</b> for autonomous planning over uneven terrain."
+                "<b>3D rough-terrain navigation (3d_Mesh_robot):</b> integrates <b>Move Base Flex</b>, <b>mesh_navigation</b> (MPPI), <b>elevation_mapping_cupy</b> and <b>lidarslam_ros2</b> for autonomous planning over uneven terrain."
               ],
               "stats": [
                 { "value": ".ply .dae .h5", "label": "normal · rough · steep" },
@@ -499,6 +505,7 @@
     "links": [
       { "label": "IEEE Xplore", "url": "https://ieeexplore.ieee.org/abstract/document/11766505/" },
       { "label": "Results & Demos", "url": "#vo-benchmark" },
+      { "label": "Project page", "url": "https://thippeswammy.github.io/Comparative-Visual-Odometry/" },
       { "label": "Paper Codebase", "url": "https://github.com/thippeswammy/Comparative-Visual-Odometry" },
       { "label": "GITAM-Campus-AV Dataset", "url": "https://github.com/GITAM-MURTI-SDVLab/GITAM-Campus-AV" }
     ]
@@ -577,6 +584,7 @@
           {
             "name": "Arduino",
             "url": "https://github.com/thippeswammy/Arduino",
+            "page": "https://thippeswammy.github.io/Arduino/",
             "desc": "Nine hands-on microcontroller and mechatronics builds spanning 500 kbps MCP2515 CAN bus communication, OpenCV-to-Arduino pan/tilt face tracking, ultrasonic robotics and Arduino IoT Cloud automation.",
             "bullets": [
               "<b>Automotive CAN &amp; CV mechatronics:</b> implemented <b>500 kbps MCP2515 CAN</b> messaging over SPI and a real-time 2-axis <b>OpenCV + PySerial</b> pan/tilt face-tracking servo gimbal.",
@@ -593,6 +601,7 @@
           {
             "name": "EceProject",
             "url": "https://github.com/thippeswammy/EceProject",
+            "page": "https://thippeswammy.github.io/EceProject/",
             "desc": "Embedded computer vision and electronics lab suite pairing Python perception pipelines (YOLOv8, MediaPipe, OpenCV stereo) with real-time Arduino Uno, ESP8266 and Raspberry Pi hardware actuation.",
             "bullets": [
               "<b>YOLOv8 &amp; HSV fire tracking:</b> real-time flame detection and target-locking (<b>FireModel.pt</b> + HSV contour baseline) sending serial actuation commands to <b>Arduino Uno</b> firmware.",
