@@ -58,7 +58,7 @@ window.MASTER_PROJECTS = [
     github: 'https://github.com/thippeswammy/ADAS-for-Indian-Road-Vehicle',
     repositories: [
       { name: 'adas_for_indian_road_vehicle', role: 'YOLOv8-Seg Road Segmentation & Instance Tracking', github: 'https://github.com/thippeswammy/ADAS-for-Indian-Road-Vehicle' },
-      { name: 'infratrackadas', role: 'Offline Monocular ADAS Road Audit & Temporal Knowledge Graph Pipeline', github: 'https://github.com/thippeswammy/InfratrackAdas' },
+      { name: 'infratrackadas', role: 'Offline Monocular ADAS Road Audit & Temporal Knowledge Graph Pipeline', github: '', isPrivate: true },
       { name: 'lanelinesdetection', role: 'Traditional CV & Deep Learning Lane Detection comparative suite', github: 'https://github.com/thippeswammy/LaneLinesDetection' }
     ],
     isPrivate: false,
@@ -297,9 +297,9 @@ window.MASTER_PROJECTS = [
       'Dynamic persistent database of spatial obstacles with heading and confidence indicators'
     ],
     tech: ['C++', 'Python', 'ROS 2 Humble', 'Gazebo', 'YOLO-World', 'SLAM', 'LiDAR', 'RViz'],
-    github: 'https://github.com/thippeswammy/semantic-robot-perception',
+    github: 'https://github.com/thippeswammy/my_bot',
     repositories: [
-      { name: 'semantic-robot-perception', role: 'Complete ROS 2 Autonomous Robot Perception & Navigation Stack', github: 'https://github.com/thippeswammy/semantic-robot-perception' },
+      { name: 'semantic-robot-perception', role: 'Complete ROS 2 Autonomous Robot Perception & Navigation Stack', github: '', isPrivate: true },
       { name: 'my_bot', role: 'Stabilized robot URDF model and Nav2 parameters configuration', github: 'https://github.com/thippeswammy/my_bot' }
     ],
     isPrivate: false,
@@ -374,9 +374,9 @@ window.MASTER_PROJECTS = [
       'Unity ARFoundation dynamic color-cube placement and scene capture application'
     ],
     tech: ['Java', 'Android Studio', 'Firebase Firestore', 'Firebase Auth', 'Google Maps API', 'IoT', 'C#', 'Unity', 'ARFoundation'],
-    github: 'https://github.com/thippeswammy/SmartParking',
+    github: 'https://github.com/thippeswammy/SpeechCalculator',
     repositories: [
-      { name: 'connect2park', role: 'Smart Car Parking Real-Time Android App', github: 'https://github.com/thippeswammy/SmartParking' },
+      { name: 'connect2park', role: 'Smart Car Parking Real-Time Android App', github: '', isPrivate: true },
       { name: 'speechcalculator', role: 'Voice-Activated Speech Calculator Android App', github: 'https://github.com/thippeswammy/SpeechCalculator' },
       { name: 'ar_cube_drop', role: 'Unity ARFoundation Mobile Cube Placement', github: 'https://github.com/thippeswammy/AR-Cube-Drop' }
     ],

@@ -121,6 +121,7 @@
       isVisible: false,
       isHeld: REDUCED,
       isMuted: true,
+      hadError: false,
       timer: null,
       video: null,
       progressRaf: null,
@@ -187,8 +188,18 @@
       mediaEl.classList.toggle('is-contain', contain);
     }
 
+    function renderStageOfflineFallback(titleText) {
+      state.hadError = true;
+      ambient.style.backgroundImage = '';
+      el.classList.remove('fit-contain');
+      layer.innerHTML = '<div class="st-offline-fallback"><b>' + esc(titleText || opts.title || 'Demo preview') + '</b><span>' +
+        (!navigator.onLine ? 'Offline — media preview will resume when connected' : 'Preview temporarily unavailable') +
+        '</span></div>';
+    }
+
     function mountSlide(index) {
       clearTimers();
+      state.hadError = false;
       if (state.video) {
         try { state.video.pause(); } catch (e) {}
         state.video.removeAttribute('src');
@@ -237,10 +248,19 @@
           }
         });
         v.addEventListener('error', function () {
-          // Graceful fallback to poster image if video fails
+          state.hadError = true;
+          state.video = null;
           if (poster) {
-            layer.innerHTML = '<img src="' + esc(poster) + '" alt="' + esc(item.title || '') + '" class="st-img is-contain">';
+            var fbImg = document.createElement('img');
+            fbImg.src = poster;
+            fbImg.alt = item.title || '';
+            fbImg.className = 'st-img is-contain';
+            fbImg.addEventListener('error', function () { renderStageOfflineFallback(item.title); });
+            layer.innerHTML = '';
+            layer.appendChild(fbImg);
             el.classList.add('fit-contain');
+          } else {
+            renderStageOfflineFallback(item.title);
           }
           if (items.length > 1 && !state.isHeld && state.isVisible) {
             scheduleAdvance(IMG_DURATION);
@@ -270,6 +290,10 @@
         applyFit(img, item);
         img.addEventListener('load', function () {
           applyFit(img, item, img.naturalWidth, img.naturalHeight);
+        });
+        img.addEventListener('error', function () {
+          renderStageOfflineFallback(item.title);
+          if (items.length > 1 && !state.isHeld && state.isVisible) scheduleAdvance(IMG_DURATION);
         });
         layer.appendChild(img);
         if (state.isVisible && !state.isHeld && !lightbox) {
@@ -353,10 +377,7 @@
     // Hovering a compact card prioritizes its playback immediately
     if (opts.compact) {
       el.addEventListener('mouseenter', function () {
-        if (!state.isHeld && !lightbox) {
-          state.isVisible = true;
-          play();
-        }
+        if (!state.isHeld && !lightbox && api) api.setVisible(true);
       });
     }
 
@@ -365,6 +386,12 @@
     var api = {
       el: el,
       state: state,
+      retryIfFailed: function () {
+        if (state.hadError) {
+          mountSlide(state.idx);
+          if (state.isVisible && !state.isHeld && !lightbox) play();
+        }
+      },
       setVisible: function (vis) {
         state.isVisible = vis;
         if (vis) {
@@ -469,6 +496,7 @@
   }
 
   function openLightbox(opts, startIdx) {
+    var prevFocus = document.activeElement;
     closeLightbox();
     stages.forEach(function (s) { s.pause(); });
 
@@ -480,6 +508,7 @@
 
     var idx = hasMedia ? ((startIdx || 0) % items.length) : 0;
     var held = false;
+    var canPlayOrCycle = hasMedia && (items.length > 1 || items[0].type === 'video');
 
     var ov = document.createElement('div');
     ov.className = 'cinema-lb';
@@ -496,7 +525,7 @@
           var thumb = it.poster || (it.type === 'image' ? it.src : '');
           var tagLbl = it.type === 'video' ? '▶' : (it.badge ? String(it.badge).slice(0, 4) : 'IMG');
           return '<button type="button" class="clb-thumb' + (i === idx ? ' active' : '') + '" data-lb-idx="' + i + '">' +
-            (thumb ? '<img src="' + esc(thumb) + '" alt="" loading="lazy">' : '<div class="clb-thumb-ph"></div>') +
+            (thumb ? '<img src="' + esc(thumb) + '" alt="" loading="lazy" onerror="this.outerHTML=\'<div class=clb-thumb-ph></div>\'">' : '<div class="clb-thumb-ph"></div>') +
             '<span class="clb-thumb-tag">' + esc(tagLbl) + '</span>' +
             '<span class="clb-thumb-lbl">' + pad2(i + 1) + ' · ' + esc(it.title || '') + '</span></button>';
         }).join('') + '</div>'
@@ -514,7 +543,7 @@
             '<div class="clb-nav">' +
               '<button type="button" class="clb-hd-btn" data-lb="toggle-hd" style="display:none" title="Toggle between fast timelapse and full 1× uncut HD stream"></button>' +
               (items.length > 1 ? '<button type="button" class="st-btn" data-lb="prev" title="Previous (←)" aria-label="Previous">' + ICON.prev + '</button>' : '') +
-              '<button type="button" class="st-btn" data-lb="hold" title="Play / Pause (Space)" aria-label="Play or Pause">' + ICON.pause + '</button>' +
+              (canPlayOrCycle ? '<button type="button" class="st-btn" data-lb="hold" title="Play / Pause (Space)" aria-label="Play or Pause">' + ICON.pause + '</button>' : '') +
               (items.length > 1 ? '<button type="button" class="st-btn" data-lb="next" title="Next (→)" aria-label="Next">' + ICON.next + '</button>' : '') +
             '</div>' +
           '</div>' +
@@ -523,7 +552,7 @@
       : '';
 
     var hintText = hasMedia
-      ? (items.length > 1 ? '← / → switch · Space play / pause · Esc close' : 'Space play / pause · Esc close')
+      ? (items.length > 1 ? '← / → switch · Space play / pause · Esc close' : (canPlayOrCycle ? 'Space play / pause · Esc close' : 'Esc close'))
       : 'Esc close';
 
     ov.innerHTML =
@@ -623,12 +652,29 @@
       v.addEventListener('ended', function () {
         if (items.length > 1 && !usingFull) show(idx + 1);
       });
+      function lbFallbackCard(msg) {
+        if (amb) amb.style.backgroundImage = '';
+        mediaBox.innerHTML = '<div class="clb-offline-fallback"><b>' + esc(item.title || opts.title || 'Media unavailable') + '</b><span>' + msg + '</span></div>';
+      }
       v.addEventListener('error', function () {
         hideLoader();
         if (usingFull && item.src) {
           usingFull = false;
           updateMeta(item);
           mountLightboxVideo(item, poster);
+          return;
+        }
+        curVideo = null;
+        var msg = !navigator.onLine ? 'No network connection — project details remain available' : 'Video stream temporarily unreachable';
+        if (poster) {
+          var fb = document.createElement('img');
+          fb.src = poster;
+          fb.alt = item.title || '';
+          fb.addEventListener('error', function () { lbFallbackCard(msg); });
+          mediaBox.innerHTML = '';
+          mediaBox.appendChild(fb);
+        } else {
+          lbFallbackCard(msg);
         }
       });
       mediaBox.appendChild(v);
@@ -663,10 +709,16 @@
       if (item.type === 'video') {
         mountLightboxVideo(item, poster);
       } else if (mediaBox) {
+        if (stageBox) stageBox.classList.remove('is-loading');
         mediaBox.innerHTML = '';
         var img = document.createElement('img');
         img.src = item.src;
         img.alt = item.title || '';
+        img.addEventListener('error', function () {
+          if (amb) amb.style.backgroundImage = '';
+          mediaBox.innerHTML = '<div class="clb-offline-fallback"><b>' + esc(item.title || opts.title || 'Image unavailable') + '</b><span>' +
+            (!navigator.onLine ? 'No network connection — project details remain available' : 'Image preview temporarily unreachable') + '</span></div>';
+        });
         mediaBox.appendChild(img);
         held = true;
         if (holdBtn) holdBtn.innerHTML = ICON.play;
@@ -744,9 +796,14 @@
         ov.remove();
         document.body.classList.remove('lb-open');
         if (window.lenis) window.lenis.start();
+        if (prevFocus && typeof prevFocus.focus === 'function' && document.contains(prevFocus)) {
+          try { prevFocus.focus({ preventScroll: true }); } catch (e) {}
+        }
       }
     };
 
+    var closeBtn = ov.querySelector('.clb-close');
+    if (closeBtn) { try { closeBtn.focus({ preventScroll: true }); } catch (e) {} }
     if (hasMedia) show(idx);
   }
 
@@ -778,6 +835,10 @@
       io.observe(s.el);
     });
   }
+
+  window.addEventListener('online', function () {
+    stages.forEach(function (s) { if (s.retryIfFailed) s.retryIfFailed(); });
+  });
 
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) {

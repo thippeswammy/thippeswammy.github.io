@@ -799,7 +799,6 @@
   </style>
 
   <!-- GitHub Calendar CSS -->
-  <link rel="stylesheet" href="https://unpkg.com/github-calendar@latest/dist/github-calendar-responsive.css" />
   <!-- GitHub Components CSS -->
   <link rel="stylesheet" href="github_components.css">
 </head>
@@ -880,7 +879,7 @@
           <div id="gh-analytics">
             <!-- Widgets injected by JS -->
           </div>
-          <button class="gh-replay-btn" onclick="startReplay()">
+          <button class="gh-replay-btn" onclick="if (typeof initGitHubCalendar === 'function') initGitHubCalendar();">
             <span>▶</span> Replay Activity
           </button>
         </div>
@@ -938,7 +937,28 @@
   <button id="back-to-top" class="back-to-top" title="Go to top">↑</button>
 
   <script>
-    // Initialize GSAP ScrollTrigger
+    // Offline guard: CDN libs (GSAP/Lenis) may fail to load; degrade to native scrolling
+    (function () {
+      if (typeof window.gsap === 'undefined' || typeof window.ScrollTrigger === 'undefined') {
+        window.gsap = {
+          registerPlugin() {}, from() { return {}; }, to() { return {}; }, set() {},
+          ticker: { add() {}, lagSmoothing() {} },
+          utils: { toArray(s) { return Array.prototype.slice.call(document.querySelectorAll(s)); } }
+        };
+        window.ScrollTrigger = { update() {}, refresh() {} };
+      }
+      if (typeof window.Lenis === 'undefined') {
+        window.Lenis = function () {
+          this.on = function () {}; this.raf = function () {};
+          this.scrollTo = function (t, o) {
+            if (t === 0) return window.scrollTo({ top: 0, behavior: 'smooth' });
+            var el = typeof t === 'string' ? document.querySelector(t) : t;
+            if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY + ((o && o.offset) || 0), behavior: 'smooth' });
+          };
+          this.stop = function () {}; this.start = function () {}; this.resize = function () {};
+        };
+      }
+    })();
     gsap.registerPlugin(ScrollTrigger);
 
     // 1. Initialize Smooth Scroll (Lenis)
@@ -948,12 +968,6 @@
       smoothWheel: true
     });
     window.lenis = lenis;
-
-    function raf(time) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
-    }
-    requestAnimationFrame(raf);
 
     // 3. Connect GSAP ScrollTrigger to Lenis
     lenis.on('scroll', ScrollTrigger.update);
@@ -994,7 +1008,7 @@
 
           // Progress Bar update
           const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
-          const progress = (currentScrollY / totalHeight) * 100;
+          const progress = totalHeight > 0 ? (currentScrollY / totalHeight) * 100 : 0;
           progressIndicator.style.width = `${progress}%`;
 
           // Hide/Show Header on scroll direction (with threshold to prevent jitter)
@@ -1459,8 +1473,7 @@
   </script>
 
   <!-- External Libraries for GitHub Features -->
-  <script src="https://unpkg.com/github-calendar@latest/dist/github-calendar.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js" onerror="console.warn('Sortable unavailable offline')"></script>
   
   <!-- Custom GitHub Components Logic -->
   <script src="github_components.js"></script>

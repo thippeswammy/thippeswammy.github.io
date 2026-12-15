@@ -1,0 +1,86 @@
+/* Offline-resilient Service Worker for thippeswammy.github.io.
+   Strategy:
+   - Network-first with Cache fallback for same-origin HTML, JSON, JS, CSS, and SVG diagrams.
+     Online visitors always receive the freshest deploy immediately; offline reloads work seamlessly.
+   - Skips non-GET requests, cross-origin API POSTs, and HTTP Range video streams (preserving native 206 streaming). */
+'use strict';
+
+var CACHE_NAME = 'portfolio-shell-v3';
+var PRECACHE_URLS = [
+  './',
+  './index.html',
+  './explorer.html',
+  './assets/fx.js',
+  './assets/media-stage.js',
+  './assets/portfolio.js',
+  './data/portfolio.json',
+  './data/github_live.json'
+];
+
+self.addEventListener('install', function (event) {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then(function (cache) {
+      return Promise.allSettled(
+        PRECACHE_URLS.map(function (url) {
+          return fetch(url, { cache: 'no-cache' }).then(function (res) {
+            if (res && res.ok) return cache.put(url, res);
+          });
+        })
+      );
+    }).then(function () {
+      return self.skipWaiting();
+    })
+  );
+});
+
+self.addEventListener('activate', function (event) {
+  event.waitUntil(
+    caches.keys().then(function (keys) {
+      return Promise.all(
+        keys.map(function (k) {
+          if (k !== CACHE_NAME) return caches.delete(k);
+        })
+      );
+    }).then(function () {
+      return self.clients.claim();
+    })
+  );
+});
+
+self.addEventListener('fetch', function (event) {
+  var req = event.request;
+  if (req.method !== 'GET' || req.headers.has('range')) return;
+
+  var url;
+  try {
+    url = new URL(req.url);
+  } catch (e) {
+    return;
+  }
+
+  // Only cache same-origin shell, data, diagrams, and contribution snapshots (skip large MP4s)
+  if (url.origin !== self.location.origin) return;
+  if (/\.mp4($|\?)/i.test(url.pathname)) return;
+
+  event.respondWith(
+    fetch(req)
+      .then(function (res) {
+        if (res && res.ok && res.status === 200) {
+          var copy = res.clone();
+          caches.open(CACHE_NAME).then(function (cache) {
+            cache.put(req, copy).catch(function () {});
+          });
+        }
+        return res;
+      })
+      .catch(function () {
+        return caches.match(req, { ignoreSearch: req.mode === 'navigate' }).then(function (cached) {
+          if (cached) return cached;
+          if (req.mode === 'navigate') {
+            return caches.match('./index.html');
+          }
+          throw new Error('Offline and not in cache');
+        });
+      })
+  );
+});
