@@ -1640,7 +1640,23 @@
       "defaultBranch": "master",
       "htmlUrl": "",
       "homepage": "",
-      "demos": [],
+      "demos": [
+        {
+          "type": "video",
+          "src": "assets/demos/semantic-robot-perception/semantic_robot_perception_timelapse.mp4",
+          "title": "YOLO-World Open-Vocabulary Detection, Camera\u2013LiDAR Fusion & 3D Semantic Map (4\u00d7)",
+          "repo": "semantic-robot-perception",
+          "poster": "assets/demos/semantic-robot-perception/semantic_robot_perception_timelapse.poster.webp",
+          "fullUrl": "assets/demos/semantic-robot-perception/semantic_robot_perception_full_1x.mp4",
+          "width": 1280,
+          "height": 720,
+          "duration": 60.47,
+          "hasAudio": false,
+          "speedFactor": 4,
+          "fullDuration": 241.83,
+          "fullSizeBytes": 11131435
+        }
+      ],
       "runners": []
     },
     "SimpleContactsManager": {
