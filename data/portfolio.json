@@ -261,7 +261,7 @@
         {
           "id": "semantic-robot-perception",
           "repo": "semantic-robot-perception",
-          "showDemo": true,
+          "showDemo": false,
           "diagram": {
             "src": "assets/diagrams/semantic-robot-perception-arch.svg",
             "title": "Semantic Robot Perception — ROS 2 Humble Node Graph & Camera–LiDAR 3D Fusion Architecture",
