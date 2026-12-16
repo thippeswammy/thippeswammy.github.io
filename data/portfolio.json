@@ -136,28 +136,30 @@
             {
               "name": "LaneLinesDetection",
               "url": "https://github.com/thippeswammy/LaneLinesDetection",
-              "desc": "Iterative perception exploration transitioning from classical CV lane heuristics to optimized deep learning—combining color-space and temporal queue stabilization experiments with ONNX acceleration and a custom frame-stabilized HybridNets CUDA pipeline.",
+              "page": "https://thippeswammy.github.io/LaneLinesDetection/",
+              "desc": "Lane and road detection explored in four stages, from classical OpenCV lane fitting to a HybridNets ONNX pipeline. Stages 1 to 3 build on open-source projects credited in the repo; stage 4 adds custom temporal post-processing and diagnostics.",
               "pipeline": ["Classical CV & BEV", "Color & Queue Tuning", "U-Net → ONNX", "Stabilized HybridNets"],
               "bullets": [
-                "<b>Classical CV &amp; stabilization exploration (Stages 1–2):</b> evolved from Canny/Hough lines to calibrated BEV 2nd-order polynomial tracking—benchmarking HLS/YCrCb/Sobel color spaces, prior-frame search margins and temporal queue smoothing to diagnose failures under shadows and unmarked roads.",
-                "<b>Deep-learning transition &amp; ONNX optimization (Stage 3):</b> switched to a <b>U-Net</b> semantic road segmenter trained on South Indian dashcam masks expanded <b>100 → 7,000 samples</b>, converting Keras to <b>ONNX</b> to cut CPU latency from <b>~300 ms to ~80 ms</b>.",
-                "<b>Custom neural-mask stabilization engine (Stage 4):</b> built temporal post-processing over raw <b>HybridNets ONNX</b> masks—combining connected-component filtering, sudden-change outlier gating, <b>15-frame occlusion hold/blend recovery</b>, 2nd-order curve refitting and <b>50-frame position telemetry</b>.",
-                "<b>CUDA graph optimization &amp; ADAS diagnostics:</b> pruned unused ONNX nodes for <b>60+ FPS (CUDA)</b> joint road, lane and vehicle perception, adding BEV projection, optional YOLO pedestrian/crosswalk fusion, a <b>4-quadrant HUD</b> and frame-wise IoU validation."
+                "<b>Classical CV (Stages 1–2):</b> Canny/Hough lines, then bird's-eye-view 2nd-order polynomial lane fitting with HLS/YCrCb/Sobel colour spaces, prior-frame search and queue smoothing, built on open-source lane-finding projects credited in each folder.",
+                "<b>U-Net road segmentation (Stage 3):</b> runs an open-source Keras <b>U-Net</b> road segmenter exported to <b>ONNX</b>; its dataset, weights and timings belong to the upstream author.",
+                "<b>Neural-mask stabilization (Stage 4):</b> temporal post-processing over raw <b>HybridNets ONNX</b> masks: connected-component filtering, sudden-change gating, a <b>15-frame dropout hold</b>, 2nd-order curve refitting and <b>50-frame lane position history</b>.",
+                "<b>Diagnostics:</b> joint road, lane and vehicle output from one HybridNets pass, shown in a <b>4-panel view</b>, plus bird's-eye-view projection scripts and an average-IoU check."
               ],
               "stats": [
                 { "value": "CV → Deep DL", "label": "4 stages · 6 methods" },
-                { "value": "60+ FPS CUDA", "label": "ONNX + temporal filter" },
-                { "value": "3.7× Faster", "label": "U-Net ONNX (~300→80 ms)" }
+                { "value": "HybridNets ONNX", "label": "road · lanes · vehicles" },
+                { "value": "4-panel view", "label": "frame diagnostics" }
               ],
               "tech": "Python · ONNX Runtime · CUDA · HybridNets · U-Net · OpenCV"
             },
             {
               "name": "FaceRecognition",
               "url": "https://github.com/thippeswammy/FaceRecognition",
+              "page": "https://thippeswammy.github.io/FaceRecognition/",
               "desc": "Dual-engine face recognition system combining zero-training Intel RealSense RGB-D one-shot auto-tagging with an automated YOLOv8 detect-and-classify pipeline for physical access control.",
               "bullets": [
                 "<b>Dynamic one-shot auto-tagging:</b> pairs <b>128D ResNet embeddings</b> (dlib) with aligned <b>Intel RealSense D400</b> depth gating to auto-enroll nearby unknowns, stabilized by a <b>4-state Kalman filter</b> and threaded TTS greetings.",
-                "<b>Supervised YOLOv8 pipeline:</b> CLI automates face-crop capture, 80/10/10 splitting, augmentation, and 100-epoch fine-tuning using <b>yolov8m-face</b> detection and <b>yolov8n-cls</b> identification.",
+                "<b>Supervised YOLOv8 pipeline:</b> CLI automates face-crop capture, a 70% train split, augmentation, and 100-epoch fine-tuning using <b>yolov8m-face</b> detection and <b>yolov8n-cls</b> identification.",
                 "<b>Edge hardware actuation:</b> confirms persistent identity tracks over <b>50+ consecutive frames</b> before triggering physical access outputs over <b>Raspberry Pi GPIO / serial</b>."
               ],
               "stats": [
@@ -254,6 +256,7 @@
           "links": [
             { "label": "Paper section", "url": "#publication" },
             { "label": "IEEE Xplore", "url": "https://ieeexplore.ieee.org/abstract/document/11766505/" },
+            { "label": "Project page", "url": "https://thippeswammy.github.io/Comparative-Visual-Odometry/" },
             { "label": "Paper Codebase (Comparative-Visual-Odometry)", "url": "https://github.com/thippeswammy/Comparative-Visual-Odometry" },
             { "label": "Dataset (GITAM-Campus-AV)", "url": "https://github.com/GITAM-MURTI-SDVLab/GITAM-Campus-AV" }
           ]
@@ -378,6 +381,7 @@
             {
               "name": "LaneMappingTool",
               "url": "https://github.com/thippeswammy/LaneMappingTool",
+              "page": "https://thippeswammy.github.io/LaneMappingTool/",
               "desc": "Full-stack React/Flask lane-network editor and ROS analysis suite that turns noisy recorded vehicle paths into B-spline-smoothed, yaw-aligned bidirectional road graphs for autonomous path planning.",
               "bullets": [
                 "<b>Interactive React + Flask graph studio:</b> Chart.js canvas editor supporting multi-file .npy merging, junction logic, box/shortest-path selection, bulk zone tagging, saved-graph overlays and undo/redo history.",
@@ -394,6 +398,7 @@
             {
               "name": "my_bot",
               "url": "https://github.com/thippeswammy/my_bot",
+              "page": "https://thippeswammy.github.io/my_bot/",
               "also": [
                 { "name": "my_bot_2d", "private": true, "showDemo": false }
               ],
@@ -413,18 +418,19 @@
             {
               "name": "sdf_to_nav_mesh",
               "url": "https://github.com/thippeswammy/sdf_to_nav_mesh",
+              "page": "https://thippeswammy.github.io/sdf_to_nav_mesh/",
               "also": [
-                { "name": "3d_robot", "url": "https://github.com/thippeswammy/3d_robot" }
+                { "name": "3d_Mesh_robot", "url": "https://github.com/thippeswammy/3d_Mesh_robot", "page": "https://thippeswammy.github.io/3d_Mesh_robot/" }
               ],
               "desc": "ROS 2 3D uneven-terrain navigation suite pairing an automated Gazebo SDF-to-navigation-mesh compiler (.ply, .dae, .h5) with a full Move Base Flex, mesh_navigation and GPU elevation-mapping stack.",
               "bullets": [
                 "<b>SDF-to-mesh geometry compiler:</b> parses Gazebo .sdf/.world scenes into subdivided, manifold-cleaned triangle meshes with ground-normal alignment, boundary stitching and steep-face filtering (<b>trimesh, shapely, h5py</b>).",
                 "<b>Terrain attribute export &amp; CLIs:</b> generates <b>.ply</b>, Collada <b>.dae</b> and LVR2 <b>HDF5 (.h5)</b> maps encoding surface normals, roughness and steepness via <b>sdf_to_mesh</b> and <b>inspect_h5</b>.",
-                "<b>3D rough-terrain navigation (3d_robot):</b> integrates <b>Move Base Flex</b>, <b>mesh_navigation</b> (MPPI), <b>elevation_mapping_cupy</b> and <b>lidarslam_ros2</b> for autonomous planning over uneven terrain."
+                "<b>3D rough-terrain navigation (3d_Mesh_robot):</b> integrates <b>Move Base Flex</b>, <b>mesh_navigation</b> (CVP mesh planner), <b>elevation_mapping_cupy</b> and <b>lidarslam_ros2</b> for autonomous planning over uneven terrain."
               ],
               "stats": [
                 { "value": ".ply .dae .h5", "label": "normal · rough · steep" },
-                { "value": "3D Mesh MPPI", "label": "Move Base Flex + LVR2" },
+                { "value": "3D Mesh Nav", "label": "Move Base Flex + LVR2" },
                 { "value": "GPU Elevation", "label": "CuPy + lidarslam_ros2" }
               ],
               "tech": "ROS 2 Humble · Python · C++ · trimesh · LVR2 · Move Base Flex · Gazebo"
@@ -499,6 +505,7 @@
     "links": [
       { "label": "IEEE Xplore", "url": "https://ieeexplore.ieee.org/abstract/document/11766505/" },
       { "label": "Results & Demos", "url": "#vo-benchmark" },
+      { "label": "Project page", "url": "https://thippeswammy.github.io/Comparative-Visual-Odometry/" },
       { "label": "Paper Codebase", "url": "https://github.com/thippeswammy/Comparative-Visual-Odometry" },
       { "label": "GITAM-Campus-AV Dataset", "url": "https://github.com/GITAM-MURTI-SDVLab/GITAM-Campus-AV" }
     ]
@@ -577,6 +584,7 @@
           {
             "name": "Arduino",
             "url": "https://github.com/thippeswammy/Arduino",
+            "page": "https://thippeswammy.github.io/Arduino/",
             "desc": "Nine hands-on microcontroller and mechatronics builds spanning 500 kbps MCP2515 CAN bus communication, OpenCV-to-Arduino pan/tilt face tracking, ultrasonic robotics and Arduino IoT Cloud automation.",
             "bullets": [
               "<b>Automotive CAN &amp; CV mechatronics:</b> implemented <b>500 kbps MCP2515 CAN</b> messaging over SPI and a real-time 2-axis <b>OpenCV + PySerial</b> pan/tilt face-tracking servo gimbal.",
@@ -593,18 +601,19 @@
           {
             "name": "EceProject",
             "url": "https://github.com/thippeswammy/EceProject",
-            "desc": "Embedded computer vision and electronics lab suite pairing Python perception pipelines (YOLOv8, MediaPipe, OpenCV stereo) with real-time Arduino Uno, ESP8266 and Raspberry Pi hardware actuation.",
+            "page": "https://thippeswammy.github.io/EceProject/",
+            "desc": "Small Python computer vision projects (face tracking, fire tracking, finger counting) that send serial commands to an Arduino Uno to move servos or switch LEDs.",
             "bullets": [
-              "<b>YOLOv8 &amp; HSV fire tracking:</b> real-time flame detection and target-locking (<b>FireModel.pt</b> + HSV contour baseline) sending serial actuation commands to <b>Arduino Uno</b> firmware.",
-              "<b>MediaPipe gesture &amp; face control:</b> maps 1–5 finger <b>MediaPipe</b> hand landmarks to Arduino LED banks and streams Haar-cascade face deltas (X/Y) for pan/tilt centering.",
-              "<b>Stereo depth &amp; IoT prototypes:</b> dual-camera stereo disparity triangulation calibrated at <b>30 cm &amp; 50 cm</b> scales, alongside <b>ESP8266</b> Wi-Fi and <b>Raspberry Pi</b> lab nodes."
+              "<b>Fire tracking:</b> HSV colour-contour and <b>YOLOv8</b> variants find a flame in the camera frame and send direction commands over serial to <b>Arduino Uno</b> servo sketches.",
+              "<b>Face tracking &amp; finger counting:</b> Haar-cascade face offsets (X/Y) drive pan/tilt servos, and <b>MediaPipe</b> hand landmarks map a raised-finger count to Arduino LEDs.",
+              "<b>Serial control:</b> short letter and X/Y command formats at <b>9600 baud</b>, with the matching Arduino sketches kept in the repo."
             ],
             "stats": [
-              { "value": "YOLOv8 + MP", "label": "fire & hand-gesture CV" },
-              { "value": "Stereo Depth", "label": "30 & 50 cm calibration" },
-              { "value": "3 Platforms", "label": "Arduino · ESP8266 · RPi" }
+              { "value": "YOLOv8 + MediaPipe", "label": "fire & finger tracking" },
+              { "value": "Python → Uno", "label": "serial at 9600 baud" },
+              { "value": "3 formats", "label": "serial command styles" }
             ],
-            "tech": "Python · YOLOv8 · MediaPipe · OpenCV · Arduino · ESP8266 · Raspberry Pi"
+            "tech": "Python · OpenCV · YOLOv8 · MediaPipe · pyserial · Arduino Uno"
           }
         ]
       },

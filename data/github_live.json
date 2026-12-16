@@ -607,43 +607,12 @@
       "homepage": "",
       "demos": [
         {
-          "type": "video",
-          "src": "https://raw.githubusercontent.com/thippeswammy/EceProject/master/assets/portfolio/fire_tracking_demo_01.mp4",
-          "title": "Embedded Vision Fire Detection & Tracking Demo",
-          "repo": "EceProject",
-          "poster": "https://raw.githubusercontent.com/thippeswammy/EceProject/master/assets/portfolio/fire_tracking_demo_01.poster.webp",
-          "width": 1280,
-          "height": 720,
-          "duration": 36.83,
-          "hasAudio": true
-        },
-        {
-          "type": "video",
-          "src": "https://raw.githubusercontent.com/thippeswammy/EceProject/master/assets/portfolio/fire_tracking_demo_02.mp4",
-          "title": "Real-Time Flame Tracking Test Sequence",
-          "repo": "EceProject",
-          "poster": "https://raw.githubusercontent.com/thippeswammy/EceProject/master/assets/portfolio/fire_tracking_demo_02.poster.webp",
-          "width": 480,
-          "height": 270,
-          "duration": 15.85,
-          "hasAudio": false
-        },
-        {
           "type": "image",
           "src": "https://raw.githubusercontent.com/thippeswammy/EceProject/master/assets/portfolio/fire_tracking_frame_01.webp",
-          "title": "Fire Tracking Vision Pipeline Snapshot",
+          "title": "Fire test pictures loaded by FireByImages.py",
           "repo": "EceProject",
           "width": 640,
           "height": 480
-        },
-        {
-          "type": "image",
-          "src": "https://raw.githubusercontent.com/thippeswammy/EceProject/master/assets/portfolio/stereo_depth_calibration.webp",
-          "title": "Stereo Camera Depth Calibration \u2014 Disparity Triangulation (30 cm & 50 cm)",
-          "repo": "EceProject",
-          "width": 1185,
-          "height": 871,
-          "fit": "contain"
         }
       ],
       "runners": []
@@ -666,17 +635,6 @@
           "title": "One-Shot Face Recognition with Auto-Tagging & Depth Sensing",
           "repo": "FaceRecognition",
           "poster": "https://raw.githubusercontent.com/thippeswammy/FaceRecognition/master/assets/portfolio/face_recognition_auto_tagging.poster.webp",
-          "width": 1280,
-          "height": 720,
-          "duration": 10.83,
-          "hasAudio": false
-        },
-        {
-          "type": "video",
-          "src": "https://raw.githubusercontent.com/thippeswammy/FaceRecognition/master/assets/portfolio/face_recognition_auto_training.mp4",
-          "title": "Face Recognition \u2014 Automated Data Collection & Supervised Training",
-          "repo": "FaceRecognition",
-          "poster": "https://raw.githubusercontent.com/thippeswammy/FaceRecognition/master/assets/portfolio/face_recognition_auto_training.poster.webp",
           "width": 1280,
           "height": 720,
           "duration": 10.83,
@@ -957,7 +915,7 @@
         {
           "type": "video",
           "src": "https://raw.githubusercontent.com/thippeswammy/LaneLinesDetection/master/assets/portfolio/hybridnets_bev_demo.mp4",
-          "title": "04 \u00b7 HybridNets Multi-Task ONNX \u2014 Bird's-Eye View (BEV) Projection",
+          "title": "04 \u00b7 HybridNets bird's-eye view: upstream demo from ibaiGorordo's ONNX-HybridNets",
           "repo": "LaneLinesDetection",
           "poster": "https://raw.githubusercontent.com/thippeswammy/LaneLinesDetection/master/assets/portfolio/hybridnets_bev_demo.poster.webp",
           "width": 888,
@@ -969,7 +927,7 @@
         {
           "type": "video",
           "src": "https://raw.githubusercontent.com/thippeswammy/LaneLinesDetection/master/assets/portfolio/unet_road_segmentation.mp4",
-          "title": "03 \u00b7 U-Net Road Segmentation (ONNX) \u2014 Semantic Driveable Area Inference",
+          "title": "03 \u00b7 U-Net road segmentation: demo from the upstream U-Net project",
           "repo": "LaneLinesDetection",
           "poster": "https://raw.githubusercontent.com/thippeswammy/LaneLinesDetection/master/assets/portfolio/unet_road_segmentation.poster.webp",
           "width": 880,
@@ -980,7 +938,7 @@
         {
           "type": "video",
           "src": "https://raw.githubusercontent.com/thippeswammy/LaneLinesDetection/master/assets/portfolio/curved_lane_history_search.mp4",
-          "title": "02B \u00b7 Curved Lanes (history-search) \u2014 Prior-Frame Polynomial Tracking",
+          "title": "02B \u00b7 Curved lanes, history search: demo from OanaGaskey's Lane-Lines-Detection",
           "repo": "LaneLinesDetection",
           "poster": "https://raw.githubusercontent.com/thippeswammy/LaneLinesDetection/master/assets/portfolio/curved_lane_history_search.poster.webp",
           "width": 480,
@@ -991,7 +949,7 @@
         {
           "type": "video",
           "src": "https://raw.githubusercontent.com/thippeswammy/LaneLinesDetection/master/assets/portfolio/curved_lane_hls_sobel.mp4",
-          "title": "02A \u00b7 Curved Lanes (hls-sobel-interactive) \u2014 BEV Sliding Window & Polyfit",
+          "title": "02A \u00b7 Curved lanes, HLS and Sobel: upstream demo",
           "repo": "LaneLinesDetection",
           "poster": "https://raw.githubusercontent.com/thippeswammy/LaneLinesDetection/master/assets/portfolio/curved_lane_hls_sobel.poster.webp",
           "width": 444,
@@ -1002,7 +960,7 @@
         {
           "type": "image",
           "src": "https://raw.githubusercontent.com/thippeswammy/LaneLinesDetection/master/assets/portfolio/curved_lane_ycrcb_queue.webp",
-          "title": "02C \u00b7 Curved Lanes (ycrcb-queue-smoothed) \u2014 Shadow-Resilient Queue Smoothing",
+          "title": "02C \u00b7 Curved lanes, YCrCb queue smoothing: output from UjjwalSaxena's project",
           "repo": "LaneLinesDetection",
           "width": 632,
           "height": 388,
@@ -1011,7 +969,7 @@
         {
           "type": "image",
           "src": "https://raw.githubusercontent.com/thippeswammy/LaneLinesDetection/master/methods/01-straight-lane-hough/laneLines_thirdPass.jpg",
-          "title": "01 \u00b7 Straight Lane Hough (01-straight-lane-hough) \u2014 Canny + ROI Extrapolation",
+          "title": "01 \u00b7 Straight lanes with Hough: sample image from the Udacity starter project",
           "repo": "LaneLinesDetection",
           "width": 960,
           "height": 540,
@@ -1571,26 +1529,6 @@
           "repo": "sdf_to_nav_mesh",
           "width": 1024,
           "height": 619,
-          "fit": "contain"
-        },
-        {
-          "type": "video",
-          "src": "https://raw.githubusercontent.com/thippeswammy/sdf_to_nav_mesh/master/assets/portfolio/mesh_navigation_mppi.mp4",
-          "title": "3D Mesh-Based MPPI Navigation over Uneven Terrain",
-          "repo": "sdf_to_nav_mesh",
-          "poster": "https://raw.githubusercontent.com/thippeswammy/sdf_to_nav_mesh/master/assets/portfolio/mesh_navigation_mppi.poster.webp",
-          "width": 1280,
-          "height": 484,
-          "duration": 35.0,
-          "hasAudio": false
-        },
-        {
-          "type": "image",
-          "src": "https://raw.githubusercontent.com/thippeswammy/sdf_to_nav_mesh/master/assets/portfolio/elevation_mapping_overview.webp",
-          "title": "GPU Elevation Mapping & Terrain Decomposition",
-          "repo": "sdf_to_nav_mesh",
-          "width": 1400,
-          "height": 439,
           "fit": "contain"
         }
       ],
