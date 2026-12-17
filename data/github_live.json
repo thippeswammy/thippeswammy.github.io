@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T19:00:26Z",
+  "generatedAt": "2026-12-17T18:58:51Z",
   "owner": "thippeswammy",
   "repos": {
     "3D-Car-racing-game": {
@@ -110,10 +110,10 @@
       "archived": false,
       "stars": 0,
       "language": "C++",
-      "pushedAt": "2026-01-06",
+      "pushedAt": "2026-12-16",
       "defaultBranch": "master",
       "htmlUrl": "https://github.com/thippeswammy/3d_Mesh_robot",
-      "homepage": "",
+      "homepage": "https://thippeswammy.github.io/3d_Mesh_robot/",
       "demos": [],
       "runners": []
     },
@@ -124,7 +124,7 @@
       "archived": false,
       "stars": 3,
       "language": "Python",
-      "pushedAt": "2026-12-12",
+      "pushedAt": "2026-12-15",
       "defaultBranch": "master",
       "htmlUrl": "https://github.com/thippeswammy/ADAS-for-Indian-Road-Vehicle",
       "homepage": "https://thippeswammy.github.io/ADAS-for-Indian-Road-Vehicle/",
@@ -186,11 +186,11 @@
       "private": false,
       "archived": false,
       "stars": 0,
-      "language": "C++",
-      "pushedAt": "2026-12-11",
+      "language": "HTML",
+      "pushedAt": "2026-12-16",
       "defaultBranch": "master",
       "htmlUrl": "https://github.com/thippeswammy/Arduino",
-      "homepage": "",
+      "homepage": "https://thippeswammy.github.io/Arduino/",
       "demos": [
         {
           "type": "video",
@@ -372,7 +372,7 @@
       "pushedAt": "2026-12-11",
       "defaultBranch": "master",
       "htmlUrl": "https://github.com/thippeswammy/Carla",
-      "homepage": "",
+      "homepage": "https://thippeswammy.github.io/#repo-carla",
       "demos": [
         {
           "type": "video",
@@ -438,10 +438,10 @@
       "archived": false,
       "stars": 0,
       "language": "HTML",
-      "pushedAt": "2026-12-12",
+      "pushedAt": "2026-12-17",
       "defaultBranch": "master",
       "htmlUrl": "https://github.com/thippeswammy/Comparative-Visual-Odometry",
-      "homepage": "",
+      "homepage": "https://thippeswammy.github.io/Comparative-Visual-Odometry/",
       "demos": [
         {
           "type": "image",
@@ -529,8 +529,7 @@
       "htmlUrl": "",
       "homepage": "",
       "demos": [],
-      "runners": [],
-      "demoHiddenByDefault": true
+      "runners": []
     },
     "Deep-Learning-Specialization": {
       "name": "Deep-Learning-Specialization",
@@ -542,7 +541,7 @@
       "pushedAt": "2026-10-31",
       "defaultBranch": "master",
       "htmlUrl": "https://github.com/thippeswammy/Deep-Learning-Specialization",
-      "homepage": "",
+      "homepage": "https://thippeswammy.github.io/#repo-deep-learning-specialization",
       "demos": [],
       "runners": []
     },
@@ -600,50 +599,19 @@
       "private": false,
       "archived": false,
       "stars": 0,
-      "language": "Python",
-      "pushedAt": "2026-12-12",
+      "language": "HTML",
+      "pushedAt": "2026-12-16",
       "defaultBranch": "master",
       "htmlUrl": "https://github.com/thippeswammy/EceProject",
-      "homepage": "",
+      "homepage": "https://thippeswammy.github.io/EceProject/",
       "demos": [
-        {
-          "type": "video",
-          "src": "https://raw.githubusercontent.com/thippeswammy/EceProject/master/assets/portfolio/fire_tracking_demo_01.mp4",
-          "title": "Embedded Vision Fire Detection & Tracking Demo",
-          "repo": "EceProject",
-          "poster": "https://raw.githubusercontent.com/thippeswammy/EceProject/master/assets/portfolio/fire_tracking_demo_01.poster.webp",
-          "width": 1280,
-          "height": 720,
-          "duration": 36.83,
-          "hasAudio": true
-        },
-        {
-          "type": "video",
-          "src": "https://raw.githubusercontent.com/thippeswammy/EceProject/master/assets/portfolio/fire_tracking_demo_02.mp4",
-          "title": "Real-Time Flame Tracking Test Sequence",
-          "repo": "EceProject",
-          "poster": "https://raw.githubusercontent.com/thippeswammy/EceProject/master/assets/portfolio/fire_tracking_demo_02.poster.webp",
-          "width": 480,
-          "height": 270,
-          "duration": 15.85,
-          "hasAudio": false
-        },
         {
           "type": "image",
           "src": "https://raw.githubusercontent.com/thippeswammy/EceProject/master/assets/portfolio/fire_tracking_frame_01.webp",
-          "title": "Fire Tracking Vision Pipeline Snapshot",
+          "title": "Fire test pictures loaded by FireByImages.py",
           "repo": "EceProject",
           "width": 640,
           "height": 480
-        },
-        {
-          "type": "image",
-          "src": "https://raw.githubusercontent.com/thippeswammy/EceProject/master/assets/portfolio/stereo_depth_calibration.webp",
-          "title": "Stereo Camera Depth Calibration \u2014 Disparity Triangulation (30 cm & 50 cm)",
-          "repo": "EceProject",
-          "width": 1185,
-          "height": 871,
-          "fit": "contain"
         }
       ],
       "runners": []
@@ -654,11 +622,11 @@
       "private": false,
       "archived": false,
       "stars": 2,
-      "language": "Python",
-      "pushedAt": "2026-12-12",
+      "language": "HTML",
+      "pushedAt": "2026-12-16",
       "defaultBranch": "master",
       "htmlUrl": "https://github.com/thippeswammy/FaceRecognition",
-      "homepage": "",
+      "homepage": "https://thippeswammy.github.io/FaceRecognition/",
       "demos": [
         {
           "type": "video",
@@ -666,17 +634,6 @@
           "title": "One-Shot Face Recognition with Auto-Tagging & Depth Sensing",
           "repo": "FaceRecognition",
           "poster": "https://raw.githubusercontent.com/thippeswammy/FaceRecognition/master/assets/portfolio/face_recognition_auto_tagging.poster.webp",
-          "width": 1280,
-          "height": 720,
-          "duration": 10.83,
-          "hasAudio": false
-        },
-        {
-          "type": "video",
-          "src": "https://raw.githubusercontent.com/thippeswammy/FaceRecognition/master/assets/portfolio/face_recognition_auto_training.mp4",
-          "title": "Face Recognition \u2014 Automated Data Collection & Supervised Training",
-          "repo": "FaceRecognition",
-          "poster": "https://raw.githubusercontent.com/thippeswammy/FaceRecognition/master/assets/portfolio/face_recognition_auto_training.poster.webp",
           "width": 1280,
           "height": 720,
           "duration": 10.83,
@@ -719,7 +676,7 @@
       "archived": false,
       "stars": 1,
       "language": "C",
-      "pushedAt": "2026-12-12",
+      "pushedAt": "2026-12-17",
       "defaultBranch": "main",
       "htmlUrl": "https://github.com/GITAM-MURTI-SDVLab/GITAM-Campus-AV",
       "homepage": "https://huggingface.co/datasets/SDVLab/GITAM-Campus-AV",
@@ -732,12 +689,12 @@
           "poster": "https://raw.githubusercontent.com/GITAM-MURTI-SDVLab/GITAM-Campus-AV/main/assets/portfolio/ros_bag_gitam_timelapse.poster.webp",
           "fullUrl": "https://github.com/GITAM-MURTI-SDVLab/GITAM-Campus-AV/releases/download/portfolio-media/ros_bag_gitam_full_1x.mp4",
           "width": 1280,
-          "height": 720,
-          "duration": 52.77,
+          "height": 710,
+          "duration": 15.0,
           "hasAudio": false,
           "speedFactor": 2,
-          "fullDuration": 105.5,
-          "fullSizeBytes": 14615066
+          "fullDuration": 30.0,
+          "fullSizeBytes": 4636486
         },
         {
           "type": "image",
@@ -745,7 +702,7 @@
           "title": "RViz Multi-Sensor Capture: Camera, Depth & Velodyne VLP-16",
           "repo": "GITAM-MURTI-SDVLab/GITAM-Campus-AV",
           "width": 1400,
-          "height": 788,
+          "height": 770,
           "fit": "contain"
         },
         {
@@ -796,7 +753,7 @@
       "pushedAt": "2026-12-12",
       "defaultBranch": "master",
       "htmlUrl": "https://github.com/thippeswammy/ImageProcessingCourse",
-      "homepage": "",
+      "homepage": "https://thippeswammy.github.io/#repo-imageprocessingcourse",
       "demos": [
         {
           "type": "image",
@@ -898,7 +855,7 @@
       "archived": false,
       "stars": 1,
       "language": "C++",
-      "pushedAt": "2026-12-12",
+      "pushedAt": "2026-12-17",
       "defaultBranch": "master",
       "htmlUrl": "",
       "homepage": "",
@@ -916,7 +873,7 @@
       "pushedAt": "2026-09-09",
       "defaultBranch": "master",
       "htmlUrl": "https://github.com/thippeswammy/JarvisControlSystem",
-      "homepage": "https://github.com/thippeswammy/JarvisControlSystem",
+      "homepage": "",
       "demos": [],
       "runners": []
     },
@@ -927,10 +884,10 @@
       "archived": false,
       "stars": 1,
       "language": "Jupyter Notebook",
-      "pushedAt": "2026-12-12",
+      "pushedAt": "2026-12-16",
       "defaultBranch": "master",
       "htmlUrl": "https://github.com/thippeswammy/LaneLinesDetection",
-      "homepage": "",
+      "homepage": "https://thippeswammy.github.io/LaneLinesDetection/",
       "demos": [
         {
           "type": "video",
@@ -957,7 +914,7 @@
         {
           "type": "video",
           "src": "https://raw.githubusercontent.com/thippeswammy/LaneLinesDetection/master/assets/portfolio/hybridnets_bev_demo.mp4",
-          "title": "04 \u00b7 HybridNets Multi-Task ONNX \u2014 Bird's-Eye View (BEV) Projection",
+          "title": "04 \u00b7 HybridNets bird's-eye view: upstream demo from ibaiGorordo's ONNX-HybridNets",
           "repo": "LaneLinesDetection",
           "poster": "https://raw.githubusercontent.com/thippeswammy/LaneLinesDetection/master/assets/portfolio/hybridnets_bev_demo.poster.webp",
           "width": 888,
@@ -969,7 +926,7 @@
         {
           "type": "video",
           "src": "https://raw.githubusercontent.com/thippeswammy/LaneLinesDetection/master/assets/portfolio/unet_road_segmentation.mp4",
-          "title": "03 \u00b7 U-Net Road Segmentation (ONNX) \u2014 Semantic Driveable Area Inference",
+          "title": "03 \u00b7 U-Net road segmentation: demo from the upstream U-Net project",
           "repo": "LaneLinesDetection",
           "poster": "https://raw.githubusercontent.com/thippeswammy/LaneLinesDetection/master/assets/portfolio/unet_road_segmentation.poster.webp",
           "width": 880,
@@ -980,7 +937,7 @@
         {
           "type": "video",
           "src": "https://raw.githubusercontent.com/thippeswammy/LaneLinesDetection/master/assets/portfolio/curved_lane_history_search.mp4",
-          "title": "02B \u00b7 Curved Lanes (history-search) \u2014 Prior-Frame Polynomial Tracking",
+          "title": "02B \u00b7 Curved lanes, history search: demo from OanaGaskey's Lane-Lines-Detection",
           "repo": "LaneLinesDetection",
           "poster": "https://raw.githubusercontent.com/thippeswammy/LaneLinesDetection/master/assets/portfolio/curved_lane_history_search.poster.webp",
           "width": 480,
@@ -991,7 +948,7 @@
         {
           "type": "video",
           "src": "https://raw.githubusercontent.com/thippeswammy/LaneLinesDetection/master/assets/portfolio/curved_lane_hls_sobel.mp4",
-          "title": "02A \u00b7 Curved Lanes (hls-sobel-interactive) \u2014 BEV Sliding Window & Polyfit",
+          "title": "02A \u00b7 Curved lanes, HLS and Sobel: upstream demo",
           "repo": "LaneLinesDetection",
           "poster": "https://raw.githubusercontent.com/thippeswammy/LaneLinesDetection/master/assets/portfolio/curved_lane_hls_sobel.poster.webp",
           "width": 444,
@@ -1002,7 +959,7 @@
         {
           "type": "image",
           "src": "https://raw.githubusercontent.com/thippeswammy/LaneLinesDetection/master/assets/portfolio/curved_lane_ycrcb_queue.webp",
-          "title": "02C \u00b7 Curved Lanes (ycrcb-queue-smoothed) \u2014 Shadow-Resilient Queue Smoothing",
+          "title": "02C \u00b7 Curved lanes, YCrCb queue smoothing: output from UjjwalSaxena's project",
           "repo": "LaneLinesDetection",
           "width": 632,
           "height": 388,
@@ -1011,7 +968,7 @@
         {
           "type": "image",
           "src": "https://raw.githubusercontent.com/thippeswammy/LaneLinesDetection/master/methods/01-straight-lane-hough/laneLines_thirdPass.jpg",
-          "title": "01 \u00b7 Straight Lane Hough (01-straight-lane-hough) \u2014 Canny + ROI Extrapolation",
+          "title": "01 \u00b7 Straight lanes with Hough: sample image from the Udacity starter project",
           "repo": "LaneLinesDetection",
           "width": 960,
           "height": 540,
@@ -1027,10 +984,10 @@
       "archived": false,
       "stars": 2,
       "language": "Python",
-      "pushedAt": "2026-12-11",
+      "pushedAt": "2026-12-16",
       "defaultBranch": "master",
       "htmlUrl": "https://github.com/thippeswammy/LaneMappingTool",
-      "homepage": "",
+      "homepage": "https://thippeswammy.github.io/LaneMappingTool/",
       "demos": [
         {
           "type": "video",
@@ -1267,11 +1224,11 @@
       "private": false,
       "archived": false,
       "stars": 0,
-      "language": "Python",
-      "pushedAt": "2026-12-12",
+      "language": "HTML",
+      "pushedAt": "2026-12-16",
       "defaultBranch": "master",
       "htmlUrl": "https://github.com/thippeswammy/my_bot",
-      "homepage": "",
+      "homepage": "https://thippeswammy.github.io/my_bot/",
       "demos": [
         {
           "type": "video",
@@ -1466,7 +1423,7 @@
       "pushedAt": "2026-07-23",
       "defaultBranch": "master",
       "htmlUrl": "https://github.com/thippeswammy/ros2_learning",
-      "homepage": "",
+      "homepage": "https://thippeswammy.github.io/#repo-ros2-learning",
       "demos": [],
       "runners": []
     },
@@ -1480,7 +1437,7 @@
       "pushedAt": "2026-12-12",
       "defaultBranch": "main",
       "htmlUrl": "https://github.com/thippeswammy/rtab_ws",
-      "homepage": "",
+      "homepage": "https://thippeswammy.github.io/#repo-rtab-ws",
       "demos": [
         {
           "type": "video",
@@ -1535,13 +1492,12 @@
       "archived": false,
       "stars": 0,
       "language": "Python",
-      "pushedAt": "2026-11-26",
+      "pushedAt": "2026-12-15",
       "defaultBranch": "master",
       "htmlUrl": "",
       "homepage": "",
       "demos": [],
-      "runners": [],
-      "demoHiddenByDefault": true
+      "runners": []
     },
     "sdf_to_nav_mesh": {
       "name": "sdf_to_nav_mesh",
@@ -1549,11 +1505,11 @@
       "private": false,
       "archived": false,
       "stars": 2,
-      "language": "Python",
-      "pushedAt": "2026-12-11",
+      "language": "HTML",
+      "pushedAt": "2026-12-16",
       "defaultBranch": "master",
       "htmlUrl": "https://github.com/thippeswammy/sdf_to_nav_mesh",
-      "homepage": "",
+      "homepage": "https://thippeswammy.github.io/sdf_to_nav_mesh/",
       "demos": [
         {
           "type": "image",
@@ -1571,26 +1527,6 @@
           "repo": "sdf_to_nav_mesh",
           "width": 1024,
           "height": 619,
-          "fit": "contain"
-        },
-        {
-          "type": "video",
-          "src": "https://raw.githubusercontent.com/thippeswammy/sdf_to_nav_mesh/master/assets/portfolio/mesh_navigation_mppi.mp4",
-          "title": "3D Mesh-Based MPPI Navigation over Uneven Terrain",
-          "repo": "sdf_to_nav_mesh",
-          "poster": "https://raw.githubusercontent.com/thippeswammy/sdf_to_nav_mesh/master/assets/portfolio/mesh_navigation_mppi.poster.webp",
-          "width": 1280,
-          "height": 484,
-          "duration": 35.0,
-          "hasAudio": false
-        },
-        {
-          "type": "image",
-          "src": "https://raw.githubusercontent.com/thippeswammy/sdf_to_nav_mesh/master/assets/portfolio/elevation_mapping_overview.webp",
-          "title": "GPU Elevation Mapping & Terrain Decomposition",
-          "repo": "sdf_to_nav_mesh",
-          "width": 1400,
-          "height": 439,
           "fit": "contain"
         }
       ],
@@ -1636,7 +1572,7 @@
       "archived": false,
       "stars": 1,
       "language": "Python",
-      "pushedAt": "2026-12-12",
+      "pushedAt": "2026-12-15",
       "defaultBranch": "master",
       "htmlUrl": "",
       "homepage": "",
@@ -1877,7 +1813,7 @@
       "pushedAt": "2026-12-12",
       "defaultBranch": "master",
       "htmlUrl": "https://github.com/thippeswammy/ZED2i",
-      "homepage": "",
+      "homepage": "https://thippeswammy.github.io/#repo-zed2i",
       "demos": [
         {
           "type": "video",
@@ -1923,11 +1859,11 @@
   },
   "contributions": {
     "lastYear": {
-      "total": 3407,
+      "total": 4292,
       "from": "2025-12-14",
-      "to": "2026-12-14",
-      "counts": "0,0,0,0,0,20,0,10,6,24,8,2,7,3,5,0,0,1,0,0,0,0,0,8,11,0,2,0,0,1,0,0,0,2,1,0,2,0,0,0,0,0,16,0,0,0,0,0,0,0,3,0,3,0,0,0,0,3,2,1,0,0,0,9,1,6,14,0,0,0,0,4,0,0,0,0,0,0,3,2,0,0,0,0,12,0,0,2,0,0,0,0,0,0,0,0,0,0,3,2,1,4,10,4,2,8,0,1,0,3,2,18,2,0,5,1,8,0,0,0,0,0,0,0,0,0,0,10,3,6,40,0,0,0,0,0,0,3,15,29,37,2,12,0,0,11,61,0,31,46,9,4,0,0,37,0,16,10,11,61,39,55,23,15,16,19,28,6,30,7,9,10,33,17,10,25,15,9,30,23,21,20,0,1,12,18,0,11,38,53,18,47,40,21,9,11,42,24,24,28,2,18,42,34,33,20,20,2,15,5,3,16,18,30,32,12,12,15,6,17,8,15,10,2,1,12,19,5,5,4,12,4,5,32,44,6,8,0,4,3,1,31,3,19,13,30,11,24,19,7,12,31,9,7,6,5,8,7,17,5,0,6,13,4,1,4,10,0,14,2,23,0,2,3,1,1,1,1,2,3,4,2,0,6,1,9,17,12,5,4,0,13,2,12,11,6,1,0,9,25,0,0,7,18,25,40,10,18,32,2,1,0,0,12,11,17,8,24,21,22,10,5,2,9,4,10,11,11,4,5,17,11,6,6,19,5,1,1,65,8,0,30,14,0,0,8,34,0,23,18,30,10,14,25,1,3,3,1,4,4,0,1,23,45,13,0",
-      "levels": "000002011211111001000001101001000110100000200000001010000111000111200001000000110000100100000000001111111101011210111000000000011130000001233110014034110030211434222231311132122132220112013424321142231243322121122331121212111121111113411011131213122113111111210111111021201111111111011121110111111012001223123110011212221111111111211121114103200130223122111111012410"
+      "to": "2026-12-18",
+      "counts": "0,0,0,0,0,20,0,10,6,24,8,2,7,3,5,0,0,1,0,0,0,0,0,8,11,0,2,0,0,1,0,0,0,2,1,0,2,0,0,0,0,0,16,0,0,0,0,0,0,0,3,0,3,0,0,0,0,3,2,1,0,0,0,9,1,6,14,0,0,0,0,4,0,0,0,0,0,0,3,2,0,0,0,0,12,0,0,2,0,0,0,0,0,0,0,0,0,0,3,2,1,4,10,4,2,8,0,1,0,3,3,18,2,0,5,1,8,0,0,0,0,0,0,0,0,0,0,10,3,6,40,0,0,0,0,0,0,3,15,29,37,2,12,0,0,11,61,0,31,46,9,4,0,0,37,1,16,10,11,61,39,56,23,15,16,19,28,6,30,7,9,10,33,17,10,25,15,9,30,23,21,20,1,1,12,18,1,11,38,53,23,47,40,21,9,11,42,24,24,28,2,18,42,34,33,20,20,2,15,5,3,16,18,30,32,12,12,15,6,20,8,15,10,2,1,12,19,5,5,4,12,4,5,56,78,6,10,1,8,4,1,31,3,19,13,55,19,45,32,7,12,31,9,7,6,5,8,9,17,7,0,9,20,6,1,4,18,0,15,2,23,0,2,3,1,1,1,1,2,3,4,2,0,8,1,9,17,12,5,5,0,14,3,13,11,8,2,1,11,26,0,0,7,18,25,41,10,18,32,2,1,0,0,12,11,17,8,31,23,22,10,5,4,17,8,10,21,12,4,5,17,11,6,6,19,5,1,1,65,8,0,30,14,0,0,8,34,0,23,18,30,10,32,30,25,13,13,27,6,28,42,1,37,50,18,22,179,182,95,3",
+      "levels": "0000020112111110010000011010010001101000001000000010100001110001111000010000001100001001000000000011111111010111101110000000000111300000011221100140231100211114232111212111211211222211111123233211322211322221111112211112111111111111134111111211131321121111111101211110112011111111110111111101111111120011231121100111122211111121111111111141021001202121222112123123124441"
     },
     "years": {
       "2020": {
@@ -1973,11 +1909,11 @@
         "levels": "01000101101011000000000110000011100000000000000000001010000003211000411010100000000000000000000000000000100000010001001000000010000004010311013220002111011112200014112101011111200001010101001020001012100000000010011010010000000000000000000000000000001100100000000001000010100000001000000000011310110010000010122101000010000201110210012430100000100000002011211111001"
       },
       "2026": {
-        "total": 3321,
+        "total": 4203,
         "from": "2026-01-01",
-        "to": "2026-12-14",
-        "counts": "0,0,0,0,0,8,11,0,2,0,0,1,0,0,0,2,1,0,2,0,0,0,0,0,16,0,0,0,0,0,0,0,3,0,3,0,0,0,0,3,2,1,0,0,0,9,1,6,14,0,0,0,0,4,0,0,0,0,0,0,3,2,0,0,0,0,12,0,0,2,0,0,0,0,0,0,0,0,0,0,3,2,1,4,10,4,2,8,0,1,0,3,2,18,2,0,5,1,8,0,0,0,0,0,0,0,0,0,0,10,3,6,40,0,0,0,0,0,0,3,15,29,37,2,12,0,0,11,61,0,31,46,9,4,0,0,37,0,16,10,11,61,39,55,23,15,16,19,28,6,30,7,9,10,33,17,10,25,15,9,30,23,21,20,0,1,12,18,0,11,38,53,18,47,40,21,9,11,42,24,24,28,2,18,42,34,33,20,20,2,15,5,3,16,18,30,32,12,12,15,6,17,8,15,10,2,1,12,19,5,5,4,12,4,5,32,44,6,8,0,4,3,1,31,3,19,13,30,11,24,19,7,12,31,9,7,6,5,8,7,17,5,0,6,13,4,1,4,10,0,14,2,23,0,2,3,1,1,1,1,2,3,4,2,0,6,1,9,17,12,5,4,0,13,2,12,11,6,1,0,9,25,0,0,7,18,25,40,10,18,32,2,1,0,0,12,11,17,8,24,21,22,10,5,2,9,4,10,11,11,4,5,17,11,6,6,19,5,1,1,65,8,0,30,14,0,0,8,34,0,23,18,30,10,14,25,1,3,3,1,4,4,0,1,23,45,13,0",
-        "levels": "000001101001000110100000200000001010000111000111200001000000110000100100000000001111111101011210111000000000011130000001233110014034110030211434222231311132122132220112013424321142231243322121122331121212111121111113411011131213122113111111210111111021201111111111011121110111111012001223123110011212221111111111211121114103200130223122111111012410"
+        "to": "2026-12-17",
+        "counts": "0,0,0,0,0,8,11,0,2,0,0,1,0,0,0,2,1,0,2,0,0,0,0,0,16,0,0,0,0,0,0,0,3,0,3,0,0,0,0,3,2,1,0,0,0,9,1,6,14,0,0,0,0,4,0,0,0,0,0,0,3,2,0,0,0,0,12,0,0,2,0,0,0,0,0,0,0,0,0,0,3,2,1,4,10,4,2,8,0,1,0,3,3,18,2,0,5,1,8,0,0,0,0,0,0,0,0,0,0,10,3,6,40,0,0,0,0,0,0,3,15,29,37,2,12,0,0,11,61,0,31,46,9,4,0,0,37,1,16,10,11,61,39,56,23,15,16,19,28,6,30,7,9,10,33,17,10,25,15,9,30,23,21,20,1,1,12,18,1,11,38,53,23,47,40,21,9,11,42,24,24,28,2,18,42,34,33,20,20,2,15,5,3,16,18,30,32,12,12,15,6,20,8,15,10,2,1,12,19,5,5,4,12,4,5,56,78,6,10,1,8,4,1,31,3,19,13,55,19,45,32,7,12,31,9,7,6,5,8,9,17,7,0,9,20,6,1,4,18,0,15,2,23,0,2,3,1,1,1,1,2,3,4,2,0,8,1,9,17,12,5,5,0,14,3,13,11,8,2,1,11,26,0,0,7,18,25,41,10,18,32,2,1,0,0,12,11,17,8,31,23,22,10,5,4,17,8,10,21,12,4,5,17,11,6,6,19,5,1,1,65,8,0,30,14,0,0,8,34,0,23,18,30,10,32,30,25,13,13,27,6,28,42,1,37,50,18,22,179,182,95",
+        "levels": "000001101001000110100000100000001010000111000111100001000000110000100100000000001111111101011110111000000000011130000001122110014023110021111423211121211121121122221111112323321132221132222111111221111211111111111113411111121113132112111111110121111011201111111111011111110111111112001123112110011112221111112111111111114102100120212122211212312312444"
       }
     }
   }
