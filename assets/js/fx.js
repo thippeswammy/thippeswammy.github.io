@@ -7,80 +7,245 @@
   var COARSE = window.matchMedia('(pointer: coarse)').matches;
   var root = document.documentElement;
 
-  /* ---------- accent themes (persisted, order: amber -> rose -> emerald -> indigo) ---------- */
+  /* ---------- accent themes & background appearance (site defaults + visitor overrides) ---------- */
   var THEMES = {
-    amber: ['#f59e0b', '#fb7185', '#f97316', '245,158,11', '251,113,133'],
-    rose: ['#f43f5e', '#a78bfa', '#fb923c', '244,63,94', '167,139,250'],
+    amber:   ['#f59e0b', '#fb7185', '#f97316', '245,158,11', '251,113,133'],
+    rose:    ['#f43f5e', '#a78bfa', '#fb923c', '244,63,94',  '167,139,250'],
     emerald: ['#10b981', '#22d3ee', '#84cc16', '16,185,129', '34,211,238'],
-    indigo: ['#6366f1', '#06b6d4', '#a855f7', '99,102,241', '6,182,212']
+    indigo:  ['#6366f1', '#06b6d4', '#a855f7', '99,102,241', '6,182,212']
   };
-  var DEFAULT_THEME = 'amber';
-  var THEME_STORAGE_KEY = 'portfolio_theme_v2';
+  var SITE_DEFAULTS = {
+    defaultTheme: 'amber',
+    defaultBgScene: 'highway',
+    bgAutoCycle: true,
+    bgCycleSeconds: 14,
+    bgEnabled: true
+  };
+  var PREFS_KEY = 'portfolio_prefs_v3';
+
+  function loadUserPrefs() {
+    try {
+      var raw = localStorage.getItem(PREFS_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch (e) { return {}; }
+  }
+  function saveUserPrefs(patch) {
+    try {
+      var cur = loadUserPrefs();
+      Object.keys(patch).forEach(function (k) { cur[k] = patch[k]; });
+      localStorage.setItem(PREFS_KEY, JSON.stringify(cur));
+    } catch (e) {}
+  }
+  function clearUserPrefs() {
+    try { localStorage.removeItem(PREFS_KEY); } catch (e) {}
+  }
+  function getEffectivePrefs() {
+    var u = loadUserPrefs();
+    return {
+      theme: THEMES[u.theme] ? u.theme : (THEMES[SITE_DEFAULTS.defaultTheme] ? SITE_DEFAULTS.defaultTheme : 'amber'),
+      scene: u.scene || SITE_DEFAULTS.defaultBgScene || 'highway',
+      autoCycle: typeof u.autoCycle === 'boolean' ? u.autoCycle : !!SITE_DEFAULTS.bgAutoCycle,
+      cycleSeconds: Math.max(5, Number(SITE_DEFAULTS.bgCycleSeconds) || 14),
+      bgEnabled: typeof u.bgEnabled === 'boolean' ? u.bgEnabled : (SITE_DEFAULTS.bgEnabled !== false)
+    };
+  }
+
   var accentRGB = [245, 158, 11], accent2RGB = [251, 113, 133];
   function hex2rgb(h) { return [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]; }
-  function applyTheme(name) {
-    var key = THEMES[name] ? name : DEFAULT_THEME;
-    var t = THEMES[key];
-    root.style.setProperty('--indigo', t[0]); root.style.setProperty('--cyan', t[1]); root.style.setProperty('--purple', t[2]);
+
+  function applyTheme(name, persist) {
+    var key = THEMES[name] ? name : SITE_DEFAULTS.defaultTheme;
+    var t = THEMES[key] || THEMES.amber;
+    root.style.setProperty('--indigo', t[0]);
+    root.style.setProperty('--cyan', t[1]);
+    root.style.setProperty('--purple', t[2]);
     root.style.setProperty('--accent-rgb', t[3]);
     root.style.setProperty('--accent2-rgb', t[4]);
     root.style.setProperty('--grad', 'linear-gradient(90deg,' + t[0] + ',' + t[1] + ')');
     accentRGB = hex2rgb(t[0]); accent2RGB = hex2rgb(t[1]);
-    try { localStorage.setItem(THEME_STORAGE_KEY, key); } catch (e) {}
-    document.querySelectorAll('.swatch').forEach(function (s) { s.setAttribute('aria-pressed', String(s.dataset.theme === key)); });
+    if (persist) saveUserPrefs({ theme: key });
+    document.querySelectorAll('.swatch').forEach(function (s) {
+      s.setAttribute('aria-pressed', String(s.dataset.theme === key));
+    });
   }
-  var cycleBackgroundTemplate = null;
+
+  var bgController = null;
+
+  function syncBgPanelUI() {
+    var pop = document.getElementById('bg-popover');
+    if (!pop || !bgController) return;
+    var st = bgController.getState();
+    pop.querySelectorAll('[data-bg-scene]').forEach(function (btn) {
+      var act = btn.getAttribute('data-bg-scene') === st.activeSceneId;
+      btn.classList.toggle('active', act);
+      btn.setAttribute('aria-pressed', String(act));
+    });
+    var autoBtn = pop.querySelector('[data-bg-toggle="auto"]');
+    if (autoBtn) {
+      autoBtn.classList.toggle('on', st.autoCycle);
+      autoBtn.setAttribute('aria-pressed', String(st.autoCycle));
+      autoBtn.querySelector('em').textContent = st.autoCycle ? 'On' : 'Off';
+    }
+    var enBtn = pop.querySelector('[data-bg-toggle="enabled"]');
+    if (enBtn) {
+      enBtn.classList.toggle('on', st.bgEnabled);
+      enBtn.setAttribute('aria-pressed', String(st.bgEnabled));
+      enBtn.querySelector('em').textContent = st.bgEnabled ? 'On' : 'Off';
+    }
+    var trig = document.getElementById('bg-cycle-btn');
+    if (trig) {
+      trig.title = st.bgEnabled
+        ? ('3D Scene: ' + st.activeLabel + ' · Click to customize')
+        : '3D Background disabled · Click to customize';
+      trig.classList.toggle('is-off', !st.bgEnabled);
+    }
+  }
+
   function buildThemePicker() {
+    var dock = document.createElement('div');
+    dock.className = 'themes-dock';
+    dock.id = 'themes-dock';
+
     var box = document.createElement('div');
-    box.className = 'themes'; box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Accent colour and background pattern');
+    box.className = 'themes';
+    box.setAttribute('role', 'group');
+    box.setAttribute('aria-label', 'Accent colour and 3D background settings');
+
     Object.keys(THEMES).forEach(function (k) {
       var b = document.createElement('button');
       b.type = 'button';
-      b.className = 'swatch'; b.dataset.theme = k; b.title = k + ' theme'; b.setAttribute('aria-label', k + ' theme');
+      b.className = 'swatch';
+      b.dataset.theme = k;
+      b.title = k + ' theme';
+      b.setAttribute('aria-label', k + ' theme');
       b.style.background = 'linear-gradient(135deg,' + THEMES[k][0] + ',' + THEMES[k][1] + ')';
-      b.addEventListener('click', function () { applyTheme(k); });
+      b.addEventListener('click', function () { applyTheme(k, true); });
       box.appendChild(b);
     });
-    if (!REDUCED) {
+
+    var scenes = (window.PortfolioBgScenes && window.PortfolioBgScenes.SCENES) || [];
+    if (scenes.length) {
       var sep = document.createElement('span');
       sep.className = 'themes-sep';
       sep.setAttribute('aria-hidden', 'true');
       box.appendChild(sep);
+
       var bgBtn = document.createElement('button');
       bgBtn.type = 'button';
       bgBtn.className = 'bg-cycle-btn';
       bgBtn.id = 'bg-cycle-btn';
       bgBtn.textContent = '✦';
-      bgBtn.title = 'Switch 3D background formation (auto-morphs)';
-      bgBtn.setAttribute('aria-label', 'Switch 3D background formation');
-      bgBtn.addEventListener('click', function () {
-        if (typeof cycleBackgroundTemplate === 'function') cycleBackgroundTemplate();
-      });
+      bgBtn.title = 'Customize 3D background scenes';
+      bgBtn.setAttribute('aria-label', 'Customize 3D background scenes');
+      bgBtn.setAttribute('aria-expanded', 'false');
       box.appendChild(bgBtn);
-    }
-    document.body.appendChild(box);
-  }
-  var saved = DEFAULT_THEME;
-  try { saved = localStorage.getItem(THEME_STORAGE_KEY) || DEFAULT_THEME; } catch (e) {}
 
-  /* ---------- 3D point-cloud background (multi-template smooth morphing) ---------- */
+      var pop = document.createElement('div');
+      pop.className = 'bg-popover';
+      pop.id = 'bg-popover';
+      pop.setAttribute('role', 'dialog');
+      pop.setAttribute('aria-label', '3D Background settings');
+      pop.innerHTML =
+        '<div class="bgp-head"><span>3D Background</span><button type="button" class="bgp-reset" data-bg-reset>Reset</button></div>' +
+        '<div class="bgp-scenes">' +
+        scenes.map(function (sc) {
+          return '<button type="button" class="bgp-scene" data-bg-scene="' + sc.id + '" title="' + sc.desc + '">' + sc.label + '</button>';
+        }).join('') +
+        '</div>' +
+        '<div class="bgp-toggles">' +
+          '<button type="button" class="bgp-tog" data-bg-toggle="auto"><span>Auto-shift</span><em>On</em></button>' +
+          '<button type="button" class="bgp-tog" data-bg-toggle="enabled"><span>3D Canvas</span><em>On</em></button>' +
+        '</div>';
+
+      bgBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var open = dock.classList.toggle('pop-open');
+        bgBtn.setAttribute('aria-expanded', String(open));
+        if (open) syncBgPanelUI();
+      });
+
+      pop.addEventListener('click', function (e) {
+        var scBtn = e.target.closest('[data-bg-scene]');
+        if (scBtn && bgController) {
+          var sid = scBtn.getAttribute('data-bg-scene');
+          saveUserPrefs({ scene: sid, bgEnabled: true });
+          bgController.setEnabled(true);
+          bgController.selectScene(sid);
+          syncBgPanelUI();
+          return;
+        }
+        var tog = e.target.closest('[data-bg-toggle]');
+        if (tog && bgController) {
+          var kind = tog.getAttribute('data-bg-toggle');
+          var st = bgController.getState();
+          if (kind === 'auto') {
+            var nextAuto = !st.autoCycle;
+            saveUserPrefs({ autoCycle: nextAuto });
+            bgController.setAutoCycle(nextAuto);
+          } else if (kind === 'enabled') {
+            var nextEn = !st.bgEnabled;
+            saveUserPrefs({ bgEnabled: nextEn });
+            bgController.setEnabled(nextEn);
+          }
+          syncBgPanelUI();
+          return;
+        }
+        if (e.target.closest('[data-bg-reset]')) {
+          clearUserPrefs();
+          var eff = getEffectivePrefs();
+          applyTheme(eff.theme, false);
+          if (bgController) {
+            bgController.setEnabled(eff.bgEnabled);
+            bgController.setAutoCycle(eff.autoCycle);
+            bgController.selectScene(eff.scene);
+          }
+          syncBgPanelUI();
+        }
+      });
+
+      document.addEventListener('click', function (e) {
+        if (dock.classList.contains('pop-open') && !e.target.closest('#themes-dock')) {
+          dock.classList.remove('pop-open');
+          bgBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && dock.classList.contains('pop-open')) {
+          dock.classList.remove('pop-open');
+          bgBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      dock.appendChild(pop);
+    }
+
+    dock.appendChild(box);
+    document.body.appendChild(dock);
+  }
+
+  /* ---------- Domain-themed 3D point-cloud & wireframe background ---------- */
   var mouse = { x: 0, y: 0, tx: 0, ty: 0 };
   function startCloud() {
     var cv = document.getElementById('cloud');
-    if (!cv || !cv.getContext) return;
+    if (!cv || !cv.getContext || !window.PortfolioBgScenes) return;
     var ctx = cv.getContext('2d', { alpha: true });
-    var W, H, DPR, pts = [], N, visible = true;
+    var SCENES = window.PortfolioBgScenes.SCENES;
+    var sceneIds = SCENES.map(function (s) { return s.id; });
+    var eff = getEffectivePrefs();
+
+    var W, H, DPR, N, sceneMap = {}, visible = true;
     var yaw = 0, scrollY = 0, scrollSm = 0;
     var FOV = 640;
 
-    var TEMPLATE_NAMES = ['SLAM Road Corridor', 'Orbital Sensor Dome', 'Wave Elevation Grid', 'Dual-Helix Trajectory', 'Urban Voxel Lattice'];
-    var templates = [];
-    var curTpl = 0;
-    var nextTpl = 0;
+    var curIdx = Math.max(0, sceneIds.indexOf(eff.scene));
+    var nextIdx = curIdx;
+    var autoCycle = eff.autoCycle;
+    var bgEnabled = eff.bgEnabled;
+    var holdMs = eff.cycleSeconds * 1000;
+    var MORPH_MS = 2800;
     var morphStart = 0;
     var lastSwitch = 0;
-    var HOLD_MS = 14000;
-    var MORPH_MS = 3200;
+    var rafId = 0;
 
     function size() {
       DPR = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -90,104 +255,10 @@
       ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     }
 
-    function buildTemplates(count) {
-      var road = new Array(count);
-      var sphere = new Array(count);
-      var wave = new Array(count);
-      var helix = new Array(count);
-      var lattice = new Array(count);
-
-      var cols = Math.max(8, Math.round(Math.sqrt(count * 1.4)));
-      var rows = Math.max(6, Math.ceil(count / cols));
-      var golden = Math.PI * (3 - Math.sqrt(5));
-      var side = Math.max(4, Math.round(Math.cbrt(count)));
-
-      for (var i = 0; i < count; i++) {
-        // 0: SLAM Road Corridor
-        var layer = Math.random();
-        road[i] = {
-          x: (Math.random() - .5) * 2400,
-          y: layer < .55 ? 260 + (Math.random() - .5) * 60 : (Math.random() - .5) * 900,
-          z: (Math.random() - .5) * 2400
-        };
-
-        // 1: Orbital Sensor Dome (Fibonacci sphere + inner core)
-        var t = (i + 0.5) / count;
-        var phi = Math.acos(1 - 2 * t);
-        var theta = golden * i;
-        var rad = (i % 5 === 0) ? 380 + Math.random() * 140 : 760 + (Math.random() - .5) * 70;
-        sphere[i] = {
-          x: Math.sin(phi) * Math.cos(theta) * rad,
-          y: Math.cos(phi) * rad * 0.72,
-          z: Math.sin(phi) * Math.sin(theta) * rad
-        };
-
-        // 2: Wave Elevation Grid (3D terrain heightmap)
-        var gx = i % cols;
-        var gz = Math.floor(i / cols);
-        var nx = (gx / Math.max(1, cols - 1) - .5) * 2100;
-        var nz = (gz / Math.max(1, rows - 1) - .5) * 2100;
-        wave[i] = {
-          x: nx,
-          y: 120 + Math.sin(nx * 0.0045) * 180 + Math.cos(nz * 0.0045) * 140,
-          z: nz
-        };
-
-        // 3: Dual-Helix Spatial Trajectory + constellation
-        var strand = i % 2 === 0 ? 1 : -1;
-        var ht = (i / count) * Math.PI * 5.5;
-        var hRad = (i % 7 === 0) ? 880 : 480;
-        helix[i] = {
-          x: Math.cos(ht) * hRad * strand + (Math.random() - .5) * 60,
-          y: ((i / count) - .5) * 1150,
-          z: Math.sin(ht) * hRad * strand + (Math.random() - .5) * 60
-        };
-
-        // 4: Urban Voxel Lattice (structured 3D SLAM landmarks)
-        var lx = i % side;
-        var ly = Math.floor(i / side) % side;
-        var lz = Math.floor(i / (side * side)) % side;
-        var step = 280;
-        var off = (side - 1) * 0.5;
-        lattice[i] = {
-          x: (lx - off) * step + (Math.random() - .5) * 45,
-          y: (ly - off) * (step * 0.75) + (Math.random() - .5) * 45,
-          z: (lz - off) * step + (Math.random() - .5) * 45
-        };
-      }
-      return [road, sphere, wave, helix, lattice];
-    }
-
-    function updateCycleBtnTitle() {
-      var btn = document.getElementById('bg-cycle-btn');
-      if (btn) btn.title = 'Background: ' + TEMPLATE_NAMES[nextTpl] + ' (click to switch)';
-    }
-
     function make() {
-      N = W < 700 ? 150 : (W < 1200 ? 230 : 300);
-      templates = buildTemplates(N);
-      pts = [];
-      var base = templates[curTpl];
-      for (var i = 0; i < N; i++) {
-        pts.push({
-          x: base[i].x,
-          y: base[i].y,
-          z: base[i].z,
-          s: .6 + Math.random() * 1.4,
-          hue: Math.random() < .28 ? 1 : 0
-        });
-      }
-      updateCycleBtnTitle();
+      N = W < 700 ? 150 : (W < 1200 ? 220 : 280);
+      sceneMap = window.PortfolioBgScenes.buildAll(N);
     }
-
-    cycleBackgroundTemplate = function () {
-      var now = performance.now();
-      curTpl = nextTpl;
-      nextTpl = (nextTpl + 1) % templates.length;
-      morphStart = now;
-      lastSwitch = now;
-      updateCycleBtnTitle();
-    };
 
     size(); make();
     var proj = new Array(N);
@@ -197,97 +268,174 @@
       rt = setTimeout(function () {
         if (COARSE && Math.abs(window.innerWidth - W) < 2) return;
         size(); make(); proj = new Array(N);
+        if (!bgEnabled) ctx.clearRect(0, 0, W, H);
+        else if (REDUCED || LOW_POWER) frame(performance.now());
       }, 150);
     });
     window.addEventListener('mousemove', function (e) { mouse.tx = e.clientX / W - .5; mouse.ty = e.clientY / H - .5; }, { passive: true });
     window.addEventListener('scroll', function () { scrollY = window.scrollY; }, { passive: true });
-    document.addEventListener('visibilitychange', function () { visible = !document.hidden; if (visible && !REDUCED) loop(); });
+    document.addEventListener('visibilitychange', function () {
+      visible = !document.hidden;
+      if (visible && bgEnabled && !REDUCED && !LOW_POWER) startLoop();
+    });
 
-    var slow = 0;
+    function drawEdgeSet(edges, alphaScale, a, b) {
+      if (!edges || !edges.length || alphaScale <= 0.02) return;
+      var lineA = [], lineB = [];
+      for (var e = 0; e < edges.length; e++) {
+        var ed = edges[e];
+        var A = proj[ed[0]], B = proj[ed[1]];
+        if (!A || !B) continue;
+        if (ed[2]) lineB.push(A.x, A.y, B.x, B.y);
+        else lineA.push(A.x, A.y, B.x, B.y);
+      }
+      ctx.lineWidth = 1.05;
+      if (lineA.length) {
+        ctx.strokeStyle = 'rgba(' + a[0] + ',' + a[1] + ',' + a[2] + ',' + (0.2 * alphaScale).toFixed(3) + ')';
+        ctx.beginPath();
+        for (var i = 0; i < lineA.length; i += 4) { ctx.moveTo(lineA[i], lineA[i + 1]); ctx.lineTo(lineA[i + 2], lineA[i + 3]); }
+        ctx.stroke();
+      }
+      if (lineB.length) {
+        ctx.strokeStyle = 'rgba(' + b[0] + ',' + b[1] + ',' + b[2] + ',' + (0.24 * alphaScale).toFixed(3) + ')';
+        ctx.beginPath();
+        for (var j = 0; j < lineB.length; j += 4) { ctx.moveTo(lineB[j], lineB[j + 1]); ctx.lineTo(lineB[j + 2], lineB[j + 3]); }
+        ctx.stroke();
+      }
+    }
+
     function frame(t) {
+      if (!bgEnabled) { ctx.clearRect(0, 0, W, H); return; }
       var c0 = performance.now();
       if (!lastSwitch) lastSwitch = c0;
-      if (curTpl === nextTpl && c0 - lastSwitch >= HOLD_MS) {
-        nextTpl = (curTpl + 1) % templates.length;
+      if (autoCycle && curIdx === nextIdx && c0 - lastSwitch >= holdMs) {
+        nextIdx = (curIdx + 1) % sceneIds.length;
         morphStart = c0;
         lastSwitch = c0;
-        updateCycleBtnTitle();
+        syncBgPanelUI();
       }
       var morphAlpha = 1;
-      if (curTpl !== nextTpl) {
+      if (curIdx !== nextIdx) {
         var rawP = Math.min(1, (c0 - morphStart) / MORPH_MS);
         morphAlpha = rawP < .5 ? 4 * rawP * rawP * rawP : 1 - Math.pow(-2 * rawP + 2, 3) / 2;
-        if (rawP >= 1) { curTpl = nextTpl; morphAlpha = 1; }
+        if (rawP >= 1) { curIdx = nextIdx; morphAlpha = 1; syncBgPanelUI(); }
       }
 
-      var fromT = templates[curTpl];
-      var toT = templates[nextTpl];
-      var waveTime = t * 0.0012;
-      var activeWave = (curTpl === 2 || nextTpl === 2);
+      var fromScene = sceneMap[sceneIds[curIdx]];
+      var toScene = sceneMap[sceneIds[nextIdx]];
+      if (!fromScene || !toScene) return;
+      var fromPts = fromScene.pts, toPts = toScene.pts;
+      var activeId = sceneIds[nextIdx];
 
       mouse.x += (mouse.tx - mouse.x) * .05; mouse.y += (mouse.ty - mouse.y) * .05;
       scrollSm += (scrollY - scrollSm) * .06;
-      yaw = t * 0.000045 + scrollSm * 0.0006 + mouse.x * .5;
-      var pitch = -.18 + mouse.y * .25 + Math.sin(scrollSm * 0.0008 + t * 0.00018) * .07;
+      yaw = t * 0.00005 + scrollSm * 0.00055 + mouse.x * .45;
+      var pitch = -.16 + mouse.y * .22 + Math.sin(scrollSm * 0.0007 + t * 0.00016) * .05;
       var cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
       ctx.clearRect(0, 0, W, H);
-      var cx = W * .5, cyy = H * .5, i, p, x, y, z, k;
-      for (i = 0; i < pts.length; i++) {
-        p = pts[i];
-        var f = fromT[i], g = toT[i];
+
+      var cx = W * .5, cyy = H * .5, i, x, y, z, k;
+      var pulseT = t * 0.0016;
+      for (i = 0; i < N; i++) {
+        var f = fromPts[i], g = toPts[i];
         var bx = f.x + (g.x - f.x) * morphAlpha;
         var by = f.y + (g.y - f.y) * morphAlpha;
         var bz = f.z + (g.z - f.z) * morphAlpha;
-        if (activeWave) {
-          var wWeight = (curTpl === 2 && nextTpl === 2) ? 1 : (nextTpl === 2 ? morphAlpha : (1 - morphAlpha));
-          by += Math.sin(bx * 0.004 + waveTime) * 55 * wWeight;
+        if (activeId === 'neural' && g.tag === 'layer') {
+          by += Math.sin(pulseT + (g.layerIdx || 0) * 1.1) * 16;
         }
         x = bx * cy - bz * sy; z = bx * sy + bz * cy;
-        y = by * cp - z * sp; z = by * sp + z * cp + 1100;
-        if (z < 80) { proj[i] = null; continue; }
+        y = by * cp - z * sp; z = by * sp + z * cp + 1180;
+        if (z < 90) { proj[i] = null; continue; }
         k = FOV / z;
-        proj[i] = { x: cx + x * k, y: cyy + y * k, k: k, z: z, s: p.s, h: p.hue };
+        proj[i] = { x: cx + x * k, y: cyy + y * k, k: k, h: (morphAlpha > 0.5 ? g.hue : f.hue) };
       }
-      // links between near neighbours, batched into 4 alpha buckets = 4 stroke() calls instead of thousands
-      ctx.lineWidth = 1;
-      var a = accentRGB, b = accent2RGB, B4 = [[], [], [], []], LIM = pts.length;
-      for (i = 0; i < LIM; i += 1) {
-        var A = proj[i]; if (!A) continue;
-        for (var j = i + 1; j < Math.min(i + 14, LIM); j++) {
-          var B = proj[j]; if (!B) continue;
-          var dx = A.x - B.x, dy = A.y - B.y, d2 = dx * dx + dy * dy;
-          if (d2 < 9000) {
-            var al = (1 - d2 / 9000) * Math.min(A.k, B.k) * 1.6;
-            B4[Math.min(3, (al * 6) | 0)].push(A.x, A.y, B.x, B.y);
-          }
-        }
+
+      var a = accentRGB, b = accent2RGB;
+      if (curIdx === nextIdx) {
+        drawEdgeSet(fromScene.edges, 1, a, b);
+      } else {
+        drawEdgeSet(fromScene.edges, 1 - morphAlpha, a, b);
+        drawEdgeSet(toScene.edges, morphAlpha, a, b);
       }
-      for (k = 0; k < 4; k++) {
-        var L = B4[k]; if (!L.length) continue;
-        ctx.strokeStyle = 'rgba(' + a[0] + ',' + a[1] + ',' + a[2] + ',' + (0.03 + k * 0.04).toFixed(2) + ')';
-        ctx.beginPath();
-        for (var m = 0; m < L.length; m += 4) { ctx.moveTo(L[m], L[m + 1]); ctx.lineTo(L[m + 2], L[m + 3]); }
-        ctx.stroke();
-      }
-      for (i = 0; i < pts.length; i++) {
+
+      for (i = 0; i < N; i++) {
         var P = proj[i]; if (!P) continue;
-        var c = P.h ? b : a, o = Math.min(.9, P.k * .9);
+        var c = P.h ? b : a, o = Math.min(.88, P.k * 1.05);
         ctx.fillStyle = 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + o.toFixed(2) + ')';
-        ctx.beginPath(); ctx.arc(P.x, P.y, P.s * P.k * 1.8, 0, 6.283); ctx.fill();
+        ctx.beginPath(); ctx.arc(P.x, P.y, Math.max(1.1, P.k * 2.2), 0, 6.283); ctx.fill();
       }
-      // adaptive quality: if drawing costs >7ms for a sustained stretch, drop 25% of the points
-      var cost = performance.now() - c0;
-      if (cost > 7) { if (++slow > 40 && pts.length > 70) { pts.length = Math.floor(pts.length * .75); slow = 0; } } else slow = Math.max(0, slow - 1);
     }
+
     var LOW_POWER = COARSE || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
-    function loop() {
-      if (!visible || REDUCED || LOW_POWER) return;
-      requestAnimationFrame(function (t) {
+    function startLoop() {
+      if (rafId || !visible || !bgEnabled || REDUCED || LOW_POWER) return;
+      function tick(t) {
+        rafId = 0;
+        if (!visible || !bgEnabled || REDUCED || LOW_POWER) return;
         if (!document.body.classList.contains('lb-open')) frame(t);
-        loop();
-      });
+        rafId = requestAnimationFrame(tick);
+      }
+      rafId = requestAnimationFrame(tick);
     }
-    if (REDUCED || LOW_POWER) frame(0); else loop();
+
+    bgController = {
+      getState: function () {
+        var sc = SCENES[nextIdx] || SCENES[0];
+        return {
+          activeSceneId: sc.id,
+          activeLabel: sc.label,
+          autoCycle: autoCycle,
+          bgEnabled: bgEnabled
+        };
+      },
+      selectScene: function (id) {
+        var idx = sceneIds.indexOf(id);
+        if (idx < 0) return;
+        var now = performance.now();
+        curIdx = nextIdx;
+        nextIdx = idx;
+        morphStart = now;
+        lastSwitch = now;
+        if (REDUCED || LOW_POWER) { curIdx = idx; frame(now); }
+      },
+      setAutoCycle: function (on) {
+        autoCycle = !!on;
+        lastSwitch = performance.now();
+      },
+      setEnabled: function (on) {
+        bgEnabled = !!on;
+        cv.style.display = bgEnabled ? '' : 'none';
+        if (!bgEnabled) {
+          if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+          ctx.clearRect(0, 0, W, H);
+        } else if (REDUCED || LOW_POWER) {
+          frame(performance.now());
+        } else {
+          startLoop();
+        }
+      },
+      applySiteDefaults: function (cfg) {
+        if (!cfg || typeof cfg !== 'object') return;
+        Object.keys(cfg).forEach(function (k) { SITE_DEFAULTS[k] = cfg[k]; });
+        var fresh = getEffectivePrefs();
+        holdMs = fresh.cycleSeconds * 1000;
+        applyTheme(fresh.theme, false);
+        this.setAutoCycle(fresh.autoCycle);
+        this.setEnabled(fresh.bgEnabled);
+        var idx = sceneIds.indexOf(fresh.scene);
+        if (idx >= 0 && idx !== nextIdx) { curIdx = idx; nextIdx = idx; }
+        if (bgEnabled && (REDUCED || LOW_POWER)) frame(performance.now());
+        syncBgPanelUI();
+      }
+    };
+
+    cv.style.display = bgEnabled ? '' : 'none';
+    if (bgEnabled) {
+      if (REDUCED || LOW_POWER) frame(0);
+      else startLoop();
+    }
+    syncBgPanelUI();
   }
 
   /* ---------- cursor glow ---------- */
@@ -478,7 +626,10 @@
     });
   }
 
-  /* called by portfolio.js once content is rendered */
+  /* called by app.js once portfolio.json is loaded and rendered */
+  window.__fxApplyConfig = function (appearance) {
+    if (bgController && appearance) bgController.applySiteDefaults(appearance);
+  };
   var interactionsBound = false;
   window.__fxAfterRender = function () {
     startRoles();
@@ -487,7 +638,7 @@
   };
 
   buildThemePicker();
-  applyTheme(saved);
+  applyTheme(getEffectivePrefs().theme, false);
   startCloud();
   startCursor();
 })();

@@ -117,7 +117,15 @@
     if (p.status) h += '<span class="badge ' + esc(p.status.kind) + '">' + esc(p.status.label) + '</span>';
     h += renderMetaStrip(primaryRepo);
     h += copyBtn(p.id, p.title) + '</div></div>';
+    var detailLbl = hasStage
+      ? (isDiagramOnly ? (demos.length > 1 ? 'Architecture & Details (' + demos.length + ')' : 'Architecture & Details') : ('Demos & Details (' + demos.length + ')'))
+      : 'Read Full Details';
+    var mobDetailLbl = hasStage
+      ? (isDiagramOnly ? 'Architecture & Full Details →' : ('Demos & Full Details (' + demos.length + ') →'))
+      : 'View Full Details →';
     h += '<p class="tagline">' + (p.tagline || p.short || '') + '</p>';
+    h += '<button type="button" class="mob-card-cta" data-open-detail="' + esc(detailId) + '">' + mobDetailLbl + '</button>';
+    h += '<div class="mob-drawer">';
     if (hasStage && hasBullets) {
       h += bulletsHtml;
     }
@@ -126,14 +134,12 @@
     }
     h += renderFeatureTechLine(p.tags, 6);
     h += '<div class="f-links">';
-    var detailLbl = hasStage
-      ? (isDiagramOnly ? (demos.length > 1 ? 'Architecture & Details (' + demos.length + ')' : 'Architecture & Details') : ('Demos & Details (' + demos.length + ')'))
-      : 'Read Full Details';
     h += '<button type="button" class="link-btn primary-detail" data-open-detail="' + esc(detailId) + '">' + detailLbl + '</button>';
     var featPages = (p.links || []).filter(function (l) { return isGithubPageUrl(l.url); });
     var featOthers = (p.links || []).filter(function (l) { return !isGithubPageUrl(l.url); });
     featPages.forEach(function (l) { h += renderActionLink(l.label, l.url, ''); });
     featOthers.forEach(function (l) { h += renderActionLink(l.label, l.url, ''); });
+    h += '</div>';
     h += '</div>';
     h += '</div>';
 
@@ -263,6 +269,14 @@
 
     h += '<div class="i-desc' + (isWide ? '' : ' clamp-3') + '">' + it.desc + '</div>';
 
+    var rcLbl = ctx.hasStage
+      ? (ctx.isDiagramOnly ? (ctx.demos.length > 1 ? 'Architecture & Details (' + ctx.demos.length + ')' : 'Architecture & Details') : ('Demos & Details (' + ctx.demos.length + ')'))
+      : (hasRichDetails ? 'Project Details' : 'View Overview');
+    var mobRcLbl = ctx.hasStage
+      ? (ctx.isDiagramOnly ? 'Architecture & Full Details →' : ('Demos & Full Details (' + ctx.demos.length + ') →'))
+      : 'View Full Details →';
+    h += '<button type="button" class="mob-card-cta" data-open-detail="' + esc(ctx.detailId) + '">' + mobRcLbl + '</button>';
+    h += '<div class="mob-drawer">';
     // For 1:1 horizontal spotlight cards, show top-aligned bullet points & KPIs that auto-fit to stage height (+N more if overflowing)
     if (isWide) {
       var wideBullets = [];
@@ -317,9 +331,6 @@
 
     var drawerId = 'runners-' + slug(it.name);
     h += '<div class="rc-actions">';
-    var rcLbl = ctx.hasStage
-      ? (ctx.isDiagramOnly ? (ctx.demos.length > 1 ? 'Architecture & Details (' + ctx.demos.length + ')' : 'Architecture & Details') : ('Demos & Details (' + ctx.demos.length + ')'))
-      : (hasRichDetails ? 'Project Details' : 'View Overview');
     h += '<button type="button" class="rc-btn primary-detail" data-open-detail="' + esc(ctx.detailId) + '">' + rcLbl + '</button>';
     if (ctx.pageLinks.length === 1) {
       h += renderActionLink('Project Page', ctx.pageLinks[0].url, 'rc-btn');
@@ -346,6 +357,7 @@
         return '<a class="runner-chip" href="' + esc(rn.url) + '" target="_blank" rel="noopener" title="' + esc(rn.repo) + '">' + esc(rn.name) + ' ↓</a>';
       }).join('') + '</div>';
     }
+    h += '</div>';
 
     return h + '</div></article>';
   }
@@ -390,7 +402,8 @@
 
   function renderGroupsBlock(groups) {
     if (!groups || !groups.length) return '';
-    return '<div class="groups">' + groups.map(function (g) { return renderGroup(g, true); }).join('') + '</div>';
+    var defaultOpen = window.innerWidth > 768;
+    return '<div class="groups">' + groups.map(function (g) { return renderGroup(g, defaultOpen); }).join('') + '</div>';
   }
 
   function partHead(num, kicker, title, id, intro, jumps) {
@@ -457,7 +470,8 @@
     // Experience
     h += '<section class="part" id="experience">' + partHead(next(), 'Career', 'Experience', 'experience');
     h += '<div class="timeline">' + d.experience.map(function (j) {
-      var s = '<div class="card job reveal"><span class="dot"></span><div class="j-head"><div><div class="j-role">' + esc(j.role) + '</div><div class="j-org">' + esc(j.org) + '</div></div><div class="j-when">' + esc(j.when) + '</div></div>';
+      var orgHtml = (j.orgUrl && window.PortfolioLinks) ? window.PortfolioLinks.renderOrgInline(j.org, j.orgUrl) : esc(j.org);
+      var s = '<div class="card job reveal"><span class="dot"></span><div class="j-head"><div><div class="j-role">' + esc(j.role) + '</div><div class="j-org">' + orgHtml + '</div></div><div class="j-when">' + esc(j.when) + '</div></div>';
       s += '<ul>' + j.points.map(function (p) { return '<li>' + p + '</li>'; }).join('') + '</ul>';
       if (j.note) s += '<p class="j-note">' + esc(j.note) + '</p>';
       return s + '</div>';
@@ -505,7 +519,10 @@
 
     // Education
     h += '<section class="part" id="education">' + partHead(next(), 'Background', 'Education', 'education');
-    h += '<div class="edu">' + d.education.map(function (e) { return '<div class="card reveal"><div><b>' + esc(e.title) + '</b><br><span>' + esc(e.place) + '</span></div><span>' + esc(e.when) + '</span></div>'; }).join('') + '</div></section>';
+    h += '<div class="edu">' + d.education.map(function (e) {
+      var placeHtml = (e.url && window.PortfolioLinks) ? window.PortfolioLinks.renderOrgInline(e.place, e.url) : esc(e.place);
+      return '<div class="card reveal"><div><b>' + esc(e.title) + '</b><br><span>' + placeHtml + '</span></div><span>' + esc(e.when) + '</span></div>';
+    }).join('') + '</div></section>';
 
     // More work (default open first group + prominent category tabs so visitors never miss Software & Apps)
     var mw = d.more_work;

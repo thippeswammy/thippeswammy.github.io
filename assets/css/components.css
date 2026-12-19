@@ -52,11 +52,19 @@
 .f-links a.ext-link::after { content: " →"; color: var(--cyan); }
 
 /* Distinct GitHub Pages vs GitHub Repo action units (shared across featured cards, catalog cards & lightbox) */
-.act-ic { display: inline-flex; align-items: center; justify-content: center; width: 14px; height: 14px; flex: none; opacity: .92; }
+.act-ic { display: inline-flex; align-items: center; justify-content: center; width: 15px; height: 15px; flex: none; opacity: .94; }
 .act-ic svg { width: 14px; height: 14px; display: block; }
 .act-ic-fill svg { fill: currentColor; }
+.act-ic-fav { width: 16px; height: 16px; border-radius: 4px; overflow: hidden; }
+.act-favicon { width: 15px; height: 15px; object-fit: contain; display: block; border-radius: 3px; }
+.act-fav-fb { display: none; width: 14px; height: 14px; color: var(--muted); }
+.act-ic-fav.fav-err .act-fav-fb { display: inline-flex; align-items: center; justify-content: center; }
 .act-ext { font-size: 11.5px; opacity: .78; line-height: 1; transition: transform .2s var(--ease), opacity .2s; }
-.gh-page-link:hover .act-ext, .gh-repo-link:hover .act-ext { transform: translate(1.5px, -1.5px); opacity: 1; }
+.gh-page-link:hover .act-ext, .gh-repo-link:hover .act-ext, .ext-site-link:hover .act-ext { transform: translate(1.5px, -1.5px); opacity: 1; }
+a.ext-site-link, a.inpage-link { display: inline-flex; align-items: center; gap: 6px; }
+a.inpage-link .act-ic { color: var(--cyan); }
+a.org-link { display: inline-flex; align-items: center; gap: 6px; color: inherit; transition: color .2s; }
+a.org-link:hover { color: #fff; }
 a.gh-page-link { display: inline-flex; align-items: center; gap: 6px; color: #e0f2fe;
   border-color: rgba(56, 189, 248, .52);
   background: linear-gradient(135deg, rgba(14, 165, 233, .22), rgba(56, 189, 248, .1));
@@ -174,6 +182,12 @@ a.gh-repo-link:hover .act-ic { color: #fff; }
 .runner-drawer.open { display: flex; }
 .runner-chip { font-family: var(--mono); font-size: 11px; padding: 4px 9px; border-radius: 8px; border: 1px solid rgba(6, 182, 212, .3); background: rgba(6, 182, 212, .07); color: #a5f3fc; }
 .runner-chip:hover { background: rgba(6, 182, 212, .18); color: #fff; }
+
+/* Mobile modal-first card wrappers: completely transparent on desktop (> 768px) */
+.mob-drawer { display: contents; }
+.mob-card-cta, .gh-mob-more-btn { display: none; }
+.mob-more-chev { display: inline-block; transition: transform .25s var(--ease); font-size: 11px; opacity: .8; }
+.mob-open .mob-more-chev { transform: rotate(180deg); }
 
 /* Pipeline diagram */
 .pipe { clear: both; list-style: none; display: flex; flex-wrap: wrap; gap: 10px 0; margin: 4px 0 22px; position: relative; }

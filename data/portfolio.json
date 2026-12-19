@@ -1,6 +1,13 @@
 {
   "_comment": "Single source of truth for the website (index.html) and the GitHub profile README (script/build_profile_readme.py). Edit here, never in the HTML. Text fields may contain <b>, <a>. Project ids are the URL anchors: https://thippeswammy.github.io/#<id>",
   "site": "https://thippeswammy.github.io/",
+  "appearance": {
+    "defaultTheme": "amber",
+    "defaultBgScene": "highway",
+    "bgAutoCycle": true,
+    "bgCycleSeconds": 14,
+    "bgEnabled": true
+  },
   "profile": {
     "name": "Thippeswamy K.S.",
     "role": "AI, Computer Vision & Robotics Engineer",
@@ -484,6 +491,7 @@
     {
       "role": "Junior Robotics Engineer",
       "org": "Virya Autonomous Technologies",
+      "orgUrl": "https://www.virya.ai/",
       "when": "Sep 2025 – Present",
       "points": [
         "Work on the software stack for autonomous mobile robots (AMRs).",
@@ -494,6 +502,7 @@
     {
       "role": "Computer Vision & Robotics Intern",
       "org": "MURTI (SDV), GITAM University",
+      "orgUrl": "https://github.com/GITAM-MURTI-SDVLab",
       "when": "2024 – 2025",
       "points": [
         "Ran proof-of-concept experiments on visual odometry and SLAM methods, including deep-learning models, to track a vehicle's motion without GPS, with and without LiDAR. This led to the <a href=\"#publication\">IEEE DISCOVER 2026 paper</a>.",
@@ -729,7 +738,7 @@
     ]
   },
   "education": [
-    { "title": "B.Tech, Electronics & Communication Engineering", "place": "GITAM (Deemed to be University), Bengaluru · CGPA 8.55 / 10", "when": "2022 – 2026" },
+    { "title": "B.Tech, Electronics & Communication Engineering", "place": "GITAM (Deemed to be University), Bengaluru · CGPA 8.55 / 10", "url": "https://www.gitam.edu/", "when": "2022 – 2026" },
     { "title": "Pre-University", "place": "Sri Chaitanya PU College, Ballari · 70%", "when": "2019 – 2021" }
   ]
 }

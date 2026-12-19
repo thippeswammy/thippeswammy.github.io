@@ -484,22 +484,15 @@
     }
     if ((details.links && details.links.length) || (details.runners && details.runners.length)) {
       h += '<div class="clb-sec"><div class="clb-sec-lbl">Links &amp; Downloads</div><div class="clb-links">';
-      var isGhPage = function (u) { return /^https?:\/\/[a-z0-9-]+\.github\.io\/.+/i.test(String(u || '')); };
-      var isGhRepo = function (u) { return /^https?:\/\/github\.com\/.+/i.test(String(u || '')); };
+      var isGhPage = function (u) { return window.PortfolioLinks ? window.PortfolioLinks.isGithubPageUrl(u) : /^https?:\/\/[a-z0-9-]+\.github\.io\/.+/i.test(String(u || '')); };
       var sortedLinks = (details.links || []).slice().sort(function (a, b) {
         return (isGhPage(b.url) ? 1 : 0) - (isGhPage(a.url) ? 1 : 0);
       });
       sortedLinks.forEach(function (l) {
-        var extAttr = /^https?:/.test(l.url) ? ' target="_blank" rel="noopener"' : '';
-        if (isGhPage(l.url)) {
-          h += '<a class="clb-link gh-page-link" href="' + esc(l.url) + '"' + extAttr + ' title="Open hosted GitHub Pages site">' +
-            '<span class="act-ic">' + ICON.page + '</span><span class="act-lbl">' + esc(l.label) + '</span>' +
-            '<span class="gh-page-tag">Pages</span><span class="act-ext" aria-hidden="true">↗</span></a>';
-        } else if (isGhRepo(l.url)) {
-          h += '<a class="clb-link gh-repo-link" href="' + esc(l.url) + '"' + extAttr + ' title="View source repository on GitHub">' +
-            '<span class="act-ic act-ic-fill">' + ICON.github + '</span><span class="act-lbl">' + esc(l.label) + '</span>' +
-            '<span class="act-ext" aria-hidden="true">↗</span></a>';
+        if (window.PortfolioLinks) {
+          h += window.PortfolioLinks.renderActionLink(l.label, l.url, 'clb-link');
         } else {
+          var extAttr = /^https?:/.test(l.url) ? ' target="_blank" rel="noopener"' : '';
           h += '<a class="clb-link" href="' + esc(l.url) + '"' + extAttr + '>' + esc(l.label) + ' →</a>';
         }
       });

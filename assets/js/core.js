@@ -73,29 +73,16 @@
   }
 
   function isGithubPageUrl(url) {
-    return /^https?:\/\/[a-z0-9-]+\.github\.io\/.+/i.test(String(url || ''));
+    return window.PortfolioLinks ? window.PortfolioLinks.isGithubPageUrl(url) : /^https?:\/\/[a-z0-9-]+\.github\.io\/.+/i.test(String(url || ''));
   }
 
   function isGithubRepoUrl(url) {
-    return /^https?:\/\/github\.com\/.+/i.test(String(url || ''));
+    return window.PortfolioLinks ? window.PortfolioLinks.isGithubRepoUrl(url) : /^https?:\/\/github\.com\/.+/i.test(String(url || ''));
   }
 
   function renderActionLink(label, url, baseCls) {
-    var cls = baseCls ? (baseCls + ' ') : '';
-    if (isGithubPageUrl(url)) {
-      return '<a class="' + cls + 'gh-page-link" href="' + esc(url) + '"' + ext(url) + ' title="Open hosted GitHub Pages site">' +
-        '<span class="act-ic">' + ICON.page + '</span>' +
-        '<span class="act-lbl">' + esc(label) + '</span>' +
-        '<span class="gh-page-tag">Pages</span>' +
-        '<span class="act-ext" aria-hidden="true">↗</span></a>';
-    }
-    if (isGithubRepoUrl(url)) {
-      return '<a class="' + cls + 'gh-repo-link" href="' + esc(url) + '"' + ext(url) + ' title="View source repository on GitHub">' +
-        '<span class="act-ic act-ic-fill">' + ICON.github + '</span>' +
-        '<span class="act-lbl">' + esc(label) + '</span>' +
-        '<span class="act-ext" aria-hidden="true">↗</span></a>';
-    }
-    return '<a class="' + cls + 'ext-link" href="' + esc(url) + '"' + ext(url) + '>' + esc(label) + '</a>';
+    if (window.PortfolioLinks) return window.PortfolioLinks.renderActionLink(label, url, baseCls);
+    return '<a class="' + (baseCls ? baseCls + ' ' : '') + 'ext-link" href="' + esc(url) + '"' + ext(url) + '>' + esc(label) + '</a>';
   }
 
   function buildDiagramSlides(diagram, fallbackTitle) {

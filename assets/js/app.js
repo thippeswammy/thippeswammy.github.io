@@ -241,6 +241,19 @@
         }
         return;
       }
+      var mmGh = e.target.closest('[data-mob-more-gh]');
+      if (mmGh) {
+        e.preventDefault();
+        var ghCardEl = document.getElementById('gh-card');
+        if (ghCardEl) {
+          var isOpenGh = ghCardEl.classList.toggle('mob-open');
+          mmGh.setAttribute('aria-expanded', String(isOpenGh));
+          var ghSpan = mmGh.querySelector('span');
+          if (ghSpan) ghSpan.textContent = isOpenGh ? '− Hide stats' : '+ More stats (By Day)';
+          if (S.lenis) setTimeout(function () { S.lenis.resize(); }, 60);
+        }
+        return;
+      }
       var od = e.target.closest('[data-open-detail]');
       if (od && window.MediaStage) {
         e.preventDefault();
@@ -504,6 +517,7 @@
       .then(function (results) {
         booted = true;
         var data = results[0];
+        if (window.__fxApplyConfig && data && data.appearance) window.__fxApplyConfig(data.appearance);
         var ghUrl = data && data.profile && data.profile.github;
         window.__portfolioGhUrl = ghUrl || '';
         S.liveRepos = (results[1] && results[1].repos) || {};

@@ -483,6 +483,7 @@
             '<span class="gh-kpi-sub">' + esc(peakSub) + '</span>' +
           '</div>' +
         '</div>' +
+        '<button type="button" class="gh-mob-more-btn" data-mob-more-gh aria-expanded="false"><span>+ More stats (By Day)</span><span class="mob-more-chev" aria-hidden="true">▾</span></button>' +
         '<div class="gh-dow-card">' +
           '<div class="gh-dow-head">' +
             '<span class="gh-dow-title">By Day (Sun–Sat)</span>' +
