@@ -36,7 +36,7 @@ Every repository participating in the portfolio showcase stores its standardized
 - `type`: `"video"` or `"image"`.
 - `src` vs `url`: Use relative `src` for files committed in `assets/portfolio/` (resolved to `raw.githubusercontent.com`). Use absolute `url` when the repo already hosts `faststart` MP4s on GitHub Pages (e.g., `AutoSegmentor` → `https://thippeswammy.github.io/AutoSegmentor/media/...`).
 - `poster` / `posterUrl`: Always pair every video with a `.poster.webp` so cards paint immediately before `IntersectionObserver` triggers video load.
-- `fit`: Omit for standard 16:9 / 16:10 video/photo fills; set `"contain"` for technical diagrams, charts, Simulink models, evaluation curves, or square/portrait recordings. `assets/media-stage.js` also auto-enables `contain` whenever `|mediaRatio - stageRatio| / stageRatio > 0.22`.
+- `fit`: Omit for standard 16:9 / 16:10 video/photo fills; set `"contain"` for technical diagrams, charts, Simulink models, evaluation curves, or square/portrait recordings. `assets/js/media-stage.js` also auto-enables `contain` whenever `|mediaRatio - stageRatio| / stageRatio > 0.22`.
 
 ---
 
@@ -63,7 +63,7 @@ Add only structured metadata fields while keeping existing narrative copy unchan
 
 ---
 
-## 3. Visual & Widescreen UI Style System (`index.html`, `assets/media-stage.js`, `assets/portfolio.js`, `assets/fx.js`)
+## 3. Visual & Widescreen UI Style System (`index.html`, `assets/css/*`, `assets/js/*`)
 
 ### Theme & Visual Identity
 - **Palette**: `--bg: #06060f`, `--bg-light: #0a0c1a`, `--bg-card: rgba(11, 14, 30, 0.86)`, `--indigo: #6366f1`, `--cyan: #06b6d4`, `--purple: #a855f7`, `--private: #c4b5fd`.

@@ -71,6 +71,17 @@ def page_link(p):
     return ""
 
 
+def is_project_visible(obj):
+    if not obj:
+        return False
+    if obj.get("showProject") is False or obj.get("hidden") is True:
+        return False
+    vis = obj.get("visibility")
+    if isinstance(vis, dict) and vis.get("showProject") is False:
+        return False
+    return True
+
+
 def project_pages(d):
     """(area, [(name, page_url)]) for every catalog repo that has its own project page."""
     areas = []
@@ -80,7 +91,9 @@ def project_pages(d):
         pages = []
         for g in groups:
             for it in g.get("items", []):
-                for entry in [it] + it.get("also", []):
+                if not is_project_visible(it):
+                    continue
+                for entry in [it] + [a for a in it.get("also", []) if is_project_visible(a)]:
                     if entry.get("page") and not entry.get("private"):
                         pages.append((entry["name"], entry["page"]))
         if pages:
@@ -122,12 +135,14 @@ def build(d):
     o.append("|---|---|---|")
     for part in d["parts"]:
         for p in part["featured"]:
+            if not is_project_visible(p):
+                continue
             name = p["title"].split(":")[0]
             links = " · ".join(x for x in (code_link(p), page_link(p)) if x)
             o.append(f"| **[{name}]({anchor(site, p['id'])})** | {md(p.get('short') or p['tagline'], site)} | {links} |")
     o.append("")
 
-    media = [p for part in d["parts"] for p in part["featured"] if p.get("media")]
+    media = [p for part in d["parts"] for p in part["featured"] if p.get("media") and is_project_visible(p)]
     if media:
         o.append('<p align="center">')
         for p in media[:2]:

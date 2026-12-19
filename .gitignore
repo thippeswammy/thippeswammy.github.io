@@ -1,9 +1,13 @@
 .idea/
+.claude/
+.code-review-graph/
+.DS_Store
 **/*.pyc
+**/__pycache__/
 node_modules/
-node_modules
 .env
 .github_token
 .token
 temp/
+_site/
 media/private/
