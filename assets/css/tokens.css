@@ -1,0 +1,42 @@
+/* Design tokens, theme defaults, reset & scroll progress */
+:root {
+  --bg: #06060f;
+  --bg-light: #0a0c1a;
+  --bg-card: rgba(11, 14, 30, 0.86);
+  --glass: rgba(18, 22, 45, 0.55);
+  --glass-strong: rgba(10, 12, 26, 0.92);
+  --border: rgba(255, 255, 255, 0.085);
+  --border-hi: rgba(255, 255, 255, 0.17);
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --dim: #64748b;
+  --indigo: #f59e0b;
+  --accent-rgb: 245,158,11;
+  --accent2-rgb: 251,113,133;
+  --cyan: #fb7185;
+  --blue: #3b82f6;
+  --purple: #f97316;
+  --private: #c4b5fd;
+  --grad: linear-gradient(90deg, #f59e0b, #fb7185);
+  --font-h: 'Outfit', system-ui, sans-serif;
+  --font-b: 'Inter', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --r: 22px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: clip; }
+.lenis.lenis-smooth iframe { pointer-events: none; }
+body { font-family: var(--font-b); background: var(--bg); color: var(--text); line-height: 1.65; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+body.lb-open { overflow: hidden; }
+a { color: #93c5fd; text-decoration: none; transition: color .2s; }
+a:hover { color: #fff; }
+b, strong { color: #fff; font-weight: 600; }
+::selection { background: rgba(var(--accent-rgb), .45); }
+
+/* Progress */
+.progress { position: fixed; top: 0; left: 0; height: 3px; width: 100%; z-index: 3000; pointer-events: none; }
+.progress span { display: block; height: 100%; width: 0; background: var(--grad); box-shadow: 0 0 12px rgba(var(--accent-rgb), .7); }

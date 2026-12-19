@@ -1,6 +1,13 @@
 {
   "_comment": "Single source of truth for the website (index.html) and the GitHub profile README (script/build_profile_readme.py). Edit here, never in the HTML. Text fields may contain <b>, <a>. Project ids are the URL anchors: https://thippeswammy.github.io/#<id>",
   "site": "https://thippeswammy.github.io/",
+  "appearance": {
+    "defaultTheme": "amber",
+    "defaultBgScene": "highway",
+    "bgAutoCycle": true,
+    "bgCycleSeconds": 14,
+    "bgEnabled": true
+  },
   "profile": {
     "name": "Thippeswamy K.S.",
     "role": "AI, Computer Vision & Robotics Engineer",
@@ -31,7 +38,9 @@
         {
           "id": "infrastructer",
           "repo": "InfratrackAdas",
-          "showDemo": false,
+          "private": true,
+          "showProject": false,
+          "showDemo": true,
           "diagram": {
             "src": "assets/diagrams/infrastructer-arch.svg",
             "title": "InfraStructer v2.0 — C++17 10 Hz Single-Camera Pipeline & 118-Drive Regression Benchmarks",
@@ -111,29 +120,6 @@
           "desc": "Road understanding, synthetic scene generation, face recognition, stereo depth, and visual intelligence foundations.",
           "items": [
             {
-              "name": "SceneComposer",
-              "private": true,
-              "showDemo": true,
-              "diagram": {
-                "src": "assets/diagrams/scenecomposer-arch.svg",
-                "title": "SceneComposer — Online Compositional Synthetic Data Pipeline",
-                "badge": "ARCHITECTURE"
-              },
-              "desc": "Compositional synthetic data engine for detection and instance segmentation—extracting real COCO crops into a filtered donor bank, pasting and harmonizing them live inside YOLO's dataloader, and regenerating occlusion-safe polygon labels with full provenance.",
-              "pipeline": ["Donor Bank", "Context Placement", "Harmonized Paste", "Labels + Provenance"],
-              "bullets": [
-                "<b>Online in-dataloader composition (v4):</b> re-draws context-aware pastes on every epoch inside Ultralytics YOLO alongside 4-photo mosaic, with a <b>2.19× CPU hotspot speedup</b>.",
-                "<b>Geometry &amp; blend fidelity:</b> enforces co-occurrence, indoor/outdoor lighting affinity, ground-line depth checks, randomized <b>Reinhard / feather / hard blending</b>, and visible-mask polygon reshaping for occluded real objects.",
-                "<b>Provenance &amp; evaluation harness:</b> emits deterministic dataset/training manifests, stratified COCO budget splits (1–100%), an inspection browser, <b>20 unit test suites</b>, and official <b>COCO AP + bootstrap CIs</b>."
-              ],
-              "stats": [
-                { "value": "Online v4", "label": "per-epoch YOLO pasting" },
-                { "value": "2.19×", "label": "online CPU speedup" },
-                { "value": "COCO → YOLO", "label": "polygon + box provenance" }
-              ],
-              "tech": "Python · PyTorch · Ultralytics YOLO · COCO · OpenCV"
-            },
-            {
               "name": "LaneLinesDetection",
               "url": "https://github.com/thippeswammy/LaneLinesDetection",
               "page": "https://thippeswammy.github.io/LaneLinesDetection/",
@@ -153,21 +139,20 @@
               "tech": "Python · ONNX Runtime · CUDA · HybridNets · U-Net · OpenCV"
             },
             {
-              "name": "FaceRecognition",
-              "url": "https://github.com/thippeswammy/FaceRecognition",
-              "page": "https://thippeswammy.github.io/FaceRecognition/",
-              "desc": "Dual-engine face recognition system combining zero-training Intel RealSense RGB-D one-shot auto-tagging with an automated YOLOv8 detect-and-classify pipeline for physical access control.",
+              "name": "ImageProcessingCourse",
+              "url": "https://github.com/thippeswammy/ImageProcessingCourse",
+              "desc": "From-scratch Python and OpenCV implementations of core digital image processing algorithms spanning spatial transforms, frequency-domain compression, restoration and edge detection.",
               "bullets": [
-                "<b>Dynamic one-shot auto-tagging:</b> pairs <b>128D ResNet embeddings</b> (dlib) with aligned <b>Intel RealSense D400</b> depth gating to auto-enroll nearby unknowns, stabilized by a <b>4-state Kalman filter</b> and threaded TTS greetings.",
-                "<b>Supervised YOLOv8 pipeline:</b> CLI automates face-crop capture, a 70% train split, augmentation, and 100-epoch fine-tuning using <b>yolov8m-face</b> detection and <b>yolov8n-cls</b> identification.",
-                "<b>Edge hardware actuation:</b> confirms persistent identity tracks over <b>50+ consecutive frames</b> before triggering physical access outputs over <b>Raspberry Pi GPIO / serial</b>."
+                "<b>Spatial &amp; geometric ops:</b> intensity bit-depth quantization (8-bit to 1-bit), spatial averaging, block resolution downsampling and affine rotation/scaling transforms.",
+                "<b>Frequency &amp; compression analysis:</b> 8×8 block <b>2D DCT</b> with JPEG quantization error measurement, <b>2D FFT</b> low-pass/high-pass spectral filtering, and spatial prediction-error entropy analysis.",
+                "<b>Restoration &amp; edge detection:</b> CDF histogram equalization, salt-and-pepper median filtering, <b>Non-Local Means</b> and multi-frame Gaussian denoising, plus <b>Sobel, Laplacian and Canny</b> operators."
               ],
               "stats": [
-                { "value": "2 Engines", "label": "one-shot + YOLOv8-cls" },
-                { "value": "RGB-D + 128D", "label": "RealSense auto-tagging" },
-                { "value": "Raspberry Pi", "label": "GPIO / serial actuation" }
+                { "value": "3 Modules", "label": "spatial · FFT · edges" },
+                { "value": "DCT & FFT", "label": "8×8 JPEG & frequency ops" },
+                { "value": "10 Visuals", "label": "side-by-side experiments" }
               ],
-              "tech": "Python · YOLOv8 · dlib · Intel RealSense · OpenCV · Raspberry Pi"
+              "tech": "Python · OpenCV · NumPy · Matplotlib"
             },
             {
               "name": "ZED2i",
@@ -186,20 +171,21 @@
               "tech": "Python · PyTorch · Mask R-CNN · ZED SDK · RealSense · OpenCV · SciPy"
             },
             {
-              "name": "ImageProcessingCourse",
-              "url": "https://github.com/thippeswammy/ImageProcessingCourse",
-              "desc": "From-scratch Python and OpenCV implementations of core digital image processing algorithms spanning spatial transforms, frequency-domain compression, restoration and edge detection.",
+              "name": "FaceRecognition",
+              "url": "https://github.com/thippeswammy/FaceRecognition",
+              "page": "https://thippeswammy.github.io/FaceRecognition/",
+              "desc": "Dual-engine face recognition system combining zero-training Intel RealSense RGB-D one-shot auto-tagging with an automated YOLOv8 detect-and-classify pipeline for physical access control.",
               "bullets": [
-                "<b>Spatial &amp; geometric ops:</b> intensity bit-depth quantization (8-bit to 1-bit), spatial averaging, block resolution downsampling and affine rotation/scaling transforms.",
-                "<b>Frequency &amp; compression analysis:</b> 8×8 block <b>2D DCT</b> with JPEG quantization error measurement, <b>2D FFT</b> low-pass/high-pass spectral filtering, and spatial prediction-error entropy analysis.",
-                "<b>Restoration &amp; edge detection:</b> CDF histogram equalization, salt-and-pepper median filtering, <b>Non-Local Means</b> and multi-frame Gaussian denoising, plus <b>Sobel, Laplacian and Canny</b> operators."
+                "<b>Dynamic one-shot auto-tagging:</b> pairs <b>128D ResNet embeddings</b> (dlib) with aligned <b>Intel RealSense D400</b> depth gating to auto-enroll nearby unknowns, stabilized by a <b>4-state Kalman filter</b> and threaded TTS greetings.",
+                "<b>Supervised YOLOv8 pipeline:</b> CLI automates face-crop capture, a 70% train split, augmentation, and 100-epoch fine-tuning using <b>yolov8m-face</b> detection and <b>yolov8n-cls</b> identification.",
+                "<b>Edge hardware actuation:</b> confirms persistent identity tracks over <b>50+ consecutive frames</b> before triggering physical access outputs over <b>Raspberry Pi GPIO / serial</b>."
               ],
               "stats": [
-                { "value": "3 Modules", "label": "spatial · FFT · edges" },
-                { "value": "DCT & FFT", "label": "8×8 JPEG & frequency ops" },
-                { "value": "10 Visuals", "label": "side-by-side experiments" }
+                { "value": "2 Engines", "label": "one-shot + YOLOv8-cls" },
+                { "value": "RGB-D + 128D", "label": "RealSense auto-tagging" },
+                { "value": "Raspberry Pi", "label": "GPIO / serial actuation" }
               ],
-              "tech": "Python · OpenCV · NumPy · Matplotlib"
+              "tech": "Python · YOLOv8 · dlib · Intel RealSense · OpenCV · Raspberry Pi"
             },
             {
               "name": "Deep-Learning-Specialization",
@@ -221,6 +207,30 @@
                 { "value": "Transformers", "label": "RNN · Attention · NER/QA" }
               ],
               "tech": "Python · NumPy · TensorFlow · Keras · CNNs · Transformers"
+            },
+            {
+              "name": "SceneComposer",
+              "private": true,
+              "showProject": true,
+              "showDemo": true,
+              "diagram": {
+                "src": "assets/diagrams/scenecomposer-arch.svg",
+                "title": "SceneComposer — Online Compositional Synthetic Data Pipeline",
+                "badge": "ARCHITECTURE"
+              },
+              "desc": "Compositional synthetic data engine for detection and instance segmentation—extracting real COCO crops into a filtered donor bank, pasting and harmonizing them live inside YOLO's dataloader, and regenerating occlusion-safe polygon labels with full provenance.",
+              "pipeline": ["Donor Bank", "Context Placement", "Harmonized Paste", "Labels + Provenance"],
+              "bullets": [
+                "<b>Online in-dataloader composition (v4):</b> re-draws context-aware pastes on every epoch inside Ultralytics YOLO alongside 4-photo mosaic, with a <b>2.19× CPU hotspot speedup</b>.",
+                "<b>Geometry &amp; blend fidelity:</b> enforces co-occurrence, indoor/outdoor lighting affinity, ground-line depth checks, randomized <b>Reinhard / feather / hard blending</b>, and visible-mask polygon reshaping for occluded real objects.",
+                "<b>Provenance &amp; evaluation harness:</b> emits deterministic dataset/training manifests, stratified COCO budget splits (1–100%), an inspection browser, <b>20 unit test suites</b>, and official <b>COCO AP + bootstrap CIs</b>."
+              ],
+              "stats": [
+                { "value": "Online v4", "label": "per-epoch YOLO pasting" },
+                { "value": "2.19×", "label": "online CPU speedup" },
+                { "value": "COCO → YOLO", "label": "polygon + box provenance" }
+              ],
+              "tech": "Python · PyTorch · Ultralytics YOLO · COCO · OpenCV"
             }
           ]
         }
@@ -264,6 +274,8 @@
         {
           "id": "semantic-robot-perception",
           "repo": "semantic-robot-perception",
+          "private": true,
+          "showProject": true,
           "showDemo": true,
           "diagram": {
             "src": "assets/diagrams/semantic-robot-perception-arch.svg",
@@ -379,6 +391,26 @@
           "desc": "Mobile-robot simulation, navigation, route-network tools, driving simulation.",
           "items": [
             {
+              "name": "my_bot",
+              "url": "https://github.com/thippeswammy/my_bot",
+              "page": "https://thippeswammy.github.io/my_bot/",
+              "also": [
+                { "name": "my_bot_2d", "private": true, "showProject": true, "showDemo": false }
+              ],
+              "desc": "End-to-end ROS 2 Humble and Gazebo differential-drive mobile robot stack featuring modular Xacro sensors, 2D SLAM Toolbox / Nav2 navigation, and a 3D LiDAR SLAM & pose-graph mapping package.",
+              "bullets": [
+                "<b>Modular Xacro robot &amp; control:</b> switchable <b>ros2_control</b> / Gazebo diff-drive chassis with <b>twist_mux</b>, RGB &amp; depth cameras, 2D LiDAR, <b>Velodyne VLP-16</b> and Xsens MTi IMU models.",
+                "<b>2D &amp; 3D SLAM + Nav2 stack:</b> pairs online async <b>SLAM Toolbox</b> and <b>Nav2 / AMCL</b> with a <b>my_bot_3d_nav</b> package running 3D scan-matching and graph-based SLAM (map.pcd + pose_graph.g2o).",
+                "<b>Procedural terrain &amp; test automation:</b> custom Gazebo worlds (obstacle courses, heightmaps, ramps) generated via Python scripts, alongside smooth teleop, mapping and autonomous navigation test runners."
+              ],
+              "stats": [
+                { "value": "2D + 3D SLAM", "label": "SLAM Toolbox & LiDAR g2o" },
+                { "value": "5 Sensors", "label": "RGB-D · VLP-16 · IMU" },
+                { "value": "ros2_control", "label": "Nav2 · AMCL · twist_mux" }
+              ],
+              "tech": "ROS 2 Humble · Gazebo · Nav2 · SLAM Toolbox · Xacro · ros2_control"
+            },
+            {
               "name": "LaneMappingTool",
               "url": "https://github.com/thippeswammy/LaneMappingTool",
               "page": "https://thippeswammy.github.io/LaneMappingTool/",
@@ -394,26 +426,6 @@
                 { "value": "ROS Analysis", "label": "/ndt_pose & MPC diffs" }
               ],
               "tech": "Python · Flask · React · Vite · Chart.js · NetworkX · ROS"
-            },
-            {
-              "name": "my_bot",
-              "url": "https://github.com/thippeswammy/my_bot",
-              "page": "https://thippeswammy.github.io/my_bot/",
-              "also": [
-                { "name": "my_bot_2d", "private": true, "showDemo": false }
-              ],
-              "desc": "End-to-end ROS 2 Humble and Gazebo differential-drive mobile robot stack featuring modular Xacro sensors, 2D SLAM Toolbox / Nav2 navigation, and a 3D LiDAR SLAM & pose-graph mapping package.",
-              "bullets": [
-                "<b>Modular Xacro robot &amp; control:</b> switchable <b>ros2_control</b> / Gazebo diff-drive chassis with <b>twist_mux</b>, RGB &amp; depth cameras, 2D LiDAR, <b>Velodyne VLP-16</b> and Xsens MTi IMU models.",
-                "<b>2D &amp; 3D SLAM + Nav2 stack:</b> pairs online async <b>SLAM Toolbox</b> and <b>Nav2 / AMCL</b> with a <b>my_bot_3d_nav</b> package running 3D scan-matching and graph-based SLAM (map.pcd + pose_graph.g2o).",
-                "<b>Procedural terrain &amp; test automation:</b> custom Gazebo worlds (obstacle courses, heightmaps, ramps) generated via Python scripts, alongside smooth teleop, mapping and autonomous navigation test runners."
-              ],
-              "stats": [
-                { "value": "2D + 3D SLAM", "label": "SLAM Toolbox & LiDAR g2o" },
-                { "value": "5 Sensors", "label": "RGB-D · VLP-16 · IMU" },
-                { "value": "ros2_control", "label": "Nav2 · AMCL · twist_mux" }
-              ],
-              "tech": "ROS 2 Humble · Gazebo · Nav2 · SLAM Toolbox · Xacro · ros2_control"
             },
             {
               "name": "sdf_to_nav_mesh",
@@ -479,6 +491,7 @@
     {
       "role": "Junior Robotics Engineer",
       "org": "Virya Autonomous Technologies",
+      "orgUrl": "https://www.virya.ai/",
       "when": "Sep 2025 – Present",
       "points": [
         "Work on the software stack for autonomous mobile robots (AMRs).",
@@ -489,6 +502,7 @@
     {
       "role": "Computer Vision & Robotics Intern",
       "org": "MURTI (SDV), GITAM University",
+      "orgUrl": "https://github.com/GITAM-MURTI-SDVLab",
       "when": "2024 – 2025",
       "points": [
         "Ran proof-of-concept experiments on visual odometry and SLAM methods, including deep-learning models, to track a vehicle's motion without GPS, with and without LiDAR. This led to the <a href=\"#publication\">IEEE DISCOVER 2026 paper</a>.",
@@ -647,6 +661,7 @@
           {
             "name": "connect2park",
             "private": true,
+            "showProject": true,
             "showDemo": true,
             "diagram": {
               "src": "assets/diagrams/connect2park-arch.svg",
@@ -723,7 +738,7 @@
     ]
   },
   "education": [
-    { "title": "B.Tech, Electronics & Communication Engineering", "place": "GITAM (Deemed to be University), Bengaluru · CGPA 8.55 / 10", "when": "2022 – 2026" },
+    { "title": "B.Tech, Electronics & Communication Engineering", "place": "GITAM (Deemed to be University), Bengaluru · CGPA 8.55 / 10", "url": "https://www.gitam.edu/", "when": "2022 – 2026" },
     { "title": "Pre-University", "place": "Sri Chaitanya PU College, Ballari · 70%", "when": "2019 – 2021" }
   ]
 }

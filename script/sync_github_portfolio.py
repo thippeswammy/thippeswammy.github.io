@@ -108,6 +108,28 @@ def extract_repo_from_url(url: str) -> str | None:
     return repo if owner == DEFAULT_OWNER else f"{owner}/{repo}"
 
 
+def is_project_visible(obj: dict) -> bool:
+    """Top-level visibility gate: returns False when showProject is disabled (or legacy hidden=True)."""
+    if not obj:
+        return False
+    if obj.get("showProject") is False or obj.get("hidden") is True:
+        return False
+    vis = obj.get("visibility")
+    if isinstance(vis, dict) and vis.get("showProject") is False:
+        return False
+    return True
+
+
+def is_demo_opted_in(obj: dict, parent_visible: bool = True) -> bool:
+    """Hierarchical demo gate: child showDemo only applies when the project itself is visible."""
+    if not parent_visible or not is_project_visible(obj):
+        return False
+    vis = obj.get("visibility")
+    if isinstance(vis, dict) and isinstance(vis.get("showDemo"), bool):
+        return vis["showDemo"]
+    return obj.get("showDemo") is True
+
+
 def collect_repos(portfolio: dict) -> tuple[set[str], set[str]]:
     """Return (all_repo_keys, opted_in_private_demo_repo_keys)."""
     repos: set[str] = set()
@@ -122,7 +144,7 @@ def collect_repos(portfolio: dict) -> tuple[set[str], set[str]]:
 
     for part in portfolio.get("parts", []):
         for f in part.get("featured", []):
-            sd = bool(f.get("showDemo") is True)
+            sd = is_demo_opted_in(f)
             register(f.get("repo"), sd)
             for r in f.get("repos", []) + f.get("mediaRepos", []) + f.get("runnerRepos", []):
                 register(r, sd)
@@ -130,7 +152,8 @@ def collect_repos(portfolio: dict) -> tuple[set[str], set[str]]:
                 register(extract_repo_from_url(l.get("url", "")), sd)
         for g in part.get("groups", []):
             for it in g.get("items", []):
-                sd = bool(it.get("showDemo") is True)
+                it_vis = is_project_visible(it)
+                sd = is_demo_opted_in(it)
                 rname = extract_repo_from_url(it.get("url", "")) or it.get("repo") or (it.get("name") if " " not in it.get("name", "") else None)
                 register(rname, sd)
                 for r in it.get("mediaRepos", []) + it.get("runnerRepos", []):
@@ -139,11 +162,12 @@ def collect_repos(portfolio: dict) -> tuple[set[str], set[str]]:
                     register(extract_repo_from_url(sec.get("url", "")), sd)
                 for a in it.get("also", []):
                     aname = extract_repo_from_url(a.get("url", "")) or a.get("repo") or (a.get("name") if " " not in a.get("name", "") else None)
-                    register(aname, bool(a.get("showDemo") is True))
+                    register(aname, is_demo_opted_in(a, parent_visible=it_vis))
 
     for g in portfolio.get("more_work", {}).get("groups", []):
         for it in g.get("items", []):
-            sd = bool(it.get("showDemo") is True)
+            it_vis = is_project_visible(it)
+            sd = is_demo_opted_in(it)
             rname = extract_repo_from_url(it.get("url", "")) or it.get("repo") or (it.get("name") if " " not in it.get("name", "") else None)
             register(rname, sd)
             for r in it.get("mediaRepos", []):
@@ -152,7 +176,7 @@ def collect_repos(portfolio: dict) -> tuple[set[str], set[str]]:
                 register(r, sd)
             for a in it.get("also", []):
                 aname = extract_repo_from_url(a.get("url", "")) or a.get("repo") or (a.get("name") if " " not in a.get("name", "") else None)
-                register(aname, bool(a.get("showDemo") is True))
+                register(aname, is_demo_opted_in(a, parent_visible=it_vis))
 
     return repos, opted_in
 
