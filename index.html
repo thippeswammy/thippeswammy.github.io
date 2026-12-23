@@ -30,13 +30,14 @@
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/layout.css">
   <link rel="stylesheet" href="assets/css/activity.css">
+  <link rel="stylesheet" href="assets/css/activity-hub.css">
   <link rel="stylesheet" href="assets/css/components.css">
   <link rel="stylesheet" href="assets/css/media-stage.css">
   <link rel="stylesheet" href="assets/css/responsive.css">
 
   <script>
     if (window.fetch) {
-      window.__BOOT_FETCH = [fetch('data/portfolio.json'), fetch('data/github_live.json')];
+      window.__BOOT_FETCH = [fetch('data/portfolio.json'), fetch('data/github_live.json'), fetch('data/github_activity.json')];
     }
   </script>
   <script type="application/ld+json">
@@ -94,7 +95,12 @@
   <script defer src="assets/js/fx.js"></script>
   <script defer src="assets/js/media-stage.js"></script>
   <script defer src="assets/js/core.js"></script>
-  <script defer src="assets/js/github-activity.js"></script>
+  <script defer src="assets/js/activity/store.js"></script>
+  <script defer src="assets/js/activity/marquee.js"></script>
+  <script defer src="assets/js/activity/calendar.js"></script>
+  <script defer src="assets/js/activity/overview.js"></script>
+  <script defer src="assets/js/activity/rolling-stack.js"></script>
+  <script defer src="assets/js/activity/index.js"></script>
   <script defer src="assets/js/render.js"></script>
   <script defer src="assets/js/app.js"></script>
   <script>

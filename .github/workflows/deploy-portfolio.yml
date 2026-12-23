@@ -35,6 +35,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           python3 script/sync_github_portfolio.py --out data/github_live.json --media-out media
+          python3 script/sync_github_activity.py --out data/github_activity.json
 
       - name: Stage static GitHub Pages artifact
         run: |

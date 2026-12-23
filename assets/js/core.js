@@ -8,6 +8,7 @@
     detailRegistry: {},
     liveRepos: {},
     liveContribs: null,
+    activityData: null,
     lenis: null
   };
 
