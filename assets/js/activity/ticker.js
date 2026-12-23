@@ -1,4 +1,4 @@
-/* Rolling Electric Micro-Block Stream: compact moving contribution cards with hover-pause & manual step controls. */
+/* Rolling Electric Micro-Block Stream: delegates smooth rolling conveyor to P.activityMarquee. */
 (function (global) {
   'use strict';
 
@@ -58,52 +58,24 @@
   }
 
   function renderTicker(items, ui) {
-    if (!items || !items.length) return '';
-
+    if (!items || !items.length || !P.activityMarquee) return '';
     var modeLabel = ui.visibility === 'private'
       ? 'Private · Counts Only'
-      : (ui.visibility === 'public' ? 'Public Only' : 'Live Rolling Stream');
+      : (ui.visibility === 'public' ? 'Public Activity Stream' : 'Live Activity Stream');
 
-    var shouldLoop = items.length >= 3;
-    var cardsHtml = items.map(renderBlock).join('');
-    // Seamless double-track loop when enough items exist
-    var trackHtml = shouldLoop ? (cardsHtml + cardsHtml) : cardsHtml;
-    var durSec = Math.max(22, Math.round(items.length * 4.4));
-
-    return '<div class="gh-ticker-panel' + (ui.tickerPaused ? ' is-paused' : '') + (ui.visibility === 'private' ? ' is-priv' : '') + '" id="gh-ticker-panel">' +
-      '<div class="gh-ticker-head">' +
-        '<div class="gh-ticker-hl">' +
-          '<span class="gh-elec-dot" aria-hidden="true"></span>' +
-          '<span class="gh-ticker-kicker">' + esc(modeLabel) + '</span>' +
-          '<span class="gh-ticker-cnt">' + items.length + ' blocks</span>' +
-        '</div>' +
-        '<div class="gh-ticker-ctrls">' +
-          '<button type="button" class="gh-tk-btn" data-gh-ticker-step="-1" aria-label="Scroll stream left" title="Step back">‹</button>' +
-          '<button type="button" class="gh-tk-btn" data-gh-ticker-toggle aria-label="' + (ui.tickerPaused ? 'Resume rolling stream' : 'Pause rolling stream') + '" title="' + (ui.tickerPaused ? 'Resume rolling' : 'Pause rolling') + '">' + (ui.tickerPaused ? '▶' : '⏸') + '</button>' +
-          '<button type="button" class="gh-tk-btn" data-gh-ticker-step="1" aria-label="Scroll stream right" title="Step forward">›</button>' +
-        '</div>' +
-      '</div>' +
-      '<div class="gh-ticker-viewport" id="gh-ticker-viewport" data-lenis-prevent>' +
-        '<div class="gh-ticker-track' + (shouldLoop ? ' is-loop' : '') + '" style="--gh-roll-dur:' + durSec + 's">' +
-          trackHtml +
-        '</div>' +
-      '</div>' +
-    '</div>';
-  }
-
-  function stepViewport(dir) {
-    var vp = document.getElementById('gh-ticker-viewport');
-    if (!vp) return;
-    var panel = document.getElementById('gh-ticker-panel');
-    if (panel) panel.classList.add('is-paused');
-    P.activityStore.ui.tickerPaused = true;
-    var toggleBtn = panel && panel.querySelector('[data-gh-ticker-toggle]');
-    if (toggleBtn) toggleBtn.textContent = '▶';
-    vp.scrollBy({ left: dir * 260, behavior: 'smooth' });
+    return P.activityMarquee.render({
+      id: 'stream',
+      kicker: modeLabel,
+      countText: items.length + ' blocks',
+      itemsHtml: items.map(renderBlock).join(''),
+      itemCount: items.length,
+      durationSec: Math.max(24, items.length * 4.4),
+      paused: !!(ui.marqueePaused && ui.marqueePaused.stream),
+      extraCls: 'is-stream' + (ui.visibility === 'private' ? ' is-priv' : '')
+    });
   }
 
   P.activityTicker = {
-    render: renderTicker,
-    step: stepViewport
+    render: renderTicker
   };
 })(window);

@@ -1,4 +1,4 @@
-/* Modular GitHub Activity Overview: Type KPIs, Org Filter Dock, 4-axis Radar SVG, Contributed Repos & Private-Only Telemetry. */
+/* Modular GitHub Activity Overview: Rolling KPI Strip, Rolling Org Dock, 4-axis Radar SVG, Repos & Private Telemetry. */
 (function (global) {
   'use strict';
 
@@ -22,39 +22,71 @@
     '</span>';
   }
 
-  function renderTypeKpiStrip(period, totals, ui) {
+  function renderTypeKpiStrip(period, totals, scopes, repos, ui) {
     var raw = period.totals || {};
     var isPrivMode = ui.visibility === 'private';
+    var ossOrgCount = Math.max(0, (scopes || []).filter(function (s) { return s.kind === 'OSS' || s.kind === 'Lab / Org'; }).length);
 
     var cards = [
-      { key: 'commits', label: 'Commits', val: isPrivMode ? 0 : totals.commits, sub: isPrivMode ? 'Public only' : 'Public commits' },
-      { key: 'pr', label: 'Pull Requests', val: isPrivMode ? 0 : totals.prs, sub: isPrivMode ? 'Public only' : 'Opened & merged' },
-      { key: 'review', label: 'Code Reviews', val: isPrivMode ? 0 : totals.reviews, sub: isPrivMode ? 'Public only' : 'OSS PR reviews' },
-      { key: 'issue', label: 'Issues', val: isPrivMode ? 0 : totals.issues, sub: isPrivMode ? 'Public only' : 'Filed & tracked' },
-      { key: 'repo', label: 'Repos Created', val: isPrivMode ? 0 : totals.createdRepos, sub: isPrivMode ? 'Public only' : 'New public repos' }
+      { key: 'commits', label: 'Commits', val: isPrivMode ? 0 : totals.commits, sub: isPrivMode ? 'Public only' : 'Public commits', cls: 'is-commits' },
+      { key: 'pr', label: 'Pull Requests', val: isPrivMode ? 0 : totals.prs, sub: isPrivMode ? 'Public only' : 'Opened & merged', cls: 'is-pr' },
+      { key: 'review', label: 'Code Reviews', val: isPrivMode ? 0 : totals.reviews, sub: isPrivMode ? 'Public only' : 'OSS PR reviews', cls: 'is-review' },
+      { key: 'issue', label: 'Issues', val: isPrivMode ? 0 : totals.issues, sub: isPrivMode ? 'Public only' : 'Filed & tracked', cls: 'is-issue' },
+      { key: 'repo', label: 'Repos Created', val: isPrivMode ? 0 : totals.createdRepos, sub: isPrivMode ? 'Public only' : 'New public repos', cls: 'is-repo' }
     ];
 
-    var h = cards.map(function (c) {
+    var items = cards.map(function (c) {
       var active = !isPrivMode && ui.type === c.key;
-      return '<button type="button" class="gh-mix-kpi' + (active ? ' active' : '') + (isPrivMode ? ' is-dim' : '') + '" data-gh-type="' + c.key + '" aria-pressed="' + active + '">' +
+      return '<button type="button" class="gh-mix-kpi is-roll ' + c.cls + (active ? ' active' : '') + (isPrivMode ? ' is-dim' : '') + '" data-gh-type="' + c.key + '" aria-pressed="' + active + '">' +
         '<span class="gh-mix-lbl">' + c.label + '</span>' +
         '<b class="gh-mix-val">' + c.val.toLocaleString() + '</b>' +
         '<span class="gh-mix-sub">' + c.sub + '</span>' +
       '</button>';
-    }).join('');
+    });
 
+    // Private Activity rolling block
     var privVal = ui.visibility === 'public' ? 0 : (raw.restricted || 0);
     var privActive = isPrivMode;
     var privSub = isPrivMode
       ? 'Dates & counts only'
-      : (ui.visibility === 'public' ? 'Hidden in Public mode' : 'Click for private view');
-    h += '<button type="button" class="gh-mix-kpi is-priv' + (privActive ? ' active' : (ui.visibility === 'all' ? ' is-on' : '')) + '" data-gh-vis="' + (privActive ? 'all' : 'private') + '" aria-pressed="' + privActive + '" title="Show only private contribution days & counts (zero private repo names exposed)">' +
-      '<span class="gh-mix-lbl">Private Activity</span>' +
-      '<b class="gh-mix-val">' + privVal.toLocaleString() + '</b>' +
-      '<span class="gh-mix-sub">' + privSub + '</span>' +
-    '</button>';
+      : (ui.visibility === 'public' ? 'Hidden in Public' : 'Click for private');
+    items.push(
+      '<button type="button" class="gh-mix-kpi is-roll is-priv' + (privActive ? ' active' : (ui.visibility === 'all' ? ' is-on' : '')) + '" data-gh-vis="' + (privActive ? 'all' : 'private') + '" aria-pressed="' + privActive + '" title="Show only private contribution days & counts (zero private repo names exposed)">' +
+        '<span class="gh-mix-lbl">Private Activity</span>' +
+        '<b class="gh-mix-val">' + privVal.toLocaleString() + '</b>' +
+        '<span class="gh-mix-sub">' + privSub + '</span>' +
+      '</button>'
+    );
 
-    return '<div class="gh-mix-grid" role="group" aria-label="Contribution breakdown by type">' + h + '</div>';
+    // Extra expandable live stats blocks (Public Repos + Organizations)
+    items.push(
+      '<button type="button" class="gh-mix-kpi is-roll is-meta' + (isPrivMode ? ' is-dim' : '') + '" data-gh-open-drawer="repos">' +
+        '<span class="gh-mix-lbl">Public Repos</span>' +
+        '<b class="gh-mix-val">' + (isPrivMode ? 0 : (repos || []).length).toLocaleString() + '</b>' +
+        '<span class="gh-mix-sub">Contributed to</span>' +
+      '</button>'
+    );
+    items.push(
+      '<button type="button" class="gh-mix-kpi is-roll is-meta' + (ui.org === 'oss' ? ' active' : '') + (isPrivMode ? ' is-dim' : '') + '" data-gh-org="oss">' +
+        '<span class="gh-mix-lbl">Organizations</span>' +
+        '<b class="gh-mix-val">' + (isPrivMode ? 0 : ossOrgCount).toLocaleString() + '</b>' +
+        '<span class="gh-mix-sub">OSS &amp; research labs</span>' +
+      '</button>'
+    );
+
+    if (P.activityMarquee) {
+      return P.activityMarquee.render({
+        id: 'kpi',
+        kicker: 'Contribution Stats',
+        countText: items.length + ' metrics',
+        itemsHtml: items.join(''),
+        itemCount: items.length,
+        durationSec: 34,
+        paused: !!(ui.marqueePaused && ui.marqueePaused.kpi),
+        extraCls: 'is-kpi' + (isPrivMode ? ' is-priv' : '')
+      });
+    }
+    return '<div class="gh-mix-grid">' + items.join('') + '</div>';
   }
 
   function renderOrgDock(scopes, ui) {
@@ -71,7 +103,7 @@
         kindTag +
         '<span class="gh-org-cnt">' + s.periodCount.toLocaleString() + '</span>' +
       '</button>';
-    }).join('');
+    });
 
     var spotHtml = '';
     if (activeScope && activeScope.id !== 'all') {
@@ -97,12 +129,23 @@
         '</div>';
     }
 
+    if (P.activityMarquee) {
+      return P.activityMarquee.render({
+        id: 'org',
+        kicker: 'Organizations & Scopes',
+        countText: scopes.length + ' scopes',
+        itemsHtml: chips.join(''),
+        itemCount: chips.length,
+        durationSec: Math.max(28, chips.length * 3.6),
+        reverse: true,
+        paused: !!(ui.marqueePaused && ui.marqueePaused.org),
+        extraCls: 'is-org',
+        footerHtml: spotHtml
+      });
+    }
+
     return '<div class="gh-org-panel">' +
-      '<div class="gh-org-head">' +
-        '<span class="gh-sec-kicker">Organizations &amp; Scopes <i>' + scopes.length + '</i></span>' +
-        '<span class="gh-org-hint">Select an org to filter overview &amp; stack, or jump to GitHub</span>' +
-      '</div>' +
-      '<div class="gh-org-dock" data-lenis-prevent>' + chips + '</div>' +
+      '<div class="gh-org-dock" data-lenis-prevent>' + chips.join('') + '</div>' +
       spotHtml +
     '</div>';
   }
@@ -112,7 +155,7 @@
     var allTot = Math.max(1, t.all || 0);
     var privTot = t.restricted || 0;
     var privPct = Math.round((privTot / allTot) * 100);
-    var pEvents = period.privateEvents || [];
+    var pEvents = (period.privateEvents || []).slice(0, 14);
     var maxM = 1;
     pEvents.forEach(function (ev) { if (ev.count > maxM) maxM = ev.count; });
 

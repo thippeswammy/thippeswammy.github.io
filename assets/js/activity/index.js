@@ -1,4 +1,4 @@
-/* Modular GitHub Activity Orchestrator: mounts Visibility Scope, Calendar, Electric Rolling Ticker & Expandable Overview Drawer. */
+/* Modular GitHub Activity Orchestrator: All-Time + Yearly periods, Rolling KPIs, Orgs & Activity Stream + Expandable Drawer. */
 (function (global) {
   'use strict';
 
@@ -43,7 +43,11 @@
     var store = P.activityStore;
     var active = store.ui.year;
     var yearKeys = store.getYearKeys();
-    var h = '<button type="button" class="gh-yr' + (active === 'last' ? ' active' : '') + '" role="tab" aria-selected="' + (active === 'last') + '" data-gh-year="last">Last 12 Months</button>';
+    var h = '';
+    if (store.hasAllTimePeriod()) {
+      h += '<button type="button" class="gh-yr' + (active === 'all' ? ' active' : '') + '" role="tab" aria-selected="' + (active === 'all') + '" data-gh-year="all">All Time</button>';
+    }
+    h += '<button type="button" class="gh-yr' + (active === 'last' ? ' active' : '') + '" role="tab" aria-selected="' + (active === 'last') + '" data-gh-year="last">Last 12 Months</button>';
     yearKeys.forEach(function (yr) {
       var act = active === yr;
       h += '<button type="button" class="gh-yr' + (act ? ' active' : '') + '" role="tab" aria-selected="' + act + '" data-gh-year="' + esc(yr) + '">' + esc(yr) + '</button>';
@@ -87,10 +91,10 @@
     h += '</div>';
     h += '</div>';
 
-    // Compact Contribution Mix KPI Strip
+    // Rolling Contribution Mix KPI Strip
     h += '<div class="gh-hub-top" id="gh-hub-top"></div>';
 
-    // Daily Heatmap + Streaks + Weekday/Weekend Panel
+    // Daily Heatmap (or All-Time Years×Months Lifetime Matrix) + Streaks + Weekday/Weekend Panel
     h += '<div class="gh-body">';
     h += '<div class="gh-cal-panel">';
     h += '<div class="gh-cal-scroll" id="gh-cal-scroll" data-lenis-prevent></div>';
@@ -104,10 +108,11 @@
     h += '<div class="gh-side" id="gh-side"></div>';
     h += '</div>';
 
-    // Always-visible Rolling Electric Micro-Block Stream
+    // Always-visible Rolling Organizations & Scopes + Rolling Activity Micro-Block Stream
+    h += '<div class="gh-org-slot" id="gh-org-slot"></div>';
     h += '<div class="gh-ticker-slot" id="gh-ticker-slot"></div>';
 
-    // Expandable Full Hub (Org Dock + Activity Overview + Full Monthly Stack — collapsed by default)
+    // Expandable Full Overview & Chronological Timeline Drawer (collapsed by default)
     h += '<div class="gh-hub-body" id="gh-hub-body"></div>';
     h += '</div></section>';
     return h;
@@ -140,22 +145,20 @@
     var periodEl = document.getElementById('gh-period');
     var visBox = document.getElementById('gh-vis-seg');
     var hubTopEl = document.getElementById('gh-hub-top');
+    var orgSlotEl = document.getElementById('gh-org-slot');
     var tickerEl = document.getElementById('gh-ticker-slot');
     var hubBodyEl = document.getElementById('gh-hub-body');
     if (!document.getElementById('gh-cal-scroll')) return;
 
     if (cardEl) {
       cardEl.classList.toggle('is-private-mode', ui.visibility === 'private');
+      cardEl.classList.toggle('is-all-time', !!period.isAllTime);
     }
     if (visBox) {
       visBox.innerHTML = buildVisButtonsHtml();
       visBox.style.display = period.hasRichData ? '' : 'none';
     }
-    document.querySelectorAll('[data-gh-year]').forEach(function (btn) {
-      var act = btn.getAttribute('data-gh-year') === ui.year;
-      btn.classList.toggle('active', act);
-      btn.setAttribute('aria-selected', String(act));
-    });
+    renderYearButtons();
 
     var scopes = store.getOrgScopes(period);
     var activeScope = scopes.find(function (s) { return s.id === ui.org; }) || scopes[0];
@@ -163,7 +166,10 @@
     var totals = store.getFilteredTotals(period, parsed ? parsed.total : undefined);
 
     if (lblEl) {
-      var periodPhrase = ui.year === 'last' ? 'in the last 12 months' : ('in ' + ui.year);
+      var sinceTxt = period.from ? ('since ' + calMod.formatShortDate(period.from, false).replace(/\s+\d+,/, '')) : 'all time';
+      var periodPhrase = ui.year === 'all'
+        ? sinceTxt
+        : (ui.year === 'last' ? 'in the last 12 months' : ('in ' + ui.year));
       if (ui.visibility === 'private') {
         lblEl.textContent = 'private contributions ' + periodPhrase + ' (repos hidden)';
       } else if (ui.org !== 'all') {
@@ -177,23 +183,31 @@
     if (periodEl && parsed) {
       var activePct = parsed.days.length ? Math.round((parsed.activeDays / parsed.days.length) * 100) : 0;
       var dayLbl = ui.visibility === 'private' ? 'private active days' : (ui.visibility === 'public' ? 'public active days' : 'active days');
-      periodEl.textContent = calMod.formatDateSpan(parsed.from, parsed.to) + ' · ' + parsed.activeDays + '/' + parsed.days.length + ' ' + dayLbl + ' (' + activePct + '%)';
+      periodEl.textContent = calMod.formatDateSpan(parsed.from, parsed.to) + ' · ' + parsed.activeDays.toLocaleString() + ' ' + dayLbl + (period.isAllTime ? '' : (' (' + activePct + '%)'));
     }
     animateNumber(totalEl, totals.displayTotal, opts.animate ? 600 : 0);
 
-    // 1. Calendar + Streaks (reflects All / Public / Private!)
+    // 1. Calendar (All-Time Lifetime Matrix OR 53-week Daily Heatmap) + Streaks
     if (parsed) {
-      calMod.render(parsed, ui.year, ui.monthFilter, period.hasRichData);
+      var matrix = store.getActiveMatrix(period);
+      if (period.isAllTime && matrix) {
+        calMod.renderLifetimeMatrix(matrix, parsed, ui.monthFilter, store.getYearKeys());
+      } else {
+        calMod.render(parsed, ui.year, ui.monthFilter, period.hasRichData);
+      }
     }
 
-    // 2. Rich Activity Hub: Compact KPIs + Electric Rolling Stream + Default-Collapsed Deep Drawer
+    // 2. Rich Activity Hub: Rolling KPIs + Rolling Orgs + Rolling Activity Stream + Default-Collapsed Drawer
     if (period.hasRichData) {
       var repos = store.getFilteredRepos(period);
       var events = store.getFilteredEvents(period);
       var tickerItems = store.getTickerItems(period);
 
       if (hubTopEl) {
-        hubTopEl.innerHTML = ovMod.renderTypeKpiStrip(period, totals, ui);
+        hubTopEl.innerHTML = ovMod.renderTypeKpiStrip(period, totals, scopes, repos, ui);
+      }
+      if (orgSlotEl) {
+        orgSlotEl.innerHTML = ovMod.renderOrgDock(scopes, ui);
       }
       if (tickerEl && tkMod) {
         tickerEl.innerHTML = tkMod.render(tickerItems, ui);
@@ -201,12 +215,12 @@
       if (hubBodyEl) {
         var metaSummary = ui.visibility === 'private'
           ? ((period.privateEvents || []).length + ' private months · zero repo details')
-          : (scopes.length + ' scopes · ' + repos.length + ' repos · ' + events.length + ' milestones');
+          : (repos.length + ' repos · ' + events.length + ' milestones');
         var toggleLbl = ui.hubOpen
-          ? 'Hide Full Activity Overview & Organizations'
+          ? 'Hide Activity Overview & Full Timeline'
           : (ui.visibility === 'private'
             ? 'Explore Private Monthly Breakdown & Policy'
-            : 'Explore Organizations, Activity Overview & Timeline');
+            : 'Explore Activity Overview, Repos & Full Timeline');
         var toggleBar =
           '<div class="gh-hub-toggle-bar">' +
             '<button type="button" class="gh-hub-toggle' + (ui.hubOpen ? ' is-open' : '') + '" data-gh-toggle-hub aria-expanded="' + ui.hubOpen + '">' +
@@ -217,7 +231,6 @@
           '</div>';
         hubBodyEl.innerHTML = toggleBar + (ui.hubOpen
           ? ('<div class="gh-hub-content">' +
-              ovMod.renderOrgDock(scopes, ui) +
               ovMod.renderOverviewSection(period, totals, scopes, repos, ui) +
               stMod.render(events, totals, ui) +
             '</div>')
@@ -225,6 +238,7 @@
       }
     } else {
       if (hubTopEl) hubTopEl.innerHTML = '';
+      if (orgSlotEl) orgSlotEl.innerHTML = '';
       if (tickerEl) tickerEl.innerHTML = '';
       if (hubBodyEl) hubBodyEl.innerHTML = '';
     }
@@ -271,9 +285,19 @@
         if (ui.visibility === 'private') ui.visibility = 'all';
         ui.repoFilter = '';
         ui.showAllRepos = false;
-        ui.hubOpen = true;
+        if (ui.org !== 'all') ui.hubOpen = true;
         store.resetPagination();
         mountPeriod(ui.year, { animate: true });
+        resizeSmoothScroll();
+        return;
+      }
+
+      var openDr = e.target.closest('[data-gh-open-drawer]');
+      if (openDr) {
+        e.preventDefault();
+        if (ui.visibility === 'private') ui.visibility = 'all';
+        ui.hubOpen = true;
+        mountPeriod(ui.year, { animate: false });
         resizeSmoothScroll();
         return;
       }
@@ -375,21 +399,18 @@
         return;
       }
 
-      var tkToggle = e.target.closest('[data-gh-ticker-toggle]');
-      if (tkToggle) {
+      var mqToggle = e.target.closest('[data-gh-mq-toggle]');
+      if (mqToggle && P.activityMarquee) {
         e.preventDefault();
-        ui.tickerPaused = !ui.tickerPaused;
-        var p = document.getElementById('gh-ticker-panel');
-        if (p) p.classList.toggle('is-paused', ui.tickerPaused);
-        tkToggle.textContent = ui.tickerPaused ? '▶' : '⏸';
-        tkToggle.setAttribute('aria-label', ui.tickerPaused ? 'Resume rolling stream' : 'Pause rolling stream');
+        P.activityMarquee.toggle(mqToggle.getAttribute('data-gh-mq-toggle'));
         return;
       }
 
-      var tkStep = e.target.closest('[data-gh-ticker-step]');
-      if (tkStep && P.activityTicker) {
+      var mqStep = e.target.closest('[data-gh-mq-step]');
+      if (mqStep && P.activityMarquee) {
         e.preventDefault();
-        P.activityTicker.step(parseInt(tkStep.getAttribute('data-gh-ticker-step'), 10) || 1);
+        var parts = String(mqStep.getAttribute('data-gh-mq-step') || '').split(':');
+        P.activityMarquee.step(parts[0], parseInt(parts[1], 10) || 1);
         return;
       }
     });
@@ -442,7 +463,7 @@
           renderYearButtons();
         }
         var validYears = store.getYearKeys();
-        if (store.ui.year !== 'last' && validYears.indexOf(store.ui.year) === -1) store.ui.year = 'last';
+        if (store.ui.year !== 'last' && store.ui.year !== 'all' && validYears.indexOf(store.ui.year) === -1) store.ui.year = 'last';
         mountPeriod(store.ui.year, { animate: false });
       })
       .catch(function () {})

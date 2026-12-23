@@ -242,6 +242,7 @@ query($login: String!) {
     name
     avatarUrl
     url
+    createdAt
     organizations(first: 30) {
       nodes {
         login
@@ -799,6 +800,150 @@ def _extract_period(
     }
 
 
+def _unpack_calendar_to_map(cal: dict | None) -> dict[str, int]:
+    out: dict[str, int] = {}
+    if not cal or not cal.get("from"):
+        return out
+    cur = datetime.date.fromisoformat(cal["from"])
+    raw_counts = cal.get("counts") or ""
+    parts = raw_counts.split(",") if isinstance(raw_counts, str) else list(raw_counts)
+    for tok in parts:
+        c = int(tok or 0)
+        if c > 0:
+            out[cur.isoformat()] = c
+        cur += datetime.timedelta(days=1)
+    return out
+
+
+def _build_all_time_period(
+    all_year_periods: dict[str, dict],
+    created_at_iso: str,
+    today_iso: str,
+) -> dict | None:
+    """Aggregate all disjoint calendar years from account creation to today into periods['all']."""
+    if not all_year_periods:
+        return None
+
+    all_day_map: dict[str, int] = {}
+    pub_day_map: dict[str, int] = {}
+    priv_day_map: dict[str, int] = {}
+
+    repo_merged: dict[str, dict] = {}
+    events_seen: set[str] = set()
+    all_events: list[dict] = []
+    priv_events_seen: set[str] = set()
+    all_priv_events: list[dict] = []
+
+    tot_all = tot_pub = tot_commits = tot_prs = tot_reviews = tot_issues = tot_created = tot_restricted = 0
+
+    for yr in sorted(all_year_periods.keys()):
+        yp = all_year_periods[yr]
+        t = yp.get("totals") or {}
+        tot_all += int(t.get("all") or 0)
+        tot_pub += int(t.get("public") or 0)
+        tot_commits += int(t.get("commits") or 0)
+        tot_prs += int(t.get("prs") or 0)
+        tot_reviews += int(t.get("reviews") or 0)
+        tot_issues += int(t.get("issues") or 0)
+        tot_created += int(t.get("createdRepos") or 0)
+        tot_restricted += int(t.get("restricted") or 0)
+
+        all_day_map.update(_unpack_calendar_to_map(yp.get("calendar")))
+        pub_day_map.update(_unpack_calendar_to_map(yp.get("calendarPublic")))
+        priv_day_map.update(_unpack_calendar_to_map(yp.get("calendarPrivate")))
+
+        for r in yp.get("repos") or []:
+            nwo = r["nameWithOwner"]
+            if nwo not in repo_merged:
+                repo_merged[nwo] = dict(r)
+            else:
+                m = repo_merged[nwo]
+                m["commits"] += int(r.get("commits") or 0)
+                m["prs"] += int(r.get("prs") or 0)
+                m["reviews"] += int(r.get("reviews") or 0)
+                m["issues"] += int(r.get("issues") or 0)
+                m["stars"] = max(int(m.get("stars") or 0), int(r.get("stars") or 0))
+                if not m.get("language") and r.get("language"):
+                    m["language"] = r["language"]
+                    m["languageColor"] = r.get("languageColor") or m.get("languageColor")
+
+        for ev in yp.get("events") or []:
+            eid = ev.get("id")
+            if eid and eid not in events_seen:
+                events_seen.add(eid)
+                all_events.append(ev)
+
+        for pev in yp.get("privateEvents") or []:
+            pid = pev.get("id")
+            if pid and pid not in priv_events_seen:
+                priv_events_seen.add(pid)
+                all_priv_events.append(pev)
+
+    min_year = min(int(y) for y in all_year_periods.keys())
+    start_s = created_at_iso if created_at_iso and len(created_at_iso) == 10 else f"{min_year}-01-01"
+    if all_day_map:
+        earliest_active = min(all_day_map.keys())
+        if earliest_active < start_s:
+            start_s = earliest_active
+    end_s = today_iso
+
+    # Pack full-lifetime daily calendars (used for exact lifetime streaks, peak day & Sun-Sat telemetry)
+    cal_all = _pack_derived_calendar(start_s, end_s, all_day_map)
+    cal_all["total"] = tot_all
+    cal_pub = _pack_derived_calendar(start_s, end_s, pub_day_map)
+    cal_priv = _pack_derived_calendar(start_s, end_s, priv_day_map)
+
+    # Compact Years x 12-Months matrix for All-Time Lifetime Heatmap visualization
+    def build_matrix(day_map: dict[str, int]) -> list[dict]:
+        by_ym: dict[str, int] = defaultdict(int)
+        for dt, c in day_map.items():
+            by_ym[dt[:7]] += c
+        rows = []
+        start_yr = int(start_s[:4])
+        end_yr = int(end_s[:4])
+        for y in range(end_yr, start_yr - 1, -1):
+            months = [by_ym.get(f"{y}-{m:02d}", 0) for m in range(1, 13)]
+            rows.append({
+                "year": str(y),
+                "total": sum(months),
+                "months": months,
+            })
+        return rows
+
+    repos_sorted = sorted(
+        repo_merged.values(),
+        key=lambda r: (-(r["commits"] + r["prs"] * 4 + r["reviews"] * 6 + r["issues"] * 5), -r["commits"], r["nameWithOwner"].lower()),
+    )
+    type_priority = {"review": 0, "issue": 1, "pr": 2, "repo": 3, "commits": 4}
+    all_events.sort(key=lambda e: (e["date"], -type_priority.get(e["type"], 9)), reverse=True)
+    all_priv_events.sort(key=lambda e: e["date"], reverse=True)
+
+    return {
+        "from": start_s,
+        "to": end_s,
+        "isAllTime": True,
+        "totals": {
+            "all": tot_all,
+            "public": tot_pub,
+            "commits": tot_commits,
+            "prs": tot_prs,
+            "reviews": tot_reviews,
+            "issues": tot_issues,
+            "createdRepos": tot_created,
+            "restricted": tot_restricted,
+        },
+        "calendar": cal_all,
+        "calendarPublic": cal_pub,
+        "calendarPrivate": cal_priv,
+        "matrixAll": build_matrix(all_day_map),
+        "matrixPublic": build_matrix(pub_day_map),
+        "matrixPrivate": build_matrix(priv_day_map),
+        "repos": repos_sorted,
+        "events": all_events,
+        "privateEvents": all_priv_events,
+    }
+
+
 def sync_activity(
     owner: str = DEFAULT_OWNER,
     token: str = "",
@@ -854,25 +999,35 @@ def sync_activity(
     if last_period:
         periods["last"] = last_period
 
-    # 2. Per-year slices (all active years dynamically discovered)
+    # Also collect yearly calendar summaries for the All-Time lifetime period (account created -> today)
+    all_year_periods: dict[str, dict] = {}
     for y in years:
         f_iso = f"{y}-01-01T00:00:00Z"
         t_iso = now.strftime("%Y-%m-%dT23:59:59Z") if y == cur_year else f"{y}-12-31T23:59:59Z"
         y_data = graphql_query(PERIOD_QUERY, {"login": owner, "from": f_iso, "to": t_iso}, token)
         y_cc = ((y_data or {}).get("user") or {}).get("contributionsCollection")
         yp = _extract_period(y_cc, anchors, org_registry, member_org_logins, owner)
-        if yp and (y == cur_year or yp["totals"]["all"] > 1):
-            periods[str(y)] = yp
+        if yp:
+            all_year_periods[str(y)] = yp
+            if y == cur_year or yp["totals"]["all"] > 1:
+                periods[str(y)] = yp
 
     if "last" not in periods:
         print("  [ACTIVITY] Failed to extract rolling period; keeping previous snapshot")
         return prev_doc
 
+    # Build combined All-Time lifetime period (account created -> today) across all disjoint years
+    created_at_iso = (user_node.get("createdAt") or "")[:10]
+    today_iso = now.strftime("%Y-%m-%d")
+    all_period = _build_all_time_period(all_year_periods, created_at_iso, today_iso)
+    if all_period:
+        periods["all"] = all_period
+
     # Aggregate multi-year organization stats (public only)
     org_repo_sets: dict[str, set[str]] = defaultdict(set)
     org_totals: dict[str, int] = defaultdict(int)
     for pkey, pdata in periods.items():
-        if pkey == "last":
+        if pkey in ("last", "all"):
             continue
         for r in pdata.get("repos") or []:
             ow = r["owner"]
@@ -891,7 +1046,6 @@ def sync_activity(
     for login, meta in org_registry.items():
         tot = org_totals.get(login, 0)
         rcnt = len(org_repo_sets.get(login, set()))
-        # Include orgs the user contributed to publicly OR is a public member of
         organizations.append({
             **meta,
             "repoCount": rcnt,
@@ -900,15 +1054,16 @@ def sync_activity(
 
     organizations.sort(key=lambda o: (-o["totalContributions"], 0 if o["kind"] == "member" else 1, o["login"].lower()))
 
-    year_keys = sorted([k for k in periods.keys() if k != "last"], key=int, reverse=True)
+    year_keys = sorted([k for k in periods.keys() if k not in ("last", "all")], key=int, reverse=True)
     result = {
-        "schemaVersion": 1,
+        "schemaVersion": 2,
         "generatedAt": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "user": {
             "login": user_node.get("login") or owner,
             "name": user_node.get("name") or owner,
             "avatarUrl": user_node.get("avatarUrl") or "",
             "url": user_node.get("url") or f"https://github.com/{owner}",
+            "createdAt": created_at_iso,
         },
         "years": year_keys,
         "organizations": organizations,

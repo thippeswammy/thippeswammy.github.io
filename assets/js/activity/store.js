@@ -1,4 +1,4 @@
-/* Modular GitHub Activity Store: state, All/Public/Private calendar switching, org/type filtering & rolling stream selectors. */
+/* Modular GitHub Activity Store: state, All-Time + Yearly periods, All/Public/Private modes, and selectors. */
 (function (global) {
   'use strict';
 
@@ -8,7 +8,7 @@
   var DEFAULT_PAGE_STEP = 6;
 
   var ui = {
-    year: 'last',
+    year: 'last',           // 'all' | 'last' | '2026' | '2025' | ...
     visibility: 'all',      // 'all' | 'public' | 'private'
     org: 'all',
     type: 'all',
@@ -19,8 +19,12 @@
     visibleCount: DEFAULT_PAGE_STEP,
     pageStep: DEFAULT_PAGE_STEP,
     focusMode: '',
-    hubOpen: false,         // Compact by default; electric rolling strip stays visible above drawer
-    tickerPaused: false,
+    hubOpen: false,         // Compact by default; rolling KPIs, orgs & activity blocks remain visible
+    marqueePaused: {
+      kpi: false,
+      org: false,
+      stream: false
+    },
     expandedCommits: {}
   };
 
@@ -123,6 +127,11 @@
     return !!(getHubData() || (S.liveContribs && S.liveContribs.lastYear));
   }
 
+  function hasAllTimePeriod() {
+    var hub = getHubData();
+    return !!(hub && hub.periods && hub.periods.all);
+  }
+
   function getUserLogin() {
     var hub = getHubData();
     if (hub && hub.user && hub.user.login) return hub.user.login;
@@ -133,7 +142,7 @@
     var hub = getHubData();
     var login = getUserLogin();
     if (hub && hub.user) return hub.user;
-    return { login: login, name: login, avatarUrl: '', url: 'https://github.com/' + login };
+    return { login: login, name: login, avatarUrl: '', url: 'https://github.com/' + login, createdAt: '' };
   }
 
   function getYearKeys() {
@@ -160,7 +169,7 @@
     var hub = getHubData();
     var hubPeriod = hub && hub.periods ? hub.periods[key] : null;
     var liveCal = null;
-    if (S.liveContribs) {
+    if (S.liveContribs && key !== 'all') {
       liveCal = key === 'last'
         ? S.liveContribs.lastYear
         : (S.liveContribs.years && S.liveContribs.years[key]);
@@ -172,11 +181,15 @@
     if (!cal && !hubPeriod) return null;
     return {
       key: key,
+      isAllTime: key === 'all' || !!(hubPeriod && hubPeriod.isAllTime),
       from: (cal && cal.from) || (hubPeriod && hubPeriod.from) || '',
       to: (cal && cal.to) || (hubPeriod && hubPeriod.to) || '',
       calendar: cal,
       calendarPublic: (hubPeriod && hubPeriod.calendarPublic) || cal,
       calendarPrivate: (hubPeriod && hubPeriod.calendarPrivate) || null,
+      matrixAll: (hubPeriod && hubPeriod.matrixAll) || null,
+      matrixPublic: (hubPeriod && hubPeriod.matrixPublic) || null,
+      matrixPrivate: (hubPeriod && hubPeriod.matrixPrivate) || null,
       totals: (hubPeriod && hubPeriod.totals) || {
         all: cal ? cal.total : 0,
         public: cal ? cal.total : 0,
@@ -199,6 +212,13 @@
     if (ui.visibility === 'private' && period.calendarPrivate) return period.calendarPrivate;
     if (ui.visibility === 'public' && period.calendarPublic) return period.calendarPublic;
     return period.calendar;
+  }
+
+  function getActiveMatrix(period) {
+    if (!period || !period.isAllTime) return null;
+    if (ui.visibility === 'private' && period.matrixPrivate) return period.matrixPrivate;
+    if (ui.visibility === 'public' && period.matrixPublic) return period.matrixPublic;
+    return period.matrixAll;
   }
 
   function getOrgIndex() {
@@ -391,7 +411,6 @@
       return true;
     });
 
-    // In 'all' mode (matching GitHub's profile timeline), interleave anonymous monthly private counts
     if (ui.visibility === 'all' && ui.org === 'all' && ui.type === 'all' && !ui.repoFilter && period.privateEvents && period.privateEvents.length) {
       var privList = period.privateEvents.filter(function (ev) {
         if (ui.monthFilter && ev.month !== ui.monthFilter) return false;
@@ -414,13 +433,12 @@
   function getTickerItems(period) {
     if (!period) return [];
     if (ui.visibility === 'private') {
-      return (period.privateEvents || []).slice(0, 12);
+      return (period.privateEvents || []).slice(0, 16);
     }
 
     var allFiltered = getFilteredEvents(period);
     if (!allFiltered.length) return [];
 
-    // Prioritize high-signal diversity in the rolling strip: reviews, issues, external OSS PRs, org commits, top PRs, + anonymous private months (when in 'all')
     var priority = [];
     var secondary = [];
     var seen = {};
@@ -443,7 +461,7 @@
       }
     });
 
-    return priority.concat(secondary).slice(0, 18);
+    return priority.concat(secondary).slice(0, 20);
   }
 
   function resetPagination() {
@@ -458,11 +476,13 @@
     loadCachedLiveContribs: loadCachedLiveContribs,
     getHubData: getHubData,
     hasAnyData: hasAnyData,
+    hasAllTimePeriod: hasAllTimePeriod,
     getUserLogin: getUserLogin,
     getUserProfile: getUserProfile,
     getYearKeys: getYearKeys,
     getPeriod: getPeriod,
     getActiveCalendar: getActiveCalendar,
+    getActiveMatrix: getActiveMatrix,
     matchesOrg: matchesOrg,
     isExternalOssOrg: isExternalOssOrg,
     repoContribTotal: repoContribTotal,

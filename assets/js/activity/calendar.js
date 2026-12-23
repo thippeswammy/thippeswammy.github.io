@@ -1,4 +1,4 @@
-/* Modular GitHub Activity Calendar: 53-week heatmap, continuous streaks, weekday/weekend telemetry & tooltips. */
+/* Modular GitHub Activity Calendar: 53-week daily heatmap, All-Time Years×Months lifetime matrix, streaks & tooltips. */
 (function (global) {
   'use strict';
 
@@ -169,9 +169,117 @@
     };
   }
 
+  function renderSideStats(parsed, yearKey) {
+    var sideEl = document.getElementById('gh-side');
+    if (!sideEl || !parsed) return;
+
+    var isLiveTail = yearKey === 'last' || yearKey === 'all' || yearKey === String(new Date().getFullYear());
+    var bs = parsed.bestStreak;
+    var bsSpan = bs.len > 0 ? formatDateSpan(bs.start, bs.end) : 'No continuous run';
+    var curBadge = (isLiveTail && parsed.curStreak.len > 0)
+      ? '<span class="gh-cur-pill" data-gh-focus="current" title="Current active streak: ' + esc(formatDateSpan(parsed.curStreak.start, parsed.curStreak.end)) + '">Now ' + parsed.curStreak.len + 'd</span>'
+      : '';
+    var peakSub = parsed.peak.count > 0
+      ? (GH_DOW[parsed.peak.dow] + ', ' + formatShortDate(parsed.peak.date, false))
+      : 'No contributions recorded';
+
+    var dowRows = parsed.dowStats.map(function (st) {
+      var barPct = parsed.maxDowCount > 0 ? Math.max(st.count > 0 ? 4 : 0, Math.round((st.count / parsed.maxDowCount) * 100)) : 0;
+      var rowCls = 'gh-dow-row' + (st.isWknd ? ' is-wknd' : '') + (st.dow === parsed.topDow && st.count > 0 ? ' is-top' : '');
+      return '<div class="' + rowCls + '" title="' + esc(st.name + ': ' + st.count.toLocaleString() + ' contributions across ' + st.activeDays + ' active days') + '">' +
+        '<span class="gh-dow-name">' + st.name + '</span>' +
+        '<span class="gh-dow-track"><i class="gh-dow-fill" style="width:' + barPct + '%"></i></span>' +
+        '<span class="gh-dow-val">' + st.count.toLocaleString() + ' <small>· ' + st.activeDays + 'd</small></span>' +
+      '</div>';
+    }).join('');
+
+    sideEl.innerHTML =
+      '<div class="gh-streaks">' +
+        '<div class="gh-kpi" data-gh-focus="best" title="Unbroken ' + bs.len + '-day continuous streak">' +
+          '<div class="gh-kpi-top"><span class="gh-kpi-lbl">' + (yearKey === 'all' ? 'Best Streak' : 'Continuous Run') + '</span>' + curBadge + '</div>' +
+          '<b>' + bs.len + ' ' + (bs.len === 1 ? 'day' : 'days') + '</b>' +
+          '<span class="gh-kpi-sub">' + esc(bsSpan) + '</span>' +
+        '</div>' +
+        '<div class="gh-kpi">' +
+          '<div class="gh-kpi-top"><span class="gh-kpi-lbl">' + (yearKey === 'all' ? 'All-Time Peak' : 'Peak Day') + '</span></div>' +
+          '<b>' + parsed.peak.count.toLocaleString() + (parsed.peak.count === 1 ? ' contrib' : ' contribs') + '</b>' +
+          '<span class="gh-kpi-sub">' + esc(peakSub) + '</span>' +
+        '</div>' +
+      '</div>' +
+      '<button type="button" class="gh-mob-more-btn" data-mob-more-gh aria-expanded="false"><span>+ More stats (By Day)</span><span class="mob-more-chev" aria-hidden="true">▾</span></button>' +
+      '<div class="gh-dow-card">' +
+        '<div class="gh-dow-head">' +
+          '<span class="gh-dow-title">By Day (Sun–Sat)</span>' +
+          '<span class="gh-dow-split">Mon–Fri ' + parsed.wkdayPct + '% · <i>Wknd ' + parsed.wkndPct + '%</i></span>' +
+        '</div>' +
+        '<div class="gh-dow-rows">' + dowRows + '</div>' +
+      '</div>';
+  }
+
+  function renderLifetimeMatrix(matrixRows, parsed, monthFilter, validYearKeys) {
+    var scrollEl = document.getElementById('gh-cal-scroll');
+    var noteEl = document.getElementById('gh-cal-note');
+    if (!scrollEl || !matrixRows) return;
+
+    // Quartile thresholds across nonzero months for crisp heat coloring
+    var nonzero = [];
+    var maxYrTot = 1;
+    matrixRows.forEach(function (r) {
+      if (r.total > maxYrTot) maxYrTot = r.total;
+      (r.months || []).forEach(function (c) { if (c > 0) nonzero.push(c); });
+    });
+    nonzero.sort(function (a, b) { return a - b; });
+    var q1 = nonzero.length ? nonzero[Math.max(0, Math.floor(nonzero.length * 0.25) - 1)] : 1;
+    var q2 = nonzero.length ? nonzero[Math.max(0, Math.floor(nonzero.length * 0.50) - 1)] : 2;
+    var q3 = nonzero.length ? nonzero[Math.max(0, Math.floor(nonzero.length * 0.75) - 1)] : 3;
+
+    function lvl(c) {
+      if (c <= 0) return '0';
+      if (c <= q1) return '1';
+      if (c <= q2) return '2';
+      if (c <= q3) return '3';
+      return '4';
+    }
+
+    var h = '<div class="gh-lt-matrix">';
+    h += '<div class="gh-lt-head"><span>Year</span>' +
+      GH_MONTHS.map(function (m) { return '<span>' + m + '</span>'; }).join('') +
+      '<span class="is-tot">Total</span></div>';
+
+    matrixRows.forEach(function (row) {
+      var canDrill = validYearKeys && validYearKeys.indexOf(row.year) !== -1;
+      var yrCell = canDrill
+        ? '<button type="button" class="gh-lt-yr" data-gh-year="' + esc(row.year) + '" title="Open ' + esc(row.year) + ' daily calendar">' + esc(row.year) + '</button>'
+        : '<span class="gh-lt-yr is-dim">' + esc(row.year) + '</span>';
+
+      var cells = (row.months || []).map(function (cnt, mi) {
+        var ym = row.year + '-' + (mi + 1 < 10 ? '0' : '') + (mi + 1);
+        var isSel = monthFilter === ym;
+        var label = GH_MONTHS[mi] + ' ' + row.year + ': ' + cnt.toLocaleString() + (cnt === 1 ? ' contribution' : ' contributions');
+        var shortCnt = cnt >= 1000 ? ((cnt / 1000).toFixed(1) + 'k') : (cnt > 0 ? String(cnt) : '');
+        if (cnt > 0) {
+          return '<button type="button" class="gh-lt-cell' + (isSel ? ' active' : '') + '" data-level="' + lvl(cnt) + '" data-gh-month="' + esc(ym) + '" title="' + esc(label) + ' · Click to filter">' + esc(shortCnt) + '</button>';
+        }
+        return '<span class="gh-lt-cell is-zero" data-level="0" title="' + esc(label) + '"></span>';
+      }).join('');
+
+      var barW = row.total > 0 ? Math.max(5, Math.round((row.total / maxYrTot) * 100)) : 0;
+      h += '<div class="gh-lt-row">' + yrCell + cells +
+        '<div class="gh-lt-tot"><b>' + row.total.toLocaleString() + '</b><span class="gh-lt-bar"><i style="width:' + barW + '%"></i></span></div>' +
+      '</div>';
+    });
+    h += '</div>';
+    scrollEl.innerHTML = h;
+
+    if (noteEl) {
+      noteEl.innerHTML = '<i>Account Lifetime</i> (' + esc(formatDateSpan(parsed.from, parsed.to)) + ') · click any year for 53-week view or any month to filter';
+    }
+    renderSideStats(parsed, 'all');
+  }
+
   function renderCalendar(parsed, yearKey, monthFilter, hasRichEvents) {
     var scrollEl = document.getElementById('gh-cal-scroll');
-    var sideEl = document.getElementById('gh-side');
+    var noteEl = document.getElementById('gh-cal-note');
     if (!scrollEl || !parsed) return;
 
     dayMap = {};
@@ -220,49 +328,10 @@
     g += '</div>';
     scrollEl.innerHTML = g;
 
-    if (sideEl) {
-      var isLiveTail = yearKey === 'last' || yearKey === String(new Date().getFullYear());
-      var bs = parsed.bestStreak;
-      var bsSpan = bs.len > 0 ? formatDateSpan(bs.start, bs.end) : 'No continuous run';
-      var curBadge = (isLiveTail && parsed.curStreak.len > 0)
-        ? '<span class="gh-cur-pill" data-gh-focus="current" title="Current active streak: ' + esc(formatDateSpan(parsed.curStreak.start, parsed.curStreak.end)) + '">Now ' + parsed.curStreak.len + 'd</span>'
-        : '';
-      var peakSub = parsed.peak.count > 0
-        ? (GH_DOW[parsed.peak.dow] + ', ' + formatShortDate(parsed.peak.date, false))
-        : 'No commits recorded';
-
-      var dowRows = parsed.dowStats.map(function (st) {
-        var barPct = parsed.maxDowCount > 0 ? Math.max(st.count > 0 ? 4 : 0, Math.round((st.count / parsed.maxDowCount) * 100)) : 0;
-        var rowCls = 'gh-dow-row' + (st.isWknd ? ' is-wknd' : '') + (st.dow === parsed.topDow && st.count > 0 ? ' is-top' : '');
-        return '<div class="' + rowCls + '" title="' + esc(st.name + ': ' + st.count.toLocaleString() + ' contributions across ' + st.activeDays + ' active days') + '">' +
-          '<span class="gh-dow-name">' + st.name + '</span>' +
-          '<span class="gh-dow-track"><i class="gh-dow-fill" style="width:' + barPct + '%"></i></span>' +
-          '<span class="gh-dow-val">' + st.count.toLocaleString() + ' <small>· ' + st.activeDays + 'd</small></span>' +
-        '</div>';
-      }).join('');
-
-      sideEl.innerHTML =
-        '<div class="gh-streaks">' +
-          '<div class="gh-kpi" data-gh-focus="best" title="Hover or click to highlight this unbroken ' + bs.len + '-day continuous streak on the calendar">' +
-            '<div class="gh-kpi-top"><span class="gh-kpi-lbl">Continuous Run</span>' + curBadge + '</div>' +
-            '<b>' + bs.len + ' ' + (bs.len === 1 ? 'day' : 'days') + '</b>' +
-            '<span class="gh-kpi-sub">' + esc(bsSpan) + '</span>' +
-          '</div>' +
-          '<div class="gh-kpi">' +
-            '<div class="gh-kpi-top"><span class="gh-kpi-lbl">Peak Day</span></div>' +
-            '<b>' + parsed.peak.count.toLocaleString() + (parsed.peak.count === 1 ? ' commit' : ' commits') + '</b>' +
-            '<span class="gh-kpi-sub">' + esc(peakSub) + '</span>' +
-          '</div>' +
-        '</div>' +
-        '<button type="button" class="gh-mob-more-btn" data-mob-more-gh aria-expanded="false"><span>+ More stats (By Day)</span><span class="mob-more-chev" aria-hidden="true">▾</span></button>' +
-        '<div class="gh-dow-card">' +
-          '<div class="gh-dow-head">' +
-            '<span class="gh-dow-title">By Day (Sun–Sat)</span>' +
-            '<span class="gh-dow-split">Mon–Fri ' + parsed.wkdayPct + '% · <i>Wknd ' + parsed.wkndPct + '%</i></span>' +
-          '</div>' +
-          '<div class="gh-dow-rows">' + dowRows + '</div>' +
-        '</div>';
+    if (noteEl) {
+      noteEl.innerHTML = '<i>Sun</i> &amp; <i>Sat</i> mark weekend rows · click any month to filter · hover any day for streak details';
     }
+    renderSideStats(parsed, yearKey);
 
     var curYrStr = String(new Date().getFullYear());
     if (window.innerWidth <= 860 && (yearKey === 'last' || yearKey === curYrStr)) {
@@ -322,6 +391,7 @@
   P.activityCalendar = {
     unpack: unpackContribPeriod,
     render: renderCalendar,
+    renderLifetimeMatrix: renderLifetimeMatrix,
     showTooltip: showTooltip,
     hideTooltip: hideTooltip,
     formatShortDate: formatShortDate,
