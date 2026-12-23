@@ -1,0 +1,383 @@
+/* Modular GitHub Activity Store: state, schema normalization, live calendar merge, and selectors. */
+(function (global) {
+  'use strict';
+
+  var P = global.Portfolio = global.Portfolio || {};
+  var S = P.state;
+
+  var DEFAULT_PAGE_STEP = 6;
+
+  var ui = {
+    year: 'last',
+    org: 'all',
+    type: 'all',
+    repoFilter: '',
+    monthFilter: '',
+    search: '',
+    showPrivate: true,
+    showAllRepos: false,
+    visibleCount: DEFAULT_PAGE_STEP,
+    pageStep: DEFAULT_PAGE_STEP,
+    focusMode: '',
+    hubOpen: true,
+    expandedCommits: {}
+  };
+
+  function extractGhUsername(githubUrl) {
+    var m = String(githubUrl || '').match(/github\.com\/([^/?#]+)/);
+    return m ? m[1] : '';
+  }
+
+  function localTodayIso() {
+    var now = new Date();
+    var y = now.getFullYear();
+    var m = now.getMonth() + 1;
+    var d = now.getDate();
+    return y + '-' + (m < 10 ? '0' : '') + m + '-' + (d < 10 ? '0' : '') + d;
+  }
+
+  function packRawDayList(rawDays, explicitTotal) {
+    if (!rawDays || !rawDays.length) return null;
+    var byDate = {};
+    rawDays.forEach(function (d) {
+      if (!d || !d.date) return;
+      var cnt = parseInt(d.count != null ? d.count : d.contributionCount, 10) || 0;
+      var lvl = String(d.level != null ? d.level : (d.contributionLevel != null ? d.contributionLevel : 0));
+      if (!/^[0-4]$/.test(lvl)) lvl = cnt > 0 ? '1' : '0';
+      byDate[d.date] = { count: cnt, level: lvl };
+    });
+    var dates = Object.keys(byDate).sort();
+    if (!dates.length) return null;
+    var startIso = dates[0], endIso = dates[dates.length - 1];
+    var sp = startIso.split('-'), ep = endIso.split('-');
+    var curMs = Date.UTC(parseInt(sp[0], 10), parseInt(sp[1], 10) - 1, parseInt(sp[2], 10));
+    var endMs = Date.UTC(parseInt(ep[0], 10), parseInt(ep[1], 10) - 1, parseInt(ep[2], 10));
+    var counts = [], levels = [], sum = 0;
+    for (var ms = curMs; ms <= endMs; ms += 86400000) {
+      var iso = new Date(ms).toISOString().slice(0, 10);
+      var rec = byDate[iso] || { count: 0, level: '0' };
+      counts.push(rec.count);
+      levels.push(rec.level);
+      sum += rec.count;
+    }
+    return {
+      total: typeof explicitTotal === 'number' ? explicitTotal : sum,
+      from: startIso,
+      to: endIso,
+      counts: counts.join(','),
+      levels: levels.join('')
+    };
+  }
+
+  function normalizeLiveApiPayload(apiDoc) {
+    if (!apiDoc || !Array.isArray(apiDoc.contributions) || !apiDoc.contributions.length) return null;
+    var todayIso = localTodayIso();
+    var past = apiDoc.contributions.filter(function (d) { return d && d.date && d.date <= todayIso; });
+    if (!past.length) return null;
+    past.sort(function (a, b) { return a.date.localeCompare(b.date); });
+
+    var tp = todayIso.split('-');
+    var todayUtc = Date.UTC(parseInt(tp[0], 10), parseInt(tp[1], 10) - 1, parseInt(tp[2], 10));
+    var cutoffIso = new Date(todayUtc - 365 * 86400000).toISOString().slice(0, 10);
+    var lastSlice = past.filter(function (d) { return d.date >= cutoffIso; });
+    var lastPacked = packRawDayList(lastSlice);
+    if (!lastPacked) return null;
+
+    var byYear = {};
+    past.forEach(function (d) {
+      var yr = d.date.slice(0, 4);
+      if (!byYear[yr]) byYear[yr] = [];
+      byYear[yr].push(d);
+    });
+    var yearsPacked = {};
+    var totals = apiDoc.total || {};
+    var curYr = todayIso.slice(0, 4);
+    Object.keys(byYear).forEach(function (yr) {
+      var list = byYear[yr];
+      var sum = list.reduce(function (s, x) { return s + (parseInt(x.count, 10) || 0); }, 0);
+      var tot = (yr !== curYr && typeof totals[yr] === 'number') ? totals[yr] : sum;
+      var yp = packRawDayList(list, tot);
+      if (yp) yearsPacked[yr] = yp;
+    });
+    return { lastYear: lastPacked, years: yearsPacked, fetchedAt: Date.now() };
+  }
+
+  function loadCachedLiveContribs(ghUser) {
+    if (!ghUser) return null;
+    try {
+      var raw = localStorage.getItem('gh_live_contribs_v2:' + ghUser);
+      if (!raw) return null;
+      var parsed = JSON.parse(raw);
+      return (parsed && parsed.lastYear && parsed.years) ? parsed : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function getHubData() {
+    return S.activityData && S.activityData.periods ? S.activityData : null;
+  }
+
+  function hasAnyData() {
+    return !!(getHubData() || (S.liveContribs && S.liveContribs.lastYear));
+  }
+
+  function getUserLogin() {
+    var hub = getHubData();
+    if (hub && hub.user && hub.user.login) return hub.user.login;
+    return extractGhUsername(global.__portfolioGhUrl) || 'thippeswammy';
+  }
+
+  function getUserProfile() {
+    var hub = getHubData();
+    var login = getUserLogin();
+    if (hub && hub.user) return hub.user;
+    return { login: login, name: login, avatarUrl: '', url: 'https://github.com/' + login };
+  }
+
+  function getYearKeys() {
+    var hub = getHubData();
+    var curYearStr = String(new Date().getFullYear());
+    var set = {};
+    if (hub && Array.isArray(hub.years)) {
+      hub.years.forEach(function (yr) {
+        var p = hub.periods && hub.periods[yr];
+        if (p && (yr === curYearStr || (p.totals && p.totals.all > 1))) set[yr] = true;
+      });
+    }
+    if (S.liveContribs && S.liveContribs.years) {
+      Object.keys(S.liveContribs.years).forEach(function (yr) {
+        var entry = S.liveContribs.years[yr];
+        if (yr === curYearStr || (entry && entry.total > 1)) set[yr] = true;
+      });
+    }
+    return Object.keys(set).sort(function (a, b) { return Number(b) - Number(a); });
+  }
+
+  function getPeriod(yearKey) {
+    var key = yearKey || ui.year || 'last';
+    var hub = getHubData();
+    var hubPeriod = hub && hub.periods ? hub.periods[key] : null;
+    var liveCal = null;
+    if (S.liveContribs) {
+      liveCal = key === 'last'
+        ? S.liveContribs.lastYear
+        : (S.liveContribs.years && S.liveContribs.years[key]);
+    }
+    // Prefer fresher calendar (by latest `to` date or higher total on same date)
+    var cal = hubPeriod ? hubPeriod.calendar : null;
+    if (liveCal && (!cal || liveCal.to > cal.to || (liveCal.to === cal.to && liveCal.total > cal.total))) {
+      cal = liveCal;
+    }
+    if (!cal && !hubPeriod) return null;
+    return {
+      key: key,
+      from: (cal && cal.from) || (hubPeriod && hubPeriod.from) || '',
+      to: (cal && cal.to) || (hubPeriod && hubPeriod.to) || '',
+      calendar: cal,
+      totals: (hubPeriod && hubPeriod.totals) || {
+        all: cal ? cal.total : 0,
+        commits: 0,
+        prs: 0,
+        reviews: 0,
+        issues: 0,
+        createdRepos: 0,
+        restricted: 0
+      },
+      repos: (hubPeriod && Array.isArray(hubPeriod.repos)) ? hubPeriod.repos : [],
+      events: (hubPeriod && Array.isArray(hubPeriod.events)) ? hubPeriod.events : [],
+      hasRichData: !!(hubPeriod && (hubPeriod.repos.length || hubPeriod.events.length || (hubPeriod.totals && (hubPeriod.totals.commits || hubPeriod.totals.prs || hubPeriod.totals.reviews || hubPeriod.totals.issues))))
+    };
+  }
+
+  function getOrgIndex() {
+    var hub = getHubData();
+    var map = {};
+    if (hub && Array.isArray(hub.organizations)) {
+      hub.organizations.forEach(function (o) { map[o.login] = o; });
+    }
+    return map;
+  }
+
+  function isExternalOssOrg(orgLogin) {
+    var userLogin = getUserLogin();
+    if (!orgLogin || orgLogin === userLogin) return false;
+    var idx = getOrgIndex();
+    var meta = idx[orgLogin];
+    if (meta) return meta.kind === 'oss';
+    return true;
+  }
+
+  function matchesOrg(ownerLogin, orgFilter) {
+    var f = orgFilter != null ? orgFilter : ui.org;
+    if (!f || f === 'all') return true;
+    if (f === 'oss') return isExternalOssOrg(ownerLogin);
+    return ownerLogin === f;
+  }
+
+  function repoContribTotal(r) {
+    return (r.commits || 0) + (r.prs || 0) + (r.reviews || 0) + (r.issues || 0);
+  }
+
+  function getOrgScopes(period) {
+    var hub = getHubData();
+    var user = getUserProfile();
+    var repos = (period && period.repos) || [];
+    var allPublicSum = repos.reduce(function (s, r) { return s + repoContribTotal(r); }, 0);
+    var ossSum = repos.filter(function (r) { return isExternalOssOrg(r.owner); })
+      .reduce(function (s, r) { return s + repoContribTotal(r); }, 0);
+    var personalSum = repos.filter(function (r) { return r.owner === user.login; })
+      .reduce(function (s, r) { return s + repoContribTotal(r); }, 0);
+
+    var scopes = [
+      {
+        id: 'all',
+        label: 'All Activity',
+        kind: 'all',
+        avatarUrl: user.avatarUrl || '',
+        url: user.url,
+        description: 'Combined engineering across personal repositories, research labs, and external open-source organizations.',
+        periodCount: allPublicSum,
+        repoCount: repos.length
+      }
+    ];
+
+    if (ossSum > 0 || (hub && (hub.organizations || []).some(function (o) { return o.kind === 'oss'; }))) {
+      scopes.push({
+        id: 'oss',
+        label: 'Open-Source Orgs',
+        kind: 'group',
+        avatarUrl: '',
+        url: user.url,
+        description: 'External open-source pull requests, code reviews, and issue reports across ROS 2, NVIDIA TensorRT, Ultralytics, and robotics orgs.',
+        periodCount: ossSum,
+        repoCount: repos.filter(function (r) { return isExternalOssOrg(r.owner); }).length
+      });
+    }
+
+    var orgs = (hub && Array.isArray(hub.organizations)) ? hub.organizations : [];
+    orgs.forEach(function (o) {
+      var oRepos = repos.filter(function (r) { return r.owner === o.login; });
+      var pCnt = oRepos.reduce(function (s, r) { return s + repoContribTotal(r); }, 0);
+      // Show organizations with activity in this period OR all-time/member orgs
+      if (pCnt > 0 || o.totalContributions > 0 || o.kind === 'member') {
+        scopes.push({
+          id: o.login,
+          label: o.login,
+          displayName: o.name || o.login,
+          kind: o.kind === 'member' ? 'Lab / Org' : 'OSS',
+          rawKind: o.kind,
+          avatarUrl: o.avatarUrl || '',
+          url: o.url || ('https://github.com/' + o.login),
+          description: o.description || (o.kind === 'member' ? 'Organization member & repository contributor.' : 'Open-source organization contributions.'),
+          periodCount: pCnt,
+          allTimeCount: o.totalContributions || 0,
+          repoCount: oRepos.length
+        });
+      }
+    });
+
+    scopes.push({
+      id: user.login,
+      label: user.login,
+      kind: 'Personal',
+      avatarUrl: user.avatarUrl || '',
+      url: user.url,
+      description: 'Personal AI, Computer Vision, SLAM, Robotics, and Autonomous Systems repositories.',
+      periodCount: personalSum,
+      repoCount: repos.filter(function (r) { return r.owner === user.login; }).length
+    });
+
+    return scopes;
+  }
+
+  function getFilteredTotals(period, calTotalOverride) {
+    if (!period) return { displayTotal: 0, commits: 0, prs: 0, reviews: 0, issues: 0, createdRepos: 0, restricted: 0 };
+    if (ui.org === 'all') {
+      var t = period.totals || {};
+      var baseAll = typeof calTotalOverride === 'number' ? calTotalOverride : (t.all || 0);
+      var restricted = t.restricted || 0;
+      var publicOnly = Math.max(0, baseAll - restricted);
+      return {
+        commits: t.commits || 0,
+        prs: t.prs || 0,
+        reviews: t.reviews || 0,
+        issues: t.issues || 0,
+        createdRepos: t.createdRepos || 0,
+        restricted: restricted,
+        displayTotal: ui.showPrivate ? baseAll : publicOnly
+      };
+    }
+    var repos = (period.repos || []).filter(function (r) { return matchesOrg(r.owner); });
+    var commits = repos.reduce(function (s, r) { return s + (r.commits || 0); }, 0);
+    var prs = repos.reduce(function (s, r) { return s + (r.prs || 0); }, 0);
+    var reviews = repos.reduce(function (s, r) { return s + (r.reviews || 0); }, 0);
+    var issues = repos.reduce(function (s, r) { return s + (r.issues || 0); }, 0);
+    var createdRepos = (period.events || []).filter(function (ev) { return ev.type === 'repo' && matchesOrg(ev.org); }).length;
+    return {
+      commits: commits,
+      prs: prs,
+      reviews: reviews,
+      issues: issues,
+      createdRepos: createdRepos,
+      restricted: 0,
+      displayTotal: commits + prs + reviews + issues + createdRepos
+    };
+  }
+
+  function getFilteredRepos(period) {
+    if (!period || !period.repos) return [];
+    return period.repos.filter(function (r) { return matchesOrg(r.owner); });
+  }
+
+  function getFilteredEvents(period) {
+    if (!period || !period.events) return [];
+    var q = String(ui.search || '').trim().toLowerCase();
+    return period.events.filter(function (ev) {
+      if (!matchesOrg(ev.org)) return false;
+      if (ui.type && ui.type !== 'all' && ev.type !== ui.type) return false;
+      if (ui.repoFilter) {
+        var direct = ev.repo === ui.repoFilter;
+        var inBrk = Array.isArray(ev.breakdown) && ev.breakdown.some(function (b) { return b.repo === ui.repoFilter; });
+        if (!direct && !inBrk) return false;
+      }
+      if (ui.monthFilter && ev.month !== ui.monthFilter) return false;
+      if (q) {
+        var hay = [ev.repo, ev.org, ev.title, ev.state, ev.type, ev.monthLabel].join(' ').toLowerCase();
+        if (hay.indexOf(q) === -1) {
+          var brkHit = Array.isArray(ev.breakdown) && ev.breakdown.some(function (b) {
+            return String(b.repo || '').toLowerCase().indexOf(q) !== -1;
+          });
+          if (!brkHit) return false;
+        }
+      }
+      return true;
+    });
+  }
+
+  function resetPagination() {
+    ui.visibleCount = ui.pageStep;
+  }
+
+  P.activityStore = {
+    ui: ui,
+    extractGhUsername: extractGhUsername,
+    localTodayIso: localTodayIso,
+    normalizeLiveApiPayload: normalizeLiveApiPayload,
+    loadCachedLiveContribs: loadCachedLiveContribs,
+    getHubData: getHubData,
+    hasAnyData: hasAnyData,
+    getUserLogin: getUserLogin,
+    getUserProfile: getUserProfile,
+    getYearKeys: getYearKeys,
+    getPeriod: getPeriod,
+    matchesOrg: matchesOrg,
+    isExternalOssOrg: isExternalOssOrg,
+    repoContribTotal: repoContribTotal,
+    getOrgScopes: getOrgScopes,
+    getFilteredTotals: getFilteredTotals,
+    getFilteredRepos: getFilteredRepos,
+    getFilteredEvents: getFilteredEvents,
+    resetPagination: resetPagination
+  };
+})(window);

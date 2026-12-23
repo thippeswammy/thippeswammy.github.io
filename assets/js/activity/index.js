@@ -1,0 +1,384 @@
+/* Modular GitHub Activity Orchestrator: mounts Calendar + Overview + Rolling Stack and handles delegated events. */
+(function (global) {
+  'use strict';
+
+  var P = global.Portfolio = global.Portfolio || {};
+  var S = P.state;
+  var REDUCED = P.REDUCED;
+  var HAS_GSAP = P.HAS_GSAP;
+  var esc = P.esc;
+  var copyBtn = P.copyBtn;
+
+  var countRaf = null;
+  var delegatedBound = false;
+
+  function resizeSmoothScroll() {
+    if (S.lenis) {
+      setTimeout(function () {
+        S.lenis.resize();
+        if (HAS_GSAP && global.ScrollTrigger) global.ScrollTrigger.refresh();
+      }, 60);
+    }
+  }
+
+  function animateNumber(el, target, durMs) {
+    if (!el) return;
+    if (countRaf) { cancelAnimationFrame(countRaf); countRaf = null; }
+    if (REDUCED || !durMs || durMs <= 0) {
+      el.textContent = target.toLocaleString();
+      return;
+    }
+    var t0 = performance.now();
+    function step(now) {
+      var p = Math.min(1, (now - t0) / durMs);
+      var eased = p === 1 ? 1 : 1 - Math.pow(2, -10 * p);
+      el.textContent = Math.round(eased * target).toLocaleString();
+      if (p < 1) countRaf = requestAnimationFrame(step);
+      else countRaf = null;
+    }
+    countRaf = requestAnimationFrame(step);
+  }
+
+  function buildYearButtonsHtml() {
+    var store = P.activityStore;
+    var active = store.ui.year;
+    var yearKeys = store.getYearKeys();
+    var h = '<button type="button" class="gh-yr' + (active === 'last' ? ' active' : '') + '" role="tab" aria-selected="' + (active === 'last') + '" data-gh-year="last">Last 12 Months</button>';
+    yearKeys.forEach(function (yr) {
+      var act = active === yr;
+      h += '<button type="button" class="gh-yr' + (act ? ' active' : '') + '" role="tab" aria-selected="' + act + '" data-gh-year="' + esc(yr) + '">' + esc(yr) + '</button>';
+    });
+    return h;
+  }
+
+  function renderYearButtons() {
+    var box = document.getElementById('gh-years');
+    if (box) box.innerHTML = buildYearButtonsHtml();
+  }
+
+  function renderSection() {
+    var store = P.activityStore;
+    if (!store.hasAnyData()) return '';
+    var h = '<section class="part activity-part" id="activity">';
+    h += '<div class="card gh-card reveal" id="gh-card">';
+    h += '<div class="gh-top">';
+    h += '<div class="gh-stat-row">';
+    h += '<span class="gh-total" id="gh-total">0</span>';
+    h += '<span class="gh-stat-lbl" id="gh-stat-lbl">contributions</span>';
+    h += '<span class="gh-period" id="gh-period"></span>';
+    h += copyBtn('activity', 'GitHub Activity');
+    h += '</div>';
+    h += '<div class="gh-years" id="gh-years" role="tablist" aria-label="Contribution period">' + buildYearButtonsHtml() + '</div>';
+    h += '</div>';
+
+    // Dynamic Type KPI + Organization Filter Dock slot
+    h += '<div class="gh-hub-top" id="gh-hub-top"></div>';
+
+    // Existing Daily Heatmap + Streaks + Weekday/Weekend Panel
+    h += '<div class="gh-body">';
+    h += '<div class="gh-cal-panel">';
+    h += '<div class="gh-cal-scroll" id="gh-cal-scroll" data-lenis-prevent></div>';
+    h += '<div class="gh-cal-meta">';
+    h += '<span class="gh-cal-note" id="gh-cal-note"><i>Sun</i> &amp; <i>Sat</i> mark weekend rows · click any month label to filter stack · hover any day for streak details</span>';
+    h += '<div class="gh-legend" aria-label="Contribution intensity legend"><span>Less</span>' +
+      '<i class="gh-leg" data-level="0"></i><i class="gh-leg" data-level="1"></i><i class="gh-leg" data-level="2"></i><i class="gh-leg" data-level="3"></i><i class="gh-leg" data-level="4"></i>' +
+      '<span>More</span></div>';
+    h += '</div></div>';
+
+    h += '<div class="gh-side" id="gh-side"></div>';
+    h += '</div>';
+
+    // Dynamic Overview (4-axis radar + Contributed Repos) + Rolling Contribution Stack slot
+    h += '<div class="gh-hub-body" id="gh-hub-body"></div>';
+    h += '</div></section>';
+    return h;
+  }
+
+  function mountPeriod(yearKey, opts) {
+    opts = opts || {};
+    var store = P.activityStore;
+    var calMod = P.activityCalendar;
+    var ovMod = P.activityOverview;
+    var stMod = P.activityStack;
+    var ui = store.ui;
+
+    if (yearKey) {
+      if (yearKey !== ui.year) {
+        ui.year = yearKey;
+        ui.repoFilter = '';
+        ui.monthFilter = '';
+        store.resetPagination();
+      }
+    }
+
+    var period = store.getPeriod(ui.year);
+    if (!period) return;
+    var parsed = period.calendar ? calMod.unpack(period.calendar) : null;
+
+    var totalEl = document.getElementById('gh-total');
+    var lblEl = document.getElementById('gh-stat-lbl');
+    var periodEl = document.getElementById('gh-period');
+    var hubTopEl = document.getElementById('gh-hub-top');
+    var hubBodyEl = document.getElementById('gh-hub-body');
+    if (!document.getElementById('gh-cal-scroll')) return;
+
+    document.querySelectorAll('[data-gh-year]').forEach(function (btn) {
+      var act = btn.getAttribute('data-gh-year') === ui.year;
+      btn.classList.toggle('active', act);
+      btn.setAttribute('aria-selected', String(act));
+    });
+
+    var scopes = store.getOrgScopes(period);
+    var activeScope = scopes.find(function (s) { return s.id === ui.org; }) || scopes[0];
+    if (!activeScope) ui.org = 'all';
+    var totals = store.getFilteredTotals(period, parsed ? parsed.total : undefined);
+
+    if (lblEl) {
+      var periodPhrase = ui.year === 'last' ? 'in the last 12 months' : ('in ' + ui.year);
+      lblEl.textContent = ui.org === 'all'
+        ? ('contributions ' + periodPhrase)
+        : ('public contributions in ' + (activeScope ? activeScope.label : ui.org) + ' ' + periodPhrase);
+    }
+    if (periodEl && parsed) {
+      var activePct = parsed.days.length ? Math.round((parsed.activeDays / parsed.days.length) * 100) : 0;
+      periodEl.textContent = calMod.formatDateSpan(parsed.from, parsed.to) + ' · ' + parsed.activeDays + '/' + parsed.days.length + ' active days (' + activePct + '%)';
+    }
+    animateNumber(totalEl, totals.displayTotal, opts.animate ? 650 : 0);
+
+    // 1. Calendar + Streaks
+    if (parsed) {
+      calMod.render(parsed, ui.year, ui.monthFilter, period.hasRichData);
+    }
+
+    // 2. Rich Activity Hub (Type KPIs + Org Dock + Overview Radar + Repos + Rolling Stack)
+    if (period.hasRichData) {
+      var repos = store.getFilteredRepos(period);
+      var events = store.getFilteredEvents(period);
+
+      if (hubTopEl) {
+        hubTopEl.innerHTML =
+          ovMod.renderTypeKpiStrip(totals, ui) +
+          ovMod.renderOrgDock(scopes, ui);
+      }
+      if (hubBodyEl) {
+        var toggleBar =
+          '<div class="gh-hub-toggle-bar">' +
+            '<button type="button" class="gh-hub-toggle" data-gh-toggle-hub aria-expanded="' + ui.hubOpen + '">' +
+              '<span>' + (ui.hubOpen ? 'Hide' : 'Explore') + ' Activity Overview, Organizations &amp; Rolling Stack</span>' +
+              '<span class="gh-hub-toggle-meta">' + repos.length + ' repos · ' + events.length + ' milestones</span>' +
+              '<span class="gh-hub-chev" aria-hidden="true">' + (ui.hubOpen ? '▴' : '▾') + '</span>' +
+            '</button>' +
+          '</div>';
+        hubBodyEl.innerHTML = toggleBar + (ui.hubOpen
+          ? ('<div class="gh-hub-content">' +
+              ovMod.renderOverviewSection(period, totals, scopes, repos, ui) +
+              stMod.render(events, totals, ui) +
+            '</div>')
+          : '');
+      }
+    } else {
+      if (hubTopEl) hubTopEl.innerHTML = '';
+      if (hubBodyEl) hubBodyEl.innerHTML = '';
+    }
+
+    if (opts.preserveFocusSearch) {
+      var searchInput = document.querySelector('[data-gh-search]');
+      if (searchInput) {
+        searchInput.focus();
+        var len = searchInput.value.length;
+        try { searchInput.setSelectionRange(len, len); } catch (e) {}
+      }
+    }
+
+    bindDelegatedEvents();
+  }
+
+  function bindDelegatedEvents() {
+    if (delegatedBound) return;
+    delegatedBound = true;
+    var store = P.activityStore;
+    var ui = store.ui;
+
+    document.addEventListener('click', function (e) {
+      var orgBtn = e.target.closest('[data-gh-org]');
+      if (orgBtn) {
+        e.preventDefault();
+        ui.org = orgBtn.getAttribute('data-gh-org') || 'all';
+        ui.repoFilter = '';
+        ui.showAllRepos = false;
+        store.resetPagination();
+        mountPeriod(ui.year, { animate: true });
+        resizeSmoothScroll();
+        return;
+      }
+
+      var typeBtn = e.target.closest('[data-gh-type]');
+      if (typeBtn) {
+        e.preventDefault();
+        var t = typeBtn.getAttribute('data-gh-type') || 'all';
+        ui.type = (typeBtn.classList.contains('gh-mix-kpi') && ui.type === t) ? 'all' : t;
+        store.resetPagination();
+        mountPeriod(ui.year, { animate: false });
+        resizeSmoothScroll();
+        return;
+      }
+
+      var privBtn = e.target.closest('[data-gh-toggle-priv]');
+      if (privBtn) {
+        e.preventDefault();
+        ui.showPrivate = !ui.showPrivate;
+        mountPeriod(ui.year, { animate: true });
+        return;
+      }
+
+      var monthBtn = e.target.closest('[data-gh-month]');
+      if (monthBtn) {
+        e.preventDefault();
+        var mk = monthBtn.getAttribute('data-gh-month') || '';
+        ui.monthFilter = ui.monthFilter === mk ? '' : mk;
+        ui.hubOpen = true;
+        store.resetPagination();
+        mountPeriod(ui.year, { animate: false });
+        resizeSmoothScroll();
+        return;
+      }
+
+      var repoCard = e.target.closest('[data-gh-repo]');
+      if (repoCard && !e.target.closest('a')) {
+        e.preventDefault();
+        var rk = repoCard.getAttribute('data-gh-repo') || '';
+        ui.repoFilter = ui.repoFilter === rk ? '' : rk;
+        store.resetPagination();
+        mountPeriod(ui.year, { animate: false });
+        resizeSmoothScroll();
+        return;
+      }
+
+      var toggleRepos = e.target.closest('[data-gh-toggle-repos]');
+      if (toggleRepos) {
+        e.preventDefault();
+        ui.showAllRepos = !ui.showAllRepos;
+        mountPeriod(ui.year, { animate: false });
+        resizeSmoothScroll();
+        return;
+      }
+
+      var toggleCommits = e.target.closest('[data-gh-toggle-commits]');
+      if (toggleCommits) {
+        e.preventDefault();
+        var cid = toggleCommits.getAttribute('data-gh-toggle-commits');
+        ui.expandedCommits[cid] = !ui.expandedCommits[cid];
+        mountPeriod(ui.year, { animate: false });
+        resizeSmoothScroll();
+        return;
+      }
+
+      var moreBtn = e.target.closest('[data-gh-more]');
+      if (moreBtn) {
+        e.preventDefault();
+        var step = moreBtn.getAttribute('data-gh-more');
+        if (step === 'all') ui.visibleCount = 9999;
+        else ui.visibleCount += (parseInt(step, 10) || ui.pageStep);
+        mountPeriod(ui.year, { animate: false });
+        resizeSmoothScroll();
+        return;
+      }
+
+      var colBtn = e.target.closest('[data-gh-collapse-stack]');
+      if (colBtn) {
+        e.preventDefault();
+        store.resetPagination();
+        mountPeriod(ui.year, { animate: false });
+        resizeSmoothScroll();
+        return;
+      }
+
+      var clrBtn = e.target.closest('[data-gh-clear]');
+      if (clrBtn) {
+        e.preventDefault();
+        var what = clrBtn.getAttribute('data-gh-clear');
+        if (what === 'repo') ui.repoFilter = '';
+        if (what === 'month') ui.monthFilter = '';
+        if (what === 'search') ui.search = '';
+        store.resetPagination();
+        mountPeriod(ui.year, { animate: false });
+        resizeSmoothScroll();
+        return;
+      }
+
+      var hubToggle = e.target.closest('[data-gh-toggle-hub]');
+      if (hubToggle) {
+        e.preventDefault();
+        ui.hubOpen = !ui.hubOpen;
+        mountPeriod(ui.year, { animate: false });
+        resizeSmoothScroll();
+        return;
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.matches('[data-gh-repo]')) {
+        e.preventDefault();
+        e.target.click();
+      }
+    });
+
+    var searchTimer = null;
+    document.addEventListener('input', function (e) {
+      if (!e.target || !e.target.matches('[data-gh-search]')) return;
+      ui.search = e.target.value || '';
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(function () {
+        store.resetPagination();
+        mountPeriod(ui.year, { animate: false, preserveFocusSearch: true });
+        resizeSmoothScroll();
+      }, 140);
+    });
+  }
+
+  function fetchLiveContributions(githubUrl) {
+    var store = P.activityStore;
+    var ghUser = store.extractGhUsername(githubUrl);
+    if (!ghUser || !global.fetch) return;
+    var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 10000) : null;
+    fetch('https://github-contributions-api.jogruber.de/v4/' + encodeURIComponent(ghUser), {
+      cache: 'no-store',
+      signal: ctrl ? ctrl.signal : undefined
+    })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (doc) {
+        var fresh = store.normalizeLiveApiPayload(doc);
+        if (!fresh) return;
+        S.liveContribs = fresh;
+        try { localStorage.setItem('gh_live_contribs_v2:' + ghUser, JSON.stringify(fresh)); } catch (e) {}
+        var existing = document.getElementById('activity');
+        if (!existing) {
+          var hero = document.getElementById('top');
+          if (hero) {
+            hero.insertAdjacentHTML('afterend', renderSection());
+            var actEl = document.getElementById('activity');
+            if (actEl && HAS_GSAP && !REDUCED) gsap.set(actEl.querySelectorAll('.reveal'), { opacity: 1, y: 0 });
+          }
+        } else {
+          renderYearButtons();
+        }
+        var validYears = store.getYearKeys();
+        if (store.ui.year !== 'last' && validYears.indexOf(store.ui.year) === -1) store.ui.year = 'last';
+        mountPeriod(store.ui.year, { animate: false });
+      })
+      .catch(function () {})
+      .finally(function () { if (timer) clearTimeout(timer); });
+  }
+
+  P.activity = {
+    extractGhUsername: P.activityStore.extractGhUsername,
+    loadCachedLiveContribs: P.activityStore.loadCachedLiveContribs,
+    fetchLiveContributions: fetchLiveContributions,
+    renderSection: renderSection,
+    mountPeriod: mountPeriod,
+    showTooltip: P.activityCalendar.showTooltip,
+    hideTooltip: P.activityCalendar.hideTooltip,
+    getActiveYear: function () { return P.activityStore.ui.year; }
+  };
+})(window);

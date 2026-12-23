@@ -510,9 +510,11 @@
     window.__BOOT_FETCH = null;
     var pPortfolio = (pre && pre[0]) ? pre[0] : fetch('data/portfolio.json');
     var pLive = (pre && pre[1]) ? pre[1] : fetch('data/github_live.json');
+    var pActivity = (pre && pre[2]) ? pre[2] : fetch('data/github_activity.json');
     Promise.all([
       pPortfolio.then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }),
-      pLive.then(function (r) { return r.ok ? r.json() : { repos: {} }; }).catch(function () { return { repos: {} }; })
+      pLive.then(function (r) { return r.ok ? r.json() : { repos: {} }; }).catch(function () { return { repos: {} }; }),
+      pActivity.then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
     ])
       .then(function (results) {
         booted = true;
@@ -521,6 +523,7 @@
         var ghUrl = data && data.profile && data.profile.github;
         window.__portfolioGhUrl = ghUrl || '';
         S.liveRepos = (results[1] && results[1].repos) || {};
+        S.activityData = results[2] || null;
         var cachedLive = P.activity.loadCachedLiveContribs(P.activity.extractGhUsername(ghUrl));
         var bundledLive = (results[1] && results[1].contributions) || null;
         S.liveContribs = cachedLive || bundledLive;

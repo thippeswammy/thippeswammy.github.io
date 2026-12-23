@@ -462,7 +462,7 @@
     h += '</div></section>';
 
     // GitHub Activity & Contributions (top dashboard right below Hero)
-    var hasActivity = !!(S.liveContribs && S.liveContribs.lastYear);
+    var hasActivity = !!(P.activityStore ? P.activityStore.hasAnyData() : (S.liveContribs && S.liveContribs.lastYear));
     if (hasActivity) {
       h += P.activity.renderSection();
     }
