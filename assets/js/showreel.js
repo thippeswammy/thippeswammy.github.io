@@ -189,7 +189,7 @@
             summary: stripHtml(it.desc || ''),
             categoryId: categoryId,
             categoryLabel: categoryLabel,
-            statusLabel: priv ? 'Private · Demo Enabled' : '',
+            statusLabel: priv ? 'Private Project' : '',
             isPrivate: priv,
             tags: parseTechTags(it.tech).slice(0, 4),
             repoUrl: it.url || '',
@@ -232,7 +232,7 @@
           summary: stripHtml(p.tagline || p.short || ''),
           categoryId: catId,
           categoryLabel: catLabel,
-          statusLabel: p.status ? p.status.label : (priv ? 'Private · Demo Enabled' : ''),
+          statusLabel: p.status ? p.status.label : (priv ? 'Private Project' : ''),
           isPrivate: priv,
           tags: (p.tags || []).slice(0, 4),
           repoUrl: primaryRepoUrl,
@@ -257,7 +257,7 @@
     if (!root) return;
 
     if (!allProjects.length) {
-      root.innerHTML = '<div class="sr-empty"><h2>No enabled demos found</h2><p>Return to the <a href="index.html">main portfolio</a>.</p></div>';
+      root.innerHTML = '<div class="sr-empty"><h2>No projects found</h2><p>Return to the <a href="index.html">main portfolio</a>.</p></div>';
       return;
     }
 
@@ -278,9 +278,9 @@
     root.innerHTML =
       '<div class="sr-topbar">' +
         '<div class="sr-heading-group">' +
-          '<div class="sr-kicker">Interactive Coverflow Showreel</div>' +
+          '<div class="sr-kicker">Project Showreel</div>' +
           '<div class="sr-heading-row">' +
-            '<h1 class="sr-title">Engineering Demos</h1>' +
+            '<h1 class="sr-title">Work in Motion</h1>' +
             '<span class="sr-stats" id="sr-stats">' + allProjects.length + ' Projects · ' + totalDemosCount + ' Demos</span>' +
           '</div>' +
         '</div>' +
@@ -387,7 +387,7 @@
             '<div class="sr-tags" data-el="tags"></div>' +
             '<div class="sr-card-ctas">' +
               '<a class="sr-ext-pill" data-el="repo-link" href="#" target="_blank" rel="noopener" style="display:none">GitHub ↗</a>' +
-              '<a class="btn primary sr-details-cta" data-el="details-cta" href="index.html">Open Project Details &amp; Full Write-up ↗</a>' +
+              '<a class="btn primary sr-details-cta" data-el="details-cta" href="index.html">Explore Project ↗</a>' +
             '</div>' +
           '</div>' +
         '</div>';
