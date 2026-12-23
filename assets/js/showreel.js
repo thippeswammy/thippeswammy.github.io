@@ -252,7 +252,7 @@
   }
 
   /* ---------- Interactive 3-Slot Rolling Coverflow Controller ---------- */
-  function mountShowreel(allProjects) {
+  function mountShowreel(allProjects, portfolio) {
     var root = document.getElementById('showreel-app');
     if (!root) return;
 
@@ -260,6 +260,12 @@
       root.innerHTML = '<div class="sr-empty"><h2>No projects found</h2><p>Return to the <a href="index.html">main portfolio</a>.</p></div>';
       return;
     }
+
+    var prof = (portfolio && portfolio.profile) || {};
+    var job = (portfolio && portfolio.experience && portfolio.experience[0]) || null;
+    var roleText = prof.role || 'Computer Vision, Machine Learning & Robotics Software Engineer';
+    var bioLine = 'I build computer vision, machine learning, and robotics software — plus the tools around them. Browse, replay, or open any project below to dive deeper.';
+    var nowLine = job ? (job.role + ' · ' + job.org) : '';
 
     // Build dynamic category tabs (All + distinct categories in source order)
     var categories = [{ id: 'all', label: 'All', count: allProjects.length }];
@@ -272,17 +278,15 @@
       catMap[pr.categoryId].count += 1;
     });
 
-    var totalDemosCount = allProjects.reduce(function (acc, pr) { return acc + pr.demos.length; }, 0);
-
     // Render static shell once
     root.innerHTML =
       '<div class="sr-topbar">' +
         '<div class="sr-heading-group">' +
-          '<div class="sr-kicker">Project Showreel</div>' +
+          '<div class="sr-kicker">' + esc(roleText) + (nowLine ? ('  ·  ' + esc(nowLine)) : '') + '</div>' +
           '<div class="sr-heading-row">' +
-            '<h1 class="sr-title">Work in Motion</h1>' +
-            '<span class="sr-stats" id="sr-stats">' + allProjects.length + ' Projects · ' + totalDemosCount + ' Demos</span>' +
+            '<h1 class="sr-title">' + esc(prof.name || 'Thippeswamy K.S.') + ' — Work in Motion</h1>' +
           '</div>' +
+          '<p class="sr-about-line">' + esc(bioLine) + '</p>' +
         '</div>' +
         '<div class="sr-filters" id="sr-filters" role="tablist" aria-label="Filter projects by category">' +
           categories.map(function (c) {
@@ -1318,7 +1322,7 @@
           }
         }
         var projects = buildProjectCatalog(portfolio, liveData);
-        mountShowreel(projects);
+        mountShowreel(projects, portfolio);
       })
       .catch(function (err) {
         var root = document.getElementById('showreel-app');

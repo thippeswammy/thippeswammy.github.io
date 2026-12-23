@@ -81,6 +81,14 @@ body.sr-page {
   color: var(--muted);
 }
 
+.sr-about-line {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--muted);
+  max-width: 72ch;
+}
+
 /* Category Filter Pills */
 .sr-filters {
   display: flex;
