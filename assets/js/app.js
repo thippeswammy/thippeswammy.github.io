@@ -148,6 +148,16 @@
     target.classList.remove('flash'); void target.offsetWidth; target.classList.add('flash');
   }
 
+  function openCardDetail(el) {
+    if (!el || !window.MediaStage) return false;
+    var did = el.getAttribute('data-card-detail');
+    if (did && S.detailRegistry[did]) {
+      window.MediaStage.openLightbox(S.detailRegistry[did], 0);
+      return true;
+    }
+    return false;
+  }
+
   function goToHash(hash, opts) {
     opts = opts || {};
     var id = decodeURIComponent((hash || '').replace(/^#/, ''));
@@ -159,7 +169,11 @@
     setTimeout(function () {
       if (S.lenis) S.lenis.resize();
       scrollToEl(el, opts.instant);
-      if (!el.matches('section.part')) setTimeout(function () { flash(el); }, opts.instant ? 50 : 700);
+      if (opts.openDetail) {
+        setTimeout(function () { openCardDetail(el); }, opts.instant ? 80 : 380);
+      } else if (!el.matches('section.part')) {
+        setTimeout(function () { flash(el); }, opts.instant ? 50 : 700);
+      }
     }, el.closest('.group') ? 320 : 0);
   }
 
@@ -537,8 +551,15 @@
         // Always refresh live contribution data dynamically on every page open
         P.activity.fetchLiveContributions(ghUrl);
         if (location.hash) {
+          var qs = new URLSearchParams(location.search || '');
+          var wantsDetail = qs.get('open') === 'details' || qs.get('open') === '1';
+          if (wantsDetail) {
+            qs.delete('open');
+            var cleanSearch = qs.toString();
+            history.replaceState(null, '', location.pathname + (cleanSearch ? ('?' + cleanSearch) : '') + location.hash);
+          }
           revealAllNow();
-          requestAnimationFrame(function () { goToHash(location.hash, { instant: true }); });
+          requestAnimationFrame(function () { goToHash(location.hash, { instant: true, openDetail: wantsDetail }); });
         }
       })
       .catch(function (err) {
