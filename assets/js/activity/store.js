@@ -1,4 +1,4 @@
-/* Modular GitHub Activity Store: state, All-Time + Yearly periods, All/Public/Private modes, and selectors. */
+/* Modular GitHub Activity Store: unified All/Public/Private totals, All-Time + Yearly periods & org filtering. */
 (function (global) {
   'use strict';
 
@@ -19,11 +19,9 @@
     visibleCount: DEFAULT_PAGE_STEP,
     pageStep: DEFAULT_PAGE_STEP,
     focusMode: '',
-    hubOpen: false,         // Compact by default; rolling KPIs, orgs & activity blocks remain visible
+    hubOpen: false,         // Collapsed by default; rolling Organizations strip stays visible outside
     marqueePaused: {
-      kpi: false,
-      org: false,
-      stream: false
+      org: false
     },
     expandedCommits: {}
   };
@@ -255,21 +253,22 @@
     var user = getUserProfile();
     var repos = (period && period.repos) || [];
     var allPublicSum = repos.reduce(function (s, r) { return s + repoContribTotal(r); }, 0);
-    var ossSum = repos.filter(function (r) { return isExternalOssOrg(r.owner); })
-      .reduce(function (s, r) { return s + repoContribTotal(r); }, 0);
-    var personalSum = repos.filter(function (r) { return r.owner === user.login; })
-      .reduce(function (s, r) { return s + repoContribTotal(r); }, 0);
+    var ossRepos = repos.filter(function (r) { return isExternalOssOrg(r.owner); });
+    var ossSum = ossRepos.reduce(function (s, r) { return s + repoContribTotal(r); }, 0);
+    var personalRepos = repos.filter(function (r) { return r.owner === user.login; });
+    var personalSum = personalRepos.reduce(function (s, r) { return s + repoContribTotal(r); }, 0);
 
     var scopes = [
       {
         id: 'all',
-        label: 'All Public',
+        label: 'All Activity',
         kind: 'all',
         avatarUrl: user.avatarUrl || '',
         url: user.url,
-        description: 'Combined public engineering across personal repositories, research labs, and external open-source organizations.',
+        description: 'Combined engineering across personal repositories, research labs, and external open-source organizations.',
         periodCount: allPublicSum,
-        repoCount: repos.length
+        repoCount: repos.length,
+        repos: repos.slice(0, 6)
       }
     ];
 
@@ -282,7 +281,8 @@
         url: user.url,
         description: 'External open-source pull requests, code reviews, and issue reports across ROS 2, NVIDIA TensorRT, Ultralytics, and robotics orgs.',
         periodCount: ossSum,
-        repoCount: repos.filter(function (r) { return isExternalOssOrg(r.owner); }).length
+        repoCount: ossRepos.length,
+        repos: ossRepos.slice(0, 6)
       });
     }
 
@@ -302,7 +302,8 @@
           description: o.description || (o.kind === 'member' ? 'Organization member & repository contributor.' : 'Open-source organization contributions.'),
           periodCount: pCnt,
           allTimeCount: o.totalContributions || 0,
-          repoCount: oRepos.length
+          repoCount: oRepos.length,
+          repos: oRepos
         });
       }
     });
@@ -315,20 +316,33 @@
       url: user.url,
       description: 'Personal AI, Computer Vision, SLAM, Robotics, and Autonomous Systems repositories.',
       periodCount: personalSum,
-      repoCount: repos.filter(function (r) { return r.owner === user.login; }).length
+      repoCount: personalRepos.length,
+      repos: personalRepos.slice(0, 6)
     });
 
     return scopes;
   }
 
+  /**
+   * Unified, mathematically reconciled totals:
+   * - visibility='all' (and org='all'): combines public + private cleanly so
+   *   commits = (all - prs - reviews - issues - createdRepos), meaning
+   *   commits + prs + reviews + issues + createdRepos === displayTotal identically!
+   * - visibility='public': public-only counts (commits + prs + reviews + issues + createdRepos === displayTotal).
+   * - visibility='private': private-only counts (dates & numbers only — zero private repo metadata).
+   */
   function getFilteredTotals(period, calTotalOverride) {
-    if (!period) return { displayTotal: 0, commits: 0, prs: 0, reviews: 0, issues: 0, createdRepos: 0, restricted: 0 };
+    if (!period) {
+      return { displayTotal: 0, commits: 0, publicCommits: 0, privateCount: 0, prs: 0, reviews: 0, issues: 0, createdRepos: 0, restricted: 0 };
+    }
     var t = period.totals || {};
 
     if (ui.visibility === 'private') {
       var privOfficial = typeof t.restricted === 'number' ? t.restricted : (typeof calTotalOverride === 'number' ? calTotalOverride : 0);
       return {
-        commits: 0,
+        commits: privOfficial,
+        publicCommits: 0,
+        privateCount: privOfficial,
         prs: 0,
         reviews: 0,
         issues: 0,
@@ -341,32 +355,60 @@
     if (ui.org === 'all') {
       var baseAll = typeof calTotalOverride === 'number' ? calTotalOverride : (t.all || 0);
       var restricted = t.restricted || 0;
-      var pubOfficial = Math.max(0, (t.all || baseAll) - restricted);
+      var prs = t.prs || 0;
+      var reviews = t.reviews || 0;
+      var issues = t.issues || 0;
+      var createdRepos = t.createdRepos || 0;
+      var pubCommits = t.commits || 0;
+
+      if (ui.visibility === 'public') {
+        var pubSum = pubCommits + prs + reviews + issues + createdRepos;
+        return {
+          commits: pubCommits,
+          publicCommits: pubCommits,
+          privateCount: 0,
+          prs: prs,
+          reviews: reviews,
+          issues: issues,
+          createdRepos: createdRepos,
+          restricted: 0,
+          displayTotal: pubSum
+        };
+      }
+
+      // Unified 'all' view: headline === commits + prs + reviews + issues + createdRepos
+      var unifiedCommits = Math.max(pubCommits + restricted, baseAll - prs - reviews - issues - createdRepos);
+      var unifiedTotal = unifiedCommits + prs + reviews + issues + createdRepos;
       return {
-        commits: t.commits || 0,
-        prs: t.prs || 0,
-        reviews: t.reviews || 0,
-        issues: t.issues || 0,
-        createdRepos: t.createdRepos || 0,
+        commits: unifiedCommits,
+        publicCommits: pubCommits,
+        privateCount: restricted,
+        prs: prs,
+        reviews: reviews,
+        issues: issues,
+        createdRepos: createdRepos,
         restricted: restricted,
-        displayTotal: ui.visibility === 'public' ? pubOfficial : baseAll
+        displayTotal: unifiedTotal
       };
     }
 
+    // Specific Organization scope (public repos only)
     var repos = (period.repos || []).filter(function (r) { return matchesOrg(r.owner); });
-    var commits = repos.reduce(function (s, r) { return s + (r.commits || 0); }, 0);
-    var prs = repos.reduce(function (s, r) { return s + (r.prs || 0); }, 0);
-    var reviews = repos.reduce(function (s, r) { return s + (r.reviews || 0); }, 0);
-    var issues = repos.reduce(function (s, r) { return s + (r.issues || 0); }, 0);
-    var createdRepos = (period.events || []).filter(function (ev) { return ev.type === 'repo' && matchesOrg(ev.org); }).length;
+    var oCommits = repos.reduce(function (s, r) { return s + (r.commits || 0); }, 0);
+    var oPrs = repos.reduce(function (s, r) { return s + (r.prs || 0); }, 0);
+    var oReviews = repos.reduce(function (s, r) { return s + (r.reviews || 0); }, 0);
+    var oIssues = repos.reduce(function (s, r) { return s + (r.issues || 0); }, 0);
+    var oCreated = (period.events || []).filter(function (ev) { return ev.type === 'repo' && matchesOrg(ev.org); }).length;
     return {
-      commits: commits,
-      prs: prs,
-      reviews: reviews,
-      issues: issues,
-      createdRepos: createdRepos,
+      commits: oCommits,
+      publicCommits: oCommits,
+      privateCount: 0,
+      prs: oPrs,
+      reviews: oReviews,
+      issues: oIssues,
+      createdRepos: oCreated,
       restricted: 0,
-      displayTotal: commits + prs + reviews + issues + createdRepos
+      displayTotal: oCommits + oPrs + oReviews + oIssues + oCreated
     };
   }
 
@@ -411,7 +453,8 @@
       return true;
     });
 
-    if (ui.visibility === 'all' && ui.org === 'all' && ui.type === 'all' && !ui.repoFilter && period.privateEvents && period.privateEvents.length) {
+    // In 'all' mode (matching GitHub's profile timeline), interleave anonymous monthly private counts
+    if (ui.visibility === 'all' && ui.org === 'all' && (ui.type === 'all' || ui.type === 'commits') && !ui.repoFilter && period.privateEvents && period.privateEvents.length) {
       var privList = period.privateEvents.filter(function (ev) {
         if (ui.monthFilter && ev.month !== ui.monthFilter) return false;
         if (q && [ev.monthLabel, ev.title, 'private'].join(' ').toLowerCase().indexOf(q) === -1) return false;
@@ -428,40 +471,6 @@
     }
 
     return pubList;
-  }
-
-  function getTickerItems(period) {
-    if (!period) return [];
-    if (ui.visibility === 'private') {
-      return (period.privateEvents || []).slice(0, 16);
-    }
-
-    var allFiltered = getFilteredEvents(period);
-    if (!allFiltered.length) return [];
-
-    var priority = [];
-    var secondary = [];
-    var seen = {};
-    function pushUnique(arr, item) {
-      if (!item || seen[item.id]) return;
-      seen[item.id] = true;
-      arr.push(item);
-    }
-
-    allFiltered.forEach(function (ev) {
-      if (ev.type === 'review' || ev.type === 'issue' || (ev.type === 'pr' && isExternalOssOrg(ev.org))) {
-        pushUnique(priority, ev);
-      }
-    });
-    allFiltered.forEach(function (ev) {
-      if (ev.type === 'private' || (ev.org !== getUserLogin() && ev.type === 'commits')) {
-        pushUnique(priority, ev);
-      } else {
-        pushUnique(secondary, ev);
-      }
-    });
-
-    return priority.concat(secondary).slice(0, 20);
   }
 
   function resetPagination() {
@@ -490,7 +499,6 @@
     getFilteredTotals: getFilteredTotals,
     getFilteredRepos: getFilteredRepos,
     getFilteredEvents: getFilteredEvents,
-    getTickerItems: getTickerItems,
     resetPagination: resetPagination
   };
 })(window);

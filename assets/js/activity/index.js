@@ -1,4 +1,4 @@
-/* Modular GitHub Activity Orchestrator: All-Time + Yearly periods, Rolling KPIs, Orgs & Activity Stream + Expandable Drawer. */
+/* Modular GitHub Activity Orchestrator: Unified Stats, Heatmap/Lifetime Matrix, Rolling Org Dock & Expandable Details. */
 (function (global) {
   'use strict';
 
@@ -6,6 +6,7 @@
   var S = P.state;
   var REDUCED = P.REDUCED;
   var HAS_GSAP = P.HAS_GSAP;
+  var HEADER_OFFSET = P.HEADER_OFFSET || -96;
   var esc = P.esc;
   var copyBtn = P.copyBtn;
 
@@ -19,6 +20,19 @@
         if (HAS_GSAP && global.ScrollTrigger) global.ScrollTrigger.refresh();
       }, 60);
     }
+  }
+
+  function scrollToElement(el) {
+    if (!el) return;
+    setTimeout(function () {
+      if (S.lenis) {
+        S.lenis.resize();
+        S.lenis.scrollTo(el, { offset: HEADER_OFFSET - 8, duration: 0.9 });
+      } else {
+        var top = el.getBoundingClientRect().top + window.scrollY + HEADER_OFFSET - 8;
+        window.scrollTo({ top: Math.max(0, top), behavior: REDUCED ? 'auto' : 'smooth' });
+      }
+    }, 80);
   }
 
   function animateNumber(el, target, durMs) {
@@ -91,7 +105,7 @@
     h += '</div>';
     h += '</div>';
 
-    // Rolling Contribution Mix KPI Strip
+    // Unified 5-card Contribution Stats Strip (static, crisp, mathematically aligned with headline)
     h += '<div class="gh-hub-top" id="gh-hub-top"></div>';
 
     // Daily Heatmap (or All-Time Years×Months Lifetime Matrix) + Streaks + Weekday/Weekend Panel
@@ -108,11 +122,10 @@
     h += '<div class="gh-side" id="gh-side"></div>';
     h += '</div>';
 
-    // Always-visible Rolling Organizations & Scopes + Rolling Activity Micro-Block Stream
+    // Always-visible Rolling Organizations & Scopes Bar (outside the hidden drawer!)
     h += '<div class="gh-org-slot" id="gh-org-slot"></div>';
-    h += '<div class="gh-ticker-slot" id="gh-ticker-slot"></div>';
 
-    // Expandable Full Overview & Chronological Timeline Drawer (collapsed by default)
+    // Expandable Full Overview & Chronological Timeline Drawer (collapsed by default; opens on org/type click)
     h += '<div class="gh-hub-body" id="gh-hub-body"></div>';
     h += '</div></section>';
     return h;
@@ -123,7 +136,6 @@
     var store = P.activityStore;
     var calMod = P.activityCalendar;
     var ovMod = P.activityOverview;
-    var tkMod = P.activityTicker;
     var stMod = P.activityStack;
     var ui = store.ui;
 
@@ -146,7 +158,6 @@
     var visBox = document.getElementById('gh-vis-seg');
     var hubTopEl = document.getElementById('gh-hub-top');
     var orgSlotEl = document.getElementById('gh-org-slot');
-    var tickerEl = document.getElementById('gh-ticker-slot');
     var hubBodyEl = document.getElementById('gh-hub-body');
     if (!document.getElementById('gh-cal-scroll')) return;
 
@@ -197,20 +208,16 @@
       }
     }
 
-    // 2. Rich Activity Hub: Rolling KPIs + Rolling Orgs + Rolling Activity Stream + Default-Collapsed Drawer
+    // 2. Rich Activity Hub: Unified KPIs + Rolling Organizations Strip + Default-Collapsed Details Drawer
     if (period.hasRichData) {
       var repos = store.getFilteredRepos(period);
       var events = store.getFilteredEvents(period);
-      var tickerItems = store.getTickerItems(period);
 
       if (hubTopEl) {
-        hubTopEl.innerHTML = ovMod.renderTypeKpiStrip(period, totals, scopes, repos, ui);
+        hubTopEl.innerHTML = ovMod.renderTypeKpiStrip(period, totals, ui);
       }
       if (orgSlotEl) {
         orgSlotEl.innerHTML = ovMod.renderOrgDock(scopes, ui);
-      }
-      if (tickerEl && tkMod) {
-        tickerEl.innerHTML = tkMod.render(tickerItems, ui);
       }
       if (hubBodyEl) {
         var metaSummary = ui.visibility === 'private'
@@ -230,7 +237,7 @@
             '</button>' +
           '</div>';
         hubBodyEl.innerHTML = toggleBar + (ui.hubOpen
-          ? ('<div class="gh-hub-content">' +
+          ? ('<div class="gh-hub-content" id="gh-hub-content">' +
               ovMod.renderOverviewSection(period, totals, scopes, repos, ui) +
               stMod.render(events, totals, ui) +
             '</div>')
@@ -239,7 +246,6 @@
     } else {
       if (hubTopEl) hubTopEl.innerHTML = '';
       if (orgSlotEl) orgSlotEl.innerHTML = '';
-      if (tickerEl) tickerEl.innerHTML = '';
       if (hubBodyEl) hubBodyEl.innerHTML = '';
     }
 
@@ -250,6 +256,11 @@
         var len = searchInput.value.length;
         try { searchInput.setSelectionRange(len, len); } catch (e) {}
       }
+    }
+
+    if (opts.scrollToDetails) {
+      var spot = document.getElementById('gh-org-spot') || document.getElementById('gh-hub-content');
+      if (spot) scrollToElement(spot);
     }
 
     bindDelegatedEvents();
@@ -281,24 +292,25 @@
       var orgBtn = e.target.closest('[data-gh-org]');
       if (orgBtn) {
         e.preventDefault();
-        ui.org = orgBtn.getAttribute('data-gh-org') || 'all';
+        var nextOrg = orgBtn.getAttribute('data-gh-org') || 'all';
+        ui.org = nextOrg;
         if (ui.visibility === 'private') ui.visibility = 'all';
         ui.repoFilter = '';
         ui.showAllRepos = false;
-        if (ui.org !== 'all') ui.hubOpen = true;
+        if (nextOrg !== 'all') ui.hubOpen = true;
         store.resetPagination();
-        mountPeriod(ui.year, { animate: true });
+        mountPeriod(ui.year, { animate: true, scrollToDetails: nextOrg !== 'all' });
         resizeSmoothScroll();
         return;
       }
 
-      var openDr = e.target.closest('[data-gh-open-drawer]');
-      if (openDr) {
+      var scrollDet = e.target.closest('[data-gh-scroll-details]');
+      if (scrollDet) {
         e.preventDefault();
-        if (ui.visibility === 'private') ui.visibility = 'all';
         ui.hubOpen = true;
         mountPeriod(ui.year, { animate: false });
-        resizeSmoothScroll();
+        var detEl = document.getElementById('gh-ov-details') || document.getElementById('gh-hub-content');
+        if (detEl) scrollToElement(detEl);
         return;
       }
 
@@ -306,11 +318,18 @@
       if (typeBtn) {
         e.preventDefault();
         var t = typeBtn.getAttribute('data-gh-type') || 'all';
-        if (ui.visibility === 'private') ui.visibility = 'public';
+        if (ui.visibility === 'private') {
+          if (t === 'commits') {
+            ui.hubOpen = true;
+            mountPeriod(ui.year, { animate: false, scrollToDetails: true });
+            return;
+          }
+          ui.visibility = 'public';
+        }
         ui.type = (typeBtn.classList.contains('gh-mix-kpi') && ui.type === t) ? 'all' : t;
         if (ui.type !== 'all') ui.hubOpen = true;
         store.resetPagination();
-        mountPeriod(ui.year, { animate: false });
+        mountPeriod(ui.year, { animate: false, scrollToDetails: ui.type !== 'all' && typeBtn.classList.contains('gh-mix-kpi') });
         resizeSmoothScroll();
         return;
       }
@@ -322,7 +341,7 @@
         ui.monthFilter = ui.monthFilter === mk ? '' : mk;
         ui.hubOpen = true;
         store.resetPagination();
-        mountPeriod(ui.year, { animate: false });
+        mountPeriod(ui.year, { animate: false, scrollToDetails: !!ui.monthFilter });
         resizeSmoothScroll();
         return;
       }

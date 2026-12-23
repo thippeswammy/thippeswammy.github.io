@@ -1,4 +1,4 @@
-/* Modular GitHub Activity Overview: Rolling KPI Strip, Rolling Org Dock, 4-axis Radar SVG, Repos & Private Telemetry. */
+/* Modular GitHub Activity Overview: Unified KPI Strip, Rolling Org Dock + Spotlight, 4-axis Radar & Contributed Repos. */
 (function (global) {
   'use strict';
 
@@ -22,82 +22,55 @@
     '</span>';
   }
 
-  function renderTypeKpiStrip(period, totals, scopes, repos, ui) {
-    var raw = period.totals || {};
-    var isPrivMode = ui.visibility === 'private';
-    var ossOrgCount = Math.max(0, (scopes || []).filter(function (s) { return s.kind === 'OSS' || s.kind === 'Lab / Org'; }).length);
+  /**
+   * Unified 5-card Contribution Mix Strip (static, crisp, mathematically reconciled with headline):
+   * - All mode: Commits combines public + private cleanly (sum of all 5 cards === headline total!)
+   * - Public mode: public-only across all 5 cards (sum === headline total!)
+   * - Private mode: shows private contributions cleanly without exposing any repo metadata
+   */
+  function renderTypeKpiStrip(period, totals, ui) {
+    var isPriv = ui.visibility === 'private';
+    var commitSub = isPriv
+      ? 'Private repos (hidden)'
+      : (totals.privateCount > 0
+        ? (totals.publicCommits.toLocaleString() + ' pub · ' + totals.privateCount.toLocaleString() + ' priv')
+        : 'Public commits');
 
     var cards = [
-      { key: 'commits', label: 'Commits', val: isPrivMode ? 0 : totals.commits, sub: isPrivMode ? 'Public only' : 'Public commits', cls: 'is-commits' },
-      { key: 'pr', label: 'Pull Requests', val: isPrivMode ? 0 : totals.prs, sub: isPrivMode ? 'Public only' : 'Opened & merged', cls: 'is-pr' },
-      { key: 'review', label: 'Code Reviews', val: isPrivMode ? 0 : totals.reviews, sub: isPrivMode ? 'Public only' : 'OSS PR reviews', cls: 'is-review' },
-      { key: 'issue', label: 'Issues', val: isPrivMode ? 0 : totals.issues, sub: isPrivMode ? 'Public only' : 'Filed & tracked', cls: 'is-issue' },
-      { key: 'repo', label: 'Repos Created', val: isPrivMode ? 0 : totals.createdRepos, sub: isPrivMode ? 'Public only' : 'New public repos', cls: 'is-repo' }
+      { key: 'commits', label: isPriv ? 'Private Activity' : 'Commits', val: totals.commits, sub: commitSub, cls: isPriv ? 'is-priv active' : 'is-commits' },
+      { key: 'pr', label: 'Pull Requests', val: totals.prs, sub: isPriv ? 'Public only' : 'Opened & merged', cls: 'is-pr' + (isPriv ? ' is-dim' : '') },
+      { key: 'review', label: 'Code Reviews', val: totals.reviews, sub: isPriv ? 'Public only' : 'OSS PR reviews', cls: 'is-review' + (isPriv ? ' is-dim' : '') },
+      { key: 'issue', label: 'Issues', val: totals.issues, sub: isPriv ? 'Public only' : 'Filed & tracked', cls: 'is-issue' + (isPriv ? ' is-dim' : '') },
+      { key: 'repo', label: 'Repos Created', val: totals.createdRepos, sub: isPriv ? 'Public only' : 'New public repos', cls: 'is-repo' + (isPriv ? ' is-dim' : '') }
     ];
 
-    var items = cards.map(function (c) {
-      var active = !isPrivMode && ui.type === c.key;
-      return '<button type="button" class="gh-mix-kpi is-roll ' + c.cls + (active ? ' active' : '') + (isPrivMode ? ' is-dim' : '') + '" data-gh-type="' + c.key + '" aria-pressed="' + active + '">' +
-        '<span class="gh-mix-lbl">' + c.label + '</span>' +
-        '<b class="gh-mix-val">' + c.val.toLocaleString() + '</b>' +
-        '<span class="gh-mix-sub">' + c.sub + '</span>' +
-      '</button>';
-    });
-
-    // Private Activity rolling block
-    var privVal = ui.visibility === 'public' ? 0 : (raw.restricted || 0);
-    var privActive = isPrivMode;
-    var privSub = isPrivMode
-      ? 'Dates & counts only'
-      : (ui.visibility === 'public' ? 'Hidden in Public' : 'Click for private');
-    items.push(
-      '<button type="button" class="gh-mix-kpi is-roll is-priv' + (privActive ? ' active' : (ui.visibility === 'all' ? ' is-on' : '')) + '" data-gh-vis="' + (privActive ? 'all' : 'private') + '" aria-pressed="' + privActive + '" title="Show only private contribution days & counts (zero private repo names exposed)">' +
-        '<span class="gh-mix-lbl">Private Activity</span>' +
-        '<b class="gh-mix-val">' + privVal.toLocaleString() + '</b>' +
-        '<span class="gh-mix-sub">' + privSub + '</span>' +
-      '</button>'
-    );
-
-    // Extra expandable live stats blocks (Public Repos + Organizations)
-    items.push(
-      '<button type="button" class="gh-mix-kpi is-roll is-meta' + (isPrivMode ? ' is-dim' : '') + '" data-gh-open-drawer="repos">' +
-        '<span class="gh-mix-lbl">Public Repos</span>' +
-        '<b class="gh-mix-val">' + (isPrivMode ? 0 : (repos || []).length).toLocaleString() + '</b>' +
-        '<span class="gh-mix-sub">Contributed to</span>' +
-      '</button>'
-    );
-    items.push(
-      '<button type="button" class="gh-mix-kpi is-roll is-meta' + (ui.org === 'oss' ? ' active' : '') + (isPrivMode ? ' is-dim' : '') + '" data-gh-org="oss">' +
-        '<span class="gh-mix-lbl">Organizations</span>' +
-        '<b class="gh-mix-val">' + (isPrivMode ? 0 : ossOrgCount).toLocaleString() + '</b>' +
-        '<span class="gh-mix-sub">OSS &amp; research labs</span>' +
-      '</button>'
-    );
-
-    if (P.activityMarquee) {
-      return P.activityMarquee.render({
-        id: 'kpi',
-        kicker: 'Contribution Stats',
-        countText: items.length + ' metrics',
-        itemsHtml: items.join(''),
-        itemCount: items.length,
-        durationSec: 34,
-        paused: !!(ui.marqueePaused && ui.marqueePaused.kpi),
-        extraCls: 'is-kpi' + (isPrivMode ? ' is-priv' : '')
-      });
-    }
-    return '<div class="gh-mix-grid">' + items.join('') + '</div>';
+    return '<div class="gh-mix-grid" role="group" aria-label="Contribution breakdown by type">' +
+      cards.map(function (c) {
+        var active = !isPriv && ui.type === c.key;
+        return '<button type="button" class="gh-mix-kpi ' + c.cls + (active ? ' active' : '') + '" data-gh-type="' + c.key + '" aria-pressed="' + (active || (isPriv && c.key === 'commits')) + '">' +
+          '<span class="gh-mix-lbl">' + c.label + '</span>' +
+          '<b class="gh-mix-val">' + c.val.toLocaleString() + '</b>' +
+          '<span class="gh-mix-sub">' + esc(c.sub) + '</span>' +
+        '</button>';
+      }).join('') +
+    '</div>';
   }
 
+  /**
+   * Rolling Organizations & Scopes conveyor (always visible outside the collapsed drawer!).
+   * Clicking an org opens its rich Spotlight panel with direct GitHub link, repo quick-travel pills,
+   * and navigates smoothly to the filtered Overview & Contribution Timeline below.
+   */
   function renderOrgDock(scopes, ui) {
     if (ui.visibility === 'private') return '';
     var activeScope = scopes.find(function (s) { return s.id === ui.org; }) || scopes[0];
+
     var chips = scopes.map(function (s) {
       var act = s.id === ui.org;
       var kindTag = (s.kind && s.kind !== 'all' && s.kind !== 'group')
         ? '<span class="gh-org-kind">' + esc(s.kind) + '</span>'
         : '';
-      return '<button type="button" class="gh-org-chip' + (act ? ' active' : '') + '" data-gh-org="' + esc(s.id) + '" aria-pressed="' + act + '">' +
+      return '<button type="button" class="gh-org-chip' + (act ? ' active' : '') + '" data-gh-org="' + esc(s.id) + '" aria-pressed="' + act + '" title="Click to inspect ' + esc(s.label) + ' contributions &amp; repositories">' +
         renderAvatar(s.avatarUrl, s.label, 'gh-org-av') +
         '<span class="gh-org-name">' + esc(s.label) + '</span>' +
         kindTag +
@@ -108,24 +81,37 @@
     var spotHtml = '';
     if (activeScope && activeScope.id !== 'all') {
       var repoWord = activeScope.repoCount === 1 ? 'repository' : 'repositories';
+      var quickRepos = (activeScope.repos || []).slice(0, 6).map(function (r) {
+        return '<a class="gh-spot-repo" href="' + esc(r.url) + '" target="_blank" rel="noopener" title="Open ' + esc(r.nameWithOwner) + ' on GitHub">' +
+          '<span>' + esc(r.name) + '</span>' +
+          '<i>↗</i>' +
+        '</a>';
+      }).join('');
+
       spotHtml =
-        '<div class="gh-org-spot">' +
-          '<div class="gh-org-spot-l">' +
-            renderAvatar(activeScope.avatarUrl, activeScope.label, 'gh-org-av is-lg') +
-            '<div class="gh-org-spot-copy">' +
-              '<div class="gh-org-spot-top">' +
-                '<b>' + esc(activeScope.displayName || activeScope.label) + '</b>' +
-                '<span class="gh-org-spot-meta">' + activeScope.repoCount + ' contributed ' + repoWord + ' in period</span>' +
+        '<div class="gh-org-spot" id="gh-org-spot">' +
+          '<div class="gh-org-spot-main">' +
+            '<div class="gh-org-spot-l">' +
+              renderAvatar(activeScope.avatarUrl, activeScope.label, 'gh-org-av is-lg') +
+              '<div class="gh-org-spot-copy">' +
+                '<div class="gh-org-spot-top">' +
+                  '<b>' + esc(activeScope.displayName || activeScope.label) + '</b>' +
+                  '<span class="gh-org-spot-meta">' + activeScope.periodCount.toLocaleString() + ' contributions · ' + activeScope.repoCount + ' ' + repoWord + '</span>' +
+                '</div>' +
+                '<p>' + esc(activeScope.description || '') + '</p>' +
               '</div>' +
-              '<p>' + esc(activeScope.description || '') + '</p>' +
+            '</div>' +
+            '<div class="gh-org-spot-r">' +
+              (activeScope.url && activeScope.id !== 'oss'
+                ? '<a class="gh-mini-btn is-accent" href="' + esc(activeScope.url) + '" target="_blank" rel="noopener">Open on GitHub ↗</a>'
+                : '') +
+              '<button type="button" class="gh-mini-btn" data-gh-scroll-details>View details ↓</button>' +
+              '<button type="button" class="gh-mini-btn" data-gh-org="all">All scopes</button>' +
             '</div>' +
           '</div>' +
-          '<div class="gh-org-spot-r">' +
-            (activeScope.url && activeScope.id !== 'oss'
-              ? '<a class="gh-mini-btn is-accent" href="' + esc(activeScope.url) + '" target="_blank" rel="noopener">Open on GitHub ↗</a>'
-              : '') +
-            '<button type="button" class="gh-mini-btn" data-gh-org="all">All scopes</button>' +
-          '</div>' +
+          (quickRepos
+            ? '<div class="gh-spot-repos"><span class="gh-spot-rlbl">Contributed repos:</span>' + quickRepos + '</div>'
+            : '') +
         '</div>';
     }
 
@@ -136,8 +122,7 @@
         countText: scopes.length + ' scopes',
         itemsHtml: chips.join(''),
         itemCount: chips.length,
-        durationSec: Math.max(28, chips.length * 3.6),
-        reverse: true,
+        durationSec: Math.max(28, chips.length * 3.8),
         paused: !!(ui.marqueePaused && ui.marqueePaused.org),
         extraCls: 'is-org',
         footerHtml: spotHtml
@@ -314,12 +299,16 @@
         '</button>'
       : '';
 
-    return '<div class="gh-ov-grid">' +
+    var ovSub = totals.privateCount > 0
+      ? 'Unified balance across public &amp; private work'
+      : 'Contribution balance across public engineering work';
+
+    return '<div class="gh-ov-grid" id="gh-ov-details">' +
       '<div class="gh-ov-card gh-radar-card">' +
         '<div class="gh-ov-head">' +
           '<div>' +
             '<h3 class="gh-ov-title">Activity Overview</h3>' +
-            '<p class="gh-ov-sub">Contribution balance across public engineering work</p>' +
+            '<p class="gh-ov-sub">' + ovSub + '</p>' +
           '</div>' +
           '<span class="gh-scope-pill">' + esc(activeScope ? activeScope.label : 'All') + '</span>' +
         '</div>' +
