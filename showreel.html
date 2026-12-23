@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Showreel — Thippeswamy K.S.</title>
+  <meta name="description" content="Interactive 3-slot rolling coverflow showreel of AI, Computer Vision, SLAM, Autonomous Robotics, and Engineering demos by Thippeswamy K.S.">
+  <meta name="theme-color" content="#06060f">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Interactive Showreel — Thippeswamy K.S.">
+  <meta property="og:description" content="Browse every enabled AI, Computer Vision, Robotics, and Software demo in a 3-slot rolling coverflow stage.">
+  <meta property="og:image" content="https://avatars.githubusercontent.com/u/73697198?v=4">
+  <meta property="og:url" content="https://thippeswammy.github.io/showreel.html">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="canonical" href="https://thippeswammy.github.io/showreel.html">
+  <link rel="icon" href="https://avatars.githubusercontent.com/u/73697198?v=4">
+  <link rel="dns-prefetch" href="https://avatars.githubusercontent.com">
+  <link rel="dns-prefetch" href="https://raw.githubusercontent.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
+
+  <!-- Shared Portfolio Tokens & Shell + Showreel Styles -->
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/showreel.css">
+
+  <script>
+    if (window.fetch) {
+      window.__BOOT_FETCH = [fetch('data/portfolio.json'), fetch('data/github_live.json')];
+    }
+  </script>
+</head>
+<body class="sr-page">
+  <canvas id="cloud" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <header class="top" id="header">
+    <a class="brand" href="index.html">
+      <img src="https://avatars.githubusercontent.com/u/73697198?v=4" alt="" width="28" height="28" decoding="async" onerror="this.classList.add('img-err')">
+      <span>Thippeswamy K.S.</span>
+    </a>
+    <nav class="links" id="nav" aria-label="Showreel navigation">
+      <a href="index.html">← Portfolio</a>
+      <a href="showreel.html" class="active" aria-current="page">Showreel</a>
+      <a href="index.html#cv-ml">CV &amp; ML</a>
+      <a href="index.html#robotics">Robotics</a>
+      <a href="index.html#more-work">More work</a>
+      <a href="index.html#contact" class="cta-nav">Contact</a>
+    </nav>
+  </header>
+
+  <main id="showreel-app" class="sr-shell">
+    <div class="loading" role="status" aria-live="polite">
+      <div class="loading-card">
+        <span class="spin-ring" aria-hidden="true"></span>
+        <div class="loading-title">Loading interactive showreel…</div>
+        <div class="loading-sub">Syncing enabled demos &amp; project metadata</div>
+        <div class="loading-skel" aria-hidden="true"><i></i><i></i><i></i></div>
+      </div>
+    </div>
+    <noscript>
+      <div style="padding:140px 24px;text-align:center;color:#94a3b8">
+        The interactive showreel requires JavaScript. Return to <a href="index.html">the main portfolio</a>.
+      </div>
+    </noscript>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Shared Background, Theme Sync & Core Utilities + Showreel Engine -->
+  <script defer src="assets/js/bg-scenes.js"></script>
+  <script defer src="assets/js/fx.js"></script>
+  <script defer src="assets/js/core.js"></script>
+  <script defer src="assets/js/showreel.js"></script>
+</body>
+</html>

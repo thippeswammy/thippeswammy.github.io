@@ -553,9 +553,11 @@
       .concat([{ id: 'publication', label: 'Publication' }, { id: 'skills', label: 'Skills' },
         { id: 'education', label: 'Education' }, { id: 'more-work', label: 'More work' }]);
     document.getElementById('nav').innerHTML = nav.map(function (l) { return '<a href="#' + l.id + '" data-nav="' + l.id + '">' + esc(l.label) + '</a>'; }).join('') +
+      '<a href="showreel.html" data-nav-ext="showreel">Showreel</a>' +
       '<a href="#contact" class="cta-nav" data-nav="contact">Contact</a>';
 
     document.getElementById('footer').innerHTML = '© ' + new Date().getFullYear() + ' ' + esc(prof.name) +
+      ' · <a href="showreel.html">Interactive Showreel</a>' +
       (hasActivity ? ' · <a href="#activity">GitHub activity</a>' : '') +
       ' · <a href="' + esc(prof.github) + '?tab=repositories" target="_blank" rel="noopener">Browse all repositories on GitHub →</a>';
 
