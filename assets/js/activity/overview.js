@@ -1,4 +1,4 @@
-/* Modular GitHub Activity Overview: Type KPIs, Organization Filter Dock, 4-axis Radar SVG, and Contributed Repos. */
+/* Modular GitHub Activity Overview: Type KPIs, Org Filter Dock, 4-axis Radar SVG, Contributed Repos & Private-Only Telemetry. */
 (function (global) {
   'use strict';
 
@@ -22,30 +22,33 @@
     '</span>';
   }
 
-  function renderTypeKpiStrip(totals, ui) {
+  function renderTypeKpiStrip(period, totals, ui) {
+    var raw = period.totals || {};
+    var isPrivMode = ui.visibility === 'private';
+
     var cards = [
-      { key: 'commits', label: 'Commits', val: totals.commits, sub: 'Public commits' },
-      { key: 'pr', label: 'Pull Requests', val: totals.prs, sub: 'Opened & merged' },
-      { key: 'review', label: 'Code Reviews', val: totals.reviews, sub: 'OSS PR reviews' },
-      { key: 'issue', label: 'Issues', val: totals.issues, sub: 'Filed & tracked' },
-      { key: 'repo', label: 'Repos Created', val: totals.createdRepos, sub: 'New public repos' }
+      { key: 'commits', label: 'Commits', val: isPrivMode ? 0 : totals.commits, sub: isPrivMode ? 'Public only' : 'Public commits' },
+      { key: 'pr', label: 'Pull Requests', val: isPrivMode ? 0 : totals.prs, sub: isPrivMode ? 'Public only' : 'Opened & merged' },
+      { key: 'review', label: 'Code Reviews', val: isPrivMode ? 0 : totals.reviews, sub: isPrivMode ? 'Public only' : 'OSS PR reviews' },
+      { key: 'issue', label: 'Issues', val: isPrivMode ? 0 : totals.issues, sub: isPrivMode ? 'Public only' : 'Filed & tracked' },
+      { key: 'repo', label: 'Repos Created', val: isPrivMode ? 0 : totals.createdRepos, sub: isPrivMode ? 'Public only' : 'New public repos' }
     ];
 
     var h = cards.map(function (c) {
-      var active = ui.type === c.key;
-      return '<button type="button" class="gh-mix-kpi' + (active ? ' active' : '') + '" data-gh-type="' + c.key + '" aria-pressed="' + active + '">' +
+      var active = !isPrivMode && ui.type === c.key;
+      return '<button type="button" class="gh-mix-kpi' + (active ? ' active' : '') + (isPrivMode ? ' is-dim' : '') + '" data-gh-type="' + c.key + '" aria-pressed="' + active + '">' +
         '<span class="gh-mix-lbl">' + c.label + '</span>' +
         '<b class="gh-mix-val">' + c.val.toLocaleString() + '</b>' +
         '<span class="gh-mix-sub">' + c.sub + '</span>' +
       '</button>';
     }).join('');
 
-    // Privacy-safe aggregate private activity card (toggleable)
-    var privVal = ui.showPrivate ? (totals.restricted || 0) : 0;
-    var privSub = ui.org !== 'all'
-      ? 'Org scope (public)'
-      : (ui.showPrivate ? 'Aggregate only' : 'Hidden · Show');
-    h += '<button type="button" class="gh-mix-kpi is-priv' + (ui.showPrivate && ui.org === 'all' ? ' is-on' : '') + '" data-gh-toggle-priv aria-pressed="' + ui.showPrivate + '" title="Toggle aggregate private repository contribution count (zero private metadata exposed)">' +
+    var privVal = ui.visibility === 'public' ? 0 : (raw.restricted || 0);
+    var privActive = isPrivMode;
+    var privSub = isPrivMode
+      ? 'Dates & counts only'
+      : (ui.visibility === 'public' ? 'Hidden in Public mode' : 'Click for private view');
+    h += '<button type="button" class="gh-mix-kpi is-priv' + (privActive ? ' active' : (ui.visibility === 'all' ? ' is-on' : '')) + '" data-gh-vis="' + (privActive ? 'all' : 'private') + '" aria-pressed="' + privActive + '" title="Show only private contribution days & counts (zero private repo names exposed)">' +
       '<span class="gh-mix-lbl">Private Activity</span>' +
       '<b class="gh-mix-val">' + privVal.toLocaleString() + '</b>' +
       '<span class="gh-mix-sub">' + privSub + '</span>' +
@@ -55,6 +58,7 @@
   }
 
   function renderOrgDock(scopes, ui) {
+    if (ui.visibility === 'private') return '';
     var activeScope = scopes.find(function (s) { return s.id === ui.org; }) || scopes[0];
     var chips = scopes.map(function (s) {
       var act = s.id === ui.org;
@@ -96,10 +100,62 @@
     return '<div class="gh-org-panel">' +
       '<div class="gh-org-head">' +
         '<span class="gh-sec-kicker">Organizations &amp; Scopes <i>' + scopes.length + '</i></span>' +
-        '<span class="gh-org-hint">Select an org to filter overview &amp; rolling stack, or jump to GitHub</span>' +
+        '<span class="gh-org-hint">Select an org to filter overview &amp; stack, or jump to GitHub</span>' +
       '</div>' +
       '<div class="gh-org-dock" data-lenis-prevent>' + chips + '</div>' +
       spotHtml +
+    '</div>';
+  }
+
+  function renderPrivateOverview(period) {
+    var t = period.totals || {};
+    var allTot = Math.max(1, t.all || 0);
+    var privTot = t.restricted || 0;
+    var privPct = Math.round((privTot / allTot) * 100);
+    var pEvents = period.privateEvents || [];
+    var maxM = 1;
+    pEvents.forEach(function (ev) { if (ev.count > maxM) maxM = ev.count; });
+
+    var monthBars = pEvents.length
+      ? pEvents.map(function (ev) {
+          var w = Math.max(6, Math.round((ev.count / maxM) * 100));
+          return '<div class="gh-pm-row">' +
+            '<span class="gh-pm-lbl">' + esc(ev.monthLabel) + '</span>' +
+            '<span class="gh-pm-track"><i style="width:' + w + '%"></i></span>' +
+            '<span class="gh-pm-val">' + ev.count.toLocaleString() + ' <small>· ' + ev.activeDays + 'd</small></span>' +
+          '</div>';
+        }).join('')
+      : '<div class="gh-empty">No private contributions recorded in this period.</div>';
+
+    return '<div class="gh-ov-grid">' +
+      '<div class="gh-ov-card gh-priv-ov-card">' +
+        '<div class="gh-ov-head">' +
+          '<div>' +
+            '<h3 class="gh-ov-title">Private Activity Breakdown</h3>' +
+            '<p class="gh-ov-sub">Monthly anonymous volume &amp; active days (zero repo details)</p>' +
+          '</div>' +
+          '<span class="gh-scope-pill">' + privPct + '% of total</span>' +
+        '</div>' +
+        '<div class="gh-pm-bars">' + monthBars + '</div>' +
+      '</div>' +
+      '<div class="gh-ov-card gh-priv-policy-card">' +
+        '<div class="gh-ov-head">' +
+          '<div>' +
+            '<h3 class="gh-ov-title">GitHub-Style Privacy Protection</h3>' +
+            '<p class="gh-ov-sub">Matches GitHub\'s public profile private-contribution model</p>' +
+          '</div>' +
+          '<span class="gh-priv-tag">Protected</span>' +
+        '</div>' +
+        '<ul class="gh-priv-rules">' +
+          '<li>Only <b>calendar dates, daily counts, streaks, and monthly totals</b> are shown here.</li>' +
+          '<li>Private repository names, organizations, URLs, PR titles, and commit messages are <b>scrubbed server-side</b> before sync and never published.</li>' +
+          '<li>The heatmap, streaks, peak day, and weekday bars above dynamically reflect <b>private-only workdays</b>.</li>' +
+        '</ul>' +
+        '<div class="gh-priv-actions">' +
+          '<button type="button" class="gh-mini-btn is-accent" data-gh-vis="all">Show All (Public + Private)</button>' +
+          '<button type="button" class="gh-mini-btn" data-gh-vis="public">Switch to Public Only</button>' +
+        '</div>' +
+      '</div>' +
     '</div>';
   }
 
@@ -110,7 +166,6 @@
     var pR = (totals.reviews || 0) / sum;
     var pI = (totals.issues || 0) / sum;
 
-    // Power-scaled radius keeps high-impact smaller counts (Reviews, Issues) clearly readable while preserving rank
     function rad(v) {
       if (v <= 0) return 8;
       return Math.min(72, Math.round(14 + Math.pow(v, 0.42) * 58));
@@ -125,35 +180,32 @@
       return Math.round(v * 100) + '%';
     }
 
-    var svg =
-      '<svg class="gh-radar-svg" viewBox="0 0 350 236" role="img" aria-label="4-axis contribution distribution">' +
-        '<defs>' +
-          '<linearGradient id="ghRadarGrad" x1="0%" y1="0%" x2="100%" y2="100%">' +
-            '<stop offset="0%" stop-color="var(--indigo)" stop-opacity="0.42"/>' +
-            '<stop offset="100%" stop-color="var(--cyan)" stop-opacity="0.30"/>' +
-          '</linearGradient>' +
-        '</defs>' +
-        '<polygon points="' + (cx - 72) + ',' + cy + ' ' + cx + ',' + (cy - 72) + ' ' + (cx + 72) + ',' + cy + ' ' + cx + ',' + (cy + 72) + '" fill="none" stroke="rgba(255,255,255,0.1)" stroke-dasharray="3 3"/>' +
-        '<polygon points="' + (cx - 38) + ',' + cy + ' ' + cx + ',' + (cy - 38) + ' ' + (cx + 38) + ',' + cy + ' ' + cx + ',' + (cy + 38) + '" fill="none" stroke="rgba(255,255,255,0.07)" stroke-dasharray="2 3"/>' +
-        '<line x1="' + (cx - 78) + '" y1="' + cy + '" x2="' + (cx + 78) + '" y2="' + cy + '" stroke="rgba(255,255,255,0.15)" stroke-width="1.2"/>' +
-        '<line x1="' + cx + '" y1="' + (cy - 78) + '" x2="' + cx + '" y2="' + (cy + 78) + '" stroke="rgba(255,255,255,0.15)" stroke-width="1.2"/>' +
-        '<polygon points="' + poly + '" fill="url(#ghRadarGrad)" stroke="var(--indigo)" stroke-width="2" stroke-linejoin="round"/>' +
-        '<circle cx="' + (cx - rL) + '" cy="' + cy + '" r="4.5" fill="var(--indigo)" stroke="#06060f" stroke-width="1.5"/>' +
-        '<circle cx="' + cx + '" cy="' + (cy - rT) + '" r="4.5" fill="#38bdf8" stroke="#06060f" stroke-width="1.5"/>' +
-        '<circle cx="' + (cx + rR) + '" cy="' + cy + '" r="4.5" fill="#a78bfa" stroke="#06060f" stroke-width="1.5"/>' +
-        '<circle cx="' + cx + '" cy="' + (cy + rB) + '" r="4.5" fill="var(--cyan)" stroke="#06060f" stroke-width="1.5"/>' +
-        '<circle cx="' + cx + '" cy="' + cy + '" r="2.8" fill="rgba(255,255,255,0.55)"/>' +
-        '<text x="' + cx + '" y="20" text-anchor="middle" class="gh-rad-lbl">Code review</text>' +
-        '<text x="' + cx + '" y="34" text-anchor="middle" class="gh-rad-num">' + (totals.reviews || 0) + ' (' + pct(pR) + ')</text>' +
-        '<text x="' + cx + '" y="214" text-anchor="middle" class="gh-rad-lbl">Pull requests</text>' +
-        '<text x="' + cx + '" y="228" text-anchor="middle" class="gh-rad-num">' + (totals.prs || 0) + ' (' + pct(pP) + ')</text>' +
-        '<text x="10" y="' + (cy - 4) + '" text-anchor="start" class="gh-rad-lbl">Commits</text>' +
-        '<text x="10" y="' + (cy + 11) + '" text-anchor="start" class="gh-rad-num">' + (totals.commits || 0).toLocaleString() + ' (' + pct(pC) + ')</text>' +
-        '<text x="340" y="' + (cy - 4) + '" text-anchor="end" class="gh-rad-lbl">Issues</text>' +
-        '<text x="340" y="' + (cy + 11) + '" text-anchor="end" class="gh-rad-num">' + (totals.issues || 0) + ' (' + pct(pI) + ')</text>' +
-      '</svg>';
-
-    return svg;
+    return '<svg class="gh-radar-svg" viewBox="0 0 350 236" role="img" aria-label="4-axis contribution distribution">' +
+      '<defs>' +
+        '<linearGradient id="ghRadarGrad" x1="0%" y1="0%" x2="100%" y2="100%">' +
+          '<stop offset="0%" stop-color="var(--indigo)" stop-opacity="0.42"/>' +
+          '<stop offset="100%" stop-color="var(--cyan)" stop-opacity="0.30"/>' +
+        '</linearGradient>' +
+      '</defs>' +
+      '<polygon points="' + (cx - 72) + ',' + cy + ' ' + cx + ',' + (cy - 72) + ' ' + (cx + 72) + ',' + cy + ' ' + cx + ',' + (cy + 72) + '" fill="none" stroke="rgba(255,255,255,0.1)" stroke-dasharray="3 3"/>' +
+      '<polygon points="' + (cx - 38) + ',' + cy + ' ' + cx + ',' + (cy - 38) + ' ' + (cx + 38) + ',' + cy + ' ' + cx + ',' + (cy + 38) + '" fill="none" stroke="rgba(255,255,255,0.07)" stroke-dasharray="2 3"/>' +
+      '<line x1="' + (cx - 78) + '" y1="' + cy + '" x2="' + (cx + 78) + '" y2="' + cy + '" stroke="rgba(255,255,255,0.15)" stroke-width="1.2"/>' +
+      '<line x1="' + cx + '" y1="' + (cy - 78) + '" x2="' + cx + '" y2="' + (cy + 78) + '" stroke="rgba(255,255,255,0.15)" stroke-width="1.2"/>' +
+      '<polygon points="' + poly + '" fill="url(#ghRadarGrad)" stroke="var(--indigo)" stroke-width="2" stroke-linejoin="round"/>' +
+      '<circle cx="' + (cx - rL) + '" cy="' + cy + '" r="4.5" fill="var(--indigo)" stroke="#06060f" stroke-width="1.5"/>' +
+      '<circle cx="' + cx + '" cy="' + (cy - rT) + '" r="4.5" fill="#38bdf8" stroke="#06060f" stroke-width="1.5"/>' +
+      '<circle cx="' + (cx + rR) + '" cy="' + cy + '" r="4.5" fill="#a78bfa" stroke="#06060f" stroke-width="1.5"/>' +
+      '<circle cx="' + cx + '" cy="' + (cy + rB) + '" r="4.5" fill="var(--cyan)" stroke="#06060f" stroke-width="1.5"/>' +
+      '<circle cx="' + cx + '" cy="' + cy + '" r="2.8" fill="rgba(255,255,255,0.55)"/>' +
+      '<text x="' + cx + '" y="20" text-anchor="middle" class="gh-rad-lbl">Code review</text>' +
+      '<text x="' + cx + '" y="34" text-anchor="middle" class="gh-rad-num">' + (totals.reviews || 0) + ' (' + pct(pR) + ')</text>' +
+      '<text x="' + cx + '" y="214" text-anchor="middle" class="gh-rad-lbl">Pull requests</text>' +
+      '<text x="' + cx + '" y="228" text-anchor="middle" class="gh-rad-num">' + (totals.prs || 0) + ' (' + pct(pP) + ')</text>' +
+      '<text x="10" y="' + (cy - 4) + '" text-anchor="start" class="gh-rad-lbl">Commits</text>' +
+      '<text x="10" y="' + (cy + 11) + '" text-anchor="start" class="gh-rad-num">' + (totals.commits || 0).toLocaleString() + ' (' + pct(pC) + ')</text>' +
+      '<text x="340" y="' + (cy - 4) + '" text-anchor="end" class="gh-rad-lbl">Issues</text>' +
+      '<text x="340" y="' + (cy + 11) + '" text-anchor="end" class="gh-rad-num">' + (totals.issues || 0) + ' (' + pct(pI) + ')</text>' +
+    '</svg>';
   }
 
   function renderContributedRepos(repos, ui) {
@@ -187,7 +239,7 @@
         ? '<span class="gh-repo-lang"><i style="background:' + esc(r.languageColor || '#94a3b8') + '"></i>' + esc(r.language) + '</span>'
         : '';
 
-      return '<div class="gh-repo-card' + (isSel ? ' active' : '') + '" data-gh-repo="' + esc(r.nameWithOwner) + '" role="button" tabindex="0" title="Click to filter the rolling activity stack to ' + esc(r.nameWithOwner) + '">' +
+      return '<div class="gh-repo-card' + (isSel ? ' active' : '') + '" data-gh-repo="' + esc(r.nameWithOwner) + '" role="button" tabindex="0" title="Click to filter activity timeline to ' + esc(r.nameWithOwner) + '">' +
         '<div class="gh-repo-top">' +
           '<div class="gh-repo-id">' +
             '<span class="gh-repo-owner">' + esc(r.owner) + '/</span>' +
@@ -208,6 +260,10 @@
   }
 
   function renderOverviewSection(period, totals, scopes, repos, ui) {
+    if (ui.visibility === 'private') {
+      return renderPrivateOverview(period);
+    }
+
     var activeScope = scopes.find(function (s) { return s.id === ui.org; }) || scopes[0];
     var moreBtn = repos.length > 6
       ? '<button type="button" class="gh-link-btn" data-gh-toggle-repos>' +

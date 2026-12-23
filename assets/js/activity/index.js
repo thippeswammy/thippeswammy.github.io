@@ -1,4 +1,4 @@
-/* Modular GitHub Activity Orchestrator: mounts Calendar + Overview + Rolling Stack and handles delegated events. */
+/* Modular GitHub Activity Orchestrator: mounts Visibility Scope, Calendar, Electric Rolling Ticker & Expandable Overview Drawer. */
 (function (global) {
   'use strict';
 
@@ -51,6 +51,19 @@
     return h;
   }
 
+  function buildVisButtonsHtml() {
+    var vis = P.activityStore.ui.visibility;
+    var opts = [
+      { id: 'all', label: 'All' },
+      { id: 'public', label: 'Public' },
+      { id: 'private', label: 'Private' }
+    ];
+    return opts.map(function (o) {
+      var act = vis === o.id;
+      return '<button type="button" class="gh-vis-btn' + (act ? ' active' : '') + (o.id === 'private' ? ' is-priv' : '') + '" data-gh-vis="' + o.id + '" aria-pressed="' + act + '">' + o.label + '</button>';
+    }).join('');
+  }
+
   function renderYearButtons() {
     var box = document.getElementById('gh-years');
     if (box) box.innerHTML = buildYearButtonsHtml();
@@ -68,18 +81,21 @@
     h += '<span class="gh-period" id="gh-period"></span>';
     h += copyBtn('activity', 'GitHub Activity');
     h += '</div>';
+    h += '<div class="gh-top-ctrls">';
+    h += '<div class="gh-vis-seg" id="gh-vis-seg" role="group" aria-label="Contribution visibility scope">' + buildVisButtonsHtml() + '</div>';
     h += '<div class="gh-years" id="gh-years" role="tablist" aria-label="Contribution period">' + buildYearButtonsHtml() + '</div>';
     h += '</div>';
+    h += '</div>';
 
-    // Dynamic Type KPI + Organization Filter Dock slot
+    // Compact Contribution Mix KPI Strip
     h += '<div class="gh-hub-top" id="gh-hub-top"></div>';
 
-    // Existing Daily Heatmap + Streaks + Weekday/Weekend Panel
+    // Daily Heatmap + Streaks + Weekday/Weekend Panel
     h += '<div class="gh-body">';
     h += '<div class="gh-cal-panel">';
     h += '<div class="gh-cal-scroll" id="gh-cal-scroll" data-lenis-prevent></div>';
     h += '<div class="gh-cal-meta">';
-    h += '<span class="gh-cal-note" id="gh-cal-note"><i>Sun</i> &amp; <i>Sat</i> mark weekend rows · click any month label to filter stack · hover any day for streak details</span>';
+    h += '<span class="gh-cal-note" id="gh-cal-note"><i>Sun</i> &amp; <i>Sat</i> mark weekend rows · click any month to filter · hover any day for streak details</span>';
     h += '<div class="gh-legend" aria-label="Contribution intensity legend"><span>Less</span>' +
       '<i class="gh-leg" data-level="0"></i><i class="gh-leg" data-level="1"></i><i class="gh-leg" data-level="2"></i><i class="gh-leg" data-level="3"></i><i class="gh-leg" data-level="4"></i>' +
       '<span>More</span></div>';
@@ -88,7 +104,10 @@
     h += '<div class="gh-side" id="gh-side"></div>';
     h += '</div>';
 
-    // Dynamic Overview (4-axis radar + Contributed Repos) + Rolling Contribution Stack slot
+    // Always-visible Rolling Electric Micro-Block Stream
+    h += '<div class="gh-ticker-slot" id="gh-ticker-slot"></div>';
+
+    // Expandable Full Hub (Org Dock + Activity Overview + Full Monthly Stack — collapsed by default)
     h += '<div class="gh-hub-body" id="gh-hub-body"></div>';
     h += '</div></section>';
     return h;
@@ -99,29 +118,39 @@
     var store = P.activityStore;
     var calMod = P.activityCalendar;
     var ovMod = P.activityOverview;
+    var tkMod = P.activityTicker;
     var stMod = P.activityStack;
     var ui = store.ui;
 
-    if (yearKey) {
-      if (yearKey !== ui.year) {
-        ui.year = yearKey;
-        ui.repoFilter = '';
-        ui.monthFilter = '';
-        store.resetPagination();
-      }
+    if (yearKey && yearKey !== ui.year) {
+      ui.year = yearKey;
+      ui.repoFilter = '';
+      ui.monthFilter = '';
+      store.resetPagination();
     }
 
     var period = store.getPeriod(ui.year);
     if (!period) return;
-    var parsed = period.calendar ? calMod.unpack(period.calendar) : null;
+    var activeCal = store.getActiveCalendar(period);
+    var parsed = activeCal ? calMod.unpack(activeCal) : null;
 
+    var cardEl = document.getElementById('gh-card');
     var totalEl = document.getElementById('gh-total');
     var lblEl = document.getElementById('gh-stat-lbl');
     var periodEl = document.getElementById('gh-period');
+    var visBox = document.getElementById('gh-vis-seg');
     var hubTopEl = document.getElementById('gh-hub-top');
+    var tickerEl = document.getElementById('gh-ticker-slot');
     var hubBodyEl = document.getElementById('gh-hub-body');
     if (!document.getElementById('gh-cal-scroll')) return;
 
+    if (cardEl) {
+      cardEl.classList.toggle('is-private-mode', ui.visibility === 'private');
+    }
+    if (visBox) {
+      visBox.innerHTML = buildVisButtonsHtml();
+      visBox.style.display = period.hasRichData ? '' : 'none';
+    }
     document.querySelectorAll('[data-gh-year]').forEach(function (btn) {
       var act = btn.getAttribute('data-gh-year') === ui.year;
       btn.classList.toggle('active', act);
@@ -135,42 +164,60 @@
 
     if (lblEl) {
       var periodPhrase = ui.year === 'last' ? 'in the last 12 months' : ('in ' + ui.year);
-      lblEl.textContent = ui.org === 'all'
-        ? ('contributions ' + periodPhrase)
-        : ('public contributions in ' + (activeScope ? activeScope.label : ui.org) + ' ' + periodPhrase);
+      if (ui.visibility === 'private') {
+        lblEl.textContent = 'private contributions ' + periodPhrase + ' (repos hidden)';
+      } else if (ui.org !== 'all') {
+        lblEl.textContent = 'public contributions in ' + (activeScope ? activeScope.label : ui.org) + ' ' + periodPhrase;
+      } else if (ui.visibility === 'public') {
+        lblEl.textContent = 'public contributions ' + periodPhrase;
+      } else {
+        lblEl.textContent = 'contributions ' + periodPhrase;
+      }
     }
     if (periodEl && parsed) {
       var activePct = parsed.days.length ? Math.round((parsed.activeDays / parsed.days.length) * 100) : 0;
-      periodEl.textContent = calMod.formatDateSpan(parsed.from, parsed.to) + ' · ' + parsed.activeDays + '/' + parsed.days.length + ' active days (' + activePct + '%)';
+      var dayLbl = ui.visibility === 'private' ? 'private active days' : (ui.visibility === 'public' ? 'public active days' : 'active days');
+      periodEl.textContent = calMod.formatDateSpan(parsed.from, parsed.to) + ' · ' + parsed.activeDays + '/' + parsed.days.length + ' ' + dayLbl + ' (' + activePct + '%)';
     }
-    animateNumber(totalEl, totals.displayTotal, opts.animate ? 650 : 0);
+    animateNumber(totalEl, totals.displayTotal, opts.animate ? 600 : 0);
 
-    // 1. Calendar + Streaks
+    // 1. Calendar + Streaks (reflects All / Public / Private!)
     if (parsed) {
       calMod.render(parsed, ui.year, ui.monthFilter, period.hasRichData);
     }
 
-    // 2. Rich Activity Hub (Type KPIs + Org Dock + Overview Radar + Repos + Rolling Stack)
+    // 2. Rich Activity Hub: Compact KPIs + Electric Rolling Stream + Default-Collapsed Deep Drawer
     if (period.hasRichData) {
       var repos = store.getFilteredRepos(period);
       var events = store.getFilteredEvents(period);
+      var tickerItems = store.getTickerItems(period);
 
       if (hubTopEl) {
-        hubTopEl.innerHTML =
-          ovMod.renderTypeKpiStrip(totals, ui) +
-          ovMod.renderOrgDock(scopes, ui);
+        hubTopEl.innerHTML = ovMod.renderTypeKpiStrip(period, totals, ui);
+      }
+      if (tickerEl && tkMod) {
+        tickerEl.innerHTML = tkMod.render(tickerItems, ui);
       }
       if (hubBodyEl) {
+        var metaSummary = ui.visibility === 'private'
+          ? ((period.privateEvents || []).length + ' private months · zero repo details')
+          : (scopes.length + ' scopes · ' + repos.length + ' repos · ' + events.length + ' milestones');
+        var toggleLbl = ui.hubOpen
+          ? 'Hide Full Activity Overview & Organizations'
+          : (ui.visibility === 'private'
+            ? 'Explore Private Monthly Breakdown & Policy'
+            : 'Explore Organizations, Activity Overview & Timeline');
         var toggleBar =
           '<div class="gh-hub-toggle-bar">' +
-            '<button type="button" class="gh-hub-toggle" data-gh-toggle-hub aria-expanded="' + ui.hubOpen + '">' +
-              '<span>' + (ui.hubOpen ? 'Hide' : 'Explore') + ' Activity Overview, Organizations &amp; Rolling Stack</span>' +
-              '<span class="gh-hub-toggle-meta">' + repos.length + ' repos · ' + events.length + ' milestones</span>' +
+            '<button type="button" class="gh-hub-toggle' + (ui.hubOpen ? ' is-open' : '') + '" data-gh-toggle-hub aria-expanded="' + ui.hubOpen + '">' +
+              '<span>' + toggleLbl + '</span>' +
+              '<span class="gh-hub-toggle-meta">' + esc(metaSummary) + '</span>' +
               '<span class="gh-hub-chev" aria-hidden="true">' + (ui.hubOpen ? '▴' : '▾') + '</span>' +
             '</button>' +
           '</div>';
         hubBodyEl.innerHTML = toggleBar + (ui.hubOpen
           ? ('<div class="gh-hub-content">' +
+              ovMod.renderOrgDock(scopes, ui) +
               ovMod.renderOverviewSection(period, totals, scopes, repos, ui) +
               stMod.render(events, totals, ui) +
             '</div>')
@@ -178,6 +225,7 @@
       }
     } else {
       if (hubTopEl) hubTopEl.innerHTML = '';
+      if (tickerEl) tickerEl.innerHTML = '';
       if (hubBodyEl) hubBodyEl.innerHTML = '';
     }
 
@@ -200,12 +248,30 @@
     var ui = store.ui;
 
     document.addEventListener('click', function (e) {
+      var visBtn = e.target.closest('[data-gh-vis]');
+      if (visBtn) {
+        e.preventDefault();
+        var nextVis = visBtn.getAttribute('data-gh-vis') || 'all';
+        ui.visibility = nextVis;
+        if (nextVis === 'private') {
+          ui.org = 'all';
+          ui.type = 'all';
+          ui.repoFilter = '';
+        }
+        store.resetPagination();
+        mountPeriod(ui.year, { animate: true });
+        resizeSmoothScroll();
+        return;
+      }
+
       var orgBtn = e.target.closest('[data-gh-org]');
       if (orgBtn) {
         e.preventDefault();
         ui.org = orgBtn.getAttribute('data-gh-org') || 'all';
+        if (ui.visibility === 'private') ui.visibility = 'all';
         ui.repoFilter = '';
         ui.showAllRepos = false;
+        ui.hubOpen = true;
         store.resetPagination();
         mountPeriod(ui.year, { animate: true });
         resizeSmoothScroll();
@@ -216,18 +282,12 @@
       if (typeBtn) {
         e.preventDefault();
         var t = typeBtn.getAttribute('data-gh-type') || 'all';
+        if (ui.visibility === 'private') ui.visibility = 'public';
         ui.type = (typeBtn.classList.contains('gh-mix-kpi') && ui.type === t) ? 'all' : t;
+        if (ui.type !== 'all') ui.hubOpen = true;
         store.resetPagination();
         mountPeriod(ui.year, { animate: false });
         resizeSmoothScroll();
-        return;
-      }
-
-      var privBtn = e.target.closest('[data-gh-toggle-priv]');
-      if (privBtn) {
-        e.preventDefault();
-        ui.showPrivate = !ui.showPrivate;
-        mountPeriod(ui.year, { animate: true });
         return;
       }
 
@@ -312,6 +372,24 @@
         ui.hubOpen = !ui.hubOpen;
         mountPeriod(ui.year, { animate: false });
         resizeSmoothScroll();
+        return;
+      }
+
+      var tkToggle = e.target.closest('[data-gh-ticker-toggle]');
+      if (tkToggle) {
+        e.preventDefault();
+        ui.tickerPaused = !ui.tickerPaused;
+        var p = document.getElementById('gh-ticker-panel');
+        if (p) p.classList.toggle('is-paused', ui.tickerPaused);
+        tkToggle.textContent = ui.tickerPaused ? '▶' : '⏸';
+        tkToggle.setAttribute('aria-label', ui.tickerPaused ? 'Resume rolling stream' : 'Pause rolling stream');
+        return;
+      }
+
+      var tkStep = e.target.closest('[data-gh-ticker-step]');
+      if (tkStep && P.activityTicker) {
+        e.preventDefault();
+        P.activityTicker.step(parseInt(tkStep.getAttribute('data-gh-ticker-step'), 10) || 1);
         return;
       }
     });

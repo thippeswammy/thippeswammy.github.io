@@ -310,7 +310,7 @@ query($login: String!, $from: DateTime, $to: DateTime) {
           primaryLanguage { name color }
           owner { login avatarUrl url __typename }
         }
-        contributions(first: 25) {
+        contributions(first: 50) {
           totalCount
           nodes {
             occurredAt
@@ -337,7 +337,7 @@ query($login: String!, $from: DateTime, $to: DateTime) {
           primaryLanguage { name color }
           owner { login avatarUrl url __typename }
         }
-        contributions(first: 25) {
+        contributions(first: 50) {
           totalCount
           nodes {
             occurredAt
@@ -361,7 +361,7 @@ query($login: String!, $from: DateTime, $to: DateTime) {
           primaryLanguage { name color }
           owner { login avatarUrl url __typename }
         }
-        contributions(first: 25) {
+        contributions(first: 50) {
           totalCount
           nodes {
             occurredAt
@@ -378,7 +378,7 @@ query($login: String!, $from: DateTime, $to: DateTime) {
           }
         }
       }
-      repositoryContributions(first: 40) {
+      repositoryContributions(first: 60) {
         totalCount
         nodes {
           occurredAt
@@ -400,6 +400,49 @@ query($login: String!, $from: DateTime, $to: DateTime) {
 """
 
 
+def _pack_derived_calendar(start_s: str, end_s: str, count_by_date: dict[str, int]) -> dict:
+    """Pack a derived daily count map (public-only or private-only) with dynamic quartile levels."""
+    cur = datetime.date.fromisoformat(start_s)
+    end_d = datetime.date.fromisoformat(end_s)
+    counts: list[int] = []
+    nonzero: list[int] = []
+    while cur <= end_d:
+        c = max(0, int(count_by_date.get(cur.isoformat(), 0)))
+        counts.append(c)
+        if c > 0:
+            nonzero.append(c)
+        cur += datetime.timedelta(days=1)
+
+    if nonzero:
+        s = sorted(nonzero)
+        q1 = s[max(0, int(len(s) * 0.25) - 1)]
+        q2 = s[max(0, int(len(s) * 0.50) - 1)]
+        q3 = s[max(0, int(len(s) * 0.75) - 1)]
+    else:
+        q1 = q2 = q3 = 1
+
+    levels: list[str] = []
+    for c in counts:
+        if c <= 0:
+            levels.append("0")
+        elif c <= q1:
+            levels.append("1")
+        elif c <= q2:
+            levels.append("2")
+        elif c <= q3:
+            levels.append("3")
+        else:
+            levels.append("4")
+
+    return {
+        "total": sum(counts),
+        "from": start_s,
+        "to": end_s,
+        "counts": ",".join(str(c) for c in counts),
+        "levels": "".join(levels),
+    }
+
+
 def _extract_period(
     cc: dict,
     anchors: dict[str, str],
@@ -415,6 +458,13 @@ def _extract_period(
     cal_packed = _pack_calendar_days(int(cal.get("totalContributions", 0)), flat_days)
     if not cal_packed:
         return None
+
+    all_day_counts: dict[str, int] = {}
+    for d in flat_days:
+        dt = d.get("date")
+        if dt:
+            all_day_counts[dt] = int(d.get("contributionCount", 0) or 0)
+    public_day_counts: dict[str, int] = defaultdict(int)
 
     repo_map: dict[str, dict] = {}
     events: list[dict] = []
@@ -482,6 +532,7 @@ def _extract_period(
             cc_cnt = int(n.get("commitCount") or 0)
             if not occ or cc_cnt <= 0:
                 continue
+            public_day_counts[occ] += cc_cnt
             ym = occ[:7]
             key = (ym, rec["owner"])
             monthly_commits[key][rec["nameWithOwner"]] += cc_cnt
@@ -549,6 +600,7 @@ def _extract_period(
             occ = (n.get("occurredAt") or "")[:10]
             if not pr.get("url") or not occ:
                 continue
+            public_day_counts[occ] += 1
             state = "MERGED" if pr.get("merged") else (pr.get("state") or "OPEN")
             events.append({
                 "id": f"pr-{rec['nameWithOwner']}-{pr.get('number')}",
@@ -582,6 +634,7 @@ def _extract_period(
             occ = (n.get("occurredAt") or "")[:10]
             if not iss.get("url") or not occ:
                 continue
+            public_day_counts[occ] += 1
             events.append({
                 "id": f"iss-{rec['nameWithOwner']}-{iss.get('number')}",
                 "type": "issue",
@@ -615,6 +668,7 @@ def _extract_period(
             url = rv.get("url") or pr.get("url")
             if not url or not occ:
                 continue
+            public_day_counts[occ] += 1
             dedup_key = f"{rec['nameWithOwner']}#{pr.get('number')}:{occ}:{rv.get('state')}"
             if dedup_key in seen_reviews:
                 continue
@@ -647,6 +701,7 @@ def _extract_period(
         occ = (n.get("occurredAt") or "")[:10]
         if not occ:
             continue
+        public_day_counts[occ] += 1
         desc = rec["description"]
         title = f"Created {rec['nameWithOwner']}" + (f" — {desc}" if desc else "")
         events.append({
@@ -676,23 +731,71 @@ def _extract_period(
     type_priority = {"review": 0, "issue": 1, "pr": 2, "repo": 3, "commits": 4}
     events.sort(key=lambda e: (e["date"], -type_priority.get(e["type"], 9)), reverse=True)
 
+    # Derive exact public-only and private-only daily calendars (zero private repo names/metadata!)
+    start_s, end_s = cal_packed["from"], cal_packed["to"]
+    restricted_total = int(cc.get("restrictedContributionsCount") or 0)
+    private_day_counts: dict[str, int] = {}
+    private_month_totals: dict[str, int] = defaultdict(int)
+    private_month_days: dict[str, list[str]] = defaultdict(list)
+
+    if restricted_total > 0:
+        for dt, all_c in all_day_counts.items():
+            pub_c = min(all_c, public_day_counts.get(dt, 0))
+            priv_c = max(0, all_c - pub_c)
+            if priv_c > 0:
+                private_day_counts[dt] = priv_c
+                ym = dt[:7]
+                private_month_totals[ym] += priv_c
+                private_month_days[ym].append(dt)
+
+    cal_public = _pack_derived_calendar(start_s, end_s, public_day_counts)
+    cal_private = _pack_derived_calendar(start_s, end_s, private_day_counts)
+
+    # Anonymous monthly private contribution milestones (matching GitHub's privacy model: counts & dates only)
+    private_events: list[dict] = []
+    for ym, pcnt in sorted(private_month_totals.items(), reverse=True):
+        dts = sorted(private_month_days[ym])
+        if pcnt <= 0 or not dts:
+            continue
+        day_n = len(dts)
+        private_events.append({
+            "id": f"priv-{ym}",
+            "type": "private",
+            "date": dts[-1],
+            "dateLabel": _short_date(dts[-1]) if day_n == 1 else f"{_short_date(dts[0])} – {_short_date(dts[-1])}",
+            "month": ym,
+            "monthLabel": _month_label(ym),
+            "org": "private",
+            "ownerType": "Private",
+            "repo": "Private repositories",
+            "count": pcnt,
+            "activeDays": day_n,
+            "title": f"{pcnt:,} {'contribution' if pcnt == 1 else 'contributions'} in private repositories",
+            "url": "",
+            "portfolioAnchor": "",
+        })
+
     totals = {
         "all": int(cal_packed["total"]),
+        "public": int(cal_public["total"]),
         "commits": sum(r["commits"] for r in repos_sorted),
         "prs": sum(r["prs"] for r in repos_sorted),
         "reviews": sum(r["reviews"] for r in repos_sorted),
         "issues": sum(r["issues"] for r in repos_sorted),
         "createdRepos": pub_created,
-        "restricted": int(cc.get("restrictedContributionsCount") or 0),
+        "restricted": restricted_total,
     }
 
     return {
-        "from": cal_packed["from"],
-        "to": cal_packed["to"],
+        "from": start_s,
+        "to": end_s,
         "totals": totals,
         "calendar": cal_packed,
+        "calendarPublic": cal_public,
+        "calendarPrivate": cal_private,
         "repos": repos_sorted,
         "events": events,
+        "privateEvents": private_events,
     }
 
 

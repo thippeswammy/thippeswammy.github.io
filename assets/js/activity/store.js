@@ -1,4 +1,4 @@
-/* Modular GitHub Activity Store: state, schema normalization, live calendar merge, and selectors. */
+/* Modular GitHub Activity Store: state, All/Public/Private calendar switching, org/type filtering & rolling stream selectors. */
 (function (global) {
   'use strict';
 
@@ -9,17 +9,18 @@
 
   var ui = {
     year: 'last',
+    visibility: 'all',      // 'all' | 'public' | 'private'
     org: 'all',
     type: 'all',
     repoFilter: '',
     monthFilter: '',
     search: '',
-    showPrivate: true,
     showAllRepos: false,
     visibleCount: DEFAULT_PAGE_STEP,
     pageStep: DEFAULT_PAGE_STEP,
     focusMode: '',
-    hubOpen: true,
+    hubOpen: false,         // Compact by default; electric rolling strip stays visible above drawer
+    tickerPaused: false,
     expandedCommits: {}
   };
 
@@ -164,7 +165,6 @@
         ? S.liveContribs.lastYear
         : (S.liveContribs.years && S.liveContribs.years[key]);
     }
-    // Prefer fresher calendar (by latest `to` date or higher total on same date)
     var cal = hubPeriod ? hubPeriod.calendar : null;
     if (liveCal && (!cal || liveCal.to > cal.to || (liveCal.to === cal.to && liveCal.total > cal.total))) {
       cal = liveCal;
@@ -175,8 +175,11 @@
       from: (cal && cal.from) || (hubPeriod && hubPeriod.from) || '',
       to: (cal && cal.to) || (hubPeriod && hubPeriod.to) || '',
       calendar: cal,
+      calendarPublic: (hubPeriod && hubPeriod.calendarPublic) || cal,
+      calendarPrivate: (hubPeriod && hubPeriod.calendarPrivate) || null,
       totals: (hubPeriod && hubPeriod.totals) || {
         all: cal ? cal.total : 0,
+        public: cal ? cal.total : 0,
         commits: 0,
         prs: 0,
         reviews: 0,
@@ -186,8 +189,16 @@
       },
       repos: (hubPeriod && Array.isArray(hubPeriod.repos)) ? hubPeriod.repos : [],
       events: (hubPeriod && Array.isArray(hubPeriod.events)) ? hubPeriod.events : [],
-      hasRichData: !!(hubPeriod && (hubPeriod.repos.length || hubPeriod.events.length || (hubPeriod.totals && (hubPeriod.totals.commits || hubPeriod.totals.prs || hubPeriod.totals.reviews || hubPeriod.totals.issues))))
+      privateEvents: (hubPeriod && Array.isArray(hubPeriod.privateEvents)) ? hubPeriod.privateEvents : [],
+      hasRichData: !!(hubPeriod && (hubPeriod.repos.length || hubPeriod.events.length || (hubPeriod.privateEvents && hubPeriod.privateEvents.length)))
     };
+  }
+
+  function getActiveCalendar(period) {
+    if (!period) return null;
+    if (ui.visibility === 'private' && period.calendarPrivate) return period.calendarPrivate;
+    if (ui.visibility === 'public' && period.calendarPublic) return period.calendarPublic;
+    return period.calendar;
   }
 
   function getOrgIndex() {
@@ -232,11 +243,11 @@
     var scopes = [
       {
         id: 'all',
-        label: 'All Activity',
+        label: 'All Public',
         kind: 'all',
         avatarUrl: user.avatarUrl || '',
         url: user.url,
-        description: 'Combined engineering across personal repositories, research labs, and external open-source organizations.',
+        description: 'Combined public engineering across personal repositories, research labs, and external open-source organizations.',
         periodCount: allPublicSum,
         repoCount: repos.length
       }
@@ -259,7 +270,6 @@
     orgs.forEach(function (o) {
       var oRepos = repos.filter(function (r) { return r.owner === o.login; });
       var pCnt = oRepos.reduce(function (s, r) { return s + repoContribTotal(r); }, 0);
-      // Show organizations with activity in this period OR all-time/member orgs
       if (pCnt > 0 || o.totalContributions > 0 || o.kind === 'member') {
         scopes.push({
           id: o.login,
@@ -293,11 +303,25 @@
 
   function getFilteredTotals(period, calTotalOverride) {
     if (!period) return { displayTotal: 0, commits: 0, prs: 0, reviews: 0, issues: 0, createdRepos: 0, restricted: 0 };
+    var t = period.totals || {};
+
+    if (ui.visibility === 'private') {
+      var privOfficial = typeof t.restricted === 'number' ? t.restricted : (typeof calTotalOverride === 'number' ? calTotalOverride : 0);
+      return {
+        commits: 0,
+        prs: 0,
+        reviews: 0,
+        issues: 0,
+        createdRepos: 0,
+        restricted: privOfficial,
+        displayTotal: privOfficial
+      };
+    }
+
     if (ui.org === 'all') {
-      var t = period.totals || {};
       var baseAll = typeof calTotalOverride === 'number' ? calTotalOverride : (t.all || 0);
       var restricted = t.restricted || 0;
-      var publicOnly = Math.max(0, baseAll - restricted);
+      var pubOfficial = Math.max(0, (t.all || baseAll) - restricted);
       return {
         commits: t.commits || 0,
         prs: t.prs || 0,
@@ -305,9 +329,10 @@
         issues: t.issues || 0,
         createdRepos: t.createdRepos || 0,
         restricted: restricted,
-        displayTotal: ui.showPrivate ? baseAll : publicOnly
+        displayTotal: ui.visibility === 'public' ? pubOfficial : baseAll
       };
     }
+
     var repos = (period.repos || []).filter(function (r) { return matchesOrg(r.owner); });
     var commits = repos.reduce(function (s, r) { return s + (r.commits || 0); }, 0);
     var prs = repos.reduce(function (s, r) { return s + (r.prs || 0); }, 0);
@@ -326,14 +351,26 @@
   }
 
   function getFilteredRepos(period) {
-    if (!period || !period.repos) return [];
+    if (!period || !period.repos || ui.visibility === 'private') return [];
     return period.repos.filter(function (r) { return matchesOrg(r.owner); });
   }
 
   function getFilteredEvents(period) {
-    if (!period || !period.events) return [];
+    if (!period) return [];
     var q = String(ui.search || '').trim().toLowerCase();
-    return period.events.filter(function (ev) {
+
+    if (ui.visibility === 'private') {
+      return (period.privateEvents || []).filter(function (ev) {
+        if (ui.monthFilter && ev.month !== ui.monthFilter) return false;
+        if (q) {
+          var hay = [ev.monthLabel, ev.title, ev.dateLabel, 'private'].join(' ').toLowerCase();
+          if (hay.indexOf(q) === -1) return false;
+        }
+        return true;
+      });
+    }
+
+    var pubList = (period.events || []).filter(function (ev) {
       if (!matchesOrg(ev.org)) return false;
       if (ui.type && ui.type !== 'all' && ev.type !== ui.type) return false;
       if (ui.repoFilter) {
@@ -353,6 +390,60 @@
       }
       return true;
     });
+
+    // In 'all' mode (matching GitHub's profile timeline), interleave anonymous monthly private counts
+    if (ui.visibility === 'all' && ui.org === 'all' && ui.type === 'all' && !ui.repoFilter && period.privateEvents && period.privateEvents.length) {
+      var privList = period.privateEvents.filter(function (ev) {
+        if (ui.monthFilter && ev.month !== ui.monthFilter) return false;
+        if (q && [ev.monthLabel, ev.title, 'private'].join(' ').toLowerCase().indexOf(q) === -1) return false;
+        return true;
+      });
+      var merged = pubList.concat(privList);
+      merged.sort(function (a, b) {
+        if (b.date !== a.date) return b.date.localeCompare(a.date);
+        if (a.type === 'private' && b.type !== 'private') return 1;
+        if (b.type === 'private' && a.type !== 'private') return -1;
+        return 0;
+      });
+      return merged;
+    }
+
+    return pubList;
+  }
+
+  function getTickerItems(period) {
+    if (!period) return [];
+    if (ui.visibility === 'private') {
+      return (period.privateEvents || []).slice(0, 12);
+    }
+
+    var allFiltered = getFilteredEvents(period);
+    if (!allFiltered.length) return [];
+
+    // Prioritize high-signal diversity in the rolling strip: reviews, issues, external OSS PRs, org commits, top PRs, + anonymous private months (when in 'all')
+    var priority = [];
+    var secondary = [];
+    var seen = {};
+    function pushUnique(arr, item) {
+      if (!item || seen[item.id]) return;
+      seen[item.id] = true;
+      arr.push(item);
+    }
+
+    allFiltered.forEach(function (ev) {
+      if (ev.type === 'review' || ev.type === 'issue' || (ev.type === 'pr' && isExternalOssOrg(ev.org))) {
+        pushUnique(priority, ev);
+      }
+    });
+    allFiltered.forEach(function (ev) {
+      if (ev.type === 'private' || (ev.org !== getUserLogin() && ev.type === 'commits')) {
+        pushUnique(priority, ev);
+      } else {
+        pushUnique(secondary, ev);
+      }
+    });
+
+    return priority.concat(secondary).slice(0, 18);
   }
 
   function resetPagination() {
@@ -371,6 +462,7 @@
     getUserProfile: getUserProfile,
     getYearKeys: getYearKeys,
     getPeriod: getPeriod,
+    getActiveCalendar: getActiveCalendar,
     matchesOrg: matchesOrg,
     isExternalOssOrg: isExternalOssOrg,
     repoContribTotal: repoContribTotal,
@@ -378,6 +470,7 @@
     getFilteredTotals: getFilteredTotals,
     getFilteredRepos: getFilteredRepos,
     getFilteredEvents: getFilteredEvents,
+    getTickerItems: getTickerItems,
     resetPagination: resetPagination
   };
 })(window);

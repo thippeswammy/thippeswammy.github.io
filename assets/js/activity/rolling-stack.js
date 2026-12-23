@@ -1,4 +1,4 @@
-/* Modular Rolling Contribution Stack: chronological monthly timeline, expandable commit clusters & incremental load-more. */
+/* Modular Rolling Contribution Stack: chronological monthly timeline with anonymous private blocks & load-more pagination. */
 (function (global) {
   'use strict';
 
@@ -11,7 +11,7 @@
     { id: 'pr', label: 'PRs' },
     { id: 'review', label: 'Reviews' },
     { id: 'issue', label: 'Issues' },
-    { id: 'repo', label: 'New Repos' }
+    { id: 'repo', label: 'Repos' }
   ];
 
   var BADGE_LABEL = {
@@ -19,7 +19,8 @@
     pr: 'Pull Request',
     review: 'Code Review',
     issue: 'Issue',
-    repo: 'New Repo'
+    repo: 'New Repo',
+    private: 'Private'
   };
 
   function renderStatePill(st) {
@@ -62,6 +63,28 @@
   function renderEventCard(ev, ui) {
     var tCls = 'is-' + (ev.type || 'commits');
     var badge = BADGE_LABEL[ev.type] || 'Activity';
+
+    if (ev.type === 'private') {
+      var dayTxt = (ev.activeDays || 1) + ' active ' + ((ev.activeDays || 1) === 1 ? 'day' : 'days');
+      return '<article class="gh-tl-card is-private">' +
+        '<span class="gh-tl-dot" aria-hidden="true"></span>' +
+        '<div class="gh-tl-top">' +
+          '<div class="gh-tl-meta">' +
+            '<span class="gh-tl-badge is-priv">' + esc(badge) + '</span>' +
+            '<span class="gh-tl-repo">Private repositories · ' + esc(dayTxt) + '</span>' +
+          '</div>' +
+          '<span class="gh-tl-date">' + esc(ev.dateLabel || ev.monthLabel) + '</span>' +
+        '</div>' +
+        '<div class="gh-tl-title">' + esc(ev.title) + '</div>' +
+        '<div class="gh-tl-foot">' +
+          '<span class="gh-priv-r">Repository names &amp; details intentionally hidden</span>' +
+          (ui.visibility !== 'private'
+            ? '<button type="button" class="gh-mini-btn" data-gh-vis="private">Private days view</button>'
+            : '') +
+        '</div>' +
+      '</article>';
+    }
+
     var ref = ev.repo + (ev.number ? (' #' + ev.number) : '');
     var diffHtml = (typeof ev.additions === 'number' && (ev.additions > 0 || ev.deletions > 0))
       ? '<span class="gh-diff"><i class="add">+' + ev.additions.toLocaleString() + '</i> <i class="del">-' + (ev.deletions || 0).toLocaleString() + '</i></span>'
@@ -98,11 +121,14 @@
   function renderRollingStack(events, totals, ui) {
     var shown = events.slice(0, ui.visibleCount);
     var remaining = Math.max(0, events.length - shown.length);
+    var isPriv = ui.visibility === 'private';
 
-    var tabsHtml = TYPE_TABS.map(function (t) {
-      var act = ui.type === t.id;
-      return '<button type="button" class="gh-st-tab' + (act ? ' active' : '') + '" data-gh-type="' + t.id + '" aria-pressed="' + act + '">' + t.label + '</button>';
-    }).join('');
+    var tabsHtml = isPriv
+      ? ''
+      : '<div class="gh-st-tabs" data-lenis-prevent>' + TYPE_TABS.map(function (t) {
+          var act = ui.type === t.id;
+          return '<button type="button" class="gh-st-tab' + (act ? ' active' : '') + '" data-gh-type="' + t.id + '" aria-pressed="' + act + '">' + t.label + '</button>';
+        }).join('') + '</div>';
 
     var activeFilters = [];
     if (ui.repoFilter) {
@@ -118,7 +144,6 @@
       ? '<div class="gh-active-filters"><span>Active filters:</span>' + activeFilters.join('') + '</div>'
       : '';
 
-    // Group visible milestones by month
     var groups = [];
     var groupMap = {};
     shown.forEach(function (ev) {
@@ -132,7 +157,7 @@
 
     var bodyHtml = '';
     if (!groups.length) {
-      bodyHtml = '<div class="gh-empty">No public contribution milestones match the active filters. Try clearing search or selecting All Activity.</div>';
+      bodyHtml = '<div class="gh-empty">No contribution milestones match the active filters.</div>';
     } else {
       bodyHtml = groups.map(function (g) {
         return '<div class="gh-tl-group">' +
@@ -148,19 +173,12 @@
       }).join('');
     }
 
-    var privBanner = (ui.org === 'all' && ui.showPrivate && totals.restricted > 0 && ui.type === 'all' && !ui.repoFilter && !ui.monthFilter && !ui.search)
-      ? '<div class="gh-priv-banner">' +
-          '<div class="gh-priv-l"><span class="gh-priv-tag">Private</span><b>' + totals.restricted.toLocaleString() + ' contributions in private repositories</b></div>' +
-          '<span class="gh-priv-r">Aggregate count only · zero private repo details exposed</span>' +
-        '</div>'
-      : '';
-
     var loadStep = Math.min(ui.pageStep, remaining);
     var footHtml =
       '<div class="gh-stack-foot">' +
         '<span class="gh-stack-prog">' +
           (remaining > 0
-            ? ('Showing ' + shown.length + ' of ' + events.length + ' public milestones · ' + remaining + ' more in stack')
+            ? ('Showing ' + shown.length + ' of ' + events.length + ' milestones · ' + remaining + ' more available')
             : ('All ' + events.length + ' matching milestones loaded')) +
         '</span>' +
         '<div class="gh-stack-btns">' +
@@ -180,19 +198,20 @@
       '<div class="gh-stack-head">' +
         '<div class="gh-stack-hcopy">' +
           '<div class="gh-stack-htop">' +
-            '<h3 class="gh-ov-title">Contribution Activity Stack</h3>' +
+            '<h3 class="gh-ov-title">' + (isPriv ? 'Private Monthly Activity' : 'Contribution Activity Timeline') + '</h3>' +
             '<span class="gh-scope-pill">' + shown.length + ' / ' + events.length + '</span>' +
           '</div>' +
-          '<p class="gh-ov-sub">Chronological rolling stack of commits, pull requests, code reviews, issues &amp; org milestones</p>' +
+          '<p class="gh-ov-sub">' + (isPriv
+            ? 'Anonymous monthly totals & active days in private repositories (zero repo names exposed)'
+            : 'Chronological activity grouped by month — commits, PRs, code reviews, issues & anonymous private totals') + '</p>' +
         '</div>' +
         '<div class="gh-stack-ctrls">' +
-          '<div class="gh-st-tabs" data-lenis-prevent>' + tabsHtml + '</div>' +
-          '<input type="search" class="gh-stack-search" data-gh-search value="' + esc(ui.search) + '" placeholder="Filter repo, org, PR…" aria-label="Filter contribution activity">' +
+          tabsHtml +
+          '<input type="search" class="gh-stack-search" data-gh-search value="' + esc(ui.search) + '" placeholder="' + (isPriv ? 'Filter month…' : 'Filter repo, org, PR…') + '" aria-label="Filter contribution activity">' +
         '</div>' +
       '</div>' +
       filterBar +
       '<div class="gh-tl-wrap">' + bodyHtml + '</div>' +
-      privBanner +
       footHtml +
     '</div>';
   }
