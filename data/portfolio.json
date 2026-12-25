@@ -391,24 +391,21 @@
           "desc": "Mobile-robot simulation, navigation, route-network tools, driving simulation.",
           "items": [
             {
-              "name": "my_bot",
-              "url": "https://github.com/thippeswammy/my_bot",
-              "page": "https://thippeswammy.github.io/my_bot/",
-              "also": [
-                { "name": "my_bot_2d", "private": true, "showProject": true, "showDemo": false }
-              ],
-              "desc": "End-to-end ROS 2 Humble and Gazebo differential-drive mobile robot stack featuring modular Xacro sensors, 2D SLAM Toolbox / Nav2 navigation, and a 3D LiDAR SLAM & pose-graph mapping package.",
+              "name": "diffbot-nav2",
+              "url": "https://github.com/thippeswammy/diffbot-nav2",
+              "page": "https://thippeswammy.github.io/diffbot-nav2/",
+              "desc": "Simulated two-wheel differential-drive robot on ROS 2 Jazzy and the new Gazebo that maps with 3D LiDAR SLAM (lidarslam_ros2) and navigates with Nav2 on a flat occupancy grid, for level floors.",
               "bullets": [
-                "<b>Modular Xacro robot &amp; control:</b> switchable <b>ros2_control</b> / Gazebo diff-drive chassis with <b>twist_mux</b>, RGB &amp; depth cameras, 2D LiDAR, <b>Velodyne VLP-16</b> and Xsens MTi IMU models.",
-                "<b>2D &amp; 3D SLAM + Nav2 stack:</b> pairs online async <b>SLAM Toolbox</b> and <b>Nav2 / AMCL</b> with a <b>my_bot_3d_nav</b> package running 3D scan-matching and graph-based SLAM (map.pcd + pose_graph.g2o).",
-                "<b>Procedural terrain &amp; test automation:</b> custom Gazebo worlds (obstacle courses, heightmaps, ramps) generated via Python scripts, alongside smooth teleop, mapping and autonomous navigation test runners."
+                "<b>Modular Xacro robot &amp; control:</b> <b>ros2_control</b> diff-drive chassis with two casters and <b>twist_mux</b>, plus a 16-beam <b>3D LiDAR</b>, camera and depth camera.",
+                "<b>3D SLAM + Nav2 stack:</b> <b>lidarslam_ros2</b> scan-matching and graph-based SLAM with <b>OctoMap</b> feeding the <b>Nav2</b> costmaps, with saved point-cloud maps and offline mapping from bags.",
+                "<b>Procedural terrain &amp; test automation:</b> custom Gazebo worlds (obstacle courses, heightmaps, ramps) with Python generator scripts, alongside keyboard teleop, random mapping drives and goal-sending scripts."
               ],
               "stats": [
-                { "value": "2D + 3D SLAM", "label": "SLAM Toolbox & LiDAR g2o" },
-                { "value": "5 Sensors", "label": "RGB-D · VLP-16 · IMU" },
-                { "value": "ros2_control", "label": "Nav2 · AMCL · twist_mux" }
+                { "value": "3D LiDAR SLAM", "label": "lidarslam_ros2 + OctoMap" },
+                { "value": "3 Sensors", "label": "3D LiDAR · camera · depth" },
+                { "value": "ros2_control", "label": "Nav2 · twist_mux" }
               ],
-              "tech": "ROS 2 Humble · Gazebo · Nav2 · SLAM Toolbox · Xacro · ros2_control"
+              "tech": "ROS 2 Jazzy · Gazebo · Nav2 · lidarslam_ros2 · OctoMap · Xacro · ros2_control"
             },
             {
               "name": "LaneMappingTool",
@@ -432,20 +429,20 @@
               "url": "https://github.com/thippeswammy/sdf_to_nav_mesh",
               "page": "https://thippeswammy.github.io/sdf_to_nav_mesh/",
               "also": [
-                { "name": "3d_Mesh_robot", "url": "https://github.com/thippeswammy/3d_Mesh_robot", "page": "https://thippeswammy.github.io/3d_Mesh_robot/" }
+                { "name": "skidbot-mesh-nav", "url": "https://github.com/thippeswammy/skidbot-mesh-nav", "page": "https://thippeswammy.github.io/skidbot-mesh-nav/" }
               ],
-              "desc": "ROS 2 3D uneven-terrain navigation suite pairing an automated Gazebo SDF-to-navigation-mesh compiler (.ply, .dae, .h5) with a full Move Base Flex, mesh_navigation and GPU elevation-mapping stack.",
+              "desc": "ROS 2 3D uneven-terrain navigation suite pairing an automated Gazebo SDF-to-navigation-mesh compiler (.ply, .dae, .h5) with a simulated four-wheel skid-steer robot that navigates on a 3D mesh using Move Base Flex and mesh_navigation.",
               "bullets": [
                 "<b>SDF-to-mesh geometry compiler:</b> parses Gazebo .sdf/.world scenes into subdivided, manifold-cleaned triangle meshes with ground-normal alignment, boundary stitching and steep-face filtering (<b>trimesh, shapely, h5py</b>).",
                 "<b>Terrain attribute export &amp; CLIs:</b> generates <b>.ply</b>, Collada <b>.dae</b> and LVR2 <b>HDF5 (.h5)</b> maps encoding surface normals, roughness and steepness via <b>sdf_to_mesh</b> and <b>inspect_h5</b>.",
-                "<b>3D rough-terrain navigation (3d_Mesh_robot):</b> integrates <b>Move Base Flex</b>, <b>mesh_navigation</b> (CVP mesh planner), <b>elevation_mapping_cupy</b> and <b>lidarslam_ros2</b> for autonomous planning over uneven terrain."
+                "<b>3D rough-terrain navigation (skidbot-mesh-nav):</b> <b>Move Base Flex</b> and <b>mesh_navigation</b> (CVP mesh planner) drive a 3D LiDAR + IMU robot over uneven terrain in simulation, localized from Gazebo ground truth. The Nav2 alternative does not work yet and elevation mapping is untested."
               ],
               "stats": [
                 { "value": ".ply .dae .h5", "label": "normal · rough · steep" },
                 { "value": "3D Mesh Nav", "label": "Move Base Flex + LVR2" },
-                { "value": "GPU Elevation", "label": "CuPy + lidarslam_ros2" }
+                { "value": "Skid-Steer Sim", "label": "3D LiDAR + IMU" }
               ],
-              "tech": "ROS 2 Humble · Python · C++ · trimesh · LVR2 · Move Base Flex · Gazebo"
+              "tech": "ROS 2 Jazzy · Python · C++ · trimesh · LVR2 · Move Base Flex · Gazebo"
             },
             {
               "name": "Carla",

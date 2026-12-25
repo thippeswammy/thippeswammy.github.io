@@ -221,19 +221,19 @@ window.PROJECTS = [
 
   // ── ROBOTICS & AUTONOMOUS SYSTEMS ────────────────────────────────────────────────────────────────
 {
-    id: '3d_robot',
+    id: 'skidbot-mesh-nav',
     cluster: 'robotics',
-    name: '3d_robot',
-    lang: 'C++',
-    tagline: '3D Vehicle Navigation and SLAM',
-    summary: 'Provides tools for 3D SLAM, terrain analysis, and autonomous navigation for vehicles in uneven environments using ROS 2 and Gazebo. Features data collection (Mapping Flow), post-processing Map Generation from rosbag, and Autonomous Navigation with PCD maps.',
+    name: 'skidbot-mesh-nav',
+    lang: 'Python',
+    tagline: '3D mesh navigation for a skid-steer robot',
+    summary: 'Navigation over uneven terrain for skidbot, a simulated four-wheel skid-steer robot with a 3D LiDAR and IMU, planning on a 3D mesh with Move Base Flex and mesh_navigation. Works in simulation with Gazebo ground-truth position; the Nav2 alternative does not work yet and elevation mapping is untested.',
     highlights: [
-      '3D SLAM and terrain analysis',
-      'Autonomous navigation for vehicles in uneven environments',
-      'ROS 2 and Gazebo integration'
+      'Planning and driving on a 3D surface mesh with an obstacle layer',
+      '3D LiDAR SLAM mapping launches',
+      'ROS 2 Jazzy and Gazebo simulation'
     ],
-    tech: ['C++', 'ROS 2', 'Gazebo', 'SLAM', 'PCD'],
-    github: 'https://github.com/thippeswammy/3d_robot',
+    tech: ['C++', 'Python', 'ROS 2 Jazzy', 'Gazebo', 'SLAM', 'Move Base Flex', 'mesh_navigation'],
+    github: 'https://github.com/thippeswammy/skidbot-mesh-nav',
     demo: '',
     docs: '',
     paper: '',
@@ -241,7 +241,7 @@ window.PROJECTS = [
     status: 'completed',
     year: '',
     team: 'solo',
-    platform: ['ROS 2'],
+    platform: ['ROS 2 Jazzy'],
     datasets: [],
     thumbnail: '',
     images: [],
@@ -454,18 +454,18 @@ window.PROJECTS = [
   },
 
 {
-    id: 'my_bot',
+    id: 'diffbot-nav2',
     cluster: 'robotics',
-    name: 'my_bot',
+    name: 'diffbot-nav2',
     lang: 'Python',
-    tagline: 'Automated utility bot and script sandbox',
-    summary: 'Sandbox for automation and scripting tests based on a ROS/robot package template.',
+    tagline: 'Differential-drive robot with 3D LiDAR SLAM and Nav2',
+    summary: 'A simulated two-wheel differential-drive robot with a 3D LiDAR, camera and depth camera on ROS 2 Jazzy and the new Gazebo. Maps with lidarslam_ros2 and navigates with Nav2 on a flat occupancy grid, so it is meant for level floors.',
     highlights: [
-      'Robot package template integration',
-      'Automation script sandbox'
+      '3D LiDAR SLAM with lidarslam_ros2 and OctoMap',
+      'Nav2 navigation in Gazebo simulation'
     ],
-    tech: ['python', 'automation', 'ros'],
-    github: 'https://github.com/thippeswammy/my_bot',
+    tech: ['python', 'ros2', 'gazebo', 'nav2', 'slam'],
+    github: 'https://github.com/thippeswammy/diffbot-nav2',
     demo: '',
     docs: '',
     paper: '',

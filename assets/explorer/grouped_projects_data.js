@@ -143,24 +143,25 @@ window.MASTER_PROJECTS = [
     name: '3D Vehicle SLAM & Autonomous Navigation Ecosystem',
     cluster: 'robotics',
     tagline: 'GPU-accelerated elevation mapping and navigation mesh generation for mobile robots',
-    summary: 'A sophisticated 3D robotic navigation ecosystem. Integrates Gazebo SDF simulation geometry extraction with GPU-accelerated terrain mapping (CuPy) and Visibility Cleanup pipelines to generate high-resolution navigation meshes (.ply, .dae, .h5) for legged and wheeled robots.',
+    summary: 'A sophisticated 3D robotic navigation ecosystem. Combines Gazebo SDF simulation geometry extraction into navigation meshes (.ply, .dae, .h5), mesh navigation of a simulated skid-steer robot with Move Base Flex, and GPU terrain mapping (CuPy), which is not yet tested on that robot.',
     highlights: [
       'GPU-Accelerated Elevation Mapping using CuPy and CUDA',
       'Gazebo SDF World to PLY/DAE/H5 Navigation Mesh conversion pipeline',
+      '3D mesh navigation in simulation with Move Base Flex and mesh_navigation',
       'Visibility Cleanup, Artifact Removal, and Plane Segmentation filters',
       'Learning-based Traversability Filters for uneven environments'
     ],
     tech: ['C++', 'CUDA', 'CuPy', 'Gazebo', 'PCD', 'Python', 'ROS', 'ROS 2', 'SLAM', 'h5py', 'shapely', 'trimesh'],
-    github: 'https://github.com/thippeswammy/3d_robot',
+    github: 'https://github.com/thippeswammy/skidbot-mesh-nav',
     repositories: [
-      { name: '3d_robot', role: '3D SLAM, Terrain Analysis, and Simulation Workbench', github: 'https://github.com/thippeswammy/3d_robot' },
+      { name: 'skidbot-mesh-nav', role: '3D SLAM, Mesh Navigation, and Simulation Workspace', github: 'https://github.com/thippeswammy/skidbot-mesh-nav' },
       { name: 'elevation_mapping_cupy', role: 'GPU-Accelerated Elevation Mapping using CuPy', github: 'https://github.com/thippeswammy/elevation_mapping_cupy' },
       { name: 'sdf_to_nav_mesh', role: 'SDF World to ROS 2 Navigation Mesh Converter', github: 'https://github.com/thippeswammy/sdf_to_nav_mesh' }
     ],
     isPrivate: false,
     status: 'completed',
     team: 'solo',
-    platform: ['CUDA', 'ROS', 'ROS 2', 'ROS 2 Humble', 'Ubuntu', 'Ubuntu 22.04']
+    platform: ['CUDA', 'ROS', 'ROS 2', 'ROS 2 Jazzy', 'Ubuntu']
   },
 
   {
@@ -297,10 +298,10 @@ window.MASTER_PROJECTS = [
       'Dynamic persistent database of spatial obstacles with heading and confidence indicators'
     ],
     tech: ['C++', 'Python', 'ROS 2 Humble', 'Gazebo', 'YOLO-World', 'SLAM', 'LiDAR', 'RViz'],
-    github: 'https://github.com/thippeswammy/my_bot',
+    github: 'https://github.com/thippeswammy/diffbot-nav2',
     repositories: [
       { name: 'semantic-robot-perception', role: 'Complete ROS 2 Autonomous Robot Perception & Navigation Stack', github: '', isPrivate: true },
-      { name: 'my_bot', role: 'Stabilized robot URDF model and Nav2 parameters configuration', github: 'https://github.com/thippeswammy/my_bot' }
+      { name: 'diffbot-nav2', role: 'Differential-drive robot model, simulation, 3D LiDAR SLAM and Nav2 stack', github: 'https://github.com/thippeswammy/diffbot-nav2' }
     ],
     isPrivate: false,
     status: 'completed',

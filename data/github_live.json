@@ -103,20 +103,6 @@
       ],
       "runners": []
     },
-    "3d_robot": {
-      "name": "3d_Mesh_robot",
-      "owner": "thippeswammy",
-      "private": false,
-      "archived": false,
-      "stars": 0,
-      "language": "C++",
-      "pushedAt": "2026-12-16",
-      "defaultBranch": "master",
-      "htmlUrl": "https://github.com/thippeswammy/3d_Mesh_robot",
-      "homepage": "https://thippeswammy.github.io/3d_Mesh_robot/",
-      "demos": [],
-      "runners": []
-    },
     "ADAS-for-Indian-Road-Vehicle": {
       "name": "ADAS-for-Indian-Road-Vehicle",
       "owner": "thippeswammy",
@@ -543,6 +529,59 @@
       "htmlUrl": "https://github.com/thippeswammy/Deep-Learning-Specialization",
       "homepage": "https://thippeswammy.github.io/#repo-deep-learning-specialization",
       "demos": [],
+      "runners": []
+    },
+    "diffbot-nav2": {
+      "name": "diffbot-nav2",
+      "owner": "thippeswammy",
+      "private": false,
+      "archived": false,
+      "stars": 0,
+      "language": "HTML",
+      "pushedAt": "2026-12-25",
+      "defaultBranch": "master",
+      "htmlUrl": "https://github.com/thippeswammy/diffbot-nav2",
+      "homepage": "https://thippeswammy.github.io/diffbot-nav2/",
+      "demos": [
+        {
+          "type": "video",
+          "src": "https://raw.githubusercontent.com/thippeswammy/diffbot-nav2/master/assets/portfolio/my_bot_gazebo_simulation.mp4",
+          "title": "ROS 2 Humble & Gazebo Differential-Drive Robot Simulation",
+          "repo": "diffbot-nav2",
+          "poster": "https://raw.githubusercontent.com/thippeswammy/diffbot-nav2/master/assets/portfolio/my_bot_gazebo_simulation.poster.webp",
+          "width": 1280,
+          "height": 720,
+          "duration": 64.6,
+          "hasAudio": false
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/diffbot-nav2/master/assets/portfolio/my_bot_lidar_camera_view.webp",
+          "title": "Gazebo Simulation: Camera Frustum & 2D LiDAR Sensor Rays",
+          "repo": "diffbot-nav2",
+          "width": 1400,
+          "height": 788,
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/diffbot-nav2/master/assets/portfolio/my_bot_urdf_closeup.webp",
+          "title": "Differential-Drive Robot URDF Model with LiDAR & Camera",
+          "repo": "diffbot-nav2",
+          "width": 1400,
+          "height": 788,
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/diffbot-nav2/master/assets/portfolio/my_bot_obstacle_world.webp",
+          "title": "Gazebo Obstacle Cone Course Environment",
+          "repo": "diffbot-nav2",
+          "width": 1400,
+          "height": 788,
+          "fit": "contain"
+        }
+      ],
       "runners": []
     },
     "DROID_slam": {
@@ -1218,74 +1257,6 @@
         }
       ]
     },
-    "my_bot": {
-      "name": "my_bot",
-      "owner": "thippeswammy",
-      "private": false,
-      "archived": false,
-      "stars": 0,
-      "language": "HTML",
-      "pushedAt": "2026-12-16",
-      "defaultBranch": "master",
-      "htmlUrl": "https://github.com/thippeswammy/my_bot",
-      "homepage": "https://thippeswammy.github.io/my_bot/",
-      "demos": [
-        {
-          "type": "video",
-          "src": "https://raw.githubusercontent.com/thippeswammy/my_bot/master/assets/portfolio/my_bot_gazebo_simulation.mp4",
-          "title": "ROS 2 Humble & Gazebo Differential-Drive Robot Simulation",
-          "repo": "my_bot",
-          "poster": "https://raw.githubusercontent.com/thippeswammy/my_bot/master/assets/portfolio/my_bot_gazebo_simulation.poster.webp",
-          "width": 1280,
-          "height": 720,
-          "duration": 64.6,
-          "hasAudio": false
-        },
-        {
-          "type": "image",
-          "src": "https://raw.githubusercontent.com/thippeswammy/my_bot/master/assets/portfolio/my_bot_lidar_camera_view.webp",
-          "title": "Gazebo Simulation: Camera Frustum & 2D LiDAR Sensor Rays",
-          "repo": "my_bot",
-          "width": 1400,
-          "height": 788,
-          "fit": "contain"
-        },
-        {
-          "type": "image",
-          "src": "https://raw.githubusercontent.com/thippeswammy/my_bot/master/assets/portfolio/my_bot_urdf_closeup.webp",
-          "title": "Differential-Drive Robot URDF Model with LiDAR & Camera",
-          "repo": "my_bot",
-          "width": 1400,
-          "height": 788,
-          "fit": "contain"
-        },
-        {
-          "type": "image",
-          "src": "https://raw.githubusercontent.com/thippeswammy/my_bot/master/assets/portfolio/my_bot_obstacle_world.webp",
-          "title": "Gazebo Obstacle Cone Course Environment",
-          "repo": "my_bot",
-          "width": 1400,
-          "height": 788,
-          "fit": "contain"
-        }
-      ],
-      "runners": []
-    },
-    "my_bot_2d": {
-      "name": "my_bot_2d",
-      "owner": "thippeswammy",
-      "private": true,
-      "archived": false,
-      "stars": 0,
-      "language": "Python",
-      "pushedAt": "2026-05-17",
-      "defaultBranch": "master",
-      "htmlUrl": "",
-      "homepage": "",
-      "demos": [],
-      "runners": [],
-      "demoHiddenByDefault": true
-    },
     "NumberGuesserGame": {
       "name": "NumberGuesserGame",
       "owner": "thippeswammy",
@@ -1621,6 +1592,20 @@
           "ext": "jar"
         }
       ]
+    },
+    "skidbot-mesh-nav": {
+      "name": "skidbot-mesh-nav",
+      "owner": "thippeswammy",
+      "private": false,
+      "archived": false,
+      "stars": 0,
+      "language": "Python",
+      "pushedAt": "2026-12-25",
+      "defaultBranch": "master",
+      "htmlUrl": "https://github.com/thippeswammy/skidbot-mesh-nav",
+      "homepage": "https://thippeswammy.github.io/skidbot-mesh-nav/",
+      "demos": [],
+      "runners": []
     },
     "Snake-GUI-game": {
       "name": "Snake-GUI-game",
