@@ -16,14 +16,17 @@
     "summary": "I build <b>intelligent machines and autonomous systems</b> that turn raw real-world data—cameras, LiDAR, IMU and GPS—into deep spatial understanding and reliable action. From data pipelines and deep learning models to real-time edge deployment with <b>PyTorch, TensorRT, C++ and ROS 2</b>, I focus on AI that works in the physical world. Author of an IEEE DISCOVER 2026 paper on vision-based odometry.",
     "avatar": "https://avatars.githubusercontent.com/u/73697198?v=4",
     "email": "thippeswamy636408@gmail.com",
+    "location": "Bengaluru, Karnataka, India",
     "contact_email_required": false,
     "github": "https://github.com/thippeswammy",
+    "huggingface": "https://huggingface.co/Thippeswammy",
     "linkedin": "https://www.linkedin.com/in/thippeswamy-k-s-448019260/",
+    "leetcode": "https://leetcode.com/u/thippeswamy636408/",
     "resume": "assets/THIPPESWAMY_KS_CV.pdf",
     "looking_for": "AI, Computer Vision, Machine Learning, and Autonomous Robotics roles or collaborations"
   },
   "facts": [
-    { "title": "Junior Robotics Engineer", "text": "Virya Autonomous Technologies · since Sep 2025" },
+    { "title": "Junior Robotics Engineer", "text": "Virya Autonomous Technologies · since Aug 2025" },
     { "title": "IEEE DISCOVER 2026", "text": "Paper on vision-based odometry", "href": "#publication" },
     { "title": "B.Tech ECE · 8.55 CGPA", "text": "GITAM University, Bengaluru · 2022–2026" }
   ],
@@ -64,7 +67,9 @@
             { "value": "89.6%", "label": "mean live map-matching (97.2% median, heading-free)" }
           ],
           "tags": ["C++17", "LibTorch", "TensorRT", "YOLOv8", "Depth Anything 3", "Multi-object tracking", "Visual odometry", "GTSAM", "OpenStreetMap", "Qt / VTK"],
-          "links": []
+          "links": [
+            { "label": "Hugging Face (Demo Models)", "url": "https://huggingface.co/Thippeswammy/InfratrackAdas" }
+          ]
         },
         {
           "id": "autosegmentor",
@@ -92,24 +97,26 @@
         {
           "id": "adas-indian-roads",
           "repo": "ADAS-for-Indian-Road-Vehicle",
-          "short": "YOLOv8-Seg drivable-region and object perception for Indian roads, trained on a 45,000+ image dataset I built from 40 videos.",
+          "short": "YOLOv8-Seg drivable-region and object perception for Indian roads, trained on 45,000+ annotated images (389K+ augmented) built from 40 videos.",
           "media": { "src": "https://raw.githubusercontent.com/thippeswammy/ADAS-for-Indian-Road-Vehicle/HEAD/Model/RoadSeg/val_batch0_pred.jpg", "alt": "YOLOv8-Seg road segmentation predictions on a validation batch, including noisy and low-light augmented frames", "caption": "Validation predictions from the road-segmentation model, including augmented noisy frames." },
           "title": "Drivable-Region & Object Perception for Indian Roads",
           "status": { "label": "Open source", "kind": "public" },
           "tagline": "Road segmentation and object detection for unstructured Indian traffic, built during my MURTI research internship.",
           "bullets": [
             "Trained <b>YOLOv8-Seg</b> for road and drivable-space segmentation, object detection and instance segmentation, so the vehicle knows where it can travel.",
-            "Built a dataset of <b>45,000+ annotated images from 40 videos</b> of Indian roads, covering different weather, lighting and road types.",
-            "Refined road masks with SLIC superpixels and tuned inference for real-time use at 854×480."
+            "Built a dataset of <b>45,000+ annotated images from 40 videos</b> of Indian roads across varied weather, lighting and road types, expanded to <b>389K+ augmented training images</b> for robustness.",
+            "Refined road masks with SLIC superpixels and tuned inference for real-time use at 854×480; released model weights and dataset publicly on Hugging Face."
           ],
           "metrics": [
-            { "value": "45k+", "label": "annotated images" },
-            { "value": "40", "label": "source videos" }
+            { "value": "45k+", "label": "annotated base images (40 videos)" },
+            { "value": "389k+", "label": "augmented training images" }
           ],
-          "tags": ["YOLOv8-Seg", "Semantic segmentation", "Object detection", "Dataset curation", "OpenCV"],
+          "tags": ["YOLOv8-Seg", "Semantic segmentation", "Object detection", "Dataset curation", "OpenCV", "Hugging Face"],
           "links": [
             { "label": "GitHub", "url": "https://github.com/thippeswammy/ADAS-for-Indian-Road-Vehicle" },
-            { "label": "Docs & Demo", "url": "https://thippeswammy.github.io/ADAS-for-Indian-Road-Vehicle/" }
+            { "label": "Docs & Demo", "url": "https://thippeswammy.github.io/ADAS-for-Indian-Road-Vehicle/" },
+            { "label": "HF Model", "url": "https://huggingface.co/Thippeswammy/adas-indian-road-yolov8l-seg" },
+            { "label": "HF Dataset", "url": "https://huggingface.co/datasets/Thippeswammy/adas-indian-road-dataset" }
           ]
         }
       ],
@@ -151,6 +158,9 @@
                 { "value": "3 Modules", "label": "spatial · FFT · edges" },
                 { "value": "DCT & FFT", "label": "8×8 JPEG & frequency ops" },
                 { "value": "10 Visuals", "label": "side-by-side experiments" }
+              ],
+              "extraLinks": [
+                { "label": "Duke Certificate (Coursera)", "url": "https://www.coursera.org/account/accomplishments/verify/0GTL4ORZWNR2" }
               ],
               "tech": "Python · OpenCV · NumPy · Matplotlib"
             },
@@ -205,6 +215,12 @@
                 { "value": "5 Courses", "label": "31 hands-on notebooks" },
                 { "value": "CNN Suite", "label": "ResNet · YOLO · U-Net" },
                 { "value": "Transformers", "label": "RNN · Attention · NER/QA" }
+              ],
+              "extraLinks": [
+                { "label": "CNNs Certificate", "url": "https://www.coursera.org/account/accomplishments/verify/RI4O9GBP5IXC" },
+                { "label": "Neural Networks Cert", "url": "https://www.coursera.org/account/accomplishments/verify/TNNFB1V3EL3R" },
+                { "label": "Hyperparameter Tuning Cert", "url": "https://www.coursera.org/account/accomplishments/verify/MB156MGNP6LR" },
+                { "label": "Structuring ML Cert", "url": "https://www.coursera.org/account/accomplishments/verify/6LSXXV6GXUU0" }
               ],
               "tech": "Python · NumPy · TensorFlow · Keras · CNNs · Transformers"
             },
@@ -268,7 +284,8 @@
             { "label": "IEEE Xplore", "url": "https://ieeexplore.ieee.org/abstract/document/11766505/" },
             { "label": "Project page", "url": "https://thippeswammy.github.io/Comparative-Visual-Odometry/" },
             { "label": "Paper Codebase (Comparative-Visual-Odometry)", "url": "https://github.com/thippeswammy/Comparative-Visual-Odometry" },
-            { "label": "Dataset (GITAM-Campus-AV)", "url": "https://github.com/GITAM-MURTI-SDVLab/GITAM-Campus-AV" }
+            { "label": "Dataset (GITAM-Campus-AV)", "url": "https://github.com/GITAM-MURTI-SDVLab/GITAM-Campus-AV" },
+            { "label": "HF Dataset (SDVLab)", "url": "https://huggingface.co/datasets/SDVLab/GITAM-Campus-AV" }
           ]
         },
         {
@@ -323,6 +340,9 @@
                 { "value": "5 Drives", "label": "22.8k frames · 6 sensors" },
                 { "value": "~1.2 cm GT", "label": "dual-antenna RTK-GNSS" },
                 { "value": "Pure C11 API", "label": "zero-ROS MCAP + HTTP UI" }
+              ],
+              "extraLinks": [
+                { "label": "Hugging Face Dataset", "url": "https://huggingface.co/datasets/SDVLab/GITAM-Campus-AV" }
               ],
               "tech": "C11 · Python · ROS 2 Jazzy · MCAP · Velodyne VLP-16 · RTK-GNSS"
             },
@@ -414,13 +434,13 @@
               "desc": "Full-stack React/Flask lane-network editor and ROS analysis suite that turns noisy recorded vehicle paths into B-spline-smoothed, yaw-aligned bidirectional road graphs for autonomous path planning.",
               "bullets": [
                 "<b>Interactive React + Flask graph studio:</b> Chart.js canvas editor supporting multi-file .npy merging, junction logic, box/shortest-path selection, bulk zone tagging, saved-graph overlays and undo/redo history.",
-                "<b>B-Spline smoothing &amp; yaw recalculation:</b> refines bidirectional lanes with weighted B-spline interpolation while recomputing node heading (yaw) to eliminate steering jerk, with live direction validation.",
-                "<b>AV deployment &amp; ROS run diagnostics:</b> exports NetworkX road graphs (JSON → pickle) to the vehicle stack and compares recorded <b>/ndt_pose</b> and <b>/mpc/steer_angle</b> runs via hotspot and trajectory analysis."
+                "<b>B-Spline smoothing &amp; yaw recalculation:</b> refines bidirectional lanes with weighted B-spline interpolation, context-aware anchoring and uniform <b>0.5 m resampling</b> while recomputing node heading (yaw) with live direction validation.",
+                "<b>AV deployment &amp; hardware telemetry validation:</b> bridges modern JSON road graphs to Python 2.7 <b>.pickle</b> NetworkX graphs for the vehicle's ROS/MPC stack—proving a <b>97% reduction in steering jerk</b> and <b>45% smoother maximum curvature</b> on recorded <b>/ndt_pose</b> &amp; <b>/mpc/steer_angle</b> runs."
               ],
               "stats": [
-                { "value": "React + Flask", "label": "interactive graph studio" },
-                { "value": "B-Spline + Yaw", "label": "jerk-free heading smooth" },
-                { "value": "ROS Analysis", "label": "/ndt_pose & MPC diffs" }
+                { "value": "−97% Jerk", "label": "steering wiggle reduction" },
+                { "value": "45% Smoother", "label": "max curvature on AV runs" },
+                { "value": "React + Flask", "label": "0.5 m B-spline & ROS bridge" }
               ],
               "tech": "Python · Flask · React · Vite · Chart.js · NetworkX · ROS"
             },
@@ -489,7 +509,7 @@
       "role": "Junior Robotics Engineer",
       "org": "Virya Autonomous Technologies",
       "orgUrl": "https://www.virya.ai/",
-      "when": "Sep 2025 – Present",
+      "when": "Aug 2025 – Present",
       "points": [
         "Work on the software stack for autonomous mobile robots (AMRs).",
         "Areas: SLAM and localization, multi-sensor fusion (LiDAR, camera, IMU), sensor calibration, ROS 2 system tooling and perception data tooling."
@@ -518,7 +538,8 @@
       { "label": "Results & Demos", "url": "#vo-benchmark" },
       { "label": "Project page", "url": "https://thippeswammy.github.io/Comparative-Visual-Odometry/" },
       { "label": "Paper Codebase", "url": "https://github.com/thippeswammy/Comparative-Visual-Odometry" },
-      { "label": "GITAM-Campus-AV Dataset", "url": "https://github.com/GITAM-MURTI-SDVLab/GITAM-Campus-AV" }
+      { "label": "GITAM-Campus-AV Dataset", "url": "https://github.com/GITAM-MURTI-SDVLab/GITAM-Campus-AV" },
+      { "label": "Hugging Face Dataset", "url": "https://huggingface.co/datasets/SDVLab/GITAM-Campus-AV" }
     ]
   },
   "stack": [
@@ -737,5 +758,88 @@
   "education": [
     { "title": "B.Tech, Electronics & Communication Engineering", "place": "GITAM (Deemed to be University), Bengaluru · CGPA 8.55 / 10", "url": "https://www.gitam.edu/", "when": "2022 – 2026" },
     { "title": "Pre-University", "place": "Sri Chaitanya PU College, Ballari · 70%", "when": "2019 – 2021" }
+  ],
+  "certifications": [
+    {
+      "title": "Claude Code in Action",
+      "issuer": "Anthropic",
+      "issuerUrl": "https://www.anthropic.com/",
+      "platform": "Claude Academy",
+      "issued": "Oct 2026",
+      "credentialId": "494fbe455e7a22a5641c83ca1c9f2602",
+      "verifyUrl": "https://academy.claude.com/verify/494fbe455e7a22a5641c83ca1c9f2602"
+    },
+    {
+      "title": "Claude Code 101",
+      "issuer": "Anthropic",
+      "issuerUrl": "https://www.anthropic.com/",
+      "platform": "Claude Academy",
+      "issued": "Oct 2026",
+      "credentialId": "a243bef82e65a1dab61c8411e0c1fd57",
+      "verifyUrl": "https://academy.claude.com/verify/a243bef82e65a1dab61c8411e0c1fd57"
+    },
+    {
+      "title": "Convolutional Neural Networks",
+      "issuer": "DeepLearning.AI",
+      "issuerUrl": "https://www.deeplearning.ai/",
+      "platform": "Coursera",
+      "credentialId": "RI4O9GBP5IXC",
+      "verifyUrl": "https://www.coursera.org/account/accomplishments/verify/RI4O9GBP5IXC",
+      "repoUrl": "https://github.com/thippeswammy/Deep-Learning-Specialization",
+      "repoLabel": "Deep-Learning-Specialization",
+      "portfolioAnchor": "#repo-deep-learning-specialization"
+    },
+    {
+      "title": "Improving Deep Neural Networks: Hyperparameter Tuning, Regularization & Optimization",
+      "issuer": "DeepLearning.AI",
+      "issuerUrl": "https://www.deeplearning.ai/",
+      "platform": "Coursera",
+      "credentialId": "MB156MGNP6LR",
+      "verifyUrl": "https://www.coursera.org/account/accomplishments/verify/MB156MGNP6LR",
+      "repoUrl": "https://github.com/thippeswammy/Deep-Learning-Specialization",
+      "repoLabel": "Deep-Learning-Specialization",
+      "portfolioAnchor": "#repo-deep-learning-specialization"
+    },
+    {
+      "title": "Structuring Machine Learning Projects",
+      "issuer": "DeepLearning.AI",
+      "issuerUrl": "https://www.deeplearning.ai/",
+      "platform": "Coursera",
+      "credentialId": "6LSXXV6GXUU0",
+      "verifyUrl": "https://www.coursera.org/account/accomplishments/verify/6LSXXV6GXUU0",
+      "repoUrl": "https://github.com/thippeswammy/Deep-Learning-Specialization",
+      "repoLabel": "Deep-Learning-Specialization",
+      "portfolioAnchor": "#repo-deep-learning-specialization"
+    },
+    {
+      "title": "Neural Networks and Deep Learning",
+      "issuer": "DeepLearning.AI",
+      "issuerUrl": "https://www.deeplearning.ai/",
+      "platform": "Coursera",
+      "credentialId": "TNNFB1V3EL3R",
+      "verifyUrl": "https://www.coursera.org/account/accomplishments/verify/TNNFB1V3EL3R",
+      "repoUrl": "https://github.com/thippeswammy/Deep-Learning-Specialization",
+      "repoLabel": "Deep-Learning-Specialization",
+      "portfolioAnchor": "#repo-deep-learning-specialization"
+    },
+    {
+      "title": "Visual Perception for Self-Driving Cars",
+      "issuer": "University of Toronto",
+      "issuerUrl": "https://www.utoronto.ca/",
+      "platform": "Coursera",
+      "credentialId": "GXEQFHV1IT50",
+      "verifyUrl": "https://www.coursera.org/account/accomplishments/verify/GXEQFHV1IT50"
+    },
+    {
+      "title": "Image and Video Processing: From Mars to Hollywood with a Stop at the Hospital",
+      "issuer": "Duke University",
+      "issuerUrl": "https://duke.edu/",
+      "platform": "Coursera",
+      "credentialId": "0GTL4ORZWNR2",
+      "verifyUrl": "https://www.coursera.org/account/accomplishments/verify/0GTL4ORZWNR2",
+      "repoUrl": "https://github.com/thippeswammy/ImageProcessingCourse",
+      "repoLabel": "ImageProcessingCourse",
+      "portfolioAnchor": "#repo-imageprocessingcourse"
+    }
   ]
 }

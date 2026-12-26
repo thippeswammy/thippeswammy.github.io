@@ -220,7 +220,8 @@
         metrics: (it.stats || []).map(function (s) { return { value: s.value, label: s.label }; }),
         tags: parseTechTags(it.tech),
         links: pageLinks.map(function (pl) { return { label: pl.label, url: pl.url, kind: 'page' }; })
-          .concat(repoLinks.map(function (rl) { return { label: rl.label, url: rl.url, kind: 'repo' }; })),
+          .concat(repoLinks.map(function (rl) { return { label: rl.label, url: rl.url, kind: 'repo' }; }))
+          .concat((it.extraLinks || []).map(function (xl) { return { label: xl.label, url: xl.url, kind: 'ext' }; })),
         runners: runners
       }
     };
@@ -417,6 +418,49 @@
 
   function shortTitle(t) { return t.split(':')[0]; }
 
+  function renderCertifications(certs) {
+    if (!certs || !certs.length) return '';
+    var counts = {};
+    var issuerOrder = [];
+    certs.forEach(function (c) {
+      var k = c.issuer || 'Credential';
+      if (!counts[k]) { counts[k] = 0; issuerOrder.push(k); }
+      counts[k] += 1;
+    });
+    var chips = issuerOrder.map(function (iss) {
+      return '<span class="g-prev-chip">' + esc(iss) + (counts[iss] > 1 ? ' · ' + counts[iss] : '') + '</span>';
+    }).join('');
+
+    var h = '<div class="card group cert-group reveal" id="certifications">';
+    h += '<button class="g-head" aria-expanded="false">';
+    h += '<div class="g-info"><div class="g-title">Licenses &amp; Certifications</div>';
+    h += '<div class="g-desc">Verified coursework &amp; technical credentials linked to open-source implementations.</div>';
+    h += '<div class="g-preview">' + chips + '</div></div>';
+    h += '<div class="g-meta"><span class="g-count">' + certs.length + ' verified</span>';
+    h += '<span class="g-toggle-pill"><span class="g-toggle-lbl">Explore</span><span class="chev">' + ICON.chev + '</span></span></div></button>';
+    h += '<div class="g-body"><div class="g-inner"><div class="cert-grid">';
+    certs.forEach(function (c) {
+      var orgHtml = (c.issuerUrl && window.PortfolioLinks)
+        ? window.PortfolioLinks.renderOrgInline(c.issuer, c.issuerUrl)
+        : esc(c.issuer || '');
+      var metaParts = [];
+      if (c.platform) metaParts.push(c.platform);
+      if (c.issued) metaParts.push(c.issued);
+      h += '<article class="cert-card">';
+      h += '<div class="cert-top"><span class="cert-issuer">' + orgHtml + '</span>';
+      if (metaParts.length) h += '<span class="rc-pill">' + esc(metaParts.join(' · ')) + '</span>';
+      h += '</div>';
+      h += '<h4 class="cert-title">' + esc(c.title) + '</h4>';
+      h += '<div class="cert-actions">';
+      if (c.verifyUrl) h += renderActionLink('Verify', c.verifyUrl, 'rc-btn');
+      if (c.repoUrl) h += renderActionLink(c.repoLabel || 'Coursework Repo', c.repoUrl, 'rc-btn');
+      if (c.portfolioAnchor) h += renderActionLink('View Project', c.portfolioAnchor, 'rc-btn');
+      h += '</div></article>';
+    });
+    h += '</div></div></div></div>';
+    return h;
+  }
+
   function render(d) {
     S.stageRegistry = {};
     S.detailRegistry = {};
@@ -446,6 +490,7 @@
     h += '<div class="btns h-anim">';
     h += '<a class="btn primary" href="' + esc(prof.resume) + '" target="_blank" rel="noopener">' + ICON.resume + 'Resume (PDF)</a>';
     h += '<a class="btn" href="' + esc(prof.github) + '" target="_blank" rel="noopener">' + ICON.github + 'GitHub</a>';
+    if (prof.huggingface) h += '<a class="btn" href="' + esc(prof.huggingface) + '" target="_blank" rel="noopener">' + ICON.huggingface + 'Hugging Face</a>';
     h += '<a class="btn" href="' + esc(prof.linkedin) + '" target="_blank" rel="noopener">' + ICON.linkedin + 'LinkedIn</a>';
     h += '<a class="btn" href="mailto:' + esc(prof.email) + '">' + ICON.mail + 'Email</a>';
     h += '</div>';
@@ -517,12 +562,15 @@
     h += '<section class="part" id="skills">' + partHead(next(), 'Toolbox', 'Skills', 'skills');
     h += '<div class="skills">' + d.skills.map(function (s) { return '<div class="card skill reveal"><h4>' + esc(s.title) + '</h4>' + tags(s.items) + '</div>'; }).join('') + '</div></section>';
 
-    // Education
-    h += '<section class="part" id="education">' + partHead(next(), 'Background', 'Education', 'education');
+    // Education & Certifications
+    var hasCerts = d.certifications && d.certifications.length > 0;
+    h += '<section class="part" id="education">' + partHead(next(), 'Background', hasCerts ? 'Education & Certifications' : 'Education', 'education');
     h += '<div class="edu">' + d.education.map(function (e) {
       var placeHtml = (e.url && window.PortfolioLinks) ? window.PortfolioLinks.renderOrgInline(e.place, e.url) : esc(e.place);
       return '<div class="card reveal"><div><b>' + esc(e.title) + '</b><br><span>' + placeHtml + '</span></div><span>' + esc(e.when) + '</span></div>';
-    }).join('') + '</div></section>';
+    }).join('') + '</div>';
+    if (hasCerts) h += renderCertifications(d.certifications);
+    h += '</section>';
 
     // More work (default open first group + prominent category tabs so visitors never miss Software & Apps)
     var mw = d.more_work;
@@ -535,6 +583,7 @@
     h += '<a class="btn" href="mailto:' + esc(prof.email) + '">' + ICON.mail + esc(prof.email) + '</a>';
     h += '<a class="btn" href="' + esc(prof.linkedin) + '" target="_blank" rel="noopener">' + ICON.linkedin + 'LinkedIn</a>';
     h += '<a class="btn" href="' + esc(prof.github) + '" target="_blank" rel="noopener">' + ICON.github + 'GitHub</a>';
+    if (prof.huggingface) h += '<a class="btn" href="' + esc(prof.huggingface) + '" target="_blank" rel="noopener">' + ICON.huggingface + 'Hugging Face</a>';
     h += '<a class="btn" href="' + esc(prof.resume) + '" target="_blank" rel="noopener">' + ICON.resume + 'Resume</a></div></div>';
     h += '<form class="cform" id="contact-form" data-to="' + esc(prof.email) + '" data-email-required="' + (emailReq ? '1' : '0') + '" novalidate>';
     h += '<label>Your name (optional)<input name="name" autocomplete="name" placeholder="Jane Doe"></label>';
@@ -559,6 +608,7 @@
     document.getElementById('footer').innerHTML = '© ' + new Date().getFullYear() + ' ' + esc(prof.name) +
       ' · <a href="showreel.html">Interactive Showreel</a>' +
       (hasActivity ? ' · <a href="#activity">GitHub activity</a>' : '') +
+      (prof.huggingface ? ' · <a href="' + esc(prof.huggingface) + '" target="_blank" rel="noopener">Hugging Face</a>' : '') +
       ' · <a href="' + esc(prof.github) + '?tab=repositories" target="_blank" rel="noopener">Browse all repositories on GitHub →</a>';
 
     // Collapsible Page Outline / Skeleton Navigator

@@ -183,6 +183,17 @@ a.gh-repo-link:hover .act-ic { color: #fff; }
 .runner-chip { font-family: var(--mono); font-size: 11px; padding: 4px 9px; border-radius: 8px; border: 1px solid rgba(6, 182, 212, .3); background: rgba(6, 182, 212, .07); color: #a5f3fc; }
 .runner-chip:hover { background: rgba(6, 182, 212, .18); color: #fff; }
 
+/* Collapsible Licenses & Certifications drawer inside #education (zero scroll fatigue) */
+.cert-group { margin-top: 18px; }
+.cert-grid { border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; padding: 20px 24px; }
+.cert-card { display: flex; flex-direction: column; gap: 10px; padding: 16px 18px; border-radius: 15px; background: rgba(13, 17, 36, .74); border: 1px solid var(--border);
+  transition: border-color .25s, transform .25s var(--ease); }
+.cert-card:hover { border-color: var(--border-hi); transform: translateY(-2px); }
+.cert-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.cert-issuer { font-size: 13px; color: var(--muted); font-weight: 500; }
+.cert-title { font-family: var(--font-h); font-size: 15px; font-weight: 700; color: var(--text); line-height: 1.35; margin: 0; }
+.cert-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: auto; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, .05); }
+
 /* Mobile modal-first card wrappers: completely transparent on desktop (> 768px) */
 .mob-drawer { display: contents; }
 .mob-card-cta, .gh-mob-more-btn { display: none; }
