@@ -148,6 +148,10 @@
     return out;
   }
 
+  var SHARE_BASE = 'https://thippeswammy.github.io/';
+  function projectShareUrl(anchor) { return SHARE_BASE + 'p/' + encodeURIComponent(anchor) + '.html'; }
+  function showreelShareUrl(anchor) { return SHARE_BASE + 's/' + encodeURIComponent(anchor) + '.html'; }
+
   function renderMetaStrip(repoName) {
     var r = repoName && getLiveRepo(repoName);
     if (!r) return '';
@@ -181,4 +185,6 @@
   P.collectDemos = collectDemos;
   P.collectRunners = collectRunners;
   P.renderMetaStrip = renderMetaStrip;
+  P.projectShareUrl = projectShareUrl;
+  P.showreelShareUrl = showreelShareUrl;
 })(window);

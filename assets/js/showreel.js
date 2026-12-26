@@ -1075,8 +1075,10 @@
     function copyCurrentLink() {
       var pr = currentProject();
       if (!pr) return;
-      var url = location.origin + location.pathname + '#' + pr.anchor;
-      var done = function () { showToast('Showreel link copied: #' + pr.anchor); };
+      var url = (P.showreelShareUrl)
+        ? P.showreelShareUrl(pr.anchor)
+        : ('https://thippeswammy.github.io/s/' + encodeURIComponent(pr.anchor) + '.html');
+      var done = function () { showToast('Showreel share link copied (with thumbnail preview)'); };
       if (navigator.clipboard && window.isSecureContext) {
         navigator.clipboard.writeText(url).then(done, function () { showToast(url); });
       } else {

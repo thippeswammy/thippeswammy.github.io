@@ -1,0 +1,620 @@
+{
+  "schemaVersion": "1.0",
+  "generatedAt": "2026-12-26T17:09:30+00:00",
+  "baseUrl": "https://thippeswammy.github.io/",
+  "routes": {
+    "detailsSharePattern": "https://thippeswammy.github.io/p/{id}.html",
+    "showreelSharePattern": "https://thippeswammy.github.io/s/{id}.html",
+    "detailsDirectPattern": "https://thippeswammy.github.io/?open=details#{id}",
+    "showreelDirectPattern": "https://thippeswammy.github.io/showreel.html#{id}"
+  },
+  "counts": {
+    "total": 27,
+    "withThumbnails": 26,
+    "withShowreel": 17,
+    "privateShowcaseEnabled": 3
+  },
+  "projects": {
+    "autosegmentor": {
+      "id": "autosegmentor",
+      "title": "AutoSegmentor: Video-to-Dataset Auto-Labeling",
+      "category": "CV & ML",
+      "summary": "Annotate one frame and get detection, segmentation and pose labels for the whole video.",
+      "visibility": {
+        "private": false,
+        "showProject": true,
+        "showDemo": true
+      },
+      "hasShowreel": true,
+      "thumbnail": "https://thippeswammy.github.io/assets/p-thumbs/autosegmentor.jpg",
+      "links": {
+        "shareDetails": "https://thippeswammy.github.io/p/autosegmentor.html",
+        "shareShowreel": "https://thippeswammy.github.io/s/autosegmentor.html",
+        "directDetails": "https://thippeswammy.github.io/?open=details#autosegmentor",
+        "directShowreel": "https://thippeswammy.github.io/showreel.html#autosegmentor",
+        "github": "https://github.com/thippeswammy/AutoSegmentor",
+        "pages": "https://thippeswammy.github.io/AutoSegmentor/",
+        "huggingface": []
+      }
+    },
+    "adas-indian-roads": {
+      "id": "adas-indian-roads",
+      "title": "Drivable-Region & Object Perception for Indian Roads",
+      "category": "CV & ML",
+      "summary": "Road segmentation and object detection for unstructured Indian traffic, built during my MURTI research internship.",
+      "visibility": {
+        "private": false,
+        "showProject": true,
+        "showDemo": true
+      },
+      "hasShowreel": true,
+      "thumbnail": "https://thippeswammy.github.io/assets/p-thumbs/adas-indian-roads.jpg",
+      "links": {
+        "shareDetails": "https://thippeswammy.github.io/p/adas-indian-roads.html",
+        "shareShowreel": "https://thippeswammy.github.io/s/adas-indian-roads.html",
+        "directDetails": "https://thippeswammy.github.io/?open=details#adas-indian-roads",
+        "directShowreel": "https://thippeswammy.github.io/showreel.html#adas-indian-roads",
+        "github": "https://github.com/thippeswammy/ADAS-for-Indian-Road-Vehicle",
+        "pages": "https://thippeswammy.github.io/ADAS-for-Indian-Road-Vehicle/",
+        "huggingface": [
+          "https://huggingface.co/Thippeswammy/adas-indian-road-yolov8l-seg",
+          "https://huggingface.co/datasets/Thippeswammy/adas-indian-road-dataset"
+        ]
+      }
+    },
+    "repo-lanelinesdetection": {
+      "id": "repo-lanelinesdetection",
+      "title": "LaneLinesDetection",
+      "category": "CV & ML",
+      "summary": "Lane and road detection explored in four stages, from classical OpenCV lane fitting to a HybridNets ONNX pipeline. Stages 1 to 3 build on open-source projects credited in the repo; stage 4 adds custom temporal post-processing and diagnostics.",
+      "visibility": {
+        "private": false,
+        "showProject": true,
+        "showDemo": true
+      },
+      "hasShowreel": true,
+      "thumbnail": "https://thippeswammy.github.io/assets/p-thumbs/repo-lanelinesdetection.jpg",
+      "links": {
+        "shareDetails": "https://thippeswammy.github.io/p/repo-lanelinesdetection.html",
+        "shareShowreel": "https://thippeswammy.github.io/s/repo-lanelinesdetection.html",
+        "directDetails": "https://thippeswammy.github.io/?open=details#repo-lanelinesdetection",
+        "directShowreel": "https://thippeswammy.github.io/showreel.html#repo-lanelinesdetection",
+        "github": "https://github.com/thippeswammy/LaneLinesDetection",
+        "pages": "https://thippeswammy.github.io/LaneLinesDetection/",
+        "huggingface": []
+      }
+    },
+    "repo-imageprocessingcourse": {
+      "id": "repo-imageprocessingcourse",
+      "title": "ImageProcessingCourse",
+      "category": "CV & ML",
+      "summary": "From-scratch Python and OpenCV implementations of core digital image processing algorithms spanning spatial transforms, frequency-domain compression, restoration and edge detection.",
+      "visibility": {
+        "private": false,
+        "showProject": true,
+        "showDemo": true
+      },
+      "hasShowreel": false,
+      "thumbnail": "https://thippeswammy.github.io/assets/p-thumbs/repo-imageprocessingcourse.jpg",
+      "links": {
+        "shareDetails": "https://thippeswammy.github.io/p/repo-imageprocessingcourse.html",
+        "shareShowreel": null,
+        "directDetails": "https://thippeswammy.github.io/?open=details#repo-imageprocessingcourse",
+        "directShowreel": null,
+        "github": "https://github.com/thippeswammy/ImageProcessingCourse",
+        "pages": null,
+        "huggingface": []
+      }
+    },
+    "repo-zed2i": {
+      "id": "repo-zed2i",
+      "title": "ZED2i",
+      "category": "CV & ML",
+      "summary": "StereoLabs ZED 2i and Intel RealSense D435i perception and data-acquisition suite combining Mask R-CNN stereo object ranging with synchronized multi-camera, depth and 6-DoF IMU capture.",
+      "visibility": {
+        "private": false,
+        "showProject": true,
+        "showDemo": true
+      },
+      "hasShowreel": true,
+      "thumbnail": "https://thippeswammy.github.io/assets/p-thumbs/repo-zed2i.jpg",
+      "links": {
+        "shareDetails": "https://thippeswammy.github.io/p/repo-zed2i.html",
+        "shareShowreel": "https://thippeswammy.github.io/s/repo-zed2i.html",
+        "directDetails": "https://thippeswammy.github.io/?open=details#repo-zed2i",
+        "directShowreel": "https://thippeswammy.github.io/showreel.html#repo-zed2i",
+        "github": "https://github.com/thippeswammy/ZED2i",
+        "pages": null,
+        "huggingface": []
+      }
+    },
+    "repo-facerecognition": {
+      "id": "repo-facerecognition",
+      "title": "FaceRecognition",
+      "category": "CV & ML",
+      "summary": "Dual-engine face recognition system combining zero-training Intel RealSense RGB-D one-shot auto-tagging with an automated YOLOv8 detect-and-classify pipeline for physical access control.",
+      "visibility": {
+        "private": false,
+        "showProject": true,
+        "showDemo": true
+      },
+      "hasShowreel": true,
+      "thumbnail": "https://thippeswammy.github.io/assets/p-thumbs/repo-facerecognition.jpg",
+      "links": {
+        "shareDetails": "https://thippeswammy.github.io/p/repo-facerecognition.html",
+        "shareShowreel": "https://thippeswammy.github.io/s/repo-facerecognition.html",
+        "directDetails": "https://thippeswammy.github.io/?open=details#repo-facerecognition",
+        "directShowreel": "https://thippeswammy.github.io/showreel.html#repo-facerecognition",
+        "github": "https://github.com/thippeswammy/FaceRecognition",
+        "pages": "https://thippeswammy.github.io/FaceRecognition/",
+        "huggingface": []
+      }
+    },
+    "repo-deep-learning-specialization": {
+      "id": "repo-deep-learning-specialization",
+      "title": "Deep-Learning-Specialization",
+      "category": "CV & ML",
+      "summary": "Hands-on Deep Learning Specialization implementations across all 5 courses\u2014building vectorized NumPy neural networks, modern CNN vision architectures, and attention/Transformer sequence models in TensorFlow/Keras.",
+      "visibility": {
+        "private": false,
+        "showProject": true,
+        "showDemo": true
+      },
+      "hasShowreel": false,
+      "thumbnail": "https://thippeswammy.github.io/assets/p-thumbs/repo-deep-learning-specialization.jpg",
+      "links": {
+        "shareDetails": "https://thippeswammy.github.io/p/repo-deep-learning-specialization.html",
+        "shareShowreel": null,
+        "directDetails": "https://thippeswammy.github.io/?open=details#repo-deep-learning-specialization",
+        "directShowreel": null,
+        "github": "https://github.com/thippeswammy/Deep-Learning-Specialization",
+        "pages": null,
+        "huggingface": []
+      }
+    },
+    "repo-scenecomposer": {
+      "id": "repo-scenecomposer",
+      "title": "SceneComposer",
+      "category": "CV & ML",
+      "summary": "Compositional synthetic data engine for detection and instance segmentation\u2014extracting real COCO crops into a filtered donor bank, pasting and harmonizing them live inside YOLO's dataloader, and regenerating occlusion-safe polygon labels with full provenance.",
+      "visibility": {
+        "private": true,
+        "showProject": true,
+        "showDemo": true
+      },
+      "hasShowreel": false,
+      "thumbnail": "https://thippeswammy.github.io/assets/p-thumbs/repo-scenecomposer.jpg",
+      "links": {
+        "shareDetails": "https://thippeswammy.github.io/p/repo-scenecomposer.html",
+        "shareShowreel": null,
+        "directDetails": "https://thippeswammy.github.io/?open=details#repo-scenecomposer",
+        "directShowreel": null,
+        "github": null,
+        "pages": null,
+        "huggingface": []
+      }
+    },
+    "vo-benchmark": {
+      "id": "vo-benchmark",
+      "title": "Vision-Based Odometry: Comparative Analysis (IEEE DISCOVER 2026)",
+      "category": "Robotics",
+      "summary": "Official IEEE DISCOVER 2026 paper and unified evaluation codebase comparing classical, optical-flow, deep-learning and map-enabled monocular visual odometry on embedded vehicle hardware.",
+      "visibility": {
+        "private": false,
+        "showProject": true,
+        "showDemo": true
+      },
+      "hasShowreel": false,
+      "thumbnail": "https://thippeswammy.github.io/assets/p-thumbs/vo-benchmark.jpg",
+      "links": {
+        "shareDetails": "https://thippeswammy.github.io/p/vo-benchmark.html",
+        "shareShowreel": null,
+        "directDetails": "https://thippeswammy.github.io/?open=details#vo-benchmark",
+        "directShowreel": null,
+        "github": "https://github.com/thippeswammy/Comparative-Visual-Odometry",
+        "pages": "https://thippeswammy.github.io/Comparative-Visual-Odometry/",
+        "huggingface": [
+          "https://huggingface.co/datasets/SDVLab/GITAM-Campus-AV"
+        ]
+      }
+    },
+    "semantic-robot-perception": {
+      "id": "semantic-robot-perception",
+      "title": "Semantic Robot Perception: Camera\u2013LiDAR Fusion & Semantic Mapping",
+      "category": "Robotics",
+      "summary": "A mobile robot that detects arbitrary target classes zero-shot, fuses camera bearings with LiDAR range into 3D, and maintains a persistent semantic map in ROS 2 Humble + Gazebo.",
+      "visibility": {
+        "private": true,
+        "showProject": true,
+        "showDemo": true
+      },
+      "hasShowreel": true,
+      "thumbnail": "https://thippeswammy.github.io/assets/p-thumbs/semantic-robot-perception.jpg",
+      "links": {
+        "shareDetails": "https://thippeswammy.github.io/p/semantic-robot-perception.html",
+        "shareShowreel": "https://thippeswammy.github.io/s/semantic-robot-perception.html",
+        "directDetails": "https://thippeswammy.github.io/?open=details#semantic-robot-perception",
+        "directShowreel": "https://thippeswammy.github.io/showreel.html#semantic-robot-perception",
+        "github": null,
+        "pages": null,
+        "huggingface": []
+      }
+    },
+    "repo-gitam-campus-av": {
+      "id": "repo-gitam-campus-av",
+      "title": "GITAM-Campus-AV",
+      "category": "Robotics",
+      "summary": "Open campus-scale multi-sensor autonomous vehicle dataset (hosted on Hugging Face) with centimeter-level RTK-GNSS ground truth, a zero-ROS pure C11 explorer API, Python SDK and ROS 2 Jazzy MCAP tooling.",
+      "visibility": {
+        "private": false,
+        "showProject": true,
+        "showDemo": true
+      },
+      "hasShowreel": true,
+      "thumbnail": "https://thippeswammy.github.io/assets/p-thumbs/repo-gitam-campus-av.jpg",
+      "links": {
+        "shareDetails": "https://thippeswammy.github.io/p/repo-gitam-campus-av.html",
+        "shareShowreel": "https://thippeswammy.github.io/s/repo-gitam-campus-av.html",
+        "directDetails": "https://thippeswammy.github.io/?open=details#repo-gitam-campus-av",
+        "directShowreel": "https://thippeswammy.github.io/showreel.html#repo-gitam-campus-av",
+        "github": "https://github.com/GITAM-MURTI-SDVLab/GITAM-Campus-AV",
+        "pages": null,
+        "huggingface": [
+          "https://huggingface.co/datasets/SDVLab/GITAM-Campus-AV"
+        ]
+      }
+    },
+    "repo-droid-slam": {
+      "id": "repo-droid-slam",
+      "title": "DROID_slam",
+      "category": "Robotics",
+      "summary": "Deep visual SLAM (monocular, stereo and RGB-D) ported to ARM64 NVIDIA Jetson Xavier NX with custom sm_72 CUDA builds, a ROS pose-publishing wrapper, resource monitoring and dense 3D reconstruction.",
+      "visibility": {
+        "private": false,
+        "showProject": true,
+        "showDemo": true
+      },
+      "hasShowreel": true,
+      "thumbnail": "https://thippeswammy.github.io/assets/p-thumbs/repo-droid-slam.jpg",
+      "links": {
+        "shareDetails": "https://thippeswammy.github.io/p/repo-droid-slam.html",
+        "shareShowreel": "https://thippeswammy.github.io/s/repo-droid-slam.html",
+        "directDetails": "https://thippeswammy.github.io/?open=details#repo-droid-slam",
+        "directShowreel": "https://thippeswammy.github.io/showreel.html#repo-droid-slam",
+        "github": "https://github.com/thippeswammy/DROID_slam",
+        "pages": null,
+        "huggingface": []
+      }
+    },
+    "repo-orb-slam3": {
+      "id": "repo-orb-slam3",
+      "title": "ORB_SLAM3",
+      "category": "Robotics",
+      "summary": "Customized ORB-SLAM2/3 and ROS 2 visual-inertial SLAM stack supporting monocular, stereo, RGB-D and stereo-inertial modes with custom campus runners, ROS 2 bag/GNSS extraction and Jetson telemetry.",
+      "visibility": {
+        "private": false,
+        "showProject": true,
+        "showDemo": true
+      },
+      "hasShowreel": true,
+      "thumbnail": "https://thippeswammy.github.io/assets/p-thumbs/repo-orb-slam3.jpg",
+      "links": {
+        "shareDetails": "https://thippeswammy.github.io/p/repo-orb-slam3.html",
+        "shareShowreel": "https://thippeswammy.github.io/s/repo-orb-slam3.html",
+        "directDetails": "https://thippeswammy.github.io/?open=details#repo-orb-slam3",
+        "directShowreel": "https://thippeswammy.github.io/showreel.html#repo-orb-slam3",
+        "github": "https://github.com/thippeswammy/ORB_SLAM3",
+        "pages": null,
+        "huggingface": []
+      }
+    },
+    "repo-rtab-ws": {
+      "id": "repo-rtab-ws",
+      "title": "rtab_ws",
+      "category": "Robotics",
+      "summary": "AI-accelerated RTAB-Map 3D visual and LiDAR-visual SLAM workspace compiling RTAB-Map against LibTorch (C++11 ABI) to benchmark learned SuperPoint/SuperGlue features against classical descriptors in ROS 2.",
+      "visibility": {
+        "private": false,
+        "showProject": true,
+        "showDemo": true
+      },
+      "hasShowreel": true,
+      "thumbnail": "https://thippeswammy.github.io/assets/p-thumbs/repo-rtab-ws.jpg",
+      "links": {
+        "shareDetails": "https://thippeswammy.github.io/p/repo-rtab-ws.html",
+        "shareShowreel": "https://thippeswammy.github.io/s/repo-rtab-ws.html",
+        "directDetails": "https://thippeswammy.github.io/?open=details#repo-rtab-ws",
+        "directShowreel": "https://thippeswammy.github.io/showreel.html#repo-rtab-ws",
+        "github": "https://github.com/thippeswammy/rtab_ws",
+        "pages": null,
+        "huggingface": []
+      }
+    },
+    "repo-diffbot-nav2": {
+      "id": "repo-diffbot-nav2",
+      "title": "diffbot-nav2",
+      "category": "Robotics",
+      "summary": "Simulated two-wheel differential-drive robot on ROS 2 Jazzy and the new Gazebo that maps with 3D LiDAR SLAM (lidarslam_ros2) and navigates with Nav2 on a flat occupancy grid, for level floors.",
+      "visibility": {
+        "private": false,
+        "showProject": true,
+        "showDemo": true
+      },
+      "hasShowreel": true,
+      "thumbnail": "https://thippeswammy.github.io/assets/p-thumbs/repo-diffbot-nav2.jpg",
+      "links": {
+        "shareDetails": "https://thippeswammy.github.io/p/repo-diffbot-nav2.html",
+        "shareShowreel": "https://thippeswammy.github.io/s/repo-diffbot-nav2.html",
+        "directDetails": "https://thippeswammy.github.io/?open=details#repo-diffbot-nav2",
+        "directShowreel": "https://thippeswammy.github.io/showreel.html#repo-diffbot-nav2",
+        "github": "https://github.com/thippeswammy/diffbot-nav2",
+        "pages": "https://thippeswammy.github.io/diffbot-nav2/",
+        "huggingface": []
+      }
+    },
+    "repo-lanemappingtool": {
+      "id": "repo-lanemappingtool",
+      "title": "LaneMappingTool",
+      "category": "Robotics",
+      "summary": "Full-stack React/Flask lane-network editor and ROS analysis suite that turns noisy recorded vehicle paths into B-spline-smoothed, yaw-aligned bidirectional road graphs for autonomous path planning.",
+      "visibility": {
+        "private": false,
+        "showProject": true,
+        "showDemo": true
+      },
+      "hasShowreel": true,
+      "thumbnail": "https://thippeswammy.github.io/assets/p-thumbs/repo-lanemappingtool.jpg",
+      "links": {
+        "shareDetails": "https://thippeswammy.github.io/p/repo-lanemappingtool.html",
+        "shareShowreel": "https://thippeswammy.github.io/s/repo-lanemappingtool.html",
+        "directDetails": "https://thippeswammy.github.io/?open=details#repo-lanemappingtool",
+        "directShowreel": "https://thippeswammy.github.io/showreel.html#repo-lanemappingtool",
+        "github": "https://github.com/thippeswammy/LaneMappingTool",
+        "pages": "https://thippeswammy.github.io/LaneMappingTool/",
+        "huggingface": []
+      }
+    },
+    "repo-sdf-to-nav-mesh": {
+      "id": "repo-sdf-to-nav-mesh",
+      "title": "sdf_to_nav_mesh",
+      "category": "Robotics",
+      "summary": "ROS 2 3D uneven-terrain navigation suite pairing an automated Gazebo SDF-to-navigation-mesh compiler (.ply, .dae, .h5) with a simulated four-wheel skid-steer robot that navigates on a 3D mesh using Move Base Flex and mesh_navigation.",
+      "visibility": {
+        "private": false,
+        "showProject": true,
+        "showDemo": true
+      },
+      "hasShowreel": false,
+      "thumbnail": "https://thippeswammy.github.io/assets/p-thumbs/repo-sdf-to-nav-mesh.jpg",
+      "links": {
+        "shareDetails": "https://thippeswammy.github.io/p/repo-sdf-to-nav-mesh.html",
+        "shareShowreel": null,
+        "directDetails": "https://thippeswammy.github.io/?open=details#repo-sdf-to-nav-mesh",
+        "directShowreel": null,
+        "github": "https://github.com/thippeswammy/sdf_to_nav_mesh",
+        "pages": "https://thippeswammy.github.io/sdf_to_nav_mesh/",
+        "huggingface": []
+      }
+    },
+    "repo-carla": {
+      "id": "repo-carla",
+      "title": "Carla",
+      "category": "Robotics",
+      "summary": "CARLA autonomous driving simulation workspace for multi-actor traffic generation, camera/LiDAR sensor capture and navigation agent experiments via the CARLA PythonAPI.",
+      "visibility": {
+        "private": false,
+        "showProject": true,
+        "showDemo": true
+      },
+      "hasShowreel": true,
+      "thumbnail": "https://thippeswammy.github.io/assets/p-thumbs/repo-carla.jpg",
+      "links": {
+        "shareDetails": "https://thippeswammy.github.io/p/repo-carla.html",
+        "shareShowreel": "https://thippeswammy.github.io/s/repo-carla.html",
+        "directDetails": "https://thippeswammy.github.io/?open=details#repo-carla",
+        "directShowreel": "https://thippeswammy.github.io/showreel.html#repo-carla",
+        "github": "https://github.com/thippeswammy/Carla",
+        "pages": null,
+        "huggingface": []
+      }
+    },
+    "repo-ros2-learning": {
+      "id": "repo-ros2-learning",
+      "title": "ros2_learning",
+      "category": "Robotics",
+      "summary": "Multi-package C++ and Python ROS 2 engineering workspace implementing core robotics middleware patterns\u2014custom messages/services/actions, TF2 transforms, C++ pluginlib, event-driven launchers and URDF visualization.",
+      "visibility": {
+        "private": false,
+        "showProject": true,
+        "showDemo": true
+      },
+      "hasShowreel": false,
+      "thumbnail": "https://thippeswammy.github.io/assets/p-thumbs/repo-ros2-learning.jpg",
+      "links": {
+        "shareDetails": "https://thippeswammy.github.io/p/repo-ros2-learning.html",
+        "shareShowreel": null,
+        "directDetails": "https://thippeswammy.github.io/?open=details#repo-ros2-learning",
+        "directShowreel": null,
+        "github": "https://github.com/thippeswammy/ros2_learning",
+        "pages": null,
+        "huggingface": []
+      }
+    },
+    "repo-mbd-dspace": {
+      "id": "repo-mbd-dspace",
+      "title": "MBD-dSPACE",
+      "category": "Embedded & Automotive Systems",
+      "summary": "Paired automotive Model-Based Design (MBD) workflow combining a 39-model MATLAB/Simulink control library (MatlabModels) with end-to-end SIL \u2192 real-time HIL validation and CAN-controlled Skateboard EV actuation on dSPACE SCALEXIO (MBD-dSPACE).",
+      "visibility": {
+        "private": false,
+        "showProject": true,
+        "showDemo": true
+      },
+      "hasShowreel": true,
+      "thumbnail": "https://thippeswammy.github.io/assets/p-thumbs/repo-mbd-dspace.jpg",
+      "links": {
+        "shareDetails": "https://thippeswammy.github.io/p/repo-mbd-dspace.html",
+        "shareShowreel": "https://thippeswammy.github.io/s/repo-mbd-dspace.html",
+        "directDetails": "https://thippeswammy.github.io/?open=details#repo-mbd-dspace",
+        "directShowreel": "https://thippeswammy.github.io/showreel.html#repo-mbd-dspace",
+        "github": "https://github.com/thippeswammy/MBD-dSPACE",
+        "pages": null,
+        "huggingface": []
+      }
+    },
+    "repo-arduino": {
+      "id": "repo-arduino",
+      "title": "Arduino",
+      "category": "Embedded & Automotive Systems",
+      "summary": "Nine hands-on microcontroller and mechatronics builds spanning 500 kbps MCP2515 CAN bus communication, OpenCV-to-Arduino pan/tilt face tracking, ultrasonic robotics and Arduino IoT Cloud automation.",
+      "visibility": {
+        "private": false,
+        "showProject": true,
+        "showDemo": true
+      },
+      "hasShowreel": true,
+      "thumbnail": "https://thippeswammy.github.io/assets/p-thumbs/repo-arduino.jpg",
+      "links": {
+        "shareDetails": "https://thippeswammy.github.io/p/repo-arduino.html",
+        "shareShowreel": "https://thippeswammy.github.io/s/repo-arduino.html",
+        "directDetails": "https://thippeswammy.github.io/?open=details#repo-arduino",
+        "directShowreel": "https://thippeswammy.github.io/showreel.html#repo-arduino",
+        "github": "https://github.com/thippeswammy/Arduino",
+        "pages": "https://thippeswammy.github.io/Arduino/",
+        "huggingface": []
+      }
+    },
+    "repo-eceproject": {
+      "id": "repo-eceproject",
+      "title": "EceProject",
+      "category": "Embedded & Automotive Systems",
+      "summary": "Small Python computer vision projects (face tracking, fire tracking, finger counting) that send serial commands to an Arduino Uno to move servos or switch LEDs.",
+      "visibility": {
+        "private": false,
+        "showProject": true,
+        "showDemo": true
+      },
+      "hasShowreel": false,
+      "thumbnail": "https://thippeswammy.github.io/assets/p-thumbs/repo-eceproject.jpg",
+      "links": {
+        "shareDetails": "https://thippeswammy.github.io/p/repo-eceproject.html",
+        "shareShowreel": null,
+        "directDetails": "https://thippeswammy.github.io/?open=details#repo-eceproject",
+        "directShowreel": null,
+        "github": "https://github.com/thippeswammy/EceProject",
+        "pages": "https://thippeswammy.github.io/EceProject/",
+        "huggingface": []
+      }
+    },
+    "repo-jarviscontrolsystem": {
+      "id": "repo-jarviscontrolsystem",
+      "title": "JarvisControlSystem",
+      "category": "Software, Apps & Games",
+      "summary": "Autonomous Windows AI desktop agent combining multi-modal CLI, faster-whisper voice and Telegram inputs with an OODA verification loop, MCP tool bus, pluggable LLM routing and self-learning UI macros.",
+      "visibility": {
+        "private": false,
+        "showProject": true,
+        "showDemo": true
+      },
+      "hasShowreel": false,
+      "thumbnail": "https://thippeswammy.github.io/assets/p-thumbs/repo-jarviscontrolsystem.jpg",
+      "links": {
+        "shareDetails": "https://thippeswammy.github.io/p/repo-jarviscontrolsystem.html",
+        "shareShowreel": null,
+        "directDetails": "https://thippeswammy.github.io/?open=details#repo-jarviscontrolsystem",
+        "directShowreel": null,
+        "github": "https://github.com/thippeswammy/JarvisControlSystem",
+        "pages": null,
+        "huggingface": []
+      }
+    },
+    "repo-connect2park": {
+      "id": "repo-connect2park",
+      "title": "connect2park",
+      "category": "Software, Apps & Games",
+      "summary": "Role-based Android smart-parking app connecting drivers and lot managers via Firebase Authentication, live Firestore/Realtime DB slot tracking, vehicle entry/exit logging and Google Maps navigation.",
+      "visibility": {
+        "private": true,
+        "showProject": true,
+        "showDemo": true
+      },
+      "hasShowreel": false,
+      "thumbnail": "https://thippeswammy.github.io/assets/p-thumbs/repo-connect2park.jpg",
+      "links": {
+        "shareDetails": "https://thippeswammy.github.io/p/repo-connect2park.html",
+        "shareShowreel": null,
+        "directDetails": "https://thippeswammy.github.io/?open=details#repo-connect2park",
+        "directShowreel": null,
+        "github": null,
+        "pages": null,
+        "huggingface": []
+      }
+    },
+    "repo-speechcalculator": {
+      "id": "repo-speechcalculator",
+      "title": "SpeechCalculator",
+      "category": "Software, Apps & Games",
+      "summary": "Hands-free Android voice calculator built from scratch in Java and published on Google Play, pairing speech recognition with a custom ArrayList operator-precedence expression evaluator.",
+      "visibility": {
+        "private": false,
+        "showProject": true,
+        "showDemo": true
+      },
+      "hasShowreel": true,
+      "thumbnail": "https://thippeswammy.github.io/assets/p-thumbs/repo-speechcalculator.jpg",
+      "links": {
+        "shareDetails": "https://thippeswammy.github.io/p/repo-speechcalculator.html",
+        "shareShowreel": "https://thippeswammy.github.io/s/repo-speechcalculator.html",
+        "directDetails": "https://thippeswammy.github.io/?open=details#repo-speechcalculator",
+        "directShowreel": "https://thippeswammy.github.io/showreel.html#repo-speechcalculator",
+        "github": "https://github.com/thippeswammy/SpeechCalculator",
+        "pages": null,
+        "huggingface": []
+      }
+    },
+    "repo-ar-cube-drop": {
+      "id": "repo-ar-cube-drop",
+      "title": "AR-Cube-Drop",
+      "category": "Software, Apps & Games",
+      "summary": "Unity and C# spatial-computing and 3D simulation projects pairing an ARFoundation mobile object-placement & frame-capture app with a cross-platform 3D car racing and free-roam driving game.",
+      "visibility": {
+        "private": false,
+        "showProject": true,
+        "showDemo": true
+      },
+      "hasShowreel": false,
+      "thumbnail": "https://avatars.githubusercontent.com/u/73697198?v=4",
+      "links": {
+        "shareDetails": "https://thippeswammy.github.io/p/repo-ar-cube-drop.html",
+        "shareShowreel": null,
+        "directDetails": "https://thippeswammy.github.io/?open=details#repo-ar-cube-drop",
+        "directShowreel": null,
+        "github": "https://github.com/thippeswammy/AR-Cube-Drop",
+        "pages": null,
+        "huggingface": []
+      }
+    },
+    "repo-early-java-projects-20": {
+      "id": "repo-early-java-projects-20",
+      "title": "Early Java projects (~20)",
+      "category": "Software, Apps & Games",
+      "summary": "Foundational collection of ~20 object-oriented Java Swing, Greenfoot and console applications spanning 2D arcade games, desktop authentication utilities and packaged standalone executables.",
+      "visibility": {
+        "private": false,
+        "showProject": true,
+        "showDemo": true
+      },
+      "hasShowreel": true,
+      "thumbnail": "https://thippeswammy.github.io/assets/p-thumbs/repo-early-java-projects-20.jpg",
+      "links": {
+        "shareDetails": "https://thippeswammy.github.io/p/repo-early-java-projects-20.html",
+        "shareShowreel": "https://thippeswammy.github.io/s/repo-early-java-projects-20.html",
+        "directDetails": "https://thippeswammy.github.io/?open=details#repo-early-java-projects-20",
+        "directShowreel": "https://thippeswammy.github.io/showreel.html#repo-early-java-projects-20",
+        "github": "https://github.com/thippeswammy?tab=repositories&language=java",
+        "pages": null,
+        "huggingface": []
+      }
+    }
+  }
+}

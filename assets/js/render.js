@@ -70,13 +70,10 @@
     var featRunners = collectRunners(featRunnerSources);
 
     var hasVideoDemo = demos.some(function (d) { return d.type === 'video'; });
-    var shareBase = (window.location && /^https?:$/.test(window.location.protocol))
-      ? (window.location.origin + window.location.pathname.replace(/index\.html$/, '').replace(/\/?$/, '/'))
-      : 'https://thippeswammy.github.io/';
     var detailCfg = {
       id: stageId,
       anchor: p.id,
-      shareUrl: 'https://thippeswammy.github.io/p/' + p.id + '.html',
+      shareUrl: P.projectShareUrl ? P.projectShareUrl(p.id) : ('https://thippeswammy.github.io/p/' + p.id + '.html'),
       showreelUrl: hasVideoDemo ? ('showreel.html#' + p.id) : '',
       title: p.title,
       badge: p.status ? p.status.label : '',
@@ -215,7 +212,7 @@
     var detailCfg = {
       id: stageId,
       anchor: repoAnchor,
-      shareUrl: 'https://thippeswammy.github.io/p/' + repoAnchor + '.html',
+      shareUrl: P.projectShareUrl ? P.projectShareUrl(repoAnchor) : ('https://thippeswammy.github.io/p/' + repoAnchor + '.html'),
       showreelUrl: hasVideoDemo ? ('showreel.html#' + repoAnchor) : '',
       title: it.name + (visibleAlso.length ? ' · ' + visibleAlso.map(function (a) { return a.name; }).join(' · ') : ''),
       badge: badgeText,
