@@ -103,8 +103,48 @@
     return 'IMAGE';
   }
 
+  var activeViewQuery = null;
+
+  function withView(url) {
+    return (P.platform && P.platform.appendViewQuery)
+      ? P.platform.appendViewQuery(url, activeViewQuery)
+      : url;
+  }
+
   function detailsHrefFor(anchor) {
-    return 'index.html?open=details#' + encodeURIComponent(anchor);
+    return withView('index.html?open=details#' + encodeURIComponent(anchor));
+  }
+
+  function syncShowreelChrome(portfolio, layoutData) {
+    if (!P.platform || !P.platform.resolveLayout) return;
+    var resolved = P.platform.resolveLayout(layoutData);
+    activeViewQuery = resolved.explicitQuery;
+    document.documentElement.setAttribute('data-platform', resolved.platformId);
+
+    var brand = document.querySelector('header.top a.brand');
+    if (brand) brand.setAttribute('href', withView('index.html'));
+
+    var navEl = document.getElementById('nav');
+    if (!navEl) return;
+    var prof = (portfolio && portfolio.profile) || {};
+    var isHf = resolved.platformId === 'huggingface';
+    var items = [
+      '<a href="' + esc(withView('index.html')) + '">← Portfolio</a>'
+    ];
+    if (isHf && prof.huggingface) {
+      items.push('<a href="' + esc(prof.huggingface) + '" target="_blank" rel="noopener">← Hugging Face</a>');
+    } else if (prof.github) {
+      items.push('<a href="' + esc(prof.github) + '" target="_blank" rel="noopener">← GitHub</a>');
+    }
+    items.push('<a href="' + esc(withView('showreel.html')) + '" class="active" aria-current="page">Showreel</a>');
+
+    var featuredNavIds = { 'huggingface': true, 'cv-ml': true, 'robotics': true, 'more-work': true, 'publication': true };
+    resolved.sections.forEach(function (sec) {
+      if (!featuredNavIds[sec.id] || sec.showInNav === false) return;
+      items.push('<a href="' + esc(withView('index.html#' + sec.id)) + '">' + esc(sec.navLabel || sec.title || sec.id) + '</a>');
+    });
+    items.push('<a href="' + esc(withView('index.html#contact')) + '" class="cta-nav">Contact</a>');
+    navEl.innerHTML = items.join('');
   }
 
   /* ---------- Fallback Theme Sync (if fx.js is unavailable) ---------- */
@@ -1308,14 +1348,18 @@
     window.__BOOT_FETCH = null;
     var pPortfolio = (pre && pre[0]) ? pre[0] : fetch('data/portfolio.json');
     var pLive = (pre && pre[1]) ? pre[1] : fetch('data/github_live.json');
+    var pLayout = (pre && pre[2]) ? pre[2] : fetch('data/layout.json');
 
     Promise.all([
       pPortfolio.then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }),
-      pLive.then(function (r) { return r.ok ? r.json() : { repos: {} }; }).catch(function () { return { repos: {} }; })
+      pLive.then(function (r) { return r.ok ? r.json() : { repos: {} }; }).catch(function () { return { repos: {} }; }),
+      pLayout.then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
     ])
       .then(function (res) {
         var portfolio = res[0];
         var liveData = res[1];
+        var layoutData = res[2];
+        syncShowreelChrome(portfolio, layoutData);
         if (portfolio && portfolio.appearance) {
           if (typeof window.__fxApplyConfig === 'function') {
             window.__fxApplyConfig(portfolio.appearance);

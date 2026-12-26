@@ -10,7 +10,25 @@
     liveContribs: null,
     activityData: null,
     hfData: null,
+    layoutData: null,
+    resolvedLayout: null,
+    visibleAnchors: null,
     lenis: null
+  };
+
+  /* Modular Section Registry: each section file calls Portfolio.sections.register(name, def). */
+  var sectionRegistry = Object.create(null);
+  P.sections = {
+    register: function (name, def) {
+      if (!name || !def) return;
+      sectionRegistry[name] = def;
+    },
+    get: function (name) {
+      return sectionRegistry[name] || null;
+    },
+    list: function () {
+      return Object.keys(sectionRegistry);
+    }
   };
 
   var REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -28,6 +46,7 @@
     huggingface: '<svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-3.25 7.25a1.5 1.5 0 110 3 1.5 1.5 0 010-3zm6.5 0a1.5 1.5 0 110 3 1.5 1.5 0 010-3zM12 18.2c-2.6 0-4.8-1.55-5.65-3.75h1.85c.7 1.35 2.1 2.2 3.8 2.2s3.1-.85 3.8-2.2h1.85c-.85 2.2-3.05 3.75-5.65 3.75z"/></svg>',
     page: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>',
     linkedin: '<svg viewBox="0 0 24 24"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 110-4.2 2.1 2.1 0 010 4.2zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg>',
+    play: '<svg viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z"/></svg>',
     mail: '<svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>'
   };
 

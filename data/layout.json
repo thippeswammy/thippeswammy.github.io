@@ -1,0 +1,229 @@
+{
+  "_comment": "Single architectural source of truth for UI section registry, section ordering, default accordion states, and host-aware presentation profiles (GitHub Pages vs. Hugging Face Static Space). Edit ordering and profile adaptations here—never hardcode section order in JavaScript.",
+  "schemaVersion": 1,
+  "defaultProfile": "github",
+  "hostDetection": {
+    "queryParam": "view",
+    "aliases": {
+      "gh": "github",
+      "github": "github",
+      "pages": "github",
+      "hf": "huggingface",
+      "huggingface": "huggingface",
+      "space": "huggingface"
+    },
+    "hostnameRules": [
+      { "pattern": "(^|\\.)hf\\.space$", "profile": "huggingface" },
+      { "pattern": "(^|\\.)huggingface\\.co$", "profile": "huggingface" },
+      { "pattern": "(^|\\.)github\\.io$", "profile": "github" }
+    ]
+  },
+  "sections": {
+    "hero": {
+      "module": "hero",
+      "enabled": true,
+      "numbered": false,
+      "showInNav": false,
+      "showInOutline": false
+    },
+    "activity": {
+      "module": "activity",
+      "enabled": true,
+      "numbered": false,
+      "showHeader": false,
+      "kicker": "Open Source Pulse",
+      "title": "GitHub Activity",
+      "intro": "Live contribution telemetry across personal repositories, robotics labs, and open-source work.",
+      "navLabel": "Activity",
+      "outlineLabel": "GitHub Activity",
+      "showInNav": true,
+      "showInOutline": true
+    },
+    "huggingface": {
+      "module": "huggingface",
+      "enabled": true,
+      "numbered": true,
+      "kicker": "Open Hub",
+      "title": "Hugging Face Hub",
+      "intro": "Open-source perception weights, multi-sensor autonomous driving datasets, and curated Hub collections synced directly via the Hugging Face API.",
+      "navLabel": "Hugging Face",
+      "outlineLabel": "Hugging Face Hub",
+      "showInNav": true,
+      "showInOutline": true,
+      "hideHiddenProjectRepos": false
+    },
+    "experience": {
+      "module": "experience",
+      "enabled": true,
+      "numbered": true,
+      "kicker": "Career",
+      "title": "Experience",
+      "navLabel": "Experience",
+      "outlineLabel": "Experience",
+      "showInNav": true,
+      "showInOutline": true
+    },
+    "cv-ml": {
+      "module": "project-part",
+      "partId": "cv-ml",
+      "enabled": true,
+      "numbered": true,
+      "kicker": "Projects",
+      "navLabel": "CV & ML",
+      "outlineLabel": "CV & ML",
+      "defaultGroupOpen": "auto",
+      "showInNav": true,
+      "showInOutline": true
+    },
+    "robotics": {
+      "module": "project-part",
+      "partId": "robotics",
+      "enabled": true,
+      "numbered": true,
+      "kicker": "Projects",
+      "navLabel": "Robotics",
+      "outlineLabel": "Robotics",
+      "defaultGroupOpen": "auto",
+      "showInNav": true,
+      "showInOutline": true
+    },
+    "publication": {
+      "module": "publication",
+      "enabled": true,
+      "numbered": true,
+      "kicker": "Research",
+      "title": "Publication",
+      "navLabel": "Publication",
+      "outlineLabel": "Publication",
+      "showInNav": true,
+      "showInOutline": true
+    },
+    "more-work": {
+      "module": "more-work",
+      "enabled": true,
+      "numbered": true,
+      "kicker": "Beyond the focus",
+      "title": "More work",
+      "navLabel": "More work",
+      "outlineLabel": "More work",
+      "defaultGroupOpen": "collapsed",
+      "showInNav": true,
+      "showInOutline": true
+    },
+    "skills": {
+      "module": "skills",
+      "enabled": true,
+      "numbered": true,
+      "kicker": "Toolbox",
+      "title": "Skills",
+      "navLabel": "Skills",
+      "outlineLabel": "Skills",
+      "showInNav": true,
+      "showInOutline": true
+    },
+    "education": {
+      "module": "education",
+      "enabled": true,
+      "numbered": true,
+      "kicker": "Background",
+      "navLabel": "Education",
+      "outlineLabel": "Education & Certifications",
+      "showInNav": true,
+      "showInOutline": true
+    },
+    "contact": {
+      "module": "contact",
+      "enabled": true,
+      "numbered": false,
+      "navLabel": "Contact",
+      "outlineLabel": "Contact",
+      "isCta": true,
+      "showInNav": true,
+      "showInOutline": true
+    }
+  },
+  "navExtras": [
+    {
+      "id": "showreel",
+      "href": "showreel.html",
+      "navLabel": "Showreel",
+      "outlineLabel": "Interactive Showreel ▶",
+      "isExternal": true,
+      "preserveViewQuery": true,
+      "position": "before:contact"
+    }
+  ],
+  "profiles": {
+    "github": {
+      "label": "GitHub Pages",
+      "order": [
+        "hero",
+        "activity",
+        "experience",
+        "cv-ml",
+        "robotics",
+        "publication",
+        "more-work",
+        "huggingface",
+        "skills",
+        "education",
+        "contact"
+      ],
+      "hero": {
+        "ctaOrder": ["resume", "github", "showreel", "huggingface", "linkedin", "email"],
+        "primaryCta": "resume",
+        "contextPill": null
+      },
+      "huggingface": {
+        "showSpaceButton": true,
+        "showGitHubPagesButton": false
+      },
+      "sectionOverrides": {
+        "activity": {
+          "numbered": false,
+          "showHeader": false
+        },
+        "more-work": {
+          "defaultGroupOpen": "collapsed"
+        }
+      }
+    },
+    "huggingface": {
+      "label": "Hugging Face Space",
+      "order": [
+        "hero",
+        "huggingface",
+        "cv-ml",
+        "robotics",
+        "publication",
+        "more-work",
+        "experience",
+        "activity",
+        "skills",
+        "education",
+        "contact"
+      ],
+      "hero": {
+        "ctaOrder": ["huggingface", "resume", "showreel", "github", "linkedin", "email"],
+        "primaryCta": "huggingface",
+        "contextPill": {
+          "label": "Hugging Face Space · Live mirror of thippeswammy.github.io",
+          "url": "https://thippeswammy.github.io/"
+        }
+      },
+      "huggingface": {
+        "showSpaceButton": false,
+        "showGitHubPagesButton": true
+      },
+      "sectionOverrides": {
+        "activity": {
+          "numbered": true,
+          "showHeader": true
+        },
+        "more-work": {
+          "defaultGroupOpen": "collapsed"
+        }
+      }
+    }
+  }
+}

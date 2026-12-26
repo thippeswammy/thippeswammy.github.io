@@ -87,10 +87,15 @@
     if (box) box.innerHTML = buildYearButtonsHtml();
   }
 
-  function renderSection() {
+  function renderSection(opts) {
+    opts = opts || {};
     var store = P.activityStore;
     if (!store.hasAnyData()) return '';
-    var h = '<section class="part activity-part" id="activity">';
+    var hasPartHead = !!(opts.showHeader && P.cards && P.cards.partHead);
+    var h = '<section class="part activity-part' + (hasPartHead ? ' has-part-head' : '') + '" id="activity">';
+    if (hasPartHead) {
+      h += P.cards.partHead(opts.num || '', opts.kicker || 'Open Source Pulse', opts.title || 'GitHub Activity', 'activity', opts.intro || '');
+    }
     h += '<div class="card gh-card reveal" id="gh-card">';
     h += '<div class="gh-top">';
     h += '<div class="gh-stat-row">';
@@ -472,9 +477,27 @@
         try { localStorage.setItem('gh_live_contribs_v2:' + ghUser, JSON.stringify(fresh)); } catch (e) {}
         var existing = document.getElementById('activity');
         if (!existing) {
-          var hero = document.getElementById('top');
-          if (hero) {
-            hero.insertAdjacentHTML('afterend', renderSection());
+          var rl = S.resolvedLayout;
+          var actCfg = rl && rl.sections && rl.sections.find(function (s) { return s.id === 'activity'; });
+          if (actCfg) {
+            var idx = rl.sections.indexOf(actCfg);
+            var anchorEl = null;
+            for (var si = idx + 1; si < rl.sections.length; si++) {
+              anchorEl = document.getElementById(rl.sections[si].id);
+              if (anchorEl) break;
+            }
+            var html = renderSection({
+              showHeader: !!actCfg.showHeader,
+              num: '',
+              kicker: actCfg.kicker,
+              title: actCfg.title,
+              intro: actCfg.intro
+            });
+            if (anchorEl) anchorEl.insertAdjacentHTML('beforebegin', html);
+            else {
+              var hero = document.getElementById('top');
+              if (hero) hero.insertAdjacentHTML('afterend', html);
+            }
             var actEl = document.getElementById('activity');
             if (actEl && HAS_GSAP && !REDUCED) gsap.set(actEl.querySelectorAll('.reveal'), { opacity: 1, y: 0 });
           }
@@ -499,4 +522,21 @@
     hideTooltip: P.activityCalendar.hideTooltip,
     getActiveYear: function () { return P.activityStore.ui.year; }
   };
+
+  if (P.sections && P.sections.register) {
+    P.sections.register('activity', {
+      render: function (ctx) {
+        var hasActivity = !!(P.activityStore ? P.activityStore.hasAnyData() : (S.liveContribs && S.liveContribs.lastYear));
+        if (!hasActivity) return null;
+        var html = renderSection({
+          showHeader: !!ctx.section.showHeader,
+          num: ctx.num,
+          kicker: ctx.section.kicker,
+          title: ctx.section.title,
+          intro: ctx.section.intro
+        });
+        return html ? { html: html, children: [] } : null;
+      }
+    });
+  }
 })(window);

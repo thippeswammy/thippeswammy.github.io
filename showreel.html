@@ -29,7 +29,7 @@
 
   <script>
     if (window.fetch) {
-      window.__BOOT_FETCH = [fetch('data/portfolio.json'), fetch('data/github_live.json')];
+      window.__BOOT_FETCH = [fetch('data/portfolio.json'), fetch('data/github_live.json'), fetch('data/layout.json')];
     }
   </script>
 </head>
@@ -71,10 +71,11 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <!-- Shared Background, Theme Sync & Core Utilities + Showreel Engine -->
+  <!-- Shared Background, Theme Sync, Core & Platform Resolver + Showreel Engine -->
   <script defer src="assets/js/bg-scenes.js"></script>
   <script defer src="assets/js/fx.js"></script>
   <script defer src="assets/js/core.js"></script>
+  <script defer src="assets/js/platform.js"></script>
   <script defer src="assets/js/showreel.js"></script>
 </body>
 </html>
