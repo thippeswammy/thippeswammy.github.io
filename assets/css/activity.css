@@ -1,6 +1,7 @@
 /* GitHub Activity heatmap, continuous streaks & weekday/weekend telemetry */
 /* Top GitHub Activity & Contribution Telemetry (live dynamic calculation, zero waste controls) */
 .part.activity-part { padding: 6px 0 44px; }
+.part.activity-part.has-part-head { padding: 48px 0 92px; }
 .gh-card { padding: clamp(20px, 2.1vw, 26px); display: flex; flex-direction: column; gap: 15px; }
 .gh-card::before { transform: scaleX(1); opacity: .8; }
 .gh-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; min-width: 0; }

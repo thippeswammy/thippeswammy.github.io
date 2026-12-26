@@ -38,7 +38,7 @@
 
   <script>
     if (window.fetch) {
-      window.__BOOT_FETCH = [fetch('data/portfolio.json'), fetch('data/github_live.json'), fetch('data/github_activity.json'), fetch('data/hf_live.json')];
+      window.__BOOT_FETCH = [fetch('data/portfolio.json'), fetch('data/github_live.json'), fetch('data/github_activity.json'), fetch('data/hf_live.json'), fetch('data/layout.json')];
     }
   </script>
   <script type="application/ld+json">
@@ -100,6 +100,11 @@
   <script defer src="assets/js/fx.js"></script>
   <script defer src="assets/js/media-stage.js"></script>
   <script defer src="assets/js/core.js"></script>
+  <script defer src="assets/js/platform.js"></script>
+  <script defer src="assets/js/cards.js"></script>
+  <script defer src="assets/js/sections/hero.js"></script>
+  <script defer src="assets/js/sections/projects.js"></script>
+  <script defer src="assets/js/sections/career.js"></script>
   <script defer src="assets/js/activity/store.js"></script>
   <script defer src="assets/js/activity/marquee.js"></script>
   <script defer src="assets/js/activity/calendar.js"></script>
@@ -107,7 +112,7 @@
   <script defer src="assets/js/activity/rolling-stack.js"></script>
   <script defer src="assets/js/activity/index.js"></script>
   <script defer src="assets/js/hf-hub.js"></script>
-  <script defer src="assets/js/render.js"></script>
+  <script defer src="assets/js/composer.js"></script>
   <script defer src="assets/js/app.js"></script>
   <script>
     if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {

@@ -1,19 +1,17 @@
-/* Modular section and project card templates (reads data/portfolio.json + data/github_live.json). */
+/* Reusable portfolio card, group accordion, section header, and certification drawer primitives.
+   Zero section-ordering logic lives here—ordering is owned exclusively by data/layout.json + composer.js. */
 (function (global) {
   'use strict';
 
-  var P = global.Portfolio;
+  var P = global.Portfolio = global.Portfolio || {};
   var S = P.state;
   var ICON = P.ICON;
   var esc = P.esc;
   var slug = P.slug;
   var ext = P.ext;
   var copyBtn = P.copyBtn;
-  var tags = P.tags;
   var repoFromUrl = P.repoFromUrl;
   var isPrivateEntry = P.isPrivateEntry;
-  var isProjectVisible = P.isProjectVisible;
-  var isMediaAllowed = P.isMediaAllowed;
   var isGithubPageUrl = P.isGithubPageUrl;
   var renderActionLink = P.renderActionLink;
   var buildDiagramSlides = P.buildDiagramSlides;
@@ -24,24 +22,44 @@
   var collectRunners = P.collectRunners;
   var renderMetaStrip = P.renderMetaStrip;
 
-  function buildHeroReelDemos() {
-    var picks = ['AutoSegmentor', 'ADAS-for-Indian-Road-Vehicle', 'DROID_slam', 'LaneLinesDetection', 'LaneMappingTool', 'MBD-dSPACE'];
-    var out = [];
-    picks.forEach(function (name) {
-      var r = getLiveRepo(name);
-      if (!r || r.private || !r.demos || !r.demos.length) return;
-      var firstVid = r.demos.find(function (d) { return d.type === 'video'; }) || r.demos[0];
-      if (firstVid) {
-        out.push(Object.assign({}, firstVid, { title: name + ' — ' + firstVid.title }));
-      }
-    });
-    return out;
+  function isVisible(obj, platformId) {
+    if (P.visibility && P.visibility.isProjectVisible) {
+      return P.visibility.isProjectVisible(obj, platformId);
+    }
+    return P.isProjectVisible(obj);
   }
 
-  /* ---------- render ---------- */
-  function renderFeature(p, idx) {
+  function isMediaEnabled(obj, priv, platformId) {
+    if (P.visibility && P.visibility.isMediaAllowed) {
+      return P.visibility.isMediaAllowed(obj, priv, platformId);
+    }
+    return P.isMediaAllowed(obj, priv);
+  }
+
+  function withViewQuery(url, explicitQuery) {
+    if (P.platform && P.platform.appendViewQuery) {
+      return P.platform.appendViewQuery(url, explicitQuery);
+    }
+    return url;
+  }
+
+  function partHead(num, kicker, title, id, intro, jumps) {
+    var h = '<div class="part-head reveal"><div class="part-num">' + esc(num) + '</div><div>';
+    h += '<div class="part-kicker">' + esc(kicker) + '</div>';
+    h += '<h2 class="part-title">' + esc(title) + copyBtn(id, title) + '</h2>';
+    if (intro) h += '<p class="part-intro">' + intro + '</p>';
+    if (jumps && jumps.length) h += '<div class="jump">' + jumps.map(function (j) { return '<a href="#' + esc(j.id) + '">' + esc(j.label) + '</a>'; }).join('') + '</div>';
+    return h + '</div></div>';
+  }
+
+  function shortTitle(t) { return String(t || '').split(':')[0]; }
+
+  function renderFeature(p, idx, opts) {
+    opts = opts || {};
+    var platformId = opts.platformId || null;
+    var explicitQuery = opts.explicitQuery || null;
     var priv = isPrivateEntry(p);
-    var allowMedia = isMediaAllowed(p, priv);
+    var allowMedia = isMediaEnabled(p, priv, platformId);
     var allowPriv = priv && allowMedia;
     var repoList = [];
     if (p.repo) repoList.push(p.repo);
@@ -49,11 +67,9 @@
     if (p.mediaRepos) repoList = repoList.concat(p.mediaRepos);
 
     var demos = allowMedia ? collectDemos(repoList, allowPriv) : [];
-    // Fallback to static portfolio.json media only when media is allowed and no synced demos exist
     if (allowMedia && !demos.length && p.media) {
       demos = [{ type: 'image', src: p.media.src, title: p.media.caption || p.media.alt || p.title, fit: 'contain' }];
     }
-    // Include architecture/pipeline diagram slide(s) ONLY when media/demos are enabled (never when showDemo is false)
     if (allowMedia && p.diagram) {
       demos = demos.concat(buildDiagramSlides(p.diagram, p.title));
     }
@@ -74,7 +90,7 @@
       id: stageId,
       anchor: p.id,
       shareUrl: P.projectShareUrl ? P.projectShareUrl(p.id) : ('https://thippeswammy.github.io/p/' + p.id + '.html'),
-      showreelUrl: hasVideoDemo ? ('showreel.html#' + p.id) : '',
+      showreelUrl: hasVideoDemo ? withViewQuery('showreel.html#' + p.id, explicitQuery) : '',
       title: p.title,
       badge: p.status ? p.status.label : '',
       repoUrl: primaryUrl,
@@ -161,11 +177,14 @@
     return n;
   }
 
-  function prepareRepoCard(it) {
+  function prepareRepoCard(it, opts) {
+    opts = opts || {};
+    var platformId = opts.platformId || null;
+    var explicitQuery = opts.explicitQuery || null;
     var priv = isPrivateEntry(it);
-    var allowMedia = isMediaAllowed(it, priv);
+    var allowMedia = isMediaEnabled(it, priv, platformId);
     var allowPriv = priv && allowMedia;
-    var visibleAlso = (it.also || []).filter(isProjectVisible);
+    var visibleAlso = (it.also || []).filter(function (a) { return isVisible(a, platformId); });
     var mainRepo = repoFromUrl(it.url) || it.repo || (it.name && it.name.indexOf(' ') === -1 ? it.name : null);
     var mediaRepos = [];
     if (mainRepo) mediaRepos.push(mainRepo);
@@ -176,7 +195,6 @@
     if (it.mediaRepos) mediaRepos = mediaRepos.concat(it.mediaRepos);
 
     var demos = allowMedia ? collectDemos(mediaRepos, allowPriv) : [];
-    // Include diagram slide(s) ONLY when media/demos are enabled (strictly disabled when showDemo is false)
     if (allowMedia && it.diagram) {
       demos = demos.concat(buildDiagramSlides(it.diagram, it.name));
     }
@@ -196,7 +214,6 @@
     visibleAlso.forEach(function (a) {
       if (a.url) repoLinks.push({ label: a.name, url: a.url });
     });
-    // Optional standalone project pages (GitHub Pages) for the main repo and paired repos
     var pageLinks = [];
     if (it.page) pageLinks.push({ label: it.name, url: it.page });
     visibleAlso.forEach(function (a) {
@@ -213,7 +230,7 @@
       id: stageId,
       anchor: repoAnchor,
       shareUrl: P.projectShareUrl ? P.projectShareUrl(repoAnchor) : ('https://thippeswammy.github.io/p/' + repoAnchor + '.html'),
-      showreelUrl: hasVideoDemo ? ('showreel.html#' + repoAnchor) : '',
+      showreelUrl: hasVideoDemo ? withViewQuery('showreel.html#' + repoAnchor, explicitQuery) : '',
       title: it.name + (visibleAlso.length ? ' · ' + visibleAlso.map(function (a) { return a.name; }).join(' · ') : ''),
       badge: badgeText,
       repoUrl: it.url || '',
@@ -287,7 +304,6 @@
       : 'View Full Details →';
     h += '<button type="button" class="mob-card-cta" data-open-detail="' + esc(ctx.detailId) + '">' + mobRcLbl + '</button>';
     h += '<div class="mob-drawer">';
-    // For 1:1 horizontal spotlight cards, show top-aligned bullet points & KPIs that auto-fit to stage height (+N more if overflowing)
     if (isWide) {
       var wideBullets = [];
       if (it.bullets && it.bullets.length) {
@@ -321,7 +337,6 @@
         h += '<button type="button" class="fit-more-chip" data-fit-more="metrics" data-open-detail="' + esc(ctx.detailId) + '" style="display:none"></button>';
       }
     } else if (ctx.hasStage) {
-      // Standard 2x2 catalog cards: consistent single-row compact KPI bar + clickable "+N highlights" chip matching 1:1 split cards
       var cardBulletCount = (it.bullets && it.bullets.length) || 0;
       if (!cardBulletCount && it.repoSections && it.repoSections.length) {
         it.repoSections.forEach(function (sec) { cardBulletCount += (sec.bullets ? sec.bullets.length : 0); });
@@ -372,19 +387,27 @@
     return h + '</div></article>';
   }
 
-  function renderGroup(g, open) {
-    var visibleItems = (g.items || []).filter(isProjectVisible);
+  function resolveGroupOpen(mode) {
+    if (mode === true || mode === 'open') return true;
+    if (mode === false || mode === 'collapsed') return false;
+    return window.innerWidth > 768;
+  }
+
+  function renderGroup(g, open, opts) {
+    opts = opts || {};
+    var platformId = opts.platformId || null;
+    var visibleItems = (g.items || []).filter(function (it) { return isVisible(it, platformId); });
     if (!visibleItems.length) return '';
     var count = visibleItems.reduce(function (n, it) {
-      var visAlso = (it.also || []).filter(isProjectVisible);
+      var visAlso = (it.also || []).filter(function (a) { return isVisible(a, platformId); });
       return n + 1 + visAlso.length;
     }, 0);
     var previewNames = [];
     visibleItems.forEach(function (it) {
       previewNames.push(it.name);
-      (it.also || []).filter(isProjectVisible).forEach(function (a) { previewNames.push(a.name); });
+      (it.also || []).filter(function (a) { return isVisible(a, platformId); }).forEach(function (a) { previewNames.push(a.name); });
     });
-    var prepared = visibleItems.map(prepareRepoCard);
+    var prepared = visibleItems.map(function (it) { return prepareRepoCard(it, opts); });
     var mediaCards = prepared.filter(function (c) { return c.hasStage; });
     var textOnlyCards = prepared.filter(function (c) { return !c.hasStage; });
 
@@ -410,22 +433,15 @@
     return h + '</div></div></div></div>';
   }
 
-  function renderGroupsBlock(groups) {
+  function renderGroupsBlock(groups, defaultOpenMode, opts) {
     if (!groups || !groups.length) return '';
-    var defaultOpen = window.innerWidth > 768;
-    return '<div class="groups">' + groups.map(function (g) { return renderGroup(g, defaultOpen); }).join('') + '</div>';
+    var defaultOpen = resolveGroupOpen(defaultOpenMode);
+    var html = groups.map(function (g) {
+      var groupOpen = typeof g.defaultOpen !== 'undefined' ? resolveGroupOpen(g.defaultOpen) : defaultOpen;
+      return renderGroup(g, groupOpen, opts);
+    }).join('');
+    return html ? ('<div class="groups">' + html + '</div>') : '';
   }
-
-  function partHead(num, kicker, title, id, intro, jumps) {
-    var h = '<div class="part-head reveal"><div class="part-num">' + esc(num) + '</div><div>';
-    h += '<div class="part-kicker">' + esc(kicker) + '</div>';
-    h += '<h2 class="part-title">' + esc(title) + copyBtn(id, title) + '</h2>';
-    if (intro) h += '<p class="part-intro">' + intro + '</p>';
-    if (jumps && jumps.length) h += '<div class="jump">' + jumps.map(function (j) { return '<a href="#' + esc(j.id) + '">' + esc(j.label) + '</a>'; }).join('') + '</div>';
-    return h + '</div></div>';
-  }
-
-  function shortTitle(t) { return t.split(':')[0]; }
 
   function renderCertifications(certs) {
     if (!certs || !certs.length) return '';
@@ -463,228 +479,23 @@
       h += '<div class="cert-actions">';
       if (c.verifyUrl) h += renderActionLink('Verify', c.verifyUrl, 'rc-btn');
       if (c.repoUrl) h += renderActionLink(c.repoLabel || 'Coursework Repo', c.repoUrl, 'rc-btn');
-      if (c.portfolioAnchor) h += renderActionLink('View Project', c.portfolioAnchor, 'rc-btn');
+      if (c.portfolioAnchor && (!P.visibility || P.visibility.isAnchorVisible(c.portfolioAnchor))) {
+        h += renderActionLink('View Project', c.portfolioAnchor, 'rc-btn');
+      }
       h += '</div></article>';
     });
     h += '</div></div></div></div>';
     return h;
   }
 
-  function render(d) {
-    S.stageRegistry = {};
-    S.detailRegistry = {};
-    var prof = d.profile, h = '';
-    var n = 0;
-    function next() { n += 1; return (n < 10 ? '0' : '') + n; }
-
-    // Single source of truth for BOTH Top Nav (#nav) AND Page Outline (#outline-wrap)
-    // so sections, Showreel, Hugging Face Hub, and Certifications can never drift out of sync.
-    var pageSections = [];
-    function registerSection(sec) { pageSections.push(sec); }
-
-    // Hero (widescreen 2-column with avatar + live featured showreel)
-    var reelDemos = buildHeroReelDemos();
-    var hasHeroReel = reelDemos.length > 0 && window.MediaStage;
-    if (hasHeroReel) {
-      S.stageRegistry['stage-hero-reel'] = {
-        id: 'stage-hero-reel',
-        title: 'Featured Engineering Showreel',
-        badge: 'Live Demos',
-        kicker: 'LIVE REEL',
-        items: reelDemos,
-        ratio: '16/9',
-        compact: true
-      };
-    }
-
-    h += '<section class="hero" id="top"><div class="hero-left">';
-    h += '<div class="eyebrow h-anim">' + esc(prof.eyebrow) + '</div>';
-    h += '<h1 class="h-anim">' + esc(prof.headline) + '</h1>';
-    h += '<p class="lead h-anim">' + prof.summary + '</p>';
-    h += '<div class="btns h-anim">';
-    h += '<a class="btn primary" href="' + esc(prof.resume) + '" target="_blank" rel="noopener">' + ICON.resume + 'Resume (PDF)</a>';
-    h += '<a class="btn" href="' + esc(prof.github) + '" target="_blank" rel="noopener">' + ICON.github + 'GitHub</a>';
-    if (prof.huggingface) h += '<a class="btn" href="' + esc(prof.huggingface) + '" target="_blank" rel="noopener">' + ICON.huggingface + 'Hugging Face</a>';
-    h += '<a class="btn" href="' + esc(prof.linkedin) + '" target="_blank" rel="noopener">' + ICON.linkedin + 'LinkedIn</a>';
-    h += '<a class="btn" href="mailto:' + esc(prof.email) + '">' + ICON.mail + 'Email</a>';
-    h += '</div>';
-    h += '<div class="facts h-anim">' + d.facts.map(function (f) {
-      var tag = f.href ? 'a' : 'div';
-      return '<' + tag + ' class="fact"' + (f.href ? ' href="' + esc(f.href) + '"' : '') + '><b>' + esc(f.title) + '</b><span>' + esc(f.text) + '</span></' + tag + '>';
-    }).join('') + '</div>';
-    h += '<div class="scroll-hint h-anim"><i></i>scroll to explore</div></div>';
-
-    h += '<div class="hero-right">';
-    if (hasHeroReel) {
-      h += '<div class="hero-reel h-anim">' + window.MediaStage.renderMarkup(S.stageRegistry['stage-hero-reel']) + '</div>';
-    }
-    h += '</div></section>';
-
-    // GitHub Activity & Contributions (top dashboard right below Hero)
-    var hasActivity = !!(P.activityStore ? P.activityStore.hasAnyData() : (S.liveContribs && S.liveContribs.lastYear));
-    if (hasActivity) {
-      h += P.activity.renderSection();
-      registerSection({ id: 'activity', navLabel: 'Activity', outlineLabel: 'GitHub Activity', children: [] });
-    }
-
-    // Experience
-    h += '<section class="part" id="experience">' + partHead(next(), 'Career', 'Experience', 'experience');
-    registerSection({ id: 'experience', navLabel: 'Experience', outlineLabel: 'Experience', children: [] });
-    h += '<div class="timeline">' + d.experience.map(function (j) {
-      var orgHtml = (j.orgUrl && window.PortfolioLinks) ? window.PortfolioLinks.renderOrgInline(j.org, j.orgUrl) : esc(j.org);
-      var s = '<div class="card job reveal"><span class="dot"></span><div class="j-head"><div><div class="j-role">' + esc(j.role) + '</div><div class="j-org">' + orgHtml + '</div></div><div class="j-when">' + esc(j.when) + '</div></div>';
-      s += '<ul>' + j.points.map(function (p) { return '<li>' + p + '</li>'; }).join('') + '</ul>';
-      if (j.note) s += '<p class="j-note">' + esc(j.note) + '</p>';
-      return s + '</div>';
-    }).join('') + '</div></section>';
-
-    // Project parts
-    d.parts.forEach(function (part) {
-      var visibleFeatured = (part.featured || []).filter(isProjectVisible);
-      var visibleGroups = (part.groups || []).filter(function (g) {
-        return (g.items || []).some(isProjectVisible);
-      });
-      var partChildren = visibleFeatured.map(function (f) { return { id: f.id, label: shortTitle(f.title) }; })
-        .concat(visibleGroups.map(function (g) { return { id: g.id, label: g.title }; }));
-      h += '<section class="part" id="' + esc(part.id) + '">';
-      h += partHead(next(), 'Projects', part.title, part.id, part.intro, partChildren);
-      var stageCount = 0;
-      visibleFeatured.forEach(function (f) {
-        h += renderFeature(f, stageCount);
-        if (S.stageRegistry['stage-feat-' + slug(f.id)]) stageCount += 1;
-      });
-      if (visibleGroups.length) {
-        h += renderGroupsBlock(visibleGroups);
-      }
-      h += '</section>';
-      registerSection({ id: part.id, navLabel: part.nav, outlineLabel: part.nav || part.title, children: partChildren });
-    });
-
-    // Hugging Face Open Models, Datasets & Collections Matrix (live synced via HF API)
-    var hasHfHub = !!(P.hfHub && S.hfData && S.hfData.repos && S.hfData.repos.length);
-    if (hasHfHub) {
-      h += P.hfHub.renderSection(S.hfData, partHead, next(), prof);
-      var hfKids = [{ id: 'hf-matrix', label: 'Models & Datasets (' + S.hfData.repos.length + ')' }];
-      if (S.hfData.collections && S.hfData.collections.length) {
-        hfKids.push({ id: 'hf-collections', label: 'Collections (' + S.hfData.collections.length + ')' });
-      }
-      registerSection({ id: 'huggingface', navLabel: 'Hugging Face', outlineLabel: 'Hugging Face Hub', children: hfKids });
-    }
-
-    // Publication
-    var pub = d.publication;
-    h += '<section class="part" id="publication">' + partHead(next(), 'Research', 'Publication', 'publication');
-    registerSection({ id: 'publication', navLabel: 'Publication', outlineLabel: 'Publication', children: [] });
-    h += '<article class="card pub reveal"><span class="badge paper">' + esc(pub.venue) + '</span>';
-    h += '<h3 class="p-title">' + (pub.url ? '<a href="' + esc(pub.url) + '" target="_blank" rel="noopener">' + esc(pub.title) + '</a>' : esc(pub.title)) + '</h3>';
-    h += '<div class="p-venue">' + pub.authors + '</div><p class="p-abs">' + esc(pub.abstract) + '</p>';
-    if (pub.links && pub.links.length) {
-      var pubPages = pub.links.filter(function (l) { return isGithubPageUrl(l.url); });
-      var pubOthers = pub.links.filter(function (l) { return !isGithubPageUrl(l.url); });
-      h += '<div class="f-links">' + pubPages.concat(pubOthers).map(function (l) {
-        return renderActionLink(l.label, l.url, '');
-      }).join('') + '</div>';
-    }
-    h += '</article></section>';
-
-    // Skills
-    h += '<section class="part" id="skills">' + partHead(next(), 'Toolbox', 'Skills', 'skills');
-    registerSection({ id: 'skills', navLabel: 'Skills', outlineLabel: 'Skills', children: [] });
-    h += '<div class="skills">' + d.skills.map(function (s) { return '<div class="card skill reveal"><h4>' + esc(s.title) + '</h4>' + tags(s.items) + '</div>'; }).join('') + '</div></section>';
-
-    // Education & Certifications
-    var hasCerts = d.certifications && d.certifications.length > 0;
-    var eduChildren = hasCerts ? [{ id: 'certifications', label: 'Licenses & Certifications (' + d.certifications.length + ')' }] : [];
-    h += '<section class="part" id="education">' + partHead(next(), 'Background', hasCerts ? 'Education & Certifications' : 'Education', 'education', '', eduChildren);
-    h += '<div class="edu">' + d.education.map(function (e) {
-      var placeHtml = (e.url && window.PortfolioLinks) ? window.PortfolioLinks.renderOrgInline(e.place, e.url) : esc(e.place);
-      return '<div class="card reveal"><div><b>' + esc(e.title) + '</b><br><span>' + placeHtml + '</span></div><span>' + esc(e.when) + '</span></div>';
-    }).join('') + '</div>';
-    if (hasCerts) h += renderCertifications(d.certifications);
-    h += '</section>';
-    registerSection({ id: 'education', navLabel: 'Education', outlineLabel: hasCerts ? 'Education & Certifications' : 'Education', children: eduChildren });
-
-    // More work (default open first group + prominent category tabs so visitors never miss Software & Apps)
-    var mw = d.more_work;
-    var mwChildren = (mw.groups || []).map(function (g) { return { id: g.id, label: g.title }; });
-    h += '<section class="part" id="more-work">' + partHead(next(), 'Beyond the focus', 'More work', 'more-work', esc(mw.intro), mwChildren);
-    h += renderGroupsBlock(mw.groups) + '</section>';
-    registerSection({ id: 'more-work', navLabel: 'More work', outlineLabel: 'More work', children: mwChildren });
-
-    // Standalone Showreel page (registered in unified structure so Nav & Page Outline stay 100% synced)
-    registerSection({ id: 'showreel', href: 'showreel.html', navLabel: 'Showreel', outlineLabel: 'Interactive Showreel ▶', isExternal: true, children: [] });
-
-    // Contact
-    registerSection({ id: 'contact', navLabel: 'Contact', outlineLabel: 'Contact', isCta: true, children: [] });
-    var emailReq = !!prof.contact_email_required;
-    h += '<section class="part" id="contact"><div class="card contact reveal"><div class="c-side"><h2>Let\'s talk</h2><p>I\'m looking for ' + esc(prof.looking_for) + '. Send a message directly from this page' + (emailReq ? '' : ' (no email required)') + ', or use Gmail / your mail app.</p><div class="c-links">';
-    h += '<a class="btn" href="mailto:' + esc(prof.email) + '">' + ICON.mail + esc(prof.email) + '</a>';
-    h += '<a class="btn" href="' + esc(prof.linkedin) + '" target="_blank" rel="noopener">' + ICON.linkedin + 'LinkedIn</a>';
-    h += '<a class="btn" href="' + esc(prof.github) + '" target="_blank" rel="noopener">' + ICON.github + 'GitHub</a>';
-    if (prof.huggingface) h += '<a class="btn" href="' + esc(prof.huggingface) + '" target="_blank" rel="noopener">' + ICON.huggingface + 'Hugging Face</a>';
-    h += '<a class="btn" href="' + esc(prof.resume) + '" target="_blank" rel="noopener">' + ICON.resume + 'Resume</a></div></div>';
-    h += '<form class="cform" id="contact-form" data-to="' + esc(prof.email) + '" data-email-required="' + (emailReq ? '1' : '0') + '" novalidate>';
-    h += '<label>Your name (optional)<input name="name" autocomplete="name" placeholder="Jane Doe"></label>';
-    h += '<label>Your email ' + (emailReq ? '(required)' : '(optional — if you\'d like a reply)') + '<input name="email" type="email" autocomplete="email"' + (emailReq ? ' required' : '') + ' placeholder="jane@company.com"></label>';
-    h += '<label>Message<textarea name="message" required placeholder="Hi Thippeswamy, I\'d love to connect about a project, collaboration, or idea..."></textarea></label>';
-    h += '<div class="btns"><button type="submit" class="btn primary" data-send="direct">' + ICON.mail + 'Send message</button>';
-    h += '<button type="button" class="btn" data-send="gmail">Gmail</button><button type="button" class="btn" data-send="mailto">Mail app</button><button type="button" class="btn" data-send="copy">Copy email</button></div>';
-    h += '<p class="hint" id="contact-status" role="status" aria-live="polite">Sends directly to my inbox from thippeswammy.github.io — no mail app required.</p></form></div></section>';
-
-    document.getElementById('app').innerHTML = h;
-
-    // Top Nav & Collapsible Page Outline — BOTH generated from the exact same `pageSections` registry
-    document.getElementById('nav').innerHTML = pageSections.map(function (sec) {
-      var href = sec.href || ('#' + sec.id);
-      var cls = sec.isCta ? ' class="cta-nav"' : '';
-      var attr = sec.isExternal ? (' data-nav-ext="' + esc(sec.id) + '"') : (' data-nav="' + esc(sec.id) + '"');
-      return '<a href="' + esc(href) + '"' + cls + attr + '>' + esc(sec.navLabel) + '</a>';
-    }).join('');
-
-    document.getElementById('footer').innerHTML = '© ' + new Date().getFullYear() + ' ' + esc(prof.name) +
-      ' · <a href="showreel.html">Interactive Showreel</a>' +
-      (hasActivity ? ' · <a href="#activity">GitHub activity</a>' : '') +
-      (prof.huggingface ? ' · <a href="' + esc(prof.huggingface) + '" target="_blank" rel="noopener">Hugging Face</a>' : '') +
-      ' · <a href="' + esc(prof.github) + '?tab=repositories" target="_blank" rel="noopener">Browse all repositories on GitHub →</a>';
-
-    var oldOl = document.getElementById('outline-wrap');
-    if (oldOl) oldOl.remove();
-    var olHtml = '<button type="button" class="outline-toggle" data-outline-toggle aria-expanded="false" aria-label="Toggle page outline">☰ Outline</button>' +
-      '<div class="outline-panel" role="navigation" aria-label="Page outline" data-lenis-prevent>' +
-      '<div class="outline-head"><span>Page Outline</span><button type="button" class="outline-min" data-outline-toggle aria-label="Minimize outline">−</button></div>' +
-      '<div class="outline-list">' +
-      pageSections.map(function (sec) {
-        var href = sec.href || ('#' + sec.id);
-        var attr = sec.isExternal ? (' data-ol-ext="' + esc(sec.id) + '"') : (' data-ol-sec="' + esc(sec.id) + '"');
-        var s = '<a class="outline-sec" href="' + esc(href) + '"' + attr + '><span class="ol-dot"></span><span>' + esc(sec.outlineLabel || sec.navLabel) + '</span></a>';
-        if (sec.children && sec.children.length) {
-          s += sec.children.map(function (c) {
-            return '<a class="outline-sub" href="#' + esc(c.id) + '" title="' + esc(c.label) + '">' + esc(c.label) + '</a>';
-          }).join('');
-        }
-        return s;
-      }).join('') +
-      '</div></div>';
-    var olWrap = document.createElement('div');
-    olWrap.id = 'outline-wrap';
-    olWrap.className = 'outline-wrap';
-    olWrap.innerHTML = olHtml;
-    document.body.appendChild(olWrap);
-
-    if (hasActivity) {
-      P.activity.mountPeriod('last', { animate: true });
-    }
-    if (window.MediaStage) {
-      window.MediaStage.mountAll(S.stageRegistry);
-    }
-    requestAnimationFrame(function () {
-      P.layout && P.layout.fitAllSplitCards();
-      P.layout && P.layout.observeSplitCardStages();
-    });
-  }
-
-
-  P.render = {
-    renderAll: render
+  P.cards = {
+    partHead: partHead,
+    shortTitle: shortTitle,
+    renderFeature: renderFeature,
+    prepareRepoCard: prepareRepoCard,
+    renderPreparedRepoCard: renderPreparedRepoCard,
+    renderGroup: renderGroup,
+    renderGroupsBlock: renderGroupsBlock,
+    renderCertifications: renderCertifications
   };
 })(window);

@@ -5,7 +5,7 @@
    - Skips non-GET requests, cross-origin API POSTs, and HTTP Range video streams (preserving native 206 streaming). */
 'use strict';
 
-var CACHE_NAME = 'portfolio-shell-v19';
+var CACHE_NAME = 'portfolio-shell-v20';
 var PRECACHE_URLS = [
   './',
   './index.html',
@@ -24,6 +24,11 @@ var PRECACHE_URLS = [
   './assets/js/fx.js',
   './assets/js/media-stage.js',
   './assets/js/core.js',
+  './assets/js/platform.js',
+  './assets/js/cards.js',
+  './assets/js/sections/hero.js',
+  './assets/js/sections/projects.js',
+  './assets/js/sections/career.js',
   './assets/js/activity/store.js',
   './assets/js/activity/marquee.js',
   './assets/js/activity/calendar.js',
@@ -31,9 +36,10 @@ var PRECACHE_URLS = [
   './assets/js/activity/rolling-stack.js',
   './assets/js/activity/index.js',
   './assets/js/hf-hub.js',
-  './assets/js/render.js',
+  './assets/js/composer.js',
   './assets/js/app.js',
   './data/portfolio.json',
+  './data/layout.json',
   './data/github_live.json',
   './data/github_activity.json',
   './data/hf_live.json'

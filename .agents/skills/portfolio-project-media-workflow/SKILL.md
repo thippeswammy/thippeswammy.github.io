@@ -11,7 +11,7 @@ description: >-
 
 # Portfolio Project & Media Workflow
 
-Use this runbook whenever adding a new project or updating media/metadata on `thippeswammy.github.io`. For full schema specs, CSS layout rules, and `MediaStage` internals, read [design-and-schema.md](./references/design-and-schema.md).
+Use this runbook whenever adding a new project or updating media/metadata on `thippeswammy.github.io`. For full schema specs, CSS layout rules, and `MediaStage` internals, read [design-and-schema.md](./references/design-and-schema.md). For declarative section ordering, GitHub Pages vs. Hugging Face Space layout profiles (`data/layout.json`), modular section boundaries, and visibility invariants, also follow [ARCHITECTURE.md](../../../ARCHITECTURE.md) and [portfolio-architecture.md](../../rules/portfolio-architecture.md).
 
 ## Core Principles (Non-Negotiable)
 

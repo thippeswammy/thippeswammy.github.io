@@ -551,11 +551,13 @@
     var pLive = (pre && pre[1]) ? pre[1] : fetch('data/github_live.json');
     var pActivity = (pre && pre[2]) ? pre[2] : fetch('data/github_activity.json');
     var pHf = (pre && pre[3]) ? pre[3] : fetch('data/hf_live.json');
+    var pLayout = (pre && pre[4]) ? pre[4] : fetch('data/layout.json');
     Promise.all([
       pPortfolio.then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }),
       pLive.then(function (r) { return r.ok ? r.json() : { repos: {} }; }).catch(function () { return { repos: {} }; }),
       pActivity.then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
-      pHf.then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+      pHf.then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
+      pLayout.then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
     ])
       .then(function (results) {
         booted = true;
@@ -566,10 +568,11 @@
         S.liveRepos = (results[1] && results[1].repos) || {};
         S.activityData = results[2] || null;
         S.hfData = results[3] || null;
+        S.layoutData = results[4] || null;
         var cachedLive = P.activity.loadCachedLiveContribs(P.activity.extractGhUsername(ghUrl));
         var bundledLive = (results[1] && results[1].contributions) || null;
         S.liveContribs = cachedLive || bundledLive;
-        P.render.renderAll(data);
+        (P.composer || P.render).renderAll(data, S.layoutData);
         if (!eventsBound) {
           eventsBound = true;
           bindEvents();
