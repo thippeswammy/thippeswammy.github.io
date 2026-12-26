@@ -141,10 +141,10 @@
         "dates": "May 2025 – Dec 2025",
         "associated": "GITAM Deemed University",
         "urls": [
+          "https://thippeswammy.github.io/p/vo-benchmark.html",
+          "https://thippeswammy.github.io/s/repo-gitam-campus-av.html",
           "https://ieeexplore.ieee.org/abstract/document/11766505/",
-          "https://github.com/thippeswammy/Comparative-Visual-Odometry",
-          "https://huggingface.co/datasets/SDVLab/GITAM-Campus-AV",
-          "https://thippeswammy.github.io/?open=details#vo-benchmark"
+          "https://huggingface.co/datasets/SDVLab/GITAM-Campus-AV"
         ],
         "description": "Most visual odometry papers evaluate on clean desktop GPUs and standard benchmarks, so I wanted to answer a practical question: which monocular VO paradigm actually holds up on an embedded Jetson Xavier NX driving through a real Indian campus?\n\nHow I approached & built it:\n• Recorded a 6-sensor campus autonomous vehicle dataset (RealSense D435i, Velodyne VLP-16, dual SICK LiDARs, CAN telemetry, and ~1.2 cm dual-antenna RTK-GNSS ground truth) and released it openly on Hugging Face (SDVLab/GITAM-Campus-AV) along with a zero-ROS pure C11 explorer API.\n• Built unified evaluation runners across five paradigms—ORB feature-based, Lucas-Kanade optical flow, DPVO, DF-VO, and ORB-SLAM (Mono)—aligned via 7-DoF Umeyama (kitti-odom-eval) and paired with a custom 1 Hz Jetson Xavier NX telemetry profiler.\n\nKey finding:\n• Classical frame-to-frame VO stayed under 130 MB RAM but drifted to ~66 m campus ATE, while deep DPVO demanded ~2.7 GB RAM at ~1.5 FPS. Map-enabled tracking with loop closure (ORB-SLAM Mono) was the only method to achieve sub-10 m accuracy (7.98 m ATE at 3.69 FPS)—leading directly to our 2026 IEEE DISCOVER publication.",
         "skills": ["Visual Odometry", "SLAM", "NVIDIA Jetson", "ROS 2", "C++", "Python (Programming Language)", "Hugging Face"]
@@ -154,7 +154,6 @@
         "dates": "Jun 2025 – Present",
         "associated": null,
         "urls": [
-          "https://thippeswammy.github.io/?open=details#infrastructer",
           "https://huggingface.co/Thippeswammy/InfratrackAdas"
         ],
         "description": "I challenged myself to build a road-infrastructure auditing system that needs no LiDAR and no RTK-GNSS—just ordinary dashcam or phone footage plus phone GPS—yet can still verify traffic signs reliably against OpenStreetMap.\n\nHow I approached & engineered it:\n• Started with a ROS 2 / Python prototype, then rewrote the full pipeline from scratch as a decoupled, multi-threaded C++17 engine (v2.0) with a Qt5 / VTK viewer so it runs live at 10 Hz on a 4 GB RTX 3050 laptop GPU with zero dropped frames.\n• Chained YOLOv8 sign/object detection, appearance re-ID tracking (MARS), Depth Anything 3 metric monocular depth (via LibTorch, ONNX, and TensorRT FP16), visual odometry, and GTSAM pose-graph optimization with junction-aware OSM map matching.\n• Built an automated regression gate across 118 real drives from 4 public datasets (KITTI, nuScenes, Oxford RobotCar, IDD) so every commit is measured on ATE (2.3 m median, 0.83 m cross-track), live map-matching (89.6% mean / 97.2% median), sign F1, and frame latency.",
@@ -165,7 +164,8 @@
         "dates": "Jan 2025 – May 2025",
         "associated": null,
         "urls": [
-          "https://thippeswammy.github.io/?open=details#semantic-robot-perception"
+          "https://thippeswammy.github.io/p/semantic-robot-perception.html",
+          "https://thippeswammy.github.io/s/semantic-robot-perception.html"
         ],
         "description": "Hard-coded detector classes break the moment a mobile robot enters a new warehouse or room. I designed a modular 4-package ROS 2 Humble stack so a robot can detect arbitrary text-prompted targets zero-shot and pin them accurately into a persistent 3D map.\n\nHow I built it:\n• Wrapped YOLO-World with YAML-driven prompts and a class-consistent centroid tracker that tolerates short occlusions.\n• Fused 2D camera bearings (via pinhole intrinsics and TF2 transforms) directly against live LiDAR /scan sweeps to recover 3D object coordinates and heading without needing a separate 3D detector.\n• Added an Exponential Moving Average (EMA) spatial filter to merge repeated observations smoothly and visualize persistent 3-layer semantic markers in RViz across 8 Gazebo + Nav2 worlds.",
         "skills": ["ROS 2", "Sensor Fusion", "LiDAR", "Computer Vision", "SLAM", "Python (Programming Language)"]
@@ -175,10 +175,9 @@
         "dates": "Jan 2025 – Oct 2025",
         "associated": "GITAM Deemed University",
         "urls": [
-          "https://github.com/thippeswammy/DROID_slam",
-          "https://github.com/thippeswammy/ORB_SLAM3",
-          "https://github.com/thippeswammy/rtab_ws",
-          "https://thippeswammy.github.io/?open=details#repo-droid-slam"
+          "https://thippeswammy.github.io/p/repo-droid-slam.html",
+          "https://thippeswammy.github.io/s/repo-orb-slam3.html",
+          "https://thippeswammy.github.io/s/repo-rtab-ws.html"
         ],
         "description": "Getting modern SLAM pipelines to compile and run cleanly on real robots and ARM64 edge hardware is rarely plug-and-play. I built and hardened three complementary SLAM stacks to benchmark classical, learned-feature, and dense deep SLAM end to end.\n\nWhat I engineered:\n• DROID-SLAM on ARM64 Jetson Xavier NX: Rebuilt custom sm_72 CUDA kernels (lietorch, pytorch_scatter, droid_backends) with C++11 ABI compatibility, wrapped it with a ROS pose publisher, and added live resource telemetry.\n• ORB-SLAM3 ROS 2: Built colcon C++ nodes across mono/stereo/RGB-D/stereo-inertial modes plus ROS 2 bag-to-KITTI/GNSS conversion and tegrastats profiling.\n• RTAB-Map + SuperPoint/SuperGlue: Compiled RTAB-Map from source against LibTorch (CXX11 ABI) so I could directly benchmark learned SuperPoint + SuperGlue features against 6 classical descriptors in 3D RGB-D + LiDAR SLAM.",
         "skills": ["SLAM", "CUDA", "NVIDIA Jetson", "ROS 2", "C++", "PyTorch", "LiDAR", "OpenCV"]
@@ -188,8 +187,8 @@
         "dates": "Jun 2024 – Dec 2024",
         "associated": "GITAM Deemed University",
         "urls": [
-          "https://github.com/thippeswammy/LaneLinesDetection",
-          "https://thippeswammy.github.io/LaneLinesDetection/"
+          "https://thippeswammy.github.io/p/repo-lanelinesdetection.html",
+          "https://thippeswammy.github.io/s/repo-lanelinesdetection.html"
         ],
         "description": "Instead of jumping straight to a black-box model, I structured this project as a 4-stage progression—from classical Canny/Hough and bird's-eye-view polynomial fitting, through U-Net ONNX road segmentation, to a custom temporally stabilized HybridNets ONNX pipeline.\n\nWhat I added on top of raw neural masks:\n• Raw frame-by-frame segmentation flickers heavily in traffic, so I engineered connected-component filtering, sudden-change gating, a 15-frame dropout hold, 2nd-order curve refitting, and a 50-frame lane-position history.\n• Built a 4-panel diagnostic visualizer combining joint road, lane, and vehicle predictions with bird's-eye-view projection and IoU checks.",
         "skills": ["Computer Vision", "ONNX", "OpenCV", "Deep Learning", "Python (Programming Language)", "Autonomous Vehicles"]
@@ -199,8 +198,7 @@
         "dates": "Aug 2025 – Nov 2025",
         "associated": null,
         "urls": [
-          "https://github.com/thippeswammy/sdf_to_nav_mesh",
-          "https://thippeswammy.github.io/sdf_to_nav_mesh/"
+          "https://thippeswammy.github.io/p/repo-sdf-to-nav-mesh.html"
         ],
         "description": "Standard 2D costmaps break down on ramps, slopes, and rough outdoor terrain. I built a ROS 2 Humble geometry compiler that converts Gazebo .sdf/.world scenes directly into manifold-cleaned navigation meshes (.ply, .dae, and LVR2 HDF5 .h5 encoding normals, roughness, and steepness) and paired it with Move Base Flex, mesh_navigation, GPU CuPy elevation mapping, and lidarslam_ros2.",
         "skills": ["ROS 2", "SLAM", "C++", "Python (Programming Language)", "LiDAR", "Autonomous Vehicles"]
@@ -211,9 +209,9 @@
         "new_title": "AutoSegmentor: SAM2 + CoTracker3 Video-to-Dataset Auto-Labeling (PyPI)",
         "new_dates": "Oct 2024 – Present",
         "urls": [
-          "https://github.com/thippeswammy/AutoSegmentor",
-          "https://pypi.org/project/autosegmentor/",
-          "https://thippeswammy.github.io/AutoSegmentor/"
+          "https://thippeswammy.github.io/p/autosegmentor.html",
+          "https://thippeswammy.github.io/s/autosegmentor.html",
+          "https://pypi.org/project/autosegmentor/"
         ],
         "description": "Manual video labeling was slowing down every perception experiment I ran—so I built AutoSegmentor to turn a few clicks on one frame into complete detection, instance segmentation, and pose datasets for an entire video.\n\nHow I evolved & engineered it (v3.x on PyPI):\n• Combined Meta's SAM2 mask propagation with CoTracker3 dense keypoint tracking so both masks and keypoints carry cleanly across long, complex footage.\n• Rebuilt the interface into a responsive PyQt5 desktop application with multi-class point/box prompts, precision zoom, and an asynchronous GPU worker engine.\n• Added one-click export to YOLO detection, segmentation, and pose formats—plus semi-synthetic data generation from exact masks and dataset versioning—and packaged it cleanly for pip install autosegmentor with full docs.",
         "skills": ["SAM2", "CoTracker3", "PyTorch", "YOLO", "Computer Vision", "Data Labeling", "OpenCV", "Python (Programming Language)"]
@@ -222,16 +220,15 @@
         "new_title": "JarvisControlSystem: Multi-Modal OODA & MCP Windows Desktop AI Agent",
         "new_dates": "Apr 2021 – Present",
         "urls": [
-          "https://github.com/thippeswammy/JarvisControlSystem",
-          "https://thippeswammy.github.io/?open=details#repo-jarviscontrolsystem"
+          "https://thippeswammy.github.io/p/repo-jarviscontrolsystem.html"
         ],
         "description": "What began as my early Python voice/gesture automation experiment grew into an autonomous Windows desktop AI agent designed around reliability rather than brittle screen-coordinate scripts.\n\nHow I re-architected it:\n• Multi-modal gateway & tiered LLM routing: Accepts CLI, faster-whisper voice, and remote Telegram commands, routing through Graph DB recall, fast NLU mapping, and health-checked Ollama / OpenAI / NVIDIA failover.\n• Closed-loop OODA + MCP tool bus: Inspects live Windows UIAutomation trees (get_ui_tree) over an MCP stdio/HTTP bus with explicit post-action verification and recovery rather than blind clicks.\n• Self-learning 5-layer memory: Caches verified multi-step workflows as state-bound macros in SQLite/Graph DB with RAG context and A* UI-state pathfinding.",
         "skills": ["Python (Programming Language)", "LLM Agents", "OpenCV", "Speech Recognition", "Windows Automation", "Object-Oriented Programming (OOP)"]
       },
       "Drivable Region Detection for Autonomous Driving": {
         "urls": [
-          "https://github.com/thippeswammy/ADAS-for-Indian-Road-Vehicle",
-          "https://thippeswammy.github.io/ADAS-for-Indian-Road-Vehicle/",
+          "https://thippeswammy.github.io/p/adas-indian-roads.html",
+          "https://thippeswammy.github.io/s/adas-indian-roads.html",
           "https://huggingface.co/Thippeswammy/adas-indian-road-yolov8l-seg",
           "https://huggingface.co/datasets/Thippeswammy/adas-indian-road-dataset"
         ],
