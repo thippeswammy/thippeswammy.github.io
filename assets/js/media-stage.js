@@ -533,6 +533,12 @@
     var repoLinkHtml = opts.repoUrl
       ? '<a class="clb-repo" href="' + esc(opts.repoUrl) + '" target="_blank" rel="noopener">Open Repo ↗</a>'
       : '';
+    var showreelLinkHtml = opts.showreelUrl
+      ? '<a class="clb-repo clb-showreel" href="' + esc(opts.showreelUrl) + '" title="Watch in Interactive Showreel">Showreel ▶</a>'
+      : '';
+    var shareBtnHtml = opts.shareUrl
+      ? '<button type="button" class="clb-repo clb-share" data-lb="copy-share" title="Copy direct share link (with thumbnail preview for LinkedIn &amp; chat)">Share Link</button>'
+      : '';
 
     var stripHtml = items.length > 1
       ? '<div class="clb-strip" data-lenis-prevent>' + items.map(function (it, i) {
@@ -574,7 +580,7 @@
         '<div class="clb-head">' +
           '<div class="clb-head-l"><h3 class="clb-title">' + esc(opts.title || 'Project Showcase') + '</h3>' +
           (opts.badge ? '<span class="clb-badge">' + esc(opts.badge) + '</span>' : '') + '</div>' +
-          '<div class="clb-head-r">' + (hasMedia ? '<span class="clb-counter"></span>' : '') + pageLinkHtml + repoLinkHtml +
+          '<div class="clb-head-r">' + (hasMedia ? '<span class="clb-counter"></span>' : '') + shareBtnHtml + showreelLinkHtml + pageLinkHtml + repoLinkHtml +
           '<button type="button" class="clb-close" data-lb="close" aria-label="Close lightbox">' + ICON.close + '</button></div>' +
         '</div>' +
         '<div class="clb-body" data-lenis-prevent>' + mainHtml + detailsHtml + '</div>' +
@@ -584,6 +590,15 @@
     document.body.appendChild(ov);
     document.body.classList.add('lb-open');
     if (window.lenis) window.lenis.stop();
+
+    var prevUrl = window.location.pathname + window.location.search + window.location.hash;
+    var pushedDetailUrl = false;
+    if (opts.anchor && window.history && window.history.replaceState) {
+      try {
+        window.history.replaceState(null, '', window.location.pathname + '?open=details#' + opts.anchor);
+        pushedDetailUrl = true;
+      } catch (e) {}
+    }
 
     var stageBox = ov.querySelector('.clb-stage');
     var mediaBox = ov.querySelector('.clb-media');
@@ -756,6 +771,31 @@
         if (act.blur) act.blur();
         var k = act.getAttribute('data-lb');
         if (k === 'close') closeLightbox();
+        else if (k === 'copy-share' && opts.shareUrl) {
+          var shareUrl = opts.shareUrl;
+          var flashCopied = function () {
+            act.textContent = '✓ Copied';
+            act.classList.add('copied');
+            var toastEl = document.getElementById('toast');
+            if (toastEl) {
+              toastEl.textContent = 'Share link copied (with thumbnail preview)';
+              toastEl.classList.add('show');
+              setTimeout(function () { toastEl.classList.remove('show'); }, 2200);
+            }
+            setTimeout(function () { act.textContent = 'Share Link'; act.classList.remove('copied'); }, 1800);
+          };
+          if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(shareUrl).then(flashCopied, flashCopied);
+          } else {
+            var ta = document.createElement('textarea');
+            ta.value = shareUrl;
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (err) {}
+            ta.remove();
+            flashCopied();
+          }
+        }
         else if (k === 'prev' && hasMedia) show(idx - 1);
         else if (k === 'next' && hasMedia) show(idx + 1);
         else if (k === 'hold' && hasMedia) togglePlay();
@@ -809,6 +849,14 @@
         }
         ov.remove();
         document.body.classList.remove('lb-open');
+        if (pushedDetailUrl && window.history && window.history.replaceState) {
+          try {
+            var restoreUrl = prevUrl.indexOf('open=details') !== -1
+              ? (window.location.pathname + (opts.anchor ? ('#' + opts.anchor) : ''))
+              : prevUrl;
+            window.history.replaceState(null, '', restoreUrl);
+          } catch (e) {}
+        }
         if (window.lenis) window.lenis.start();
         if (prevFocus && typeof prevFocus.focus === 'function' && document.contains(prevFocus)) {
           try { prevFocus.focus({ preventScroll: true }); } catch (e) {}

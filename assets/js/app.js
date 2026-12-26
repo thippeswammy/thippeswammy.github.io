@@ -581,11 +581,6 @@
         if (location.hash) {
           var qs = new URLSearchParams(location.search || '');
           var wantsDetail = qs.get('open') === 'details' || qs.get('open') === '1';
-          if (wantsDetail) {
-            qs.delete('open');
-            var cleanSearch = qs.toString();
-            history.replaceState(null, '', location.pathname + (cleanSearch ? ('?' + cleanSearch) : '') + location.hash);
-          }
           revealAllNow();
           requestAnimationFrame(function () { goToHash(location.hash, { instant: true, openDetail: wantsDetail }); });
         }
