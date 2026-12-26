@@ -501,9 +501,7 @@
           "sample_count": 30,
           "fps": 6,
           "out": "carla_simulation_timelapse.mp4",
-          "title": "CARLA Autonomous Traffic & Scenario Simulation",
-          "still_out": "carla_scene_frame.webp",
-          "still_title": "CARLA Sensor Camera Simulation Frame"
+          "title": "CARLA Autonomous Traffic & Scenario Simulation"
         }
       ]
     },

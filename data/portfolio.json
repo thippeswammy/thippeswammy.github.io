@@ -98,7 +98,7 @@
           "id": "adas-indian-roads",
           "repo": "ADAS-for-Indian-Road-Vehicle",
           "short": "YOLOv8-Seg drivable-region and object perception for Indian roads, trained on 45,000+ annotated images (389K+ augmented) built from 40 videos.",
-          "media": { "src": "https://raw.githubusercontent.com/thippeswammy/ADAS-for-Indian-Road-Vehicle/HEAD/Model/RoadSeg/val_batch0_pred.jpg", "alt": "YOLOv8-Seg road segmentation predictions on a validation batch, including noisy and low-light augmented frames", "caption": "Validation predictions from the road-segmentation model, including augmented noisy frames." },
+          "media": { "src": "https://raw.githubusercontent.com/thippeswammy/ADAS-for-Indian-Road-Vehicle/master/assets/portfolio/road_segmentation_full.poster.webp", "alt": "YOLOv8l-Seg drivable road segmentation on an Indian highway", "caption": "Real-time YOLOv8l-Seg drivable road segmentation on Indian highway and urban footage." },
           "title": "Drivable-Region & Object Perception for Indian Roads",
           "status": { "label": "Open source", "kind": "public" },
           "tagline": "Road segmentation and object detection for unstructured Indian traffic, built during my MURTI research internship.",
