@@ -1,0 +1,142 @@
+{
+  "updatedAt": "2026-12-26T14:02:36+00:00",
+  "username": "Thippeswammy",
+  "spaceUrl": "https://huggingface.co/spaces/Thippeswammy/portfolio",
+  "summary": {
+    "models": 2,
+    "datasets": 2,
+    "spaces": 1,
+    "collections": 2,
+    "downloads": 671,
+    "likes": 3
+  },
+  "repos": [
+    {
+      "id": "Thippeswammy/adas-indian-road-yolov8l-seg",
+      "kind": "model",
+      "url": "https://huggingface.co/Thippeswammy/adas-indian-road-yolov8l-seg",
+      "downloads": 0,
+      "likes": 1,
+      "pipelineTag": "image-segmentation",
+      "license": "mit",
+      "tags": [
+        "ultralytics",
+        "adas",
+        "road-segmentation",
+        "indian-roads",
+        "autonomous-driving",
+        "yolov8"
+      ],
+      "lastModified": "2026-12-03T02:51:02.000Z",
+      "summary": "Fine-tuned YOLOv8l-Seg drivable-region segmentation trained on Indian road traffic with SLIC mask refinement.",
+      "portfolioAnchor": "#adas-indian-roads",
+      "snippet": "hf download Thippeswammy/adas-indian-road-yolov8l-seg"
+    },
+    {
+      "id": "Thippeswammy/adas-indian-road-dataset",
+      "kind": "dataset",
+      "url": "https://huggingface.co/datasets/Thippeswammy/adas-indian-road-dataset",
+      "downloads": 290,
+      "likes": 1,
+      "pipelineTag": "image-segmentation",
+      "license": "mit",
+      "tags": [
+        "modality:image",
+        "modality:video",
+        "library:datasets",
+        "library:mlcroissant",
+        "adas",
+        "indian-roads"
+      ],
+      "lastModified": "2026-12-03T02:51:04.000Z",
+      "summary": "45,000+ annotated frames (389K+ augmented) from 40 Indian road videos with paired segmentation masks.",
+      "portfolioAnchor": "#adas-indian-roads",
+      "snippet": "hf download Thippeswammy/adas-indian-road-dataset --repo-type dataset"
+    },
+    {
+      "id": "SDVLab/GITAM-Campus-AV",
+      "kind": "dataset",
+      "url": "https://huggingface.co/datasets/SDVLab/GITAM-Campus-AV",
+      "downloads": 381,
+      "likes": 1,
+      "pipelineTag": "robotics",
+      "license": "cc-by-4.0",
+      "tags": [
+        "modality:video",
+        "autonomous-vehicles",
+        "visual-odometry",
+        "lidar-slam",
+        "ros2",
+        "mcap"
+      ],
+      "lastModified": "2026-12-17T19:01:50.000Z",
+      "summary": "6-sensor campus autonomous vehicle benchmark (RealSense, Velodyne VLP-16, SICK LiDARs, CAN, ~1.2 cm RTK-GNSS GT) for IEEE DISCOVER 2026.",
+      "portfolioAnchor": "#repo-gitam-campus-av",
+      "snippet": "hf download SDVLab/GITAM-Campus-AV --repo-type dataset"
+    },
+    {
+      "id": "Thippeswammy/InfratrackAdas",
+      "kind": "model",
+      "url": "https://huggingface.co/Thippeswammy/InfratrackAdas",
+      "downloads": 0,
+      "likes": 0,
+      "pipelineTag": null,
+      "license": "other",
+      "tags": [
+        "onnx"
+      ],
+      "lastModified": "2026-12-18T11:08:46.000Z",
+      "summary": "Public FP16 ONNX perception & metric depth demo models (Depth Anything 3, YOLOv8, SegFormer, MARS re-ID) for InfraStructer.",
+      "portfolioAnchor": "#infrastructer",
+      "snippet": "hf download Thippeswammy/InfratrackAdas"
+    }
+  ],
+  "collections": [
+    {
+      "slug": "Thippeswammy/visual-odometry-slam-and-road-audit-perception-6b2fc1ef294ea3b9857f8f67",
+      "title": "Visual Odometry, SLAM & Road-Audit Perception",
+      "description": "IEEE DISCOVER 2026 campus AV dataset, InfraStructer demo weights, and interactive portfolio Space.",
+      "url": "https://huggingface.co/collections/Thippeswammy/visual-odometry-slam-and-road-audit-perception-6b2fc1ef294ea3b9857f8f67",
+      "items": [
+        {
+          "id": "SDVLab/GITAM-Campus-AV",
+          "type": "dataset",
+          "url": "https://huggingface.co/datasets/SDVLab/GITAM-Campus-AV"
+        },
+        {
+          "id": "Thippeswammy/InfratrackAdas",
+          "type": "model",
+          "url": "https://huggingface.co/Thippeswammy/InfratrackAdas"
+        },
+        {
+          "id": "Thippeswammy/portfolio",
+          "type": "space",
+          "url": "https://huggingface.co/spaces/Thippeswammy/portfolio"
+        }
+      ]
+    },
+    {
+      "slug": "Thippeswammy/autonomous-driving-and-indian-roads-perception-6b2fc1ac05d25364efe65681",
+      "title": "Autonomous Driving & Indian Roads Perception",
+      "description": "Drivable-region & object segmentation weights (YOLOv8l-Seg) and 45K+ annotated (389K+ augmented) Indian road dataset.",
+      "url": "https://huggingface.co/collections/Thippeswammy/autonomous-driving-and-indian-roads-perception-6b2fc1ac05d25364efe65681",
+      "items": [
+        {
+          "id": "Thippeswammy/adas-indian-road-yolov8l-seg",
+          "type": "model",
+          "url": "https://huggingface.co/Thippeswammy/adas-indian-road-yolov8l-seg"
+        },
+        {
+          "id": "Thippeswammy/adas-indian-road-dataset",
+          "type": "dataset",
+          "url": "https://huggingface.co/datasets/Thippeswammy/adas-indian-road-dataset"
+        },
+        {
+          "id": "Thippeswammy/portfolio",
+          "type": "space",
+          "url": "https://huggingface.co/spaces/Thippeswammy/portfolio"
+        }
+      ]
+    }
+  ]
+}

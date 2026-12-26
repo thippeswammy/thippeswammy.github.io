@@ -1,7 +1,7 @@
 {
   "_comment": "Lightweight per-platform overrides layered on top of data/portfolio.json. Keep canonical facts (dates, CGPA, metrics, URLs) in portfolio.json; keep platform-specific tone, framing, and layout choices here.",
   "github": {
-    "name": "Thippeswamy K.S.",
+    "name": "Thippeswamy K S",
     "company": "Virya Autonomous Technologies",
     "location": "Bengaluru, India",
     "bio": "Robotics & Computer Vision Engineer · SLAM, Visual Odometry, Sensor Fusion, ROS 2, C++17, PyTorch & TensorRT · IEEE DISCOVER 2026",
@@ -35,7 +35,7 @@
   },
   "huggingface": {
     "username": "Thippeswammy",
-    "display_name": "Thippeswamy K.S.",
+    "display_name": "Thippeswamy K S",
     "bio": "Robotics & Computer Vision Engineer at Virya Autonomous Technologies · IEEE DISCOVER 2026 author · Building real-time perception, SLAM, visual odometry, and open datasets/tools for physical AI.",
     "static_portfolio_space": "Thippeswammy/portfolio",
     "excluded_repos": [

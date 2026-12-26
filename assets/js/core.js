@@ -9,6 +9,7 @@
     liveRepos: {},
     liveContribs: null,
     activityData: null,
+    hfData: null,
     lenis: null
   };
 

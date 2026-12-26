@@ -468,6 +468,11 @@
     var n = 0;
     function next() { n += 1; return (n < 10 ? '0' : '') + n; }
 
+    // Single source of truth for BOTH Top Nav (#nav) AND Page Outline (#outline-wrap)
+    // so sections, Showreel, Hugging Face Hub, and Certifications can never drift out of sync.
+    var pageSections = [];
+    function registerSection(sec) { pageSections.push(sec); }
+
     // Hero (widescreen 2-column with avatar + live featured showreel)
     var reelDemos = buildHeroReelDemos();
     var hasHeroReel = reelDemos.length > 0 && window.MediaStage;
@@ -510,10 +515,12 @@
     var hasActivity = !!(P.activityStore ? P.activityStore.hasAnyData() : (S.liveContribs && S.liveContribs.lastYear));
     if (hasActivity) {
       h += P.activity.renderSection();
+      registerSection({ id: 'activity', navLabel: 'Activity', outlineLabel: 'GitHub Activity', children: [] });
     }
 
     // Experience
     h += '<section class="part" id="experience">' + partHead(next(), 'Career', 'Experience', 'experience');
+    registerSection({ id: 'experience', navLabel: 'Experience', outlineLabel: 'Experience', children: [] });
     h += '<div class="timeline">' + d.experience.map(function (j) {
       var orgHtml = (j.orgUrl && window.PortfolioLinks) ? window.PortfolioLinks.renderOrgInline(j.org, j.orgUrl) : esc(j.org);
       var s = '<div class="card job reveal"><span class="dot"></span><div class="j-head"><div><div class="j-role">' + esc(j.role) + '</div><div class="j-org">' + orgHtml + '</div></div><div class="j-when">' + esc(j.when) + '</div></div>';
@@ -528,10 +535,10 @@
       var visibleGroups = (part.groups || []).filter(function (g) {
         return (g.items || []).some(isProjectVisible);
       });
+      var partChildren = visibleFeatured.map(function (f) { return { id: f.id, label: shortTitle(f.title) }; })
+        .concat(visibleGroups.map(function (g) { return { id: g.id, label: g.title }; }));
       h += '<section class="part" id="' + esc(part.id) + '">';
-      h += partHead(next(), 'Projects', part.title, part.id, part.intro,
-        visibleFeatured.map(function (f) { return { id: f.id, label: shortTitle(f.title) }; })
-          .concat(visibleGroups.map(function (g) { return { id: g.id, label: g.title }; })));
+      h += partHead(next(), 'Projects', part.title, part.id, part.intro, partChildren);
       var stageCount = 0;
       visibleFeatured.forEach(function (f) {
         h += renderFeature(f, stageCount);
@@ -541,11 +548,24 @@
         h += renderGroupsBlock(visibleGroups);
       }
       h += '</section>';
+      registerSection({ id: part.id, navLabel: part.nav, outlineLabel: part.nav || part.title, children: partChildren });
     });
+
+    // Hugging Face Open Models, Datasets & Collections Matrix (live synced via HF API)
+    var hasHfHub = !!(P.hfHub && S.hfData && S.hfData.repos && S.hfData.repos.length);
+    if (hasHfHub) {
+      h += P.hfHub.renderSection(S.hfData, partHead, next(), prof);
+      var hfKids = [{ id: 'hf-matrix', label: 'Models & Datasets (' + S.hfData.repos.length + ')' }];
+      if (S.hfData.collections && S.hfData.collections.length) {
+        hfKids.push({ id: 'hf-collections', label: 'Collections (' + S.hfData.collections.length + ')' });
+      }
+      registerSection({ id: 'huggingface', navLabel: 'Hugging Face', outlineLabel: 'Hugging Face Hub', children: hfKids });
+    }
 
     // Publication
     var pub = d.publication;
     h += '<section class="part" id="publication">' + partHead(next(), 'Research', 'Publication', 'publication');
+    registerSection({ id: 'publication', navLabel: 'Publication', outlineLabel: 'Publication', children: [] });
     h += '<article class="card pub reveal"><span class="badge paper">' + esc(pub.venue) + '</span>';
     h += '<h3 class="p-title">' + (pub.url ? '<a href="' + esc(pub.url) + '" target="_blank" rel="noopener">' + esc(pub.title) + '</a>' : esc(pub.title)) + '</h3>';
     h += '<div class="p-venue">' + pub.authors + '</div><p class="p-abs">' + esc(pub.abstract) + '</p>';
@@ -560,24 +580,33 @@
 
     // Skills
     h += '<section class="part" id="skills">' + partHead(next(), 'Toolbox', 'Skills', 'skills');
+    registerSection({ id: 'skills', navLabel: 'Skills', outlineLabel: 'Skills', children: [] });
     h += '<div class="skills">' + d.skills.map(function (s) { return '<div class="card skill reveal"><h4>' + esc(s.title) + '</h4>' + tags(s.items) + '</div>'; }).join('') + '</div></section>';
 
     // Education & Certifications
     var hasCerts = d.certifications && d.certifications.length > 0;
-    h += '<section class="part" id="education">' + partHead(next(), 'Background', hasCerts ? 'Education & Certifications' : 'Education', 'education');
+    var eduChildren = hasCerts ? [{ id: 'certifications', label: 'Licenses & Certifications (' + d.certifications.length + ')' }] : [];
+    h += '<section class="part" id="education">' + partHead(next(), 'Background', hasCerts ? 'Education & Certifications' : 'Education', 'education', '', eduChildren);
     h += '<div class="edu">' + d.education.map(function (e) {
       var placeHtml = (e.url && window.PortfolioLinks) ? window.PortfolioLinks.renderOrgInline(e.place, e.url) : esc(e.place);
       return '<div class="card reveal"><div><b>' + esc(e.title) + '</b><br><span>' + placeHtml + '</span></div><span>' + esc(e.when) + '</span></div>';
     }).join('') + '</div>';
     if (hasCerts) h += renderCertifications(d.certifications);
     h += '</section>';
+    registerSection({ id: 'education', navLabel: 'Education', outlineLabel: hasCerts ? 'Education & Certifications' : 'Education', children: eduChildren });
 
     // More work (default open first group + prominent category tabs so visitors never miss Software & Apps)
     var mw = d.more_work;
-    h += '<section class="part" id="more-work">' + partHead(next(), 'Beyond the focus', 'More work', 'more-work', esc(mw.intro), mw.groups.map(function (g) { return { id: g.id, label: g.title }; }));
+    var mwChildren = (mw.groups || []).map(function (g) { return { id: g.id, label: g.title }; });
+    h += '<section class="part" id="more-work">' + partHead(next(), 'Beyond the focus', 'More work', 'more-work', esc(mw.intro), mwChildren);
     h += renderGroupsBlock(mw.groups) + '</section>';
+    registerSection({ id: 'more-work', navLabel: 'More work', outlineLabel: 'More work', children: mwChildren });
+
+    // Standalone Showreel page (registered in unified structure so Nav & Page Outline stay 100% synced)
+    registerSection({ id: 'showreel', href: 'showreel.html', navLabel: 'Showreel', outlineLabel: 'Interactive Showreel ▶', isExternal: true, children: [] });
 
     // Contact
+    registerSection({ id: 'contact', navLabel: 'Contact', outlineLabel: 'Contact', isCta: true, children: [] });
     var emailReq = !!prof.contact_email_required;
     h += '<section class="part" id="contact"><div class="card contact reveal"><div class="c-side"><h2>Let\'s talk</h2><p>I\'m looking for ' + esc(prof.looking_for) + '. Send a message directly from this page' + (emailReq ? '' : ' (no email required)') + ', or use Gmail / your mail app.</p><div class="c-links">';
     h += '<a class="btn" href="mailto:' + esc(prof.email) + '">' + ICON.mail + esc(prof.email) + '</a>';
@@ -595,15 +624,13 @@
 
     document.getElementById('app').innerHTML = h;
 
-    // Nav
-    var nav = (hasActivity ? [{ id: 'activity', label: 'Activity' }] : [])
-      .concat([{ id: 'experience', label: 'Experience' }])
-      .concat(d.parts.map(function (p) { return { id: p.id, label: p.nav }; }))
-      .concat([{ id: 'publication', label: 'Publication' }, { id: 'skills', label: 'Skills' },
-        { id: 'education', label: 'Education' }, { id: 'more-work', label: 'More work' }]);
-    document.getElementById('nav').innerHTML = nav.map(function (l) { return '<a href="#' + l.id + '" data-nav="' + l.id + '">' + esc(l.label) + '</a>'; }).join('') +
-      '<a href="showreel.html" data-nav-ext="showreel">Showreel</a>' +
-      '<a href="#contact" class="cta-nav" data-nav="contact">Contact</a>';
+    // Top Nav & Collapsible Page Outline — BOTH generated from the exact same `pageSections` registry
+    document.getElementById('nav').innerHTML = pageSections.map(function (sec) {
+      var href = sec.href || ('#' + sec.id);
+      var cls = sec.isCta ? ' class="cta-nav"' : '';
+      var attr = sec.isExternal ? (' data-nav-ext="' + esc(sec.id) + '"') : (' data-nav="' + esc(sec.id) + '"');
+      return '<a href="' + esc(href) + '"' + cls + attr + '>' + esc(sec.navLabel) + '</a>';
+    }).join('');
 
     document.getElementById('footer').innerHTML = '© ' + new Date().getFullYear() + ' ' + esc(prof.name) +
       ' · <a href="showreel.html">Interactive Showreel</a>' +
@@ -611,35 +638,16 @@
       (prof.huggingface ? ' · <a href="' + esc(prof.huggingface) + '" target="_blank" rel="noopener">Hugging Face</a>' : '') +
       ' · <a href="' + esc(prof.github) + '?tab=repositories" target="_blank" rel="noopener">Browse all repositories on GitHub →</a>';
 
-    // Collapsible Page Outline / Skeleton Navigator
     var oldOl = document.getElementById('outline-wrap');
     if (oldOl) oldOl.remove();
-    var olItems = (hasActivity ? [{ id: 'activity', label: 'GitHub Activity', children: [] }] : [])
-      .concat([{ id: 'experience', label: 'Experience', children: [] }]);
-    d.parts.forEach(function (part) {
-      var kids = (part.featured || []).filter(isProjectVisible)
-        .map(function (f) { return { id: f.id, label: shortTitle(f.title) }; })
-        .concat((part.groups || []).filter(function (g) {
-          return (g.items || []).some(isProjectVisible);
-        }).map(function (g) { return { id: g.id, label: g.title }; }));
-      olItems.push({ id: part.id, label: part.nav || part.title, children: kids });
-    });
-    olItems.push({ id: 'publication', label: 'Publication', children: [] });
-    olItems.push({ id: 'skills', label: 'Skills', children: [] });
-    olItems.push({ id: 'education', label: 'Education', children: [] });
-    olItems.push({
-      id: 'more-work',
-      label: 'More work',
-      children: (mw.groups || []).map(function (g) { return { id: g.id, label: g.title }; })
-    });
-    olItems.push({ id: 'contact', label: 'Contact', children: [] });
-
     var olHtml = '<button type="button" class="outline-toggle" data-outline-toggle aria-expanded="false" aria-label="Toggle page outline">☰ Outline</button>' +
       '<div class="outline-panel" role="navigation" aria-label="Page outline" data-lenis-prevent>' +
       '<div class="outline-head"><span>Page Outline</span><button type="button" class="outline-min" data-outline-toggle aria-label="Minimize outline">−</button></div>' +
       '<div class="outline-list">' +
-      olItems.map(function (sec) {
-        var s = '<a class="outline-sec" href="#' + esc(sec.id) + '" data-ol-sec="' + esc(sec.id) + '"><span class="ol-dot"></span><span>' + esc(sec.label) + '</span></a>';
+      pageSections.map(function (sec) {
+        var href = sec.href || ('#' + sec.id);
+        var attr = sec.isExternal ? (' data-ol-ext="' + esc(sec.id) + '"') : (' data-ol-sec="' + esc(sec.id) + '"');
+        var s = '<a class="outline-sec" href="' + esc(href) + '"' + attr + '><span class="ol-dot"></span><span>' + esc(sec.outlineLabel || sec.navLabel) + '</span></a>';
         if (sec.children && sec.children.length) {
           s += sec.children.map(function (c) {
             return '<a class="outline-sub" href="#' + esc(c.id) + '" title="' + esc(c.label) + '">' + esc(c.label) + '</a>';

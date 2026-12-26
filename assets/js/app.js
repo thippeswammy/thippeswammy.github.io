@@ -322,6 +322,31 @@
       }
       var c = e.target.closest('[data-copy]');
       if (c) { e.preventDefault(); copyLink(c.getAttribute('data-copy')); return; }
+      var ct = e.target.closest('[data-copy-text]');
+      if (ct) {
+        e.preventDefault();
+        var txt = ct.getAttribute('data-copy-text') || '';
+        var doneCopy = function () { toast('Copied command'); };
+        if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(doneCopy, function () { toast(txt); });
+        else { var ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); doneCopy(); } catch (err) {} ta.remove(); }
+        return;
+      }
+      var hft = e.target.closest('[data-hf-filter]');
+      if (hft) {
+        e.preventDefault();
+        var kind = hft.getAttribute('data-hf-filter');
+        document.querySelectorAll('[data-hf-filter]').forEach(function (b) {
+          var active = b === hft;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+        document.querySelectorAll('#hf-grid .hf-card').forEach(function (card) {
+          card.style.display = (kind === 'all' || card.getAttribute('data-hf-kind') === kind) ? '' : 'none';
+        });
+        if (S.lenis) S.lenis.resize();
+        if (HAS_GSAP) ScrollTrigger.refresh();
+        return;
+      }
       var gh = e.target.closest('.g-head');
       if (gh) { toggleGroup(gh.closest('.group')); return; }
       var ow = document.getElementById('outline-wrap');
@@ -525,10 +550,12 @@
     var pPortfolio = (pre && pre[0]) ? pre[0] : fetch('data/portfolio.json');
     var pLive = (pre && pre[1]) ? pre[1] : fetch('data/github_live.json');
     var pActivity = (pre && pre[2]) ? pre[2] : fetch('data/github_activity.json');
+    var pHf = (pre && pre[3]) ? pre[3] : fetch('data/hf_live.json');
     Promise.all([
       pPortfolio.then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }),
       pLive.then(function (r) { return r.ok ? r.json() : { repos: {} }; }).catch(function () { return { repos: {} }; }),
-      pActivity.then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+      pActivity.then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
+      pHf.then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
     ])
       .then(function (results) {
         booted = true;
@@ -538,6 +565,7 @@
         window.__portfolioGhUrl = ghUrl || '';
         S.liveRepos = (results[1] && results[1].repos) || {};
         S.activityData = results[2] || null;
+        S.hfData = results[3] || null;
         var cachedLive = P.activity.loadCachedLiveContribs(P.activity.extractGhUsername(ghUrl));
         var bundledLive = (results[1] && results[1].contributions) || null;
         S.liveContribs = cachedLive || bundledLive;

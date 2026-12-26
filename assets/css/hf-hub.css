@@ -1,0 +1,72 @@
+/* Hugging Face Hub Matrix — inherits 100% of tokens.css surfaces & 4 accent themes. */
+.hf-summary {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 22px;
+  padding: 24px 28px; margin-bottom: 18px;
+}
+.hf-summary::before { transform: scaleX(1); opacity: .8; }
+.hf-sum-left { display: flex; flex-direction: column; gap: 14px; flex: 1 1 520px; min-width: 0; }
+.hf-sum-kicker {
+  display: inline-flex; align-items: center; gap: 9px;
+  font-family: var(--mono); font-size: 13px; color: var(--cyan); font-weight: 600;
+}
+.hf-sum-kicker svg { width: 17px; height: 17px; fill: currentColor; }
+.hf-sum-kpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.hf-sum-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+.hf-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.hf-tab {
+  font-family: var(--mono); font-size: 12.5px; font-weight: 600; padding: 7px 14px; border-radius: 99px;
+  border: 1px solid var(--border); background: rgba(255, 255, 255, .03); color: var(--muted);
+  cursor: pointer; transition: border-color .2s, background .2s, color .2s;
+}
+.hf-tab:hover, .hf-tab.active {
+  color: #fff; border-color: rgba(var(--accent-rgb), .65); background: rgba(var(--accent-rgb), .18);
+}
+
+.hf-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.hf-card { padding: 20px 22px; display: flex; flex-direction: column; gap: 11px; }
+.hf-card-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.hf-card-title { font-family: var(--font-h); font-size: 17px; font-weight: 700; line-height: 1.3; margin: 0; word-break: break-word; }
+.hf-card-title a { color: var(--text); }
+.hf-card-title a:hover { color: var(--cyan); }
+.hf-card-desc { font-size: 13.8px; color: #cbd5e1; line-height: 1.52; margin: 0; }
+.hf-snip {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 8px 11px; border-radius: 11px;
+  background: rgba(6, 8, 18, .72); border: 1px solid var(--border);
+}
+.hf-snip code {
+  font-family: var(--mono); font-size: 11.5px; color: #e2e8f0;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.hf-copy-btn {
+  flex: none; font-family: var(--mono); font-size: 11px; font-weight: 600; padding: 4px 9px; border-radius: 7px;
+  border: 1px solid rgba(var(--accent-rgb), .45); background: rgba(var(--accent-rgb), .14); color: #fff;
+  cursor: pointer; transition: background .2s;
+}
+.hf-copy-btn:hover { background: rgba(var(--accent-rgb), .28); }
+.hf-card-actions {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, .06);
+}
+
+.hf-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
+.hf-col-card { padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
+.hf-col-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.hf-col-kicker { font-family: var(--mono); font-size: 10.5px; letter-spacing: .09em; color: var(--cyan); display: block; margin-bottom: 3px; }
+.hf-col-card h4 { font-family: var(--font-h); font-size: 15.8px; font-weight: 700; margin: 0; }
+.hf-col-card h4 a { color: var(--text); }
+.hf-col-card h4 a:hover { color: var(--cyan); }
+.hf-col-desc { font-size: 13.2px; color: var(--muted); margin: 0; line-height: 1.48; }
+.hf-col-items { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 2px; }
+.hf-col-chip { text-decoration: none; transition: border-color .2s, background .2s, color .2s; }
+.hf-col-chip:hover { color: #fff; border-color: rgba(var(--accent-rgb), .7); background: rgba(var(--accent-rgb), .2); }
+
+@media (max-width: 860px) {
+  .hf-sum-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hf-grid, .hf-cols { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .hf-summary { padding: 18px 16px; }
+  .hf-sum-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
