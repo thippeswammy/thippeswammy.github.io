@@ -6,7 +6,8 @@
     "detailsSharePattern": "https://thippeswammy.github.io/p/{id}.html",
     "showreelSharePattern": "https://thippeswammy.github.io/s/{id}.html",
     "detailsDirectPattern": "https://thippeswammy.github.io/?open=details#{id}",
-    "showreelDirectPattern": "https://thippeswammy.github.io/showreel.html#{id}"
+    "showreelDirectPattern": "https://thippeswammy.github.io/showreel.html#{id}",
+    "featuredSharePattern": "https://thippeswammy.github.io/f/{slug}.html"
   },
   "counts": {
     "total": 27,
@@ -615,6 +616,32 @@
         "pages": null,
         "huggingface": []
       }
+    }
+  },
+  "featured": {
+    "portfolio": {
+      "shareUrl": "https://thippeswammy.github.io/f/portfolio.html",
+      "thumbnail": "https://thippeswammy.github.io/assets/f-thumbs/portfolio.jpg",
+      "target": "../",
+      "title": "Interactive Portfolio \u2014 AI, Computer Vision & Robotics | Thippeswamy K S"
+    },
+    "showreel": {
+      "shareUrl": "https://thippeswammy.github.io/f/showreel.html",
+      "thumbnail": "https://thippeswammy.github.io/assets/f-thumbs/showreel.jpg",
+      "target": "../showreel.html",
+      "title": "Interactive Engineering Showreel \u2014 27 Projects & Live Demos | Thippeswamy K S"
+    },
+    "huggingface": {
+      "shareUrl": "https://thippeswammy.github.io/f/huggingface.html",
+      "thumbnail": "https://thippeswammy.github.io/assets/f-thumbs/huggingface.jpg",
+      "target": "https://huggingface.co/Thippeswammy",
+      "title": "Hugging Face Hub \u2014 Open Models, Datasets & Portfolio Space | Thippeswamy K S"
+    },
+    "github": {
+      "shareUrl": "https://thippeswammy.github.io/f/github.html",
+      "thumbnail": "https://thippeswammy.github.io/assets/f-thumbs/github.jpg",
+      "target": "https://github.com/thippeswammy",
+      "title": "GitHub \u2014 Open-Source CV, SLAM & Robotics (@thippeswammy)"
     }
   }
 }
