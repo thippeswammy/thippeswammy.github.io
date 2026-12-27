@@ -135,6 +135,7 @@ a.gh-repo-link:hover .act-ic { color: #fff; }
 .chev { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, .08); color: #fff; transition: transform .5s var(--ease), color .3s; }
 .group.open .chev { transform: rotate(180deg); color: #fff; }
 .g-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .55s var(--ease); }
+.group.no-anim .g-body { transition: none !important; }
 .group.open .g-body { grid-template-rows: 1fr; }
 .g-inner { overflow: hidden; }
 

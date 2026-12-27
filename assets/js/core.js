@@ -175,6 +175,37 @@
     return out;
   }
 
+  function copyText(text) {
+    var val = String(text == null ? '' : text);
+    function execFallback() {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = val;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, val.length);
+        var ok = false;
+        try { ok = !!document.execCommand('copy'); } catch (e) { ok = false; }
+        ta.remove();
+        return ok;
+      } catch (e) {
+        return false;
+      }
+    }
+    if (navigator.clipboard && window.isSecureContext && typeof navigator.clipboard.writeText === 'function') {
+      return navigator.clipboard.writeText(val).then(function () {
+        return true;
+      }, function () {
+        return execFallback();
+      });
+    }
+    return Promise.resolve(execFallback());
+  }
+
   var SHARE_BASE = 'https://thippeswammy.github.io/';
   function projectShareUrl(anchor) { return SHARE_BASE + 'p/' + encodeURIComponent(anchor) + '.html'; }
   function showreelShareUrl(anchor) { return SHARE_BASE + 's/' + encodeURIComponent(anchor) + '.html'; }
@@ -214,4 +245,5 @@
   P.renderMetaStrip = renderMetaStrip;
   P.projectShareUrl = projectShareUrl;
   P.showreelShareUrl = showreelShareUrl;
+  P.copyText = copyText;
 })(window);

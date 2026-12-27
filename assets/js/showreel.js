@@ -1133,16 +1133,12 @@
       var url = (P.showreelShareUrl)
         ? P.showreelShareUrl(pr.anchor)
         : ('https://thippeswammy.github.io/s/' + encodeURIComponent(pr.anchor) + '.html');
-      var done = function () { showToast('Showreel share link copied (with thumbnail preview)'); };
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(url).then(done, function () { showToast(url); });
+      if (P.copyText) {
+        P.copyText(url).then(function (ok) {
+          showToast(ok ? 'Showreel share link copied (with thumbnail preview)' : url);
+        });
       } else {
-        var ta = document.createElement('textarea');
-        ta.value = url;
-        document.body.appendChild(ta);
-        ta.select();
-        try { document.execCommand('copy'); done(); } catch (e) { showToast(url); }
-        ta.remove();
+        showToast(url);
       }
     }
 
@@ -1342,9 +1338,14 @@
         }
       } else if (state.isPlaying) {
         if (state.activeVideo) {
-          state.activeVideo.play().catch(function () {});
+          var v = state.activeVideo;
+          v.play().catch(function () {});
+          var dur = (v.duration && isFinite(v.duration)) ? Math.min(v.duration, MAX_VIDEO_PREVIEW_MS / 1000) : (MAX_VIDEO_PREVIEW_MS / 1000);
+          var remMs = Math.max(900, (dur - (v.currentTime || 0)) * 1000);
+          scheduleAutoAdvance(remMs);
+        } else {
+          scheduleAutoAdvance(IMG_DURATION_MS);
         }
-        scheduleAutoAdvance(IMG_DURATION_MS);
       }
     });
 

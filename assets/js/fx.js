@@ -506,6 +506,9 @@
 
   /* ---------- rotating role line in the hero ---------- */
   var roleTimer = null;
+  var activeRoleTick = null;
+  var roleVisBound = false;
+
   function startRoles() {
     var el = document.querySelector('.eyebrow');
     if (!el || REDUCED) return;
@@ -528,9 +531,13 @@
       else if (del && ch === 0) { del = false; i++; d = 260; }
       roleTimer = setTimeout(type, d);
     }
-    document.addEventListener('visibilitychange', function () {
-      if (!document.hidden && !roleTimer) roleTimer = setTimeout(type, 120);
-    });
+    activeRoleTick = type;
+    if (!roleVisBound) {
+      roleVisBound = true;
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden && !roleTimer && activeRoleTick) roleTimer = setTimeout(activeRoleTick, 120);
+      });
+    }
     type();
   }
 
@@ -638,13 +645,17 @@
     });
     form.querySelector('[data-send="mailto"]').addEventListener('click', function () {
       if (!valid()) return; var c = compose();
-      window.location.href = 'mailto:' + to + '?subject=' + encodeURIComponent(c.subject) + '&body=' + encodeURIComponent(c.body);
+      var mailUrl = 'mailto:' + to + '?subject=' + encodeURIComponent(c.subject) + '&body=' + encodeURIComponent(c.body);
+      try { window.open(mailUrl, '_top'); } catch (e) { window.location.href = mailUrl; }
     });
     form.querySelector('[data-send="copy"]').addEventListener('click', function () {
       var t = document.getElementById('toast');
       function say(m) { if (!t) return; t.textContent = m; t.classList.add('show'); setTimeout(function () { t.classList.remove('show'); }, 1800); }
-      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(to).then(function () { say('Email copied: ' + to); }, function () { say(to); });
-      else say(to);
+      if (window.Portfolio && typeof window.Portfolio.copyText === 'function') {
+        window.Portfolio.copyText(to).then(function (ok) { say(ok ? ('Email copied: ' + to) : to); });
+      } else {
+        say(to);
+      }
     });
   }
 

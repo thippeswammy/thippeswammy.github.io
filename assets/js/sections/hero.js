@@ -71,7 +71,7 @@
       case 'linkedin':
         return prof.linkedin ? '<a class="' + cls + '" href="' + esc(prof.linkedin) + '" target="_blank" rel="noopener">' + ICON.linkedin + 'LinkedIn</a>' : '';
       case 'email':
-        return prof.email ? '<a class="' + cls + '" href="mailto:' + esc(prof.email) + '">' + ICON.mail + 'Email</a>' : '';
+        return prof.email ? '<a class="' + cls + '" href="mailto:' + esc(prof.email) + '" target="_top">' + ICON.mail + 'Email</a>' : '';
       default:
         return '';
     }

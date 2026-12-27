@@ -376,10 +376,19 @@
       }
     });
 
-    // Hovering a compact card prioritizes its playback immediately
+    // Hovering a compact card prioritizes its playback when in viewport, and releases on leave
     if (opts.compact) {
       el.addEventListener('mouseenter', function () {
-        if (!state.isHeld && !lightbox && api) api.setVisible(true);
+        if (state.isHeld || lightbox || !api) return;
+        var r = el.getBoundingClientRect();
+        var inView = r.bottom > 0 && r.top < window.innerHeight;
+        if (inView) api.setVisible(true);
+      });
+      el.addEventListener('mouseleave', function () {
+        if (!api) return;
+        var r = el.getBoundingClientRect();
+        var visH = Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0);
+        if (r.height > 0 && (visH / r.height) < 0.3) api.setVisible(false);
       });
     }
 
@@ -595,7 +604,10 @@
     var pushedDetailUrl = false;
     if (opts.anchor && window.history && window.history.replaceState) {
       try {
-        window.history.replaceState(null, '', window.location.pathname + '?open=details#' + opts.anchor);
+        var detailU = new URL(window.location.href);
+        detailU.searchParams.set('open', 'details');
+        detailU.hash = '#' + opts.anchor;
+        window.history.replaceState(null, '', detailU.pathname + detailU.search + detailU.hash);
         pushedDetailUrl = true;
       } catch (e) {}
     }
@@ -773,27 +785,28 @@
         if (k === 'close') closeLightbox();
         else if (k === 'copy-share' && opts.shareUrl) {
           var shareUrl = opts.shareUrl;
-          var flashCopied = function () {
-            act.textContent = '✓ Copied';
-            act.classList.add('copied');
+          var showCopyToast = function (msg) {
             var toastEl = document.getElementById('toast');
             if (toastEl) {
-              toastEl.textContent = 'Share link copied (with thumbnail preview)';
+              toastEl.textContent = msg;
               toastEl.classList.add('show');
               setTimeout(function () { toastEl.classList.remove('show'); }, 2200);
             }
-            setTimeout(function () { act.textContent = 'Share Link'; act.classList.remove('copied'); }, 1800);
           };
-          if (navigator.clipboard && window.isSecureContext) {
-            navigator.clipboard.writeText(shareUrl).then(flashCopied, flashCopied);
+          var onCopied = function (ok) {
+            if (ok) {
+              act.textContent = '✓ Copied';
+              act.classList.add('copied');
+              showCopyToast('Share link copied (with thumbnail preview)');
+              setTimeout(function () { act.textContent = 'Share Link'; act.classList.remove('copied'); }, 1800);
+            } else {
+              showCopyToast(shareUrl);
+            }
+          };
+          if (window.Portfolio && typeof window.Portfolio.copyText === 'function') {
+            window.Portfolio.copyText(shareUrl).then(onCopied);
           } else {
-            var ta = document.createElement('textarea');
-            ta.value = shareUrl;
-            document.body.appendChild(ta);
-            ta.select();
-            try { document.execCommand('copy'); } catch (err) {}
-            ta.remove();
-            flashCopied();
+            onCopied(false);
           }
         }
         else if (k === 'prev' && hasMedia) show(idx - 1);
@@ -851,10 +864,12 @@
         document.body.classList.remove('lb-open');
         if (pushedDetailUrl && window.history && window.history.replaceState) {
           try {
-            var restoreUrl = prevUrl.indexOf('open=details') !== -1
-              ? (window.location.pathname + (opts.anchor ? ('#' + opts.anchor) : ''))
-              : prevUrl;
-            window.history.replaceState(null, '', restoreUrl);
+            var restoreU = new URL(prevUrl, window.location.origin);
+            if (restoreU.searchParams.has('open')) {
+              restoreU.searchParams.delete('open');
+              restoreU.hash = opts.anchor ? ('#' + opts.anchor) : '';
+            }
+            window.history.replaceState(null, '', restoreU.pathname + restoreU.search + restoreU.hash);
           } catch (e) {}
         }
         if (window.lenis) window.lenis.start();
@@ -913,6 +928,7 @@
   window.MediaStage = {
     renderMarkup: renderStageMarkup,
     mountAll: function (registry) {
+      stages.forEach(function (s) { if (s && s.pause) s.pause(); });
       stages = [];
       activeSet.clear();
       Object.keys(registry).forEach(function (id) {
