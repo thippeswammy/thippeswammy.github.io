@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T17:45:03Z",
+  "generatedAt": "2026-12-27T03:28:52Z",
   "owner": "thippeswammy",
   "repos": {
     "3D-Car-racing-game": {
@@ -9,10 +9,10 @@
       "archived": false,
       "stars": 1,
       "language": "",
-      "pushedAt": "2026-12-12",
+      "pushedAt": "2026-12-27",
       "defaultBranch": "main",
       "htmlUrl": "https://github.com/thippeswammy/3D-Car-racing-game",
-      "homepage": "https://thippeswammy.github.io/?open=details#repo-ar-cube-drop",
+      "homepage": "https://thippeswammy.github.io/?open=details#repo-3d-car-racing-game",
       "demos": [
         {
           "type": "video",
@@ -162,26 +162,26 @@
       "archived": false,
       "stars": 0,
       "language": "HTML",
-      "pushedAt": "2026-12-16",
+      "pushedAt": "2026-12-27",
       "defaultBranch": "master",
       "htmlUrl": "https://github.com/thippeswammy/Arduino",
       "homepage": "https://thippeswammy.github.io/Arduino/",
       "demos": [
         {
           "type": "video",
-          "src": "https://raw.githubusercontent.com/thippeswammy/Arduino/master/assets/portfolio/ultrasonic_obstacle_avoidance.mp4",
-          "title": "Ultrasonic Sensor Obstacle-Avoiding Car Demo",
+          "src": "https://raw.githubusercontent.com/thippeswammy/Arduino/master/assets/portfolio/ultrasonic_object_counter.mp4",
+          "title": "Ultrasonic Object Entry-Exit Counter Demo (Dual HC-SR04)",
           "repo": "Arduino",
-          "poster": "https://raw.githubusercontent.com/thippeswammy/Arduino/master/assets/portfolio/ultrasonic_obstacle_avoidance.poster.webp",
+          "poster": "https://raw.githubusercontent.com/thippeswammy/Arduino/master/assets/portfolio/ultrasonic_object_counter.poster.webp",
           "width": 1280,
           "height": 720,
-          "duration": 20.37,
-          "hasAudio": true
+          "duration": 20.33,
+          "hasAudio": false
         },
         {
           "type": "image",
           "src": "https://raw.githubusercontent.com/thippeswammy/Arduino/master/assets/portfolio/ultrasonic_hardware_01.webp",
-          "title": "Ultrasonic Ranging & Microcontroller Wiring",
+          "title": "Ultrasonic Object Counter: Dual HC-SR04 Wiring & LED Indicator",
           "repo": "Arduino",
           "width": 1400,
           "height": 824
@@ -189,7 +189,7 @@
         {
           "type": "image",
           "src": "https://raw.githubusercontent.com/thippeswammy/Arduino/master/assets/portfolio/iot_irrigation_01.webp",
-          "title": "IoT Automatic Irrigation & Water Management Hardware",
+          "title": "SmartWaterManager: ESP8266, Sensors & Status Display Prototype",
           "repo": "Arduino",
           "width": 1400,
           "height": 1400
@@ -197,10 +197,19 @@
         {
           "type": "image",
           "src": "https://raw.githubusercontent.com/thippeswammy/Arduino/master/assets/portfolio/iot_irrigation_02.webp",
-          "title": "Soil-Moisture Sensing & Relay Pump Assembly",
+          "title": "SmartWaterManager: Water Pump Tubing & Relay Hardware Assembly",
           "repo": "Arduino",
           "width": 1152,
           "height": 2048
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/thippeswammy/Arduino/master/assets/portfolio/iot_water_dashboard.webp",
+          "title": "SmartWaterManager: Arduino IoT Cloud Live Telemetry Dashboard",
+          "repo": "Arduino",
+          "width": 1208,
+          "height": 902,
+          "fit": "contain"
         },
         {
           "type": "image",
@@ -405,7 +414,7 @@
       "archived": false,
       "stars": 0,
       "language": "HTML",
-      "pushedAt": "2026-12-26",
+      "pushedAt": "2026-12-27",
       "defaultBranch": "master",
       "htmlUrl": "https://github.com/thippeswammy/Comparative-Visual-Odometry",
       "homepage": "https://thippeswammy.github.io/Comparative-Visual-Odometry/",
@@ -519,17 +528,17 @@
       "archived": false,
       "stars": 0,
       "language": "HTML",
-      "pushedAt": "2026-12-25",
+      "pushedAt": "2026-12-27",
       "defaultBranch": "master",
       "htmlUrl": "https://github.com/thippeswammy/diffbot-nav2",
       "homepage": "https://thippeswammy.github.io/diffbot-nav2/",
       "demos": [
         {
           "type": "video",
-          "src": "https://raw.githubusercontent.com/thippeswammy/diffbot-nav2/master/assets/portfolio/my_bot_gazebo_simulation.mp4",
-          "title": "ROS 2 Humble & Gazebo Differential-Drive Robot Simulation",
+          "src": "https://raw.githubusercontent.com/thippeswammy/diffbot-nav2/master/assets/portfolio/diffbot_gazebo_simulation.mp4",
+          "title": "ROS 2 Jazzy & Gazebo Differential-Drive Robot Simulation",
           "repo": "diffbot-nav2",
-          "poster": "https://raw.githubusercontent.com/thippeswammy/diffbot-nav2/master/assets/portfolio/my_bot_gazebo_simulation.poster.webp",
+          "poster": "https://raw.githubusercontent.com/thippeswammy/diffbot-nav2/master/assets/portfolio/diffbot_gazebo_simulation.poster.webp",
           "width": 1280,
           "height": 720,
           "duration": 64.6,
@@ -537,8 +546,8 @@
         },
         {
           "type": "image",
-          "src": "https://raw.githubusercontent.com/thippeswammy/diffbot-nav2/master/assets/portfolio/my_bot_lidar_camera_view.webp",
-          "title": "Gazebo Simulation: Camera Frustum & 2D LiDAR Sensor Rays",
+          "src": "https://raw.githubusercontent.com/thippeswammy/diffbot-nav2/master/assets/portfolio/diffbot_lidar_camera_view.webp",
+          "title": "Gazebo Simulation: Camera Frustum & LiDAR Sensor Rays",
           "repo": "diffbot-nav2",
           "width": 1400,
           "height": 788,
@@ -546,7 +555,7 @@
         },
         {
           "type": "image",
-          "src": "https://raw.githubusercontent.com/thippeswammy/diffbot-nav2/master/assets/portfolio/my_bot_urdf_closeup.webp",
+          "src": "https://raw.githubusercontent.com/thippeswammy/diffbot-nav2/master/assets/portfolio/diffbot_urdf_closeup.webp",
           "title": "Differential-Drive Robot URDF Model with LiDAR & Camera",
           "repo": "diffbot-nav2",
           "width": 1400,
@@ -555,7 +564,7 @@
         },
         {
           "type": "image",
-          "src": "https://raw.githubusercontent.com/thippeswammy/diffbot-nav2/master/assets/portfolio/my_bot_obstacle_world.webp",
+          "src": "https://raw.githubusercontent.com/thippeswammy/diffbot-nav2/master/assets/portfolio/diffbot_obstacle_world.webp",
           "title": "Gazebo Obstacle Cone Course Environment",
           "repo": "diffbot-nav2",
           "width": 1400,
@@ -620,20 +629,11 @@
       "archived": false,
       "stars": 0,
       "language": "HTML",
-      "pushedAt": "2026-12-16",
+      "pushedAt": "2026-12-27",
       "defaultBranch": "master",
       "htmlUrl": "https://github.com/thippeswammy/EceProject",
       "homepage": "https://thippeswammy.github.io/EceProject/",
-      "demos": [
-        {
-          "type": "image",
-          "src": "https://raw.githubusercontent.com/thippeswammy/EceProject/master/assets/portfolio/fire_tracking_frame_01.webp",
-          "title": "Fire test pictures loaded by FireByImages.py",
-          "repo": "EceProject",
-          "width": 640,
-          "height": 480
-        }
-      ],
+      "demos": [],
       "runners": []
     },
     "FaceRecognition": {
@@ -1810,11 +1810,11 @@
   },
   "contributions": {
     "lastYear": {
-      "total": 4827,
-      "from": "2025-12-21",
-      "to": "2026-12-26",
-      "counts": "10,6,24,8,2,8,3,5,0,0,1,0,0,0,0,0,8,11,0,2,0,0,1,0,0,0,2,1,0,2,0,0,0,0,0,16,0,0,0,0,0,0,0,3,0,3,0,0,0,0,3,2,1,0,0,0,9,1,6,14,0,0,0,0,4,0,0,0,0,0,0,3,2,0,0,0,0,12,0,0,2,0,0,0,0,0,0,0,0,0,0,3,2,1,4,10,4,2,8,0,1,0,3,3,18,2,0,5,1,8,0,0,0,0,0,0,0,0,0,0,10,3,6,40,0,0,0,0,0,0,3,15,29,37,2,12,0,0,11,61,0,31,46,9,4,0,0,37,1,16,10,11,61,39,56,23,15,16,19,28,6,30,7,9,10,33,17,10,25,15,9,30,23,21,20,1,1,12,18,1,11,38,53,23,47,40,21,9,11,42,24,24,28,2,18,42,34,33,20,20,2,15,5,3,16,18,30,32,12,12,15,6,20,8,15,10,2,1,12,19,5,5,4,12,4,5,56,78,6,10,1,8,4,1,31,3,19,13,55,19,45,32,7,12,31,9,7,6,5,8,9,17,7,0,9,20,6,1,4,18,0,15,2,23,0,2,3,1,1,1,1,2,3,4,2,0,8,1,9,17,12,5,5,0,14,3,13,11,8,2,1,11,26,0,0,7,18,25,41,10,18,32,2,1,0,0,12,11,17,8,31,23,22,10,5,4,17,8,10,21,12,4,5,17,11,6,6,19,5,1,1,65,8,0,30,14,0,0,8,34,0,23,18,30,10,32,30,25,13,13,27,6,28,42,1,37,50,18,22,179,182,101,46,30,143,23,27,69,72,76,65",
-      "levels": "11111111001000001101001000110100000100000001010000111000111100001000000110000100100000000001111111101011110111000000000011120000001112110012012110021111222111111111111111111111111112212211121111121111111111111111111111111111112311111111112121111111111110111111011101111111111011111110111111111001112111110011111111111111111111111112101100110111111111111212211443214112332"
+      "total": 4873,
+      "from": "2025-12-28",
+      "to": "2026-12-27",
+      "counts": "5,0,0,1,0,0,0,0,0,8,11,0,2,0,0,1,0,0,0,2,1,0,2,0,0,0,0,0,16,0,0,0,0,0,0,0,3,0,3,0,0,0,0,3,2,1,0,0,0,9,1,6,14,0,0,0,0,4,0,0,0,0,0,0,3,2,0,0,0,0,12,0,0,2,0,0,0,0,0,0,0,0,0,0,3,2,1,4,10,4,2,8,0,1,0,3,3,18,2,0,5,1,8,0,0,0,0,0,0,0,0,0,0,10,3,6,40,0,0,0,0,0,0,3,15,29,37,2,12,0,0,11,61,0,31,46,9,4,0,0,37,1,16,10,11,61,39,56,23,15,16,19,28,6,30,7,9,10,33,17,10,25,15,9,30,23,21,20,1,1,12,18,1,11,38,53,23,47,40,21,9,11,42,24,24,28,2,18,42,34,33,20,20,2,15,5,3,16,18,30,32,12,12,15,6,20,8,15,10,2,1,12,19,5,5,4,12,4,5,56,78,6,10,1,8,4,1,31,3,19,13,55,19,45,32,7,12,31,9,7,6,5,8,9,17,7,0,9,20,6,1,4,18,0,15,2,23,0,2,3,1,1,1,1,2,3,4,2,0,8,1,9,17,12,5,5,0,14,3,13,11,8,2,1,11,26,0,0,7,18,25,41,10,18,32,2,1,0,0,12,11,17,8,31,23,22,10,5,4,17,8,10,21,12,4,5,17,11,6,6,19,5,1,1,65,8,0,30,14,0,0,8,34,0,23,18,30,10,32,30,25,13,13,27,6,28,42,1,37,50,18,22,179,182,101,46,30,143,23,27,69,72,76,79,32",
+      "levels": "10010000011010010001101000001000000010100001110001111000010000001100001001000000000011111111010111101110000000000111200000011121100120121100211112221111111111111111111111111122122111211111211111111111111111111111111111123111111111121211111111111101111110111011111111110111111101111111110011121111100111111111111111111111111121011001101111111111112122114432141123331"
     },
     "years": {
       "2020": {
@@ -1860,11 +1860,11 @@
         "levels": "01000101101011000000000110000011100000000000000000001010000003211000411010100000000000000000000000000000100000010001001000000010000004010311013220002111011112200014112101011111200001010101001020001012100000000010011010010000000000000000000000000000001100100000000001000010100000001000000000011310110010000010122101000010000201110210012430100000100000002011211111001"
       },
       "2026": {
-        "total": 4760,
+        "total": 4806,
         "from": "2026-01-01",
-        "to": "2026-12-26",
-        "counts": "0,0,0,0,0,8,11,0,2,0,0,1,0,0,0,2,1,0,2,0,0,0,0,0,16,0,0,0,0,0,0,0,3,0,3,0,0,0,0,3,2,1,0,0,0,9,1,6,14,0,0,0,0,4,0,0,0,0,0,0,3,2,0,0,0,0,12,0,0,2,0,0,0,0,0,0,0,0,0,0,3,2,1,4,10,4,2,8,0,1,0,3,3,18,2,0,5,1,8,0,0,0,0,0,0,0,0,0,0,10,3,6,40,0,0,0,0,0,0,3,15,29,37,2,12,0,0,11,61,0,31,46,9,4,0,0,37,1,16,10,11,61,39,56,23,15,16,19,28,6,30,7,9,10,33,17,10,25,15,9,30,23,21,20,1,1,12,18,1,11,38,53,23,47,40,21,9,11,42,24,24,28,2,18,42,34,33,20,20,2,15,5,3,16,18,30,32,12,12,15,6,20,8,15,10,2,1,12,19,5,5,4,12,4,5,56,78,6,10,1,8,4,1,31,3,19,13,55,19,45,32,7,12,31,9,7,6,5,8,9,17,7,0,9,20,6,1,4,18,0,15,2,23,0,2,3,1,1,1,1,2,3,4,2,0,8,1,9,17,12,5,5,0,14,3,13,11,8,2,1,11,26,0,0,7,18,25,41,10,18,32,2,1,0,0,12,11,17,8,31,23,22,10,5,4,17,8,10,21,12,4,5,17,11,6,6,19,5,1,1,65,8,0,30,14,0,0,8,34,0,23,18,30,10,32,30,25,13,13,27,6,28,42,1,37,50,18,22,179,182,101,46,30,143,23,27,69,72,76,65",
-        "levels": "000001101001000110100000100000001010000111000111100001000000110000100100000000001111111101011110111000000000011120000001112110012012110021111222111111111111111111111111112212211121111121111111111111111111111111111112311111111112121111111111110111111011101111111111011111110111111111001112111110011111111111111111111111112101100110111111111111212211443214112332"
+        "to": "2026-12-27",
+        "counts": "0,0,0,0,0,8,11,0,2,0,0,1,0,0,0,2,1,0,2,0,0,0,0,0,16,0,0,0,0,0,0,0,3,0,3,0,0,0,0,3,2,1,0,0,0,9,1,6,14,0,0,0,0,4,0,0,0,0,0,0,3,2,0,0,0,0,12,0,0,2,0,0,0,0,0,0,0,0,0,0,3,2,1,4,10,4,2,8,0,1,0,3,3,18,2,0,5,1,8,0,0,0,0,0,0,0,0,0,0,10,3,6,40,0,0,0,0,0,0,3,15,29,37,2,12,0,0,11,61,0,31,46,9,4,0,0,37,1,16,10,11,61,39,56,23,15,16,19,28,6,30,7,9,10,33,17,10,25,15,9,30,23,21,20,1,1,12,18,1,11,38,53,23,47,40,21,9,11,42,24,24,28,2,18,42,34,33,20,20,2,15,5,3,16,18,30,32,12,12,15,6,20,8,15,10,2,1,12,19,5,5,4,12,4,5,56,78,6,10,1,8,4,1,31,3,19,13,55,19,45,32,7,12,31,9,7,6,5,8,9,17,7,0,9,20,6,1,4,18,0,15,2,23,0,2,3,1,1,1,1,2,3,4,2,0,8,1,9,17,12,5,5,0,14,3,13,11,8,2,1,11,26,0,0,7,18,25,41,10,18,32,2,1,0,0,12,11,17,8,31,23,22,10,5,4,17,8,10,21,12,4,5,17,11,6,6,19,5,1,1,65,8,0,30,14,0,0,8,34,0,23,18,30,10,32,30,25,13,13,27,6,28,42,1,37,50,18,22,179,182,101,46,30,143,23,27,69,72,76,79,32",
+        "levels": "0000011010010001101000001000000010100001110001111000010000001100001001000000000011111111010111101110000000000111200000011121100120121100211112221111111111111111111111111122122111211111211111111111111111111111111111123111111111121211111111111101111110111011111111110111111101111111110011121111100111111111111111111111111121011001101111111111112122114432141123331"
       }
     }
   }
