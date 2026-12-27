@@ -58,6 +58,7 @@ a.fact:hover { border-color: var(--border-hi); transform: translateY(-3px); colo
 
 /* Parts */
 .part { padding: 48px 0 92px; }
+html[data-platform="huggingface"] .part { padding: 38px 0 70px; }
 .part-head { display: grid; grid-template-columns: auto 1fr; gap: 26px; align-items: end; margin-bottom: 34px; }
 .part-num { font-family: var(--font-h); font-weight: 800; font-size: clamp(58px, 7.5vw, 102px); line-height: .85; color: transparent; -webkit-text-stroke: 1.5px rgba(148, 163, 184, .35);
   background: var(--grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; opacity: .9; }

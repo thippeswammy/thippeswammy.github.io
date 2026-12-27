@@ -6,6 +6,11 @@ body.sr-page {
   display: flex;
   flex-direction: column;
 }
+html[data-platform="huggingface"] body.sr-page .vignette {
+  background: radial-gradient(65vw 55vh at 14% 10%, rgba(var(--accent-rgb), .18), transparent 72%),
+              radial-gradient(60vw 55vh at 88% 92%, rgba(var(--accent2-rgb), .14), transparent 70%),
+              radial-gradient(120vw 100vh at 50% 50%, transparent 52%, rgba(5, 8, 22, .78));
+}
 
 .sr-shell {
   width: 100%;

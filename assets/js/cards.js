@@ -591,8 +591,13 @@
       h += '<div class="cert-actions">';
       if (c.verifyUrl) h += renderActionLink('Verify', c.verifyUrl, 'rc-btn');
       if (c.repoUrl) h += renderActionLink(c.repoLabel || 'Coursework Repo', c.repoUrl, 'rc-btn');
-      if (c.portfolioAnchor && (!P.visibility || P.visibility.isAnchorVisible(c.portfolioAnchor))) {
-        h += renderActionLink('View Project', c.portfolioAnchor, 'rc-btn');
+      if (c.portfolioAnchor) {
+        var resolvedCertProj = (P.platform && P.platform.resolveAnchorHref)
+          ? P.platform.resolveAnchorHref(c.portfolioAnchor)
+          : ((!P.visibility || P.visibility.isAnchorVisible(c.portfolioAnchor)) ? { href: c.portfolioAnchor, external: false } : null);
+        if (resolvedCertProj) {
+          h += renderActionLink(resolvedCertProj.external ? 'View on GitHub Pages' : 'View Project', resolvedCertProj.href, 'rc-btn');
+        }
       }
       h += '</div></article>';
     });

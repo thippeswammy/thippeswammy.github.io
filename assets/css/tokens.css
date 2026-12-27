@@ -24,6 +24,14 @@
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --r: 22px;
 }
+/* Platform-specific surface atmosphere (Hugging Face Space — cooler deep-indigo AI Hub canvas) */
+html[data-platform="huggingface"] {
+  --bg: #050816;
+  --bg-light: #091026;
+  --bg-card: rgba(11, 17, 38, 0.88);
+  --glass: rgba(16, 24, 54, 0.58);
+  --glass-strong: rgba(8, 12, 30, 0.93);
+}
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }

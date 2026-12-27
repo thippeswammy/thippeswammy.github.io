@@ -110,6 +110,7 @@
   }
 
   var activeViewQuery = null;
+  var activeResolvedLayout = null;
 
   function withView(url) {
     return (P.platform && P.platform.appendViewQuery)
@@ -117,8 +118,39 @@
       : url;
   }
 
+  function isExternalDetailsTarget() {
+    if (!activeResolvedLayout) return false;
+    var srCfg = (activeResolvedLayout.profile && activeResolvedLayout.profile.showreel) || {};
+    if (srCfg.detailsTarget === 'github') return true;
+    var hasLocalProjects = (activeResolvedLayout.sections || []).some(function (s) {
+      return s.module === 'project-part' && s.enabled !== false;
+    });
+    return !hasLocalProjects;
+  }
+
   function detailsHrefFor(anchor) {
+    if (isExternalDetailsTarget()) {
+      var ch = (P.platform && P.platform.getCrossHostUrls)
+        ? P.platform.getCrossHostUrls(activeResolvedLayout)
+        : { githubSiteUrl: 'https://thippeswammy.github.io/' };
+      var base = String(ch.githubSiteUrl || 'https://thippeswammy.github.io/');
+      if (base.charAt(base.length - 1) !== '/') base += '/';
+      return base + '?open=details#' + encodeURIComponent(anchor);
+    }
     return withView('index.html?open=details#' + encodeURIComponent(anchor));
+  }
+
+  function applyDetailsLinkAttrs(el, anchor) {
+    if (!el) return;
+    el.setAttribute('href', detailsHrefFor(anchor));
+    el.setAttribute('data-anchor', anchor);
+    if (isExternalDetailsTarget()) {
+      el.setAttribute('target', '_blank');
+      el.setAttribute('rel', 'noopener');
+    } else {
+      el.removeAttribute('target');
+      el.removeAttribute('rel');
+    }
   }
 
   var activePlatformId = 'github';
@@ -126,6 +158,7 @@
   function syncShowreelChrome(portfolio, layoutData) {
     if (!P.platform || !P.platform.resolveLayout) return;
     var resolved = P.platform.resolveLayout(layoutData);
+    activeResolvedLayout = resolved;
     activeViewQuery = resolved.explicitQuery;
     activePlatformId = resolved.platformId;
     document.documentElement.setAttribute('data-platform', resolved.platformId);
@@ -147,7 +180,7 @@
     }
     items.push('<a href="' + esc(withView('showreel.html')) + '" class="active" aria-current="page">Showreel</a>');
 
-    var featuredNavIds = { 'huggingface': true, 'cv-ml': true, 'robotics': true, 'more-work': true, 'publication': true };
+    var featuredNavIds = { 'huggingface': true, 'github-directory': true, 'cv-ml': true, 'robotics': true, 'more-work': true, 'publication': true };
     resolved.sections.forEach(function (sec) {
       if (!featuredNavIds[sec.id] || sec.showInNav === false) return;
       items.push('<a href="' + esc(withView('index.html#' + sec.id)) + '">' + esc(sec.navLabel || sec.title || sec.id) + '</a>');
@@ -599,7 +632,6 @@
       var pr = state.list[pIdx];
       var dIdx = wrap(demoIndex || 0, pr.demos.length);
       var demo = pr.demos[dIdx];
-      var exactHref = detailsHrefFor(pr.anchor);
 
       card.projIdx = pIdx;
       card.demoIdx = dIdx;
@@ -634,8 +666,7 @@
       }
 
       card.titleEl.textContent = pr.title;
-      card.titleLinkEl.setAttribute('href', exactHref);
-      card.titleLinkEl.setAttribute('data-anchor', pr.anchor);
+      applyDetailsLinkAttrs(card.titleLinkEl, pr.anchor);
       card.descEl.textContent = pr.summary || pr.title;
 
       card.tagsEl.innerHTML = (pr.tags || []).map(function (t) {
@@ -649,8 +680,7 @@
         card.repoLinkEl.style.display = 'none';
       }
 
-      card.detailsCtaEl.setAttribute('href', exactHref);
-      card.detailsCtaEl.setAttribute('data-anchor', pr.anchor);
+      applyDetailsLinkAttrs(card.detailsCtaEl, pr.anchor);
     }
 
     function applySlotAttributes() {
@@ -1195,7 +1225,7 @@
       if (detailLink) {
         var activePr = currentProject();
         if (activePr) {
-          detailLink.setAttribute('href', detailsHrefFor(activePr.anchor));
+          applyDetailsLinkAttrs(detailLink, activePr.anchor);
         }
         return;
       }
@@ -1419,12 +1449,16 @@
         var liveData = res[1] || { repos: {} };
         var layoutData = res[2];
         syncShowreelChrome(portfolio, layoutData);
-        if (portfolio && portfolio.appearance) {
-          if (typeof window.__fxApplyConfig === 'function') {
-            window.__fxApplyConfig(portfolio.appearance);
-          } else {
-            fallbackApplyTheme(portfolio.appearance);
-          }
+        var mergedAppearance = Object.assign(
+          {},
+          (portfolio && portfolio.appearance) || {},
+          (activeResolvedLayout && activeResolvedLayout.profile && activeResolvedLayout.profile.appearance) || {},
+          { platformId: activePlatformId }
+        );
+        if (typeof window.__fxApplyConfig === 'function') {
+          window.__fxApplyConfig(mergedAppearance);
+        } else {
+          fallbackApplyTheme(mergedAppearance);
         }
         var projects = buildProjectCatalog(portfolio, liveData, activePlatformId);
         mountShowreel(projects, portfolio);

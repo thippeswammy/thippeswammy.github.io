@@ -8,8 +8,10 @@
   var esc = P.esc;
   var getLiveRepo = P.getLiveRepo;
 
-  function buildHeroReelDemos(data, platformId) {
-    var picks = ['AutoSegmentor', 'ADAS-for-Indian-Road-Vehicle', 'DROID_slam', 'LaneLinesDetection', 'LaneMappingTool', 'MBD-dSPACE'];
+  var DEFAULT_REEL_REPOS = ['AutoSegmentor', 'ADAS-for-Indian-Road-Vehicle', 'DROID_slam', 'LaneLinesDetection', 'LaneMappingTool', 'MBD-dSPACE'];
+
+  function buildHeroReelDemos(data, platformId, reelRepos) {
+    var picks = Array.isArray(reelRepos) && reelRepos.length ? reelRepos : DEFAULT_REEL_REPOS;
     var allowedByRepo = Object.create(null);
     var isVis = function (o) {
       return (P.visibility && P.visibility.isProjectVisible) ? P.visibility.isProjectVisible(o, platformId) : P.isProjectVisible(o);
@@ -88,7 +90,7 @@
       var primaryCta = heroCfg.primaryCta || ctaOrder[0];
       var pill = heroCfg.contextPill || null;
 
-      var reelDemos = buildHeroReelDemos(d, ctx.platformId);
+      var reelDemos = buildHeroReelDemos(d, ctx.platformId, heroCfg.reelRepos);
       var hasHeroReel = reelDemos.length > 0 && window.MediaStage;
       if (hasHeroReel) {
         S.stageRegistry['stage-hero-reel'] = {
@@ -111,7 +113,8 @@
           h += '<div class="hero-context-pill h-anim">' + (ICON.huggingface || '') + '<span>' + esc(pill.label) + '</span></div>';
         }
       }
-      h += '<div class="eyebrow h-anim">' + esc(prof.eyebrow) + '</div>';
+      var eyebrowText = heroCfg.eyebrow || prof.eyebrow;
+      h += '<div class="eyebrow h-anim">' + esc(eyebrowText) + '</div>';
       h += '<h1 class="h-anim">' + esc(prof.headline) + '</h1>';
       h += '<p class="lead h-anim">' + prof.summary + '</p>';
       h += '<div class="btns h-anim">';

@@ -12,6 +12,8 @@
 
   var countRaf = null;
   var delegatedBound = false;
+  var activeMode = 'full';
+  var teaserSiteUrl = 'https://thippeswammy.github.io/';
 
   function resizeSmoothScroll() {
     if (S.lenis) {
@@ -91,7 +93,25 @@
     opts = opts || {};
     var store = P.activityStore;
     if (!store.hasAnyData()) return '';
+    activeMode = opts.mode === 'teaser' ? 'teaser' : 'full';
+    if (opts.siteUrl) teaserSiteUrl = String(opts.siteUrl);
     var hasPartHead = !!(opts.showHeader && P.cards && P.cards.partHead);
+    if (activeMode === 'teaser') {
+      var ghBase = teaserSiteUrl;
+      if (ghBase.charAt(ghBase.length - 1) !== '/') ghBase += '/';
+      var ghUser = store.getUserLogin ? store.getUserLogin() : 'thippeswammy';
+      var hT = '<section class="part activity-part activity-teaser-part' + (hasPartHead ? ' has-part-head' : '') + '" id="activity">';
+      if (hasPartHead) {
+        hT += P.cards.partHead(opts.num || '', opts.kicker || 'Open Source Pulse', opts.title || 'GitHub Activity', 'activity', opts.intro || '');
+      }
+      hT += '<div class="card gh-teaser-card reveal" id="gh-teaser-card">';
+      hT += '<div class="gh-pulse-wrap" id="gh-pulse-strip"></div>';
+      hT += '<div class="gh-pulse-actions">';
+      hT += '<a class="btn primary" href="' + esc(ghBase + '#activity') + '" target="_blank" rel="noopener">' + (P.ICON ? P.ICON.github : '') + 'Explore Full Heatmap &amp; Timeline ↗</a>';
+      hT += '<a class="btn" href="' + esc('https://github.com/' + ghUser) + '" target="_blank" rel="noopener">GitHub Profile ↗</a>';
+      hT += '</div></div></section>';
+      return hT;
+    }
     var h = '<section class="part activity-part' + (hasPartHead ? ' has-part-head' : '') + '" id="activity">';
     if (hasPartHead) {
       h += P.cards.partHead(opts.num || '', opts.kicker || 'Open Source Pulse', opts.title || 'GitHub Activity', 'activity', opts.intro || '');
@@ -175,8 +195,50 @@
     freshEl.title = 'Synced ' + new Date(bestTs).toLocaleString();
   }
 
+  function mountTeaser() {
+    var stripEl = document.getElementById('gh-pulse-strip');
+    if (!stripEl) return;
+    var store = P.activityStore;
+    var calMod = P.activityCalendar;
+    var lastPeriod = store.getPeriod('last');
+    var allPeriod = store.hasAllTimePeriod && store.hasAllTimePeriod() ? store.getPeriod('all') : null;
+    var lastCal = lastPeriod ? store.getActiveCalendar(lastPeriod) : null;
+    var parsedLast = lastCal && calMod ? calMod.unpack(lastCal) : null;
+    var lastTotal = parsedLast ? parsedLast.total : (lastPeriod && lastPeriod.totals ? lastPeriod.totals.all : 0);
+    var allTotal = 0;
+    if (allPeriod) {
+      allTotal = (allPeriod.totals && allPeriod.totals.all) || (allPeriod.calendar && allPeriod.calendar.total) || 0;
+    }
+    var bestStreak = parsedLast && parsedLast.bestStreak ? parsedLast.bestStreak.len : 0;
+    var activeDays = parsedLast ? parsedLast.activeDays : 0;
+    var scopes = (lastPeriod && lastPeriod.hasRichData && store.getOrgScopes) ? store.getOrgScopes(lastPeriod).filter(function (s) { return s.id !== 'all'; }) : [];
+
+    var h = '<div class="gh-pulse-kpis">';
+    h += '<div class="metric"><b>' + esc(Number(lastTotal || 0).toLocaleString()) + '</b><span>Contributions (12m)</span></div>';
+    if (allTotal > 0) {
+      h += '<div class="metric"><b>' + esc(Number(allTotal).toLocaleString()) + '</b><span>All-Time Total</span></div>';
+    }
+    h += '<div class="metric"><b>' + esc(Number(activeDays || 0).toLocaleString()) + '</b><span>Active Days (12m)</span></div>';
+    if (bestStreak > 0) {
+      h += '<div class="metric"><b>' + esc(bestStreak + 'd') + '</b><span>Best Streak (12m)</span></div>';
+    }
+    h += '</div>';
+    if (scopes.length) {
+      h += '<div class="gh-pulse-orgs" aria-label="Active GitHub organizations and scopes">';
+      scopes.slice(0, 6).forEach(function (sc) {
+        h += '<span class="g-prev-chip">' + esc(sc.label || sc.id) + (sc.total ? (' · ' + sc.total) : '') + '</span>';
+      });
+      h += '</div>';
+    }
+    stripEl.innerHTML = h;
+  }
+
   function mountPeriod(yearKey, opts) {
     opts = opts || {};
+    if (activeMode === 'teaser' || (!document.getElementById('gh-cal-scroll') && document.getElementById('gh-pulse-strip'))) {
+      mountTeaser();
+      return;
+    }
     var store = P.activityStore;
     var calMod = P.activityCalendar;
     var ovMod = P.activityOverview;
@@ -548,6 +610,10 @@
           updateFreshnessBadge(store.getPeriod(store.ui.year));
           return;
         }
+        if (activeMode === 'teaser' && document.getElementById('gh-teaser-card')) {
+          mountTeaser();
+          return;
+        }
         if (!existing) {
           var rl = S.resolvedLayout;
           var actCfg = rl && rl.sections && rl.sections.find(function (s) { return s.id === 'activity'; });
@@ -603,12 +669,15 @@
       render: function (ctx) {
         var hasActivity = !!(P.activityStore ? P.activityStore.hasAnyData() : (S.liveContribs && S.liveContribs.lastYear));
         if (!hasActivity) return null;
+        var mode = ctx.section.mode === 'teaser' ? 'teaser' : 'full';
         var html = renderSection({
+          mode: mode,
           showHeader: !!ctx.section.showHeader,
           num: ctx.num,
           kicker: ctx.section.kicker,
           title: ctx.section.title,
-          intro: ctx.section.intro
+          intro: ctx.section.intro,
+          siteUrl: (ctx.data && ctx.data.site) || (ctx.crossHost && ctx.crossHost.githubSiteUrl)
         });
         return html ? { html: html, children: [] } : null;
       }

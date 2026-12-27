@@ -21,11 +21,16 @@
     bgCycleSeconds: 14,
     bgEnabled: true
   };
-  var PREFS_KEY = 'portfolio_prefs_v3';
+  var activePlatformId = null;
+
+  function getPrefsKey() {
+    var pid = activePlatformId || root.getAttribute('data-platform') || 'github';
+    return 'portfolio_prefs_v4:' + pid;
+  }
 
   function loadUserPrefs() {
     try {
-      var raw = localStorage.getItem(PREFS_KEY);
+      var raw = localStorage.getItem(getPrefsKey());
       return raw ? JSON.parse(raw) : {};
     } catch (e) { return {}; }
   }
@@ -33,11 +38,11 @@
     try {
       var cur = loadUserPrefs();
       Object.keys(patch).forEach(function (k) { cur[k] = patch[k]; });
-      localStorage.setItem(PREFS_KEY, JSON.stringify(cur));
+      localStorage.setItem(getPrefsKey(), JSON.stringify(cur));
     } catch (e) {}
   }
   function clearUserPrefs() {
-    try { localStorage.removeItem(PREFS_KEY); } catch (e) {}
+    try { localStorage.removeItem(getPrefsKey()); } catch (e) {}
   }
   function getEffectivePrefs() {
     var u = loadUserPrefs();
@@ -445,7 +450,9 @@
       },
       applySiteDefaults: function (cfg) {
         if (!cfg || typeof cfg !== 'object') return;
-        Object.keys(cfg).forEach(function (k) { SITE_DEFAULTS[k] = cfg[k]; });
+        Object.keys(cfg).forEach(function (k) {
+          if (k !== 'platformId') SITE_DEFAULTS[k] = cfg[k];
+        });
         var fresh = getEffectivePrefs();
         holdMs = fresh.cycleSeconds * 1000;
         applyTheme(fresh.theme, false);
@@ -672,9 +679,15 @@
     });
   }
 
-  /* called by app.js once portfolio.json is loaded and rendered */
+  /* called by app.js / showreel.js once layout & portfolio.json are loaded */
   window.__fxApplyConfig = function (appearance) {
-    if (bgController && appearance) bgController.applySiteDefaults(appearance);
+    if (!appearance || typeof appearance !== 'object') return;
+    if (appearance.platformId) activePlatformId = String(appearance.platformId);
+    Object.keys(appearance).forEach(function (k) {
+      if (k !== 'platformId') SITE_DEFAULTS[k] = appearance[k];
+    });
+    if (bgController) bgController.applySiteDefaults(appearance);
+    else applyTheme(getEffectivePrefs().theme, false);
   };
   var interactionsBound = false;
   window.__fxAfterRender = function () {

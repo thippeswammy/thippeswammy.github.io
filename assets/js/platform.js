@@ -1,4 +1,4 @@
-/* Host-aware platform profile resolver, layout config normalizer, and unified visibility helpers.
+/* Host-aware platform profile resolver, layout config normalizer, cross-host anchor router, and unified visibility helpers.
    Reads data/layout.json to drive one shared codebase across GitHub Pages and Hugging Face Spaces. */
 (function (global) {
   'use strict';
@@ -6,8 +6,13 @@
   var P = global.Portfolio = global.Portfolio || {};
 
   var FALLBACK_LAYOUT = {
-    schemaVersion: 1,
+    schemaVersion: 2,
     defaultProfile: 'github',
+    crossHost: {
+      githubSiteUrl: 'https://thippeswammy.github.io/',
+      hfSpaceUrl: 'https://huggingface.co/spaces/Thippeswammy/portfolio',
+      hfProfileUrl: 'https://huggingface.co/Thippeswammy'
+    },
     hostDetection: {
       queryParam: 'view',
       aliases: {
@@ -26,8 +31,9 @@
     },
     sections: {
       hero: { module: 'hero', enabled: true, numbered: false, showInNav: false, showInOutline: false },
-      activity: { module: 'activity', enabled: true, numbered: false, showHeader: false, navLabel: 'Activity', outlineLabel: 'GitHub Activity', showInNav: true, showInOutline: true },
-      huggingface: { module: 'huggingface', enabled: true, numbered: true, kicker: 'Open Hub', title: 'Hugging Face Hub', navLabel: 'Hugging Face', outlineLabel: 'Hugging Face Hub', showInNav: true, showInOutline: true, hideHiddenProjectRepos: true },
+      activity: { module: 'activity', enabled: true, numbered: false, mode: 'full', showHeader: false, navLabel: 'Activity', outlineLabel: 'GitHub Activity', showInNav: true, showInOutline: true },
+      huggingface: { module: 'huggingface', enabled: true, numbered: true, mode: 'full', kicker: 'Open Hub', title: 'Hugging Face Hub', navLabel: 'Hugging Face', outlineLabel: 'Hugging Face Hub', defaultGroupOpen: 'collapsed', showInNav: true, showInOutline: true, hideHiddenProjectRepos: true },
+      'github-directory': { module: 'github-directory', enabled: false, numbered: true, mode: 'directory', kicker: 'Engineering Codebase', title: 'GitHub Projects & Robotics Index', navLabel: 'GitHub Projects', outlineLabel: 'GitHub Projects Index', showInNav: true, showInOutline: true },
       experience: { module: 'experience', enabled: true, numbered: true, kicker: 'Career', title: 'Experience', navLabel: 'Experience', outlineLabel: 'Experience', showInNav: true, showInOutline: true },
       'cv-ml': { module: 'project-part', partId: 'cv-ml', enabled: true, numbered: true, kicker: 'Projects', navLabel: 'CV & ML', outlineLabel: 'CV & ML', defaultGroupOpen: 'auto', showInNav: true, showInOutline: true },
       robotics: { module: 'project-part', partId: 'robotics', enabled: true, numbered: true, kicker: 'Projects', navLabel: 'Robotics', outlineLabel: 'Robotics', defaultGroupOpen: 'auto', showInNav: true, showInOutline: true },
@@ -43,17 +49,21 @@
     profiles: {
       github: {
         label: 'GitHub Pages',
-        order: ['hero', 'activity', 'experience', 'cv-ml', 'robotics', 'publication', 'more-work', 'huggingface', 'skills', 'education', 'contact'],
-        hero: { ctaOrder: ['resume', 'github', 'showreel', 'huggingface', 'linkedin', 'email'], primaryCta: 'resume', contextPill: null },
+        appearance: { defaultTheme: 'amber', defaultBgScene: 'highway', bgAutoCycle: true, bgCycleSeconds: 14, bgEnabled: true },
+        order: ['hero', 'activity', 'experience', 'publication', 'cv-ml', 'robotics', 'more-work', 'huggingface', 'skills', 'education', 'contact'],
+        hero: { ctaOrder: ['resume', 'github', 'showreel', 'huggingface', 'linkedin', 'email'], primaryCta: 'resume', contextPill: null, reelRepos: ['AutoSegmentor', 'ADAS-for-Indian-Road-Vehicle', 'DROID_slam', 'LaneLinesDetection', 'LaneMappingTool', 'MBD-dSPACE'] },
         huggingface: { showSpaceButton: true, showGitHubPagesButton: false },
-        sectionOverrides: { activity: { numbered: false, showHeader: false }, 'more-work': { defaultGroupOpen: 'collapsed' } }
+        sectionOverrides: { activity: { mode: 'full', numbered: false, showHeader: false }, huggingface: { mode: 'teaser' }, 'more-work': { defaultGroupOpen: 'collapsed' }, 'github-directory': { enabled: false } },
+        showreel: { detailsTarget: 'local' }
       },
       huggingface: {
         label: 'Hugging Face Space',
-        order: ['hero', 'huggingface', 'cv-ml', 'robotics', 'publication', 'more-work', 'experience', 'activity', 'skills', 'education', 'contact'],
-        hero: { ctaOrder: ['huggingface', 'resume', 'showreel', 'github', 'linkedin', 'email'], primaryCta: 'huggingface', contextPill: { label: 'Hugging Face Space · Live mirror of thippeswammy.github.io', url: 'https://thippeswammy.github.io/' } },
+        appearance: { defaultTheme: 'indigo', defaultBgScene: 'neural', bgAutoCycle: true, bgCycleSeconds: 14, bgEnabled: true },
+        order: ['hero', 'huggingface', 'publication', 'github-directory', 'activity', 'experience', 'skills', 'education', 'contact'],
+        hero: { ctaOrder: ['huggingface', 'showreel', 'resume', 'github', 'linkedin', 'email'], primaryCta: 'huggingface', eyebrow: 'Open Models · Autonomous Driving Datasets · Embodied AI', contextPill: { label: 'Hugging Face Hub Space · Full Code & Robotics Portfolio on GitHub Pages', url: 'https://thippeswammy.github.io/' }, reelRepos: ['ADAS-for-Indian-Road-Vehicle', 'AutoSegmentor', 'Comparative-Visual-Odometry', 'LaneLinesDetection', 'DROID_slam'] },
         huggingface: { showSpaceButton: false, showGitHubPagesButton: true },
-        sectionOverrides: { activity: { numbered: true, showHeader: true }, 'more-work': { defaultGroupOpen: 'collapsed' } }
+        sectionOverrides: { huggingface: { mode: 'full', defaultGroupOpen: 'open', showMediaPreviews: true, showUsageTabs: true, showSpacesGroup: true }, 'cv-ml': { enabled: false }, robotics: { enabled: false }, 'more-work': { enabled: false }, 'github-directory': { enabled: true, mode: 'directory' }, activity: { mode: 'teaser', numbered: true, showHeader: true } },
+        showreel: { detailsTarget: 'github' }
       }
     }
   };
@@ -158,12 +168,73 @@
     return true;
   }
 
-  function collectVisibleAnchors(portfolioData, platformId) {
+  function getCrossHostUrls(resolvedLayout) {
+    var rl = resolvedLayout || (P.state && P.state.resolvedLayout) || null;
+    var ch = (rl && rl.raw && rl.raw.crossHost) || FALLBACK_LAYOUT.crossHost;
+    return {
+      githubSiteUrl: ch.githubSiteUrl || FALLBACK_LAYOUT.crossHost.githubSiteUrl,
+      hfSpaceUrl: ch.hfSpaceUrl || FALLBACK_LAYOUT.crossHost.hfSpaceUrl,
+      hfProfileUrl: ch.hfProfileUrl || FALLBACK_LAYOUT.crossHost.hfProfileUrl
+    };
+  }
+
+  function collectAllProjectAnchors(portfolioData, platformId) {
     var map = Object.create(null);
     if (!portfolioData) return map;
     var slugFn = P.slug || function (s) {
       return String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
     };
+    function scanGroups(groups) {
+      (groups || []).forEach(function (g) {
+        var vis = (g.items || []).filter(function (it) { return isVisibleForPlatform(it, platformId); });
+        if (!vis.length) return;
+        if (g.id) map[g.id] = { kind: 'group', label: g.title || g.id };
+        vis.forEach(function (it) {
+          if (it.name) map['repo-' + slugFn(it.name)] = { kind: 'repo', label: it.name };
+        });
+      });
+    }
+    (portfolioData.parts || []).forEach(function (part) {
+      var visFeat = (part.featured || []).filter(function (f) { return isVisibleForPlatform(f, platformId); });
+      var visGrp = (part.groups || []).some(function (g) {
+        return (g.items || []).some(function (it) { return isVisibleForPlatform(it, platformId); });
+      });
+      if ((visFeat.length || visGrp) && part.id) {
+        map[part.id] = { kind: 'part', label: part.title || part.id };
+      }
+      visFeat.forEach(function (f) {
+        if (f.id) map[f.id] = { kind: 'featured', label: f.title || f.id };
+      });
+      scanGroups(part.groups);
+    });
+    if (portfolioData.more_work && portfolioData.more_work.groups) {
+      var hasMw = portfolioData.more_work.groups.some(function (g) {
+        return (g.items || []).some(function (it) { return isVisibleForPlatform(it, platformId); });
+      });
+      if (hasMw) map['more-work'] = { kind: 'part', label: 'More work' };
+      scanGroups(portfolioData.more_work.groups);
+    }
+    return map;
+  }
+
+  function collectVisibleAnchors(portfolioData, platformId, resolvedLayout) {
+    var map = Object.create(null);
+    if (!portfolioData) return map;
+    var slugFn = P.slug || function (s) {
+      return String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    };
+    var hasLayout = !!(resolvedLayout && Array.isArray(resolvedLayout.sections));
+    var enabledSectionIds = Object.create(null);
+    var enabledPartIds = Object.create(null);
+    if (hasLayout) {
+      resolvedLayout.sections.forEach(function (sec) {
+        if (!sec || sec.enabled === false) return;
+        enabledSectionIds[sec.id] = true;
+        if (sec.module === 'project-part') {
+          enabledPartIds[sec.partId || sec.id] = true;
+        }
+      });
+    }
     function scanGroups(groups) {
       (groups || []).forEach(function (g) {
         var vis = (g.items || []).filter(function (it) { return isVisibleForPlatform(it, platformId); });
@@ -175,19 +246,26 @@
       });
     }
     (portfolioData.parts || []).forEach(function (part) {
+      if (hasLayout && !enabledPartIds[part.id]) return;
       if (part.id) map[part.id] = true;
       (part.featured || []).forEach(function (f) {
         if (isVisibleForPlatform(f, platformId) && f.id) map[f.id] = true;
       });
       scanGroups(part.groups);
     });
-    if (portfolioData.more_work && portfolioData.more_work.groups) {
+    if (portfolioData.more_work && portfolioData.more_work.groups && (!hasLayout || enabledSectionIds['more-work'])) {
       map['more-work'] = true;
       scanGroups(portfolioData.more_work.groups);
     }
-    ['experience', 'publication', 'skills', 'education', 'certifications', 'huggingface', 'activity', 'contact'].forEach(function (id) {
-      map[id] = true;
+    if (hasLayout && enabledSectionIds['github-directory']) {
+      map['github-directory'] = true;
+    }
+    ['experience', 'publication', 'skills', 'education', 'huggingface', 'activity', 'contact'].forEach(function (id) {
+      if (!hasLayout || enabledSectionIds[id]) map[id] = true;
     });
+    if (!hasLayout || enabledSectionIds['education']) {
+      map['certifications'] = true;
+    }
     return map;
   }
 
@@ -195,16 +273,50 @@
     return String(anchor || '').replace(/^#/, '').trim();
   }
 
+  function resolveAnchorHref(anchor, opts) {
+    opts = opts || {};
+    var id = normalizeAnchorId(anchor);
+    if (!id) return null;
+    var vis = opts.visibleAnchors || (P.state && P.state.visibleAnchors) || null;
+    var allProj = opts.allProjectAnchors || (P.state && P.state.allProjectAnchors) || null;
+    var ch = getCrossHostUrls(opts.resolvedLayout);
+
+    if (vis && vis[id]) {
+      return { href: '#' + id, external: false, anchor: id };
+    }
+    if (allProj && allProj[id]) {
+      var entry = allProj[id];
+      var base = String(ch.githubSiteUrl || 'https://thippeswammy.github.io/');
+      if (base.charAt(base.length - 1) !== '/') base += '/';
+      if (entry && (entry.kind === 'featured' || entry.kind === 'repo')) {
+        return { href: base + '?open=details#' + encodeURIComponent(id), external: true, anchor: id };
+      }
+      return { href: base + '#' + encodeURIComponent(id), external: true, anchor: id };
+    }
+    if (id === 'activity') {
+      var ghBase = String(ch.githubSiteUrl || 'https://thippeswammy.github.io/');
+      if (ghBase.charAt(ghBase.length - 1) !== '/') ghBase += '/';
+      return { href: ghBase + '#activity', external: true, anchor: id };
+    }
+    if (id === 'huggingface' || /^hf-/.test(id)) {
+      return { href: ch.hfSpaceUrl, external: true, anchor: id };
+    }
+    return null;
+  }
+
   P.platform = {
     FALLBACK_LAYOUT: FALLBACK_LAYOUT,
     detectPlatform: detectPlatform,
     resolveLayout: resolveLayout,
-    appendViewQuery: appendViewQuery
+    appendViewQuery: appendViewQuery,
+    getCrossHostUrls: getCrossHostUrls,
+    resolveAnchorHref: resolveAnchorHref
   };
 
   P.visibility = {
     isProjectVisible: isVisibleForPlatform,
     isMediaAllowed: isMediaVisibleForPlatform,
+    collectAllProjectAnchors: collectAllProjectAnchors,
     collectVisibleAnchors: collectVisibleAnchors,
     isAnchorVisible: function (anchor, anchorMap) {
       var id = normalizeAnchorId(anchor);
