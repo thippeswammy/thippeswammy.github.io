@@ -54,6 +54,35 @@
 
   function shortTitle(t) { return String(t || '').split(':')[0]; }
 
+  function normalizeLinkUrl(url) {
+    var s = String(url || '').trim();
+    if (!s) return '';
+    return /^https?:\/\//i.test(s) ? s.replace(/\/+$/, '') : s;
+  }
+
+  function paperActionLabel(url) {
+    var s = String(url || '');
+    if (/ieeexplore\.ieee\.org/i.test(s)) return 'Paper (IEEE Xplore)';
+    if (/arxiv\.org/i.test(s)) return 'Paper (arXiv)';
+    if (/dl\.acm\.org/i.test(s)) return 'Paper (ACM DL)';
+    return 'Paper';
+  }
+
+  function isDatasetRelated(rel) {
+    if (!rel) return false;
+    if ((rel.hfUrls || []).some(function (h) { return /\/datasets\//i.test(h.url); })) return true;
+    var desc = (rel.raw && rel.raw.desc) || '';
+    return /\bdataset\b/i.test(desc) || /\bdataset\b/i.test(rel.title || '');
+  }
+
+  function pushUniqueLink(list, seen, link) {
+    if (!link || !link.url) return;
+    var key = normalizeLinkUrl(link.url);
+    if (!key || seen[key]) return;
+    seen[key] = true;
+    list.push(link);
+  }
+
   function renderFeature(p, idx, opts) {
     opts = opts || {};
     var platformId = opts.platformId || null;
@@ -85,6 +114,34 @@
     if (primaryRepo && featRunnerSources.indexOf(primaryRepo) === -1) featRunnerSources.unshift(primaryRepo);
     var featRunners = collectRunners(featRunnerSources);
 
+    var linkedPubs = (P.relations && P.relations.getProjectPublications)
+      ? P.relations.getProjectPublications(p.id, S.portfolioData)
+      : [];
+    var relatedProjs = (P.relations && P.relations.getRelatedProjects)
+      ? P.relations.getRelatedProjects(p.id, S.portfolioData, S.visibleAnchors)
+      : [];
+
+    var mergedLinks = [];
+    var seenLinkUrls = Object.create(null);
+    (p.links || []).forEach(function (l) { pushUniqueLink(mergedLinks, seenLinkUrls, l); });
+    linkedPubs.forEach(function (pub) {
+      if (pub.paperUrl) {
+        pushUniqueLink(mergedLinks, seenLinkUrls, { label: paperActionLabel(pub.paperUrl), url: pub.paperUrl });
+      }
+      if (pub.id) {
+        pushUniqueLink(mergedLinks, seenLinkUrls, { label: 'Publication', url: '#pub-' + pub.id });
+      }
+    });
+    relatedProjs.forEach(function (rel) {
+      if (rel.anchor) {
+        var relLbl = isDatasetRelated(rel) ? ('Dataset (' + rel.shortTitle + ')') : rel.shortTitle;
+        pushUniqueLink(mergedLinks, seenLinkUrls, { label: relLbl, url: '#' + rel.anchor });
+      }
+      (rel.hfUrls || []).forEach(function (hf) {
+        pushUniqueLink(mergedLinks, seenLinkUrls, { label: hf.label || ('HF Dataset (' + rel.shortTitle + ')'), url: hf.url });
+      });
+    });
+
     var hasShowreelDemo = demos.length > 0;
     var detailCfg = {
       id: stageId,
@@ -104,7 +161,7 @@
         bullets: p.bullets || [],
         metrics: p.metrics || [],
         tags: p.tags || [],
-        links: p.links || [],
+        links: mergedLinks,
         runners: featRunners,
         meta: primaryRepo ? renderMetaStrip(primaryRepo) : ''
       }
@@ -144,6 +201,19 @@
       ? (isDiagramOnly ? 'Architecture & Full Details →' : ('Demos & Full Details (' + demos.length + ') →'))
       : 'View Full Details →';
     h += '<p class="tagline">' + (p.tagline || p.short || '') + '</p>';
+    if (linkedPubs.length) {
+      linkedPubs.forEach(function (pub) {
+        var pubAnchor = '#pub-' + pub.id;
+        var shortPaperLbl = /ieeexplore\.ieee\.org/i.test(pub.paperUrl) ? 'IEEE Xplore' : (/arxiv\.org/i.test(pub.paperUrl) ? 'arXiv' : 'Read Paper');
+        h += '<div class="pub-callout">';
+        h += '<span class="pub-callout-badge">' + esc(pub.kind || 'Paper') + '</span>';
+        h += '<a class="pub-callout-link" href="' + esc(pubAnchor) + '">' + esc(pub.venue || pub.title) + ' →</a>';
+        if (pub.paperUrl) {
+          h += '<a class="pub-callout-ext" href="' + esc(pub.paperUrl) + '" target="_blank" rel="noopener">' + esc(shortPaperLbl) + ' ↗</a>';
+        }
+        h += '</div>';
+      });
+    }
     h += '<button type="button" class="mob-card-cta" data-open-detail="' + esc(detailId) + '">' + mobDetailLbl + '</button>';
     h += '<div class="mob-drawer">';
     if (hasStage && hasBullets) {
@@ -155,8 +225,8 @@
     h += renderFeatureTechLine(p.tags, 6);
     h += '<div class="f-links">';
     h += '<button type="button" class="link-btn primary-detail" data-open-detail="' + esc(detailId) + '">' + detailLbl + '</button>';
-    var featPages = (p.links || []).filter(function (l) { return isGithubPageUrl(l.url); });
-    var featOthers = (p.links || []).filter(function (l) { return !isGithubPageUrl(l.url); });
+    var featPages = mergedLinks.filter(function (l) { return isGithubPageUrl(l.url); });
+    var featOthers = mergedLinks.filter(function (l) { return !isGithubPageUrl(l.url); });
     featPages.forEach(function (l) { h += renderActionLink(l.label, l.url, ''); });
     featOthers.forEach(function (l) { h += renderActionLink(l.label, l.url, ''); });
     h += '</div>';
@@ -232,6 +302,36 @@
 
     var hasShowreelDemo = demos.length > 0;
     var repoAnchor = 'repo-' + slug(it.name);
+
+    var linkedPubs = (P.relations && P.relations.getProjectPublications)
+      ? P.relations.getProjectPublications(repoAnchor, S.portfolioData)
+      : [];
+    var relatedProjs = (P.relations && P.relations.getRelatedProjects)
+      ? P.relations.getRelatedProjects(repoAnchor, S.portfolioData, S.visibleAnchors)
+      : [];
+
+    var baseRepoLinks = [];
+    var seenRepoUrls = Object.create(null);
+    pageLinks.forEach(function (pl) { pushUniqueLink(baseRepoLinks, seenRepoUrls, { label: pl.label, url: pl.url, kind: 'page' }); });
+    repoLinks.forEach(function (rl) { pushUniqueLink(baseRepoLinks, seenRepoUrls, { label: rl.label, url: rl.url, kind: 'repo' }); });
+    (it.extraLinks || []).forEach(function (xl) { pushUniqueLink(baseRepoLinks, seenRepoUrls, { label: xl.label, url: xl.url, kind: 'ext' }); });
+
+    var relationLinks = [];
+    linkedPubs.forEach(function (pub) {
+      if (pub.paperUrl) {
+        pushUniqueLink(relationLinks, seenRepoUrls, { label: paperActionLabel(pub.paperUrl), url: pub.paperUrl, kind: 'ext' });
+      }
+      if (pub.id) {
+        pushUniqueLink(relationLinks, seenRepoUrls, { label: 'Publication', url: '#pub-' + pub.id, kind: 'inpage' });
+      }
+    });
+    relatedProjs.forEach(function (rel) {
+      if (rel.anchor) {
+        var relLabel = rel.relationRole === 'primary' ? ('Study: ' + rel.shortTitle) : rel.shortTitle;
+        pushUniqueLink(relationLinks, seenRepoUrls, { label: relLabel, url: '#' + rel.anchor, kind: 'inpage' });
+      }
+    });
+
     var detailCfg = {
       id: stageId,
       anchor: repoAnchor,
@@ -251,9 +351,7 @@
         bullets: it.bullets || [],
         metrics: (it.stats || []).map(function (s) { return { value: s.value, label: s.label }; }),
         tags: parseTechTags(it.tech),
-        links: pageLinks.map(function (pl) { return { label: pl.label, url: pl.url, kind: 'page' }; })
-          .concat(repoLinks.map(function (rl) { return { label: rl.label, url: rl.url, kind: 'repo' }; }))
-          .concat((it.extraLinks || []).map(function (xl) { return { label: xl.label, url: xl.url, kind: 'ext' }; })),
+        links: baseRepoLinks.concat(relationLinks),
         runners: runners
       }
     };
@@ -272,6 +370,8 @@
       runners: runners,
       repoLinks: repoLinks,
       pageLinks: pageLinks,
+      linkedPubs: linkedPubs,
+      relationLinks: relationLinks,
       stageId: stageId,
       detailId: detailId,
       hasStage: hasStage,
@@ -298,6 +398,9 @@
     if (ctx.live && ctx.live.stars > 0) h += '<span class="rc-pill">★ ' + ctx.live.stars + '</span>';
     if (ctx.live && ctx.live.archived) h += '<span class="rc-pill">Archived</span>';
     if (ctx.priv && !ctx.allowPriv) h += '<span class="rc-pill priv-note">Demo hidden</span>';
+    (ctx.linkedPubs || []).forEach(function (pub) {
+      h += '<a class="rc-pill pub-pill" href="#pub-' + esc(pub.id) + '" title="' + esc(pub.title) + '">' + esc(pub.venue || 'Published Paper') + '</a>';
+    });
     h += '</div></div>';
 
     h += '<div class="i-desc' + (isWide ? '' : ' clamp-3') + '">' + it.desc + '</div>';
@@ -382,6 +485,9 @@
     } else if (ctx.runners.length > 1) {
       h += '<button type="button" class="rc-btn runner" data-toggle-runners="' + esc(drawerId) + '">Runners (' + ctx.runners.length + ') ↓</button>';
     }
+    (ctx.relationLinks || []).forEach(function (rl) {
+      h += renderActionLink(rl.label, rl.url, 'rc-btn');
+    });
     h += '</div>';
     if (ctx.runners.length > 1) {
       h += '<div class="runner-drawer" id="' + esc(drawerId) + '">' + ctx.runners.map(function (rn) {

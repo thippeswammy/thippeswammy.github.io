@@ -627,8 +627,23 @@
       });
   }
 
+  function fetchBundle(key, url, prePromise, timeoutMs, required, validateFn) {
+    if (P.dataClient && typeof P.dataClient.fetchJson === 'function') {
+      return P.dataClient.fetchJson(key, url, {
+        prePromise: prePromise,
+        timeoutMs: timeoutMs || 8000,
+        required: !!required,
+        retries: required ? 2 : 1,
+        validate: validateFn
+      });
+    }
+    return fetchJsonTimed(url, prePromise, timeoutMs, required);
+  }
+
   function hydrateRichActivity(ghUrl) {
-    fetchJsonTimed('data/github_activity.json', null, 12000, false)
+    fetchBundle('github_activity', 'data/github_activity.json', null, 12000, false, function (d) {
+      return !!(d && d.periods);
+    })
       .then(function (actData) {
         if (!actData || !actData.periods) return;
         S.activityData = actData;
@@ -644,16 +659,60 @@
       });
   }
 
+  function hydrateLiveHf(data) {
+    if (!P.dataClient || typeof P.dataClient.refreshHfLive !== 'function' || !S.hfData) return;
+    P.dataClient.refreshHfLive(S.hfData, function (freshHf) {
+      if (!freshHf) return;
+      S.hfData = freshHf;
+      var secEl = document.getElementById('huggingface');
+      var rl = S.resolvedLayout;
+      if (!secEl || !rl || !P.sections) return;
+      var hfCfg = rl.sections && rl.sections.find(function (s) { return s.id === 'huggingface'; });
+      var mod = P.sections.get('huggingface');
+      if (!hfCfg || !mod) return;
+      var numEl = secEl.querySelector('.part-num');
+      var res = mod.render({
+        data: data,
+        section: hfCfg,
+        profile: rl.profile,
+        platformId: rl.platformId,
+        explicitQuery: rl.explicitQuery,
+        visibleAnchors: S.visibleAnchors,
+        num: numEl ? numEl.textContent : ''
+      });
+      if (res && res.html) {
+        var tmp = document.createElement('div');
+        tmp.innerHTML = res.html;
+        var nextSec = tmp.firstElementChild;
+        if (nextSec) {
+          nextSec.querySelectorAll('.reveal').forEach(function (el) {
+            el.classList.add('revealed');
+            if (HAS_GSAP && !REDUCED) gsap.set(el, { opacity: 1, y: 0 });
+          });
+          secEl.replaceWith(nextSec);
+          if (S.lenis) setTimeout(function () { S.lenis.resize(); }, 60);
+          if (HAS_GSAP && window.ScrollTrigger) ScrollTrigger.refresh();
+        }
+      }
+    });
+  }
+
   function bootPortfolio() {
     if (booted) return;
     var pre = window.__BOOT_FETCH;
     window.__BOOT_FETCH = null;
-    Promise.all([
-      fetchJsonTimed('data/portfolio.json', pre && pre[0], 8000, true),
-      fetchJsonTimed('data/github_live.json', pre && pre[1], 8000, false),
-      fetchJsonTimed('data/hf_live.json', pre && pre[2], 8000, false),
-      fetchJsonTimed('data/layout.json', pre && pre[3], 8000, false)
-    ])
+    var manifestReady = (P.dataClient && typeof P.dataClient.fetchManifest === 'function')
+      ? P.dataClient.fetchManifest().catch(function () { return null; })
+      : Promise.resolve(null);
+
+    manifestReady.then(function () {
+      return Promise.all([
+        fetchBundle('portfolio', 'data/portfolio.json', pre && pre[0], 8000, true, function (d) { return !!(d && d.profile && d.parts); }),
+        fetchBundle('github_live', 'data/github_live.json', pre && pre[1], 8000, false, function (d) { return !!(d && d.repos); }),
+        fetchBundle('hf_live', 'data/hf_live.json', pre && pre[2], 8000, false, function (d) { return !!(d && Array.isArray(d.repos)); }),
+        fetchBundle('layout', 'data/layout.json', pre && pre[3], 8000, false, function (d) { return !!(d && d.profiles); })
+      ]);
+    })
       .then(function (results) {
         booted = true;
         allRevealedDone = false;
@@ -681,11 +740,17 @@
           revealAllNow();
           requestAnimationFrame(function () { goToHash(location.hash, { instant: true, openDetail: wantsDetail }); });
         }
-        // Hydrate 489KB rich activity hub asynchronously after first paint (76% faster initial boot)
+        // Hydrate rich activity hub & optional live HF SWR after first paint
         if (typeof window.requestIdleCallback === 'function') {
-          window.requestIdleCallback(function () { hydrateRichActivity(ghUrl); }, { timeout: 900 });
+          window.requestIdleCallback(function () {
+            hydrateRichActivity(ghUrl);
+            hydrateLiveHf(data);
+          }, { timeout: 900 });
         } else {
-          setTimeout(function () { hydrateRichActivity(ghUrl); }, 120);
+          setTimeout(function () {
+            hydrateRichActivity(ghUrl);
+            hydrateLiveHf(data);
+          }, 120);
         }
       })
       .catch(function (err) {

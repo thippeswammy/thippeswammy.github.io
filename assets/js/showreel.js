@@ -1385,15 +1385,35 @@
       });
   }
 
+  function fetchShowreelBundle(key, url, prePromise, required, validateFn) {
+    var dc = window.Portfolio && window.Portfolio.dataClient;
+    if (dc && typeof dc.fetchJson === 'function') {
+      return dc.fetchJson(key, url, {
+        prePromise: prePromise,
+        timeoutMs: 8000,
+        required: !!required,
+        retries: required ? 2 : 1,
+        validate: validateFn
+      });
+    }
+    return fetchJsonTimed(url, prePromise, 8000, required);
+  }
+
   function bootShowreel() {
     var pre = window.__BOOT_FETCH;
     window.__BOOT_FETCH = null;
+    var dc = window.Portfolio && window.Portfolio.dataClient;
+    var manifestReady = (dc && typeof dc.fetchManifest === 'function')
+      ? dc.fetchManifest().catch(function () { return null; })
+      : Promise.resolve(null);
 
-    Promise.all([
-      fetchJsonTimed('data/portfolio.json', pre && pre[0], 8000, true),
-      fetchJsonTimed('data/github_live.json', pre && pre[1], 8000, false),
-      fetchJsonTimed('data/layout.json', pre && pre[2], 8000, false)
-    ])
+    manifestReady.then(function () {
+      return Promise.all([
+        fetchShowreelBundle('portfolio', 'data/portfolio.json', pre && pre[0], true, function (d) { return !!(d && d.profile && d.parts); }),
+        fetchShowreelBundle('github_live', 'data/github_live.json', pre && pre[1], false, function (d) { return !!(d && d.repos); }),
+        fetchShowreelBundle('layout', 'data/layout.json', pre && pre[2], false, function (d) { return !!(d && d.profiles); })
+      ]);
+    })
       .then(function (res) {
         var portfolio = res[0];
         var liveData = res[1] || { repos: {} };

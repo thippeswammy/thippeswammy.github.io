@@ -215,35 +215,183 @@
     return hubPeriod;
   }
 
+  function unpackCalToMap(cal) {
+    var counts = Object.create(null);
+    var levels = Object.create(null);
+    if (!cal || !cal.from) return { counts: counts, levels: levels };
+    var fp = String(cal.from).split('-');
+    var curMs = Date.UTC(parseInt(fp[0], 10), parseInt(fp[1], 10) - 1, parseInt(fp[2], 10));
+    var rawCounts = typeof cal.counts === 'string' ? cal.counts.split(',') : (Array.isArray(cal.counts) ? cal.counts : []);
+    var rawLevels = String(cal.levels || '');
+    for (var i = 0; i < rawCounts.length; i++) {
+      var iso = new Date(curMs + i * 86400000).toISOString().slice(0, 10);
+      var cnt = parseInt(rawCounts[i], 10) || 0;
+      if (cnt > 0) counts[iso] = cnt;
+      if (i < rawLevels.length) levels[iso] = rawLevels.charAt(i);
+    }
+    return { counts: counts, levels: levels };
+  }
+
+  function packDateCountMap(startIso, endIso, countMap, preservedLevels) {
+    var sp = String(startIso).split('-'), ep = String(endIso).split('-');
+    var curMs = Date.UTC(parseInt(sp[0], 10), parseInt(sp[1], 10) - 1, parseInt(sp[2], 10));
+    var endMs = Date.UTC(parseInt(ep[0], 10), parseInt(ep[1], 10) - 1, parseInt(ep[2], 10));
+    var counts = [], nonzero = [], dates = [], sum = 0;
+    for (var ms = curMs; ms <= endMs; ms += 86400000) {
+      var iso = new Date(ms).toISOString().slice(0, 10);
+      var c = Math.max(0, parseInt(countMap[iso], 10) || 0);
+      dates.push(iso);
+      counts.push(c);
+      sum += c;
+      if (c > 0) nonzero.push(c);
+    }
+    var q1 = 1, q2 = 1, q3 = 1;
+    if (nonzero.length) {
+      var sorted = nonzero.slice().sort(function (a, b) { return a - b; });
+      q1 = sorted[Math.max(0, Math.floor(sorted.length * 0.25) - 1)];
+      q2 = sorted[Math.max(0, Math.floor(sorted.length * 0.50) - 1)];
+      q3 = sorted[Math.max(0, Math.floor(sorted.length * 0.75) - 1)];
+    }
+    var levels = dates.map(function (iso, idx) {
+      if (preservedLevels && preservedLevels[iso] != null && /^[0-4]$/.test(preservedLevels[iso])) {
+        return preservedLevels[iso];
+      }
+      var c = counts[idx];
+      if (c <= 0) return '0';
+      if (c <= q1) return '1';
+      if (c <= q2) return '2';
+      if (c <= q3) return '3';
+      return '4';
+    });
+    return {
+      total: sum,
+      from: startIso,
+      to: endIso,
+      counts: counts.join(','),
+      levels: levels.join('')
+    };
+  }
+
+  /**
+   * Delta-safe live public merge for rolling/current-year periods only.
+   * Never alters frozen past years, never overwrites hubPeriod.calendar blindly,
+   * and leaves calendarPrivate + totals.restricted 100% untouched.
+   */
+  function applyLivePublicDelta(period, liveCal) {
+    if (!period || !liveCal || !liveCal.from || !liveCal.to || liveCal.counts == null) return period;
+    if (period.frozen === true) return period;
+    var curYearStr = String(new Date().getFullYear());
+    if (period.key !== 'last' && period.key !== curYearStr) return period;
+    if (period.key !== 'last' && period.key !== 'all' && Number(period.key) < Number(curYearStr)) return period;
+
+    var snapPubCal = period.calendarPublic || period.calendar;
+    var snapAllCal = period.calendar;
+    if (!snapPubCal || !snapAllCal || !snapPubCal.from || !snapPubCal.to || !snapAllCal.from || !snapAllCal.to) {
+      return period;
+    }
+
+    var snapTo = snapPubCal.to;
+    var liveMap = unpackCalToMap(liveCal);
+    var pubMap = unpackCalToMap(snapPubCal);
+    var allMap = unpackCalToMap(snapAllCal);
+
+    var totalDelta = 0;
+    Object.keys(liveMap.counts).forEach(function (dt) {
+      if (dt < snapTo) return;
+      var liveCount = liveMap.counts[dt] || 0;
+      var snapPubCount = dt === snapTo ? (pubMap.counts[dt] || 0) : 0;
+      var delta = Math.max(0, liveCount - snapPubCount);
+      if (delta > 0) {
+        pubMap.counts[dt] = snapPubCount + delta;
+        allMap.counts[dt] = (allMap.counts[dt] || 0) + delta;
+        delete allMap.levels[dt];
+        totalDelta += delta;
+      }
+    });
+
+    var newEnd = liveCal.to > snapAllCal.to ? liveCal.to : snapAllCal.to;
+    if (totalDelta <= 0 && newEnd <= snapAllCal.to) return period;
+
+    var nextCalPublic = packDateCountMap(snapPubCal.from, newEnd, pubMap.counts, null);
+    var nextCalAll = packDateCountMap(snapAllCal.from, newEnd, allMap.counts, allMap.levels);
+    var prevTotals = period.totals || {};
+    var nextTotals = Object.assign({}, prevTotals, {
+      all: (prevTotals.all || 0) + totalDelta,
+      public: (prevTotals.public || 0) + totalDelta,
+      commits: (prevTotals.commits || 0) + totalDelta
+    });
+
+    return Object.assign({}, period, {
+      to: newEnd,
+      calendar: nextCalAll,
+      calendarPublic: nextCalPublic,
+      totals: nextTotals,
+      liveDeltaApplied: totalDelta
+    });
+  }
+
   function getPeriod(yearKey) {
     var key = yearKey || ui.year || 'last';
     var hub = getHubData();
     var hubPeriod = hub ? hydrateHubPeriod(hub, key) : null;
+    var curYearStr = String(new Date().getFullYear());
+    var hubTs = (hub && hub.generatedAt) ? Date.parse(hub.generatedAt) : 0;
+    var liveAllowed = !!(S.liveContribs && (!hubTs || !S.liveContribs.fetchedAt || S.liveContribs.fetchedAt >= hubTs));
+
     var liveCal = null;
-    if (S.liveContribs && key !== 'all') {
+    if (liveAllowed && key !== 'all') {
       liveCal = key === 'last'
         ? S.liveContribs.lastYear
         : (S.liveContribs.years && S.liveContribs.years[key]);
     }
-    var cal = hubPeriod ? hubPeriod.calendar : null;
-    if (liveCal && (!cal || liveCal.to > cal.to || (liveCal.to === cal.to && liveCal.total > cal.total))) {
-      cal = liveCal;
+
+    if (!hubPeriod) {
+      if (!liveCal) return null;
+      return {
+        key: key,
+        isAllTime: false,
+        frozen: key !== 'last' && key !== 'all' && Number(key) < Number(curYearStr),
+        from: liveCal.from || '',
+        to: liveCal.to || '',
+        calendar: liveCal,
+        calendarPublic: liveCal,
+        calendarPrivate: null,
+        matrixAll: null,
+        matrixPublic: null,
+        matrixPrivate: null,
+        totals: {
+          all: liveCal.total || 0,
+          public: liveCal.total || 0,
+          commits: 0,
+          prs: 0,
+          reviews: 0,
+          issues: 0,
+          createdRepos: 0,
+          restricted: 0
+        },
+        repos: [],
+        events: [],
+        privateEvents: [],
+        hasRichData: false
+      };
     }
-    if (!cal && !hubPeriod) return null;
-    return {
+
+    var isFrozen = !!(hubPeriod.frozen || (key !== 'last' && key !== 'all' && Number(key) < Number(curYearStr)));
+    var period = {
       key: key,
-      isAllTime: key === 'all' || !!(hubPeriod && hubPeriod.isAllTime),
-      from: (cal && cal.from) || (hubPeriod && hubPeriod.from) || '',
-      to: (cal && cal.to) || (hubPeriod && hubPeriod.to) || '',
-      calendar: cal,
-      calendarPublic: (hubPeriod && hubPeriod.calendarPublic) || cal,
-      calendarPrivate: (hubPeriod && hubPeriod.calendarPrivate) || null,
-      matrixAll: (hubPeriod && hubPeriod.matrixAll) || null,
-      matrixPublic: (hubPeriod && hubPeriod.matrixPublic) || null,
-      matrixPrivate: (hubPeriod && hubPeriod.matrixPrivate) || null,
-      totals: (hubPeriod && hubPeriod.totals) || {
-        all: cal ? cal.total : 0,
-        public: cal ? cal.total : 0,
+      isAllTime: key === 'all' || !!hubPeriod.isAllTime,
+      frozen: isFrozen,
+      from: (hubPeriod.calendar && hubPeriod.calendar.from) || hubPeriod.from || '',
+      to: (hubPeriod.calendar && hubPeriod.calendar.to) || hubPeriod.to || '',
+      calendar: hubPeriod.calendar || null,
+      calendarPublic: hubPeriod.calendarPublic || hubPeriod.calendar || null,
+      calendarPrivate: hubPeriod.calendarPrivate || null,
+      matrixAll: hubPeriod.matrixAll || null,
+      matrixPublic: hubPeriod.matrixPublic || null,
+      matrixPrivate: hubPeriod.matrixPrivate || null,
+      totals: hubPeriod.totals || {
+        all: hubPeriod.calendar ? hubPeriod.calendar.total : 0,
+        public: hubPeriod.calendarPublic ? hubPeriod.calendarPublic.total : 0,
         commits: 0,
         prs: 0,
         reviews: 0,
@@ -251,11 +399,16 @@
         createdRepos: 0,
         restricted: 0
       },
-      repos: (hubPeriod && Array.isArray(hubPeriod.repos)) ? hubPeriod.repos : [],
-      events: (hubPeriod && Array.isArray(hubPeriod.events)) ? hubPeriod.events : [],
-      privateEvents: (hubPeriod && Array.isArray(hubPeriod.privateEvents)) ? hubPeriod.privateEvents : [],
-      hasRichData: !!(hubPeriod && (hubPeriod.repos.length || hubPeriod.events.length || (hubPeriod.privateEvents && hubPeriod.privateEvents.length)))
+      repos: Array.isArray(hubPeriod.repos) ? hubPeriod.repos : [],
+      events: Array.isArray(hubPeriod.events) ? hubPeriod.events : [],
+      privateEvents: Array.isArray(hubPeriod.privateEvents) ? hubPeriod.privateEvents : [],
+      hasRichData: !!(hubPeriod.repos && hubPeriod.repos.length || (hubPeriod.events && hubPeriod.events.length) || (hubPeriod.privateEvents && hubPeriod.privateEvents.length))
     };
+
+    if (liveCal && !period.frozen && (key === 'last' || key === curYearStr)) {
+      period = applyLivePublicDelta(period, liveCal);
+    }
+    return period;
   }
 
   function getActiveCalendar(period) {
@@ -543,6 +696,7 @@
     getUserProfile: getUserProfile,
     getYearKeys: getYearKeys,
     getPeriod: getPeriod,
+    applyLivePublicDelta: applyLivePublicDelta,
     getActiveCalendar: getActiveCalendar,
     getActiveMatrix: getActiveMatrix,
     matchesOrg: matchesOrg,

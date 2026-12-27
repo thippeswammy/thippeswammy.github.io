@@ -4,8 +4,8 @@ on:
   push:
     branches: [master]
   schedule:
-    # Weekly refresh of live repo stars, push dates, manifests, and release runners
-    - cron: "0 4 * * 1"
+    # Refresh every 3 hours (fast because frozen past-year GitHub archives are reused)
+    - cron: "0 */3 * * *"
   workflow_dispatch: {}
 
 permissions:
@@ -27,15 +27,17 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Sync GitHub metadata, manifests & opted-in private demos
-        # If the GitHub API is down/rate-limited, deploy with the last committed data/github_live.json
+      - name: Sync GitHub, Hugging Face & build sync manifest
+        # Each sync falls back to the last committed data snapshot on API hiccup
         continue-on-error: true
         env:
           PORTFOLIO_SYNC_TOKEN: ${{ secrets.PORTFOLIO_SYNC_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          python3 script/sync_github_portfolio.py --out data/github_live.json --media-out media
-          python3 script/sync_github_activity.py --out data/github_activity.json
+          python3 script/sync_github_portfolio.py --out data/github_live.json --media-out media || echo "::warning::sync_github_portfolio.py failed; using committed snapshot"
+          python3 script/sync_github_activity.py --out data/github_activity.json || echo "::warning::sync_github_activity.py failed; using committed snapshot"
+          python3 script/sync_hf_portfolio.py --out data/hf_live.json || echo "::warning::sync_hf_portfolio.py failed; using committed snapshot"
+          python3 script/build_sync_manifest.py --out data/sync_manifest.json
 
       - name: Stage static GitHub Pages artifact
         run: |
@@ -51,16 +53,34 @@ jobs:
           python3 -c "
           import json, pathlib
           site = pathlib.Path('_site')
-          live = json.loads((site / 'data/github_live.json').read_text())
+          live_path = site / 'data/github_live.json'
+          live = json.loads(live_path.read_text())
           missing = []
+          pruned = 0
           for rk, r in live.get('repos', {}).items():
+              kept = []
               for d in r.get('demos', []):
-                  for k in ('src', 'poster', 'fullUrl'):
+                  src = d.get('src') or ''
+                  if src and not src.startswith(('http://', 'https://')) and not (site / src).exists():
+                      if src.startswith('media/private/'):
+                          pruned += 1
+                          continue
+                      missing.append((rk, 'src', src))
+                  for k in ('poster', 'fullUrl'):
                       v = d.get(k) or ''
                       if v and not v.startswith(('http://', 'https://')) and not (site / v).exists():
-                          missing.append((rk, k, v))
+                          if v.startswith('media/private/'):
+                              d.pop(k, None)
+                          else:
+                              missing.append((rk, k, v))
+                  kept.append(d)
+              r['demos'] = kept
+          if pruned:
+              live_path.write_text(json.dumps(live, indent=2) + '\n', encoding='utf-8')
+              print(f'::warning::Pruned {pruned} unmirrored private demo(s) from _site/data/github_live.json (set PORTFOLIO_SYNC_TOKEN secret to mirror private demos in CI)')
           assert not missing, f'Missing staged relative media files: {missing}'
-          print('Verified all relative media paths in _site/')
+          assert (site / 'data/sync_manifest.json').exists(), 'Missing _site/data/sync_manifest.json'
+          print('Verified all relative media paths and sync_manifest.json in _site/')
           "
           ls -lh _site/ _site/data/
 

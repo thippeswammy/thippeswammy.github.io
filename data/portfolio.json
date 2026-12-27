@@ -280,12 +280,8 @@
           ],
           "tags": ["Visual odometry", "SLAM", "DPVO", "DF-VO", "ORB-SLAM", "Jetson Xavier NX", "RTK-GNSS", "KITTI"],
           "links": [
-            { "label": "Paper section", "url": "#publication" },
-            { "label": "IEEE Xplore", "url": "https://ieeexplore.ieee.org/abstract/document/11766505/" },
             { "label": "Project page", "url": "https://thippeswammy.github.io/Comparative-Visual-Odometry/" },
-            { "label": "Paper Codebase (Comparative-Visual-Odometry)", "url": "https://github.com/thippeswammy/Comparative-Visual-Odometry" },
-            { "label": "Dataset (GITAM-Campus-AV)", "url": "https://github.com/GITAM-MURTI-SDVLab/GITAM-Campus-AV" },
-            { "label": "HF Dataset (SDVLab)", "url": "https://huggingface.co/datasets/SDVLab/GITAM-Campus-AV" }
+            { "label": "Paper Codebase (Comparative-Visual-Odometry)", "url": "https://github.com/thippeswammy/Comparative-Visual-Odometry" }
           ]
         },
         {
@@ -527,21 +523,21 @@
       ]
     }
   ],
-  "publication": {
-    "title": "Vision-Based Odometry: Comparative Analysis on Standard and Custom Datasets for Resource-Limited Vehicle Platforms",
-    "authors": "N Sai Pranay Kumar, <b>Thippeswamy K S</b>, Dr. Prithvi Sekhar Pagala",
-    "venue": "2026 IEEE DISCOVER, Puttur",
-    "url": "https://ieeexplore.ieee.org/abstract/document/11766505/",
-    "abstract": "Introduces the Custom GITAM Dataset, a campus-scale visual odometry benchmark recorded on an autonomous ground vehicle with camera, LiDAR and GNSS. The paper compares five monocular VO approaches (feature-based, optical-flow and deep-learning) on KITTI and on this dataset. It measures trajectory accuracy, drift and compute cost on an NVIDIA Jetson Xavier NX, using RTK-GNSS as the reference.",
-    "links": [
-      { "label": "IEEE Xplore", "url": "https://ieeexplore.ieee.org/abstract/document/11766505/" },
-      { "label": "Results & Demos", "url": "#vo-benchmark" },
-      { "label": "Project page", "url": "https://thippeswammy.github.io/Comparative-Visual-Odometry/" },
-      { "label": "Paper Codebase", "url": "https://github.com/thippeswammy/Comparative-Visual-Odometry" },
-      { "label": "GITAM-Campus-AV Dataset", "url": "https://github.com/GITAM-MURTI-SDVLab/GITAM-Campus-AV" },
-      { "label": "Hugging Face Dataset", "url": "https://huggingface.co/datasets/SDVLab/GITAM-Campus-AV" }
-    ]
-  },
+  "publications": [
+    {
+      "id": "ieee-discover-2026-vo",
+      "title": "Vision-Based Odometry: Comparative Analysis on Standard and Custom Datasets for Resource-Limited Vehicle Platforms",
+      "authors": "N Sai Pranay Kumar, <b>Thippeswamy K S</b>, Dr. Prithvi Sekhar Pagala",
+      "venue": "2026 IEEE DISCOVER, Puttur",
+      "year": 2026,
+      "kind": "Conference Paper",
+      "paperUrl": "https://ieeexplore.ieee.org/abstract/document/11766505/",
+      "abstract": "Introduces the Custom GITAM Dataset, a campus-scale visual odometry benchmark recorded on an autonomous ground vehicle with camera, LiDAR and GNSS. The paper compares five monocular VO approaches (feature-based, optical-flow and deep-learning) on KITTI and on this dataset. It measures trajectory accuracy, drift and compute cost on an NVIDIA Jetson Xavier NX, using RTK-GNSS as the reference.",
+      "primaryProjectId": "vo-benchmark",
+      "relatedProjectIds": ["repo-gitam-campus-av"],
+      "extraLinks": []
+    }
+  ],
   "stack": [
     { "name": "Python", "logo": "python", "color": "3776AB" },
     { "name": "C++", "logo": "cplusplus", "color": "00599C" },

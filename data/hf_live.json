@@ -1,5 +1,11 @@
 {
-  "updatedAt": "2026-12-26T17:09:45+00:00",
+  "_meta": {
+    "schemaVersion": 3,
+    "source": "hf-api-sync",
+    "generatedAt": "2026-12-27T08:22:25Z",
+    "hash": "574ac42b"
+  },
+  "updatedAt": "2026-12-27T08:22:25+00:00",
   "username": "Thippeswammy",
   "spaceUrl": "https://huggingface.co/spaces/Thippeswammy/portfolio",
   "summary": {

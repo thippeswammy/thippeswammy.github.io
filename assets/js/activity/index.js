@@ -102,6 +102,10 @@
     h += '<span class="gh-total" id="gh-total">0</span>';
     h += '<span class="gh-stat-lbl" id="gh-stat-lbl">contributions</span>';
     h += '<span class="gh-period" id="gh-period"></span>';
+    h += '<span class="gh-fresh-wrap" id="gh-fresh-wrap" style="display:inline-flex;align-items:center;gap:5px">' +
+      '<span class="gh-period gh-freshness" id="gh-freshness" style="display:none" title="Last data sync"></span>' +
+      '<button type="button" class="gh-tk-btn gh-refresh-btn" id="gh-refresh-btn" data-gh-refresh title="Refresh live public contributions" aria-label="Refresh live public contributions">↻</button>' +
+    '</span>';
     h += copyBtn('activity', 'GitHub Activity');
     h += '</div>';
     h += '<div class="gh-top-ctrls">';
@@ -134,6 +138,41 @@
     h += '<div class="gh-hub-body" id="gh-hub-body"></div>';
     h += '</div></section>';
     return h;
+  }
+
+  function formatFreshnessFallback(ts) {
+    if (!ts || !isFinite(ts)) return '';
+    var sec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+    if (sec < 60) return 'Synced just now';
+    var min = Math.floor(sec / 60);
+    if (min < 60) return 'Synced ' + min + 'm ago';
+    var hr = Math.floor(min / 60);
+    if (hr < 24) return 'Synced ' + hr + 'h ago';
+    var day = Math.floor(hr / 24);
+    return 'Synced ' + day + 'd ago';
+  }
+
+  function updateFreshnessBadge(period) {
+    var freshEl = document.getElementById('gh-freshness');
+    if (!freshEl) return;
+    var hub = P.activityStore.getHubData();
+    var hubIso = hub && ((hub._meta && hub._meta.generatedAt) || hub.generatedAt);
+    var hubTs = hubIso ? Date.parse(hubIso) : 0;
+    var liveTs = (S.liveContribs && S.liveContribs.fetchedAt) ? Number(S.liveContribs.fetchedAt) : 0;
+    var bestTs = Math.max(isFinite(hubTs) ? hubTs : 0, isFinite(liveTs) ? liveTs : 0);
+    if (!bestTs) {
+      freshEl.style.display = 'none';
+      return;
+    }
+    var label = (P.dataClient && P.dataClient.formatFreshness)
+      ? P.dataClient.formatFreshness(bestTs)
+      : formatFreshnessFallback(bestTs);
+    if (period && period.liveDeltaApplied > 0) {
+      label += ' · +' + period.liveDeltaApplied + ' live';
+    }
+    freshEl.textContent = label;
+    freshEl.style.display = '';
+    freshEl.title = 'Synced ' + new Date(bestTs).toLocaleString();
   }
 
   function mountPeriod(yearKey, opts) {
@@ -201,6 +240,7 @@
       var dayLbl = ui.visibility === 'private' ? 'private active days' : (ui.visibility === 'public' ? 'public active days' : 'active days');
       periodEl.textContent = calMod.formatDateSpan(parsed.from, parsed.to) + ' · ' + parsed.activeDays.toLocaleString() + ' ' + dayLbl + (period.isAllTime ? '' : (' (' + activePct + '%)'));
     }
+    updateFreshnessBadge(period);
     animateNumber(totalEl, totals.displayTotal, opts.animate ? 600 : 0);
 
     // 1. Calendar (All-Time Lifetime Matrix OR 53-week Daily Heatmap) + Streaks
@@ -437,6 +477,14 @@
         P.activityMarquee.step(parts[0], parseInt(parts[1], 10) || 1);
         return;
       }
+
+      var refreshBtn = e.target.closest('[data-gh-refresh]');
+      if (refreshBtn) {
+        e.preventDefault();
+        var ghUrl = global.__portfolioGhUrl || ('https://github.com/' + store.getUserLogin());
+        fetchLiveContributions(ghUrl, true);
+        return;
+      }
     });
 
     document.addEventListener('keydown', function (e) {
@@ -459,15 +507,28 @@
     });
   }
 
-  var LIVE_CONTRIBS_TTL_MS = 6 * 60 * 60 * 1000; // 6 hours
+  var LIVE_CONTRIBS_TTL_MS = 15 * 60 * 1000; // 15 minutes
+
+  function setRefreshLoading(loading) {
+    var btn = document.getElementById('gh-refresh-btn');
+    if (!btn) return;
+    btn.disabled = !!loading;
+    btn.setAttribute('aria-busy', loading ? 'true' : 'false');
+    btn.style.opacity = loading ? '0.55' : '';
+  }
 
   function fetchLiveContributions(githubUrl, force) {
     var store = P.activityStore;
     var ghUser = store.extractGhUsername(githubUrl);
     if (!ghUser || !global.fetch) return;
-    if (!force && S.liveContribs && S.liveContribs.fetchedAt && (Date.now() - S.liveContribs.fetchedAt) < LIVE_CONTRIBS_TTL_MS) {
+    var hub = store.getHubData();
+    var hubTs = (hub && hub.generatedAt) ? Date.parse(hub.generatedAt) : 0;
+    var isStaleVsHub = !!(hubTs && S.liveContribs && S.liveContribs.fetchedAt && S.liveContribs.fetchedAt < hubTs);
+    if (!force && !isStaleVsHub && S.liveContribs && S.liveContribs.fetchedAt && (Date.now() - S.liveContribs.fetchedAt) < LIVE_CONTRIBS_TTL_MS) {
+      updateFreshnessBadge(store.getPeriod(store.ui.year));
       return;
     }
+    setRefreshLoading(true);
     var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
     var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 10000) : null;
     fetch('https://github-contributions-api.jogruber.de/v4/' + encodeURIComponent(ghUser), {
@@ -479,11 +540,14 @@
         var fresh = store.normalizeLiveApiPayload(doc);
         if (!fresh) return;
         var prevLast = S.liveContribs && S.liveContribs.lastYear;
-        var unchanged = !!(prevLast && fresh.lastYear && prevLast.total === fresh.lastYear.total && prevLast.to === fresh.lastYear.to);
+        var unchanged = !force && !!(prevLast && fresh.lastYear && prevLast.total === fresh.lastYear.total && prevLast.to === fresh.lastYear.to);
         S.liveContribs = fresh;
         try { localStorage.setItem('gh_live_contribs_v2:' + ghUser, JSON.stringify(fresh)); } catch (e) {}
         var existing = document.getElementById('activity');
-        if (existing && unchanged) return;
+        if (existing && unchanged) {
+          updateFreshnessBadge(store.getPeriod(store.ui.year));
+          return;
+        }
         if (!existing) {
           var rl = S.resolvedLayout;
           var actCfg = rl && rl.sections && rl.sections.find(function (s) { return s.id === 'activity'; });
@@ -517,7 +581,10 @@
         mountPeriod(store.ui.year, { animate: false });
       })
       .catch(function () {})
-      .finally(function () { if (timer) clearTimeout(timer); });
+      .finally(function () {
+        if (timer) clearTimeout(timer);
+        setRefreshLoading(false);
+      });
   }
 
   P.activity = {

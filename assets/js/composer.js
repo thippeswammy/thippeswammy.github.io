@@ -52,6 +52,10 @@
     var resolved = P.platform.resolveLayout(layoutCfg || S.layoutData);
     S.resolvedLayout = resolved;
     S.visibleAnchors = P.visibility.collectVisibleAnchors(data, resolved.platformId);
+    S.portfolioData = data;
+    if (P.relations && P.relations.buildIndex) {
+      P.relations.buildIndex(data);
+    }
 
     // Tag document root with active platform profile for CSS/debugging/inspection
     document.documentElement.setAttribute('data-platform', resolved.platformId);

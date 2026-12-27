@@ -11,6 +11,15 @@
 .gh-stat-lbl { font-family: var(--font-h); font-size: clamp(15px, 1.35vw, 17.5px); font-weight: 600; color: var(--text); }
 .gh-period { font-family: var(--mono); font-size: 11.3px; color: #cbd5e1; padding: 4px 10px; border-radius: 99px;
   background: rgba(var(--accent-rgb), .12); border: 1px solid rgba(var(--accent-rgb), .3); white-space: nowrap; }
+.gh-freshness { font-family: var(--mono); font-size: 10.6px; color: var(--muted); padding: 3px 9px; border-radius: 99px;
+  background: rgba(255, 255, 255, .035); border: 1px solid rgba(255, 255, 255, .09); white-space: nowrap; align-self: center; }
+.gh-freshness:empty { display: none; }
+.gh-refresh-btn { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, .1); background: rgba(255, 255, 255, .03); color: var(--muted); font-size: 13px; line-height: 1;
+  cursor: pointer; align-self: center; transition: color .2s, background .2s, border-color .2s, transform .2s; }
+.gh-refresh-btn:hover { color: #fff; background: rgba(var(--accent-rgb), .18); border-color: rgba(var(--accent-rgb), .45); }
+.gh-refresh-btn.is-loading { color: var(--cyan); pointer-events: none; animation: ghSpin .8s linear infinite; }
+@keyframes ghSpin { to { transform: rotate(360deg); } }
 .gh-stat-row .copy { width: 28px; height: 28px; align-self: center; }
 
 .gh-years { display: inline-flex; align-items: center; gap: 4px; padding: 4px; border-radius: 12px; background: rgba(255, 255, 255, .03); border: 1px solid var(--border); overflow-x: auto; max-width: 100%; scrollbar-width: none; }
