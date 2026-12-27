@@ -8,12 +8,44 @@
   var esc = P.esc;
   var getLiveRepo = P.getLiveRepo;
 
-  function buildHeroReelDemos() {
+  function buildHeroReelDemos(data, platformId) {
     var picks = ['AutoSegmentor', 'ADAS-for-Indian-Road-Vehicle', 'DROID_slam', 'LaneLinesDetection', 'LaneMappingTool', 'MBD-dSPACE'];
+    var allowedByRepo = Object.create(null);
+    var isVis = function (o) {
+      return (P.visibility && P.visibility.isProjectVisible) ? P.visibility.isProjectVisible(o, platformId) : P.isProjectVisible(o);
+    };
+    var isMed = function (o, priv) {
+      return (P.visibility && P.visibility.isMediaAllowed) ? P.visibility.isMediaAllowed(o, priv, platformId) : P.isMediaAllowed(o, priv);
+    };
+    function registerEntry(entry) {
+      if (!entry) return;
+      var priv = P.isPrivateEntry(entry);
+      if (!isVis(entry) || !isMed(entry, priv)) return;
+      var keys = [];
+      if (entry.repo) keys.push(entry.repo);
+      if (entry.url && P.repoFromUrl) {
+        var r = P.repoFromUrl(entry.url);
+        if (r) keys.push(r);
+      }
+      if (entry.repos) keys = keys.concat(entry.repos);
+      if (entry.mediaRepos) keys = keys.concat(entry.mediaRepos);
+      keys.forEach(function (k) { if (k) allowedByRepo[k] = { allowPrivate: priv }; });
+    }
+    ((data && data.parts) || []).forEach(function (part) {
+      (part.featured || []).forEach(registerEntry);
+      (part.groups || []).forEach(function (g) { (g.items || []).forEach(registerEntry); });
+    });
+    if (data && data.more_work && data.more_work.groups) {
+      data.more_work.groups.forEach(function (g) { (g.items || []).forEach(registerEntry); });
+    }
+
     var out = [];
     picks.forEach(function (name) {
+      var gate = allowedByRepo[name];
+      if (!gate) return;
       var r = getLiveRepo(name);
-      if (!r || r.private || !r.demos || !r.demos.length) return;
+      if (!r || !r.demos || !r.demos.length) return;
+      if (r.private && !gate.allowPrivate) return;
       var firstVid = r.demos.find(function (d) { return d.type === 'video'; }) || r.demos[0];
       if (firstVid) {
         out.push(Object.assign({}, firstVid, { title: name + ' — ' + firstVid.title }));
@@ -56,7 +88,7 @@
       var primaryCta = heroCfg.primaryCta || ctaOrder[0];
       var pill = heroCfg.contextPill || null;
 
-      var reelDemos = buildHeroReelDemos();
+      var reelDemos = buildHeroReelDemos(d, ctx.platformId);
       var hasHeroReel = reelDemos.length > 0 && window.MediaStage;
       if (hasHeroReel) {
         S.stageRegistry['stage-hero-reel'] = {

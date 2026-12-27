@@ -29,15 +29,27 @@
     };
 
     var rawRepos = hf.repos || [];
-    var repos = opts.hideHiddenProjectRepos
-      ? rawRepos.filter(function (r) { return !r.portfolioAnchor || visCheck(r.portfolioAnchor); })
-      : rawRepos;
+    var hiddenRepoIds = Object.create(null);
+    var repos = rawRepos.filter(function (r) {
+      if (opts.hideHiddenProjectRepos && r.portfolioAnchor && !visCheck(r.portfolioAnchor)) {
+        if (r.id) hiddenRepoIds[r.id] = true;
+        return false;
+      }
+      return true;
+    });
     if (!repos.length) return '';
 
-    var cols = hf.collections || [];
-    var stats = hf.summary || {};
+    var rawCols = hf.collections || [];
+    var cols = rawCols.map(function (col) {
+      if (!opts.hideHiddenProjectRepos) return col;
+      var filteredItems = (col.items || []).filter(function (it) { return !hiddenRepoIds[it.id]; });
+      return Object.assign({}, col, { items: filteredItems });
+    }).filter(function (col) { return (col.items || []).length > 0; });
+
     var modelCnt = repos.filter(function (r) { return r.kind !== 'dataset'; }).length;
     var dsCnt = repos.filter(function (r) { return r.kind === 'dataset'; }).length;
+    var totalDownloads = repos.reduce(function (sum, r) { return sum + Number(r.downloads || 0); }, 0);
+    var totalLikes = repos.reduce(function (sum, r) { return sum + Number(r.likes || 0); }, 0);
     var profileUrl = (prof && prof.huggingface) || ('https://huggingface.co/' + (hf.username || 'Thippeswammy'));
     var siteUrl = opts.siteUrl || 'https://thippeswammy.github.io/';
     var showSpaceBtn = opts.showSpaceButton !== false && !!hf.spaceUrl;
@@ -62,9 +74,9 @@
     h += '<div class="hf-sum-kpis">';
     h += '<div class="metric"><b>' + esc(modelCnt) + '</b><span>Open Models</span></div>';
     h += '<div class="metric"><b>' + esc(dsCnt) + '</b><span>Datasets</span></div>';
-    h += '<div class="metric"><b>' + esc(stats.collections || cols.length) + '</b><span>Collections</span></div>';
-    h += '<div class="metric"><b>' + esc(fmtNum(stats.downloads || 0)) + '</b><span>30d Downloads</span></div>';
-    h += '<div class="metric"><b>' + esc(fmtNum(stats.likes || 0)) + '</b><span>Hub Likes</span></div>';
+    h += '<div class="metric"><b>' + esc(cols.length) + '</b><span>Collections</span></div>';
+    h += '<div class="metric"><b>' + esc(fmtNum(totalDownloads)) + '</b><span>30d Downloads</span></div>';
+    h += '<div class="metric"><b>' + esc(fmtNum(totalLikes)) + '</b><span>Hub Likes</span></div>';
     h += '</div></div>';
     h += '<div class="hf-sum-actions">';
     h += '<a class="btn primary" href="' + esc(profileUrl) + '" target="_blank" rel="noopener">' + (P.ICON ? P.ICON.huggingface : '') + 'Open HF Profile ↗</a>';
@@ -147,23 +159,33 @@
         var hf = P.state && P.state.hfData;
         if (!hf || !hf.repos || !hf.repos.length) return null;
         var hfProfile = (ctx.profile && ctx.profile.huggingface) || {};
+        var hideHidden = ctx.section.hideHiddenProjectRepos !== false;
         var html = renderSection(hf, P.cards.partHead, ctx.num, ctx.data && ctx.data.profile, {
           kicker: ctx.section.kicker,
           title: ctx.section.title,
           intro: ctx.section.intro,
-          hideHiddenProjectRepos: !!ctx.section.hideHiddenProjectRepos,
+          hideHiddenProjectRepos: hideHidden,
           showSpaceButton: hfProfile.showSpaceButton !== false,
           showGitHubPagesButton: !!hfProfile.showGitHubPagesButton,
           siteUrl: ctx.data && ctx.data.site,
           visibleAnchors: ctx.visibleAnchors
         });
         if (!html) return null;
-        var visibleCount = ctx.section.hideHiddenProjectRepos
-          ? hf.repos.filter(function (r) { return !r.portfolioAnchor || P.visibility.isAnchorVisible(r.portfolioAnchor, ctx.visibleAnchors); }).length
-          : hf.repos.length;
-        var hfKids = [{ id: 'hf-matrix', label: 'Models & Datasets (' + visibleCount + ')' }];
-        if (hf.collections && hf.collections.length) {
-          hfKids.push({ id: 'hf-collections', label: 'Collections (' + hf.collections.length + ')' });
+        var hiddenIds = Object.create(null);
+        var visibleRepos = hf.repos.filter(function (r) {
+          if (hideHidden && r.portfolioAnchor && !P.visibility.isAnchorVisible(r.portfolioAnchor, ctx.visibleAnchors)) {
+            if (r.id) hiddenIds[r.id] = true;
+            return false;
+          }
+          return true;
+        });
+        var visibleCols = (hf.collections || []).filter(function (col) {
+          if (!hideHidden) return true;
+          return (col.items || []).some(function (it) { return !hiddenIds[it.id]; });
+        });
+        var hfKids = [{ id: 'hf-matrix', label: 'Models & Datasets (' + visibleRepos.length + ')' }];
+        if (visibleCols.length) {
+          hfKids.push({ id: 'hf-collections', label: 'Collections (' + visibleCols.length + ')' });
         }
         return {
           html: html,

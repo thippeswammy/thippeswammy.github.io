@@ -868,21 +868,6 @@
       ],
       "runners": []
     },
-    "InfratrackAdas": {
-      "name": "InfratrackAdas",
-      "owner": "thippeswammy",
-      "private": true,
-      "archived": false,
-      "stars": 1,
-      "language": "C++",
-      "pushedAt": "2026-12-26",
-      "defaultBranch": "master",
-      "htmlUrl": "",
-      "homepage": "",
-      "demos": [],
-      "runners": [],
-      "demoHiddenByDefault": true
-    },
     "JarvisControlSystem": {
       "name": "JarvisControlSystem",
       "owner": "thippeswammy",

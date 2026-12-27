@@ -50,7 +50,7 @@
       "outlineLabel": "Hugging Face Hub",
       "showInNav": true,
       "showInOutline": true,
-      "hideHiddenProjectRepos": false
+      "hideHiddenProjectRepos": true
     },
     "experience": {
       "module": "experience",

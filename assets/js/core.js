@@ -78,16 +78,24 @@
     return false;
   }
 
-  function isProjectVisible(obj) {
+  function isProjectVisible(obj, platformId) {
+    var pid = platformId || (P.state.resolvedLayout && P.state.resolvedLayout.platformId) || null;
+    if (P.visibility && P.visibility.isProjectVisible) {
+      return P.visibility.isProjectVisible(obj, pid);
+    }
     if (!obj) return false;
     if (obj.showProject === false || obj.hidden === true) return false;
     if (obj.visibility && obj.visibility.showProject === false) return false;
     return true;
   }
 
-  function isMediaAllowed(obj, priv) {
+  function isMediaAllowed(obj, priv, platformId) {
+    var pid = platformId || (P.state.resolvedLayout && P.state.resolvedLayout.platformId) || null;
+    if (P.visibility && P.visibility.isMediaAllowed) {
+      return P.visibility.isMediaAllowed(obj, priv, pid);
+    }
     // Hierarchical visibility gate: if the project itself is hidden, its demos are always off
-    if (!isProjectVisible(obj)) return false;
+    if (!isProjectVisible(obj, pid)) return false;
     var sd = (obj.visibility && typeof obj.visibility.showDemo === 'boolean') ? obj.visibility.showDemo : obj.showDemo;
     if (sd === false) return false;
     if (priv && sd !== true) return false;

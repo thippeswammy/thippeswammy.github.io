@@ -134,6 +134,26 @@ def build_portfolio_anchor_map(portfolio: dict) -> dict[str, str]:
             anchors.setdefault(f"{DEFAULT_OWNER}/{ref}".lower(), anchor)
             anchors.setdefault(ref.lower(), anchor)
 
+    def _slug(s: str) -> str:
+        return re.sub(r"[^a-z0-9]+", "-", str(s or "").lower()).strip("-")
+
+    def bind_group_items(groups: list[dict]):
+        for g in groups:
+            gid = g.get("id")
+            for it in g.get("items", []):
+                if not _is_visible_project(it):
+                    continue
+                aid = it.get("id") or (f"repo-{_slug(it['name'])}" if it.get("name") else gid)
+                bind(_repo_key_from_url(it.get("url", "")) or it.get("repo"), aid)
+                for r in it.get("mediaRepos", []):
+                    bind(r, aid)
+                for sec in it.get("repoSections", []):
+                    bind(_repo_key_from_url(sec.get("url", "")), aid)
+                for a in it.get("also", []):
+                    if not _is_visible_project(a):
+                        continue
+                    bind(_repo_key_from_url(a.get("url", "")) or a.get("repo"), aid)
+
     for part in portfolio.get("parts", []):
         for f in part.get("featured", []):
             if not _is_visible_project(f):
@@ -144,23 +164,9 @@ def build_portfolio_anchor_map(portfolio: dict) -> dict[str, str]:
                 bind(r, aid)
             for lnk in f.get("links", []):
                 bind(_repo_key_from_url(lnk.get("url", "")), aid)
-        for g in part.get("groups", []):
-            gid = g.get("id")
-            for it in g.get("items", []):
-                if not _is_visible_project(it):
-                    continue
-                aid = it.get("id") or gid
-                bind(_repo_key_from_url(it.get("url", "")) or it.get("repo"), aid)
-                for r in it.get("mediaRepos", []):
-                    bind(r, aid)
+        bind_group_items(part.get("groups", []))
 
-    for g in portfolio.get("more_work", {}).get("groups", []):
-        gid = g.get("id")
-        for it in g.get("items", []):
-            if not _is_visible_project(it):
-                continue
-            aid = it.get("id") or gid
-            bind(_repo_key_from_url(it.get("url", "")) or it.get("repo"), aid)
+    bind_group_items(portfolio.get("more_work", {}).get("groups", []))
 
     pub = portfolio.get("publication") or {}
     for lnk in pub.get("links", []):
