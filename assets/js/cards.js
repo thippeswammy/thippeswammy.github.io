@@ -85,12 +85,12 @@
     if (primaryRepo && featRunnerSources.indexOf(primaryRepo) === -1) featRunnerSources.unshift(primaryRepo);
     var featRunners = collectRunners(featRunnerSources);
 
-    var hasVideoDemo = demos.some(function (d) { return d.type === 'video'; });
+    var hasShowreelDemo = demos.length > 0;
     var detailCfg = {
       id: stageId,
       anchor: p.id,
       shareUrl: P.projectShareUrl ? P.projectShareUrl(p.id) : ('https://thippeswammy.github.io/p/' + p.id + '.html'),
-      showreelUrl: hasVideoDemo ? withViewQuery('showreel.html#' + p.id, explicitQuery) : '',
+      showreelUrl: hasShowreelDemo ? withViewQuery('showreel.html#' + p.id, explicitQuery) : '',
       title: p.title,
       badge: p.status ? p.status.label : '',
       repoUrl: primaryUrl,
@@ -187,14 +187,20 @@
     var visibleAlso = (it.also || []).filter(function (a) { return isVisible(a, platformId); });
     var mainRepo = repoFromUrl(it.url) || it.repo || (it.name && it.name.indexOf(' ') === -1 ? it.name : null);
     var mediaRepos = [];
+    var alsoPrivAllowed = false;
     if (mainRepo) mediaRepos.push(mainRepo);
     visibleAlso.forEach(function (a) {
+      var aPriv = isPrivateEntry(a);
+      if (!isMediaEnabled(a, aPriv, platformId)) return;
       var ar = repoFromUrl(a.url) || a.repo || (a.name && a.name.indexOf(' ') === -1 ? a.name : null);
-      if (ar && !isPrivateEntry(a)) mediaRepos.push(ar);
+      if (ar) {
+        mediaRepos.push(ar);
+        if (aPriv) alsoPrivAllowed = true;
+      }
     });
     if (it.mediaRepos) mediaRepos = mediaRepos.concat(it.mediaRepos);
 
-    var demos = allowMedia ? collectDemos(mediaRepos, allowPriv) : [];
+    var demos = allowMedia ? collectDemos(mediaRepos, allowPriv || alsoPrivAllowed) : [];
     if (allowMedia && it.diagram) {
       demos = demos.concat(buildDiagramSlides(it.diagram, it.name));
     }
@@ -224,13 +230,13 @@
       ? (allowPriv ? 'Private · Demo Enabled' : 'Private')
       : (isDiagramOnly ? 'Public · Architecture' : (live && live.language ? 'Public · ' + live.language : 'Public'));
 
-    var hasVideoDemo = demos.some(function (d) { return d.type === 'video'; });
+    var hasShowreelDemo = demos.length > 0;
     var repoAnchor = 'repo-' + slug(it.name);
     var detailCfg = {
       id: stageId,
       anchor: repoAnchor,
       shareUrl: P.projectShareUrl ? P.projectShareUrl(repoAnchor) : ('https://thippeswammy.github.io/p/' + repoAnchor + '.html'),
-      showreelUrl: hasVideoDemo ? withViewQuery('showreel.html#' + repoAnchor, explicitQuery) : '',
+      showreelUrl: hasShowreelDemo ? withViewQuery('showreel.html#' + repoAnchor, explicitQuery) : '',
       title: it.name + (visibleAlso.length ? ' · ' + visibleAlso.map(function (a) { return a.name; }).join(' · ') : ''),
       badge: badgeText,
       repoUrl: it.url || '',

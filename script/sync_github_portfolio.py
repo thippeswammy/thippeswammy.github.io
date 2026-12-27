@@ -130,55 +130,83 @@ def is_demo_opted_in(obj: dict, parent_visible: bool = True) -> bool:
     return obj.get("showDemo") is True
 
 
-def collect_repos(portfolio: dict) -> tuple[set[str], set[str]]:
-    """Return (all_repo_keys, opted_in_private_demo_repo_keys)."""
+def is_demo_allowed(obj: dict, parent_visible: bool = True) -> bool:
+    """Return True when media/demos are permitted for this visible project (respecting showDemo=False on public repos too)."""
+    if not parent_visible or not is_project_visible(obj):
+        return False
+    vis = obj.get("visibility")
+    sd = vis.get("showDemo") if (isinstance(vis, dict) and isinstance(vis.get("showDemo"), bool)) else obj.get("showDemo")
+    if sd is False:
+        return False
+    is_priv = bool(obj.get("private") or (isinstance(obj.get("status"), dict) and obj["status"].get("kind") == "private"))
+    if is_priv and sd is not True:
+        return False
+    return True
+
+
+def collect_repos(portfolio: dict) -> tuple[set[str], set[str], set[str]]:
+    """Return (visible_repo_keys, opted_in_private_demo_repo_keys, demo_allowed_repo_keys)."""
     repos: set[str] = set()
     opted_in: set[str] = set()
+    demo_allowed: set[str] = set()
 
-    def register(name: str | None, show_demo: bool = False):
+    def register(name: str | None, show_demo_priv: bool = False, allow_demo: bool = True):
         if not name:
             return
         repos.add(name)
-        if show_demo:
+        if show_demo_priv:
             opted_in.add(name)
+        if allow_demo:
+            demo_allowed.add(name)
 
     for part in portfolio.get("parts", []):
         for f in part.get("featured", []):
+            if not is_project_visible(f):
+                continue
             sd = is_demo_opted_in(f)
-            register(f.get("repo"), sd)
+            ad = is_demo_allowed(f)
+            register(f.get("repo"), sd, ad)
             for r in f.get("repos", []) + f.get("mediaRepos", []) + f.get("runnerRepos", []):
-                register(r, sd)
+                register(r, sd, ad)
             for l in f.get("links", []):
-                register(extract_repo_from_url(l.get("url", "")), sd)
+                register(extract_repo_from_url(l.get("url", "")), sd, ad)
         for g in part.get("groups", []):
             for it in g.get("items", []):
-                it_vis = is_project_visible(it)
+                if not is_project_visible(it):
+                    continue
                 sd = is_demo_opted_in(it)
+                ad = is_demo_allowed(it)
                 rname = extract_repo_from_url(it.get("url", "")) or it.get("repo") or (it.get("name") if " " not in it.get("name", "") else None)
-                register(rname, sd)
+                register(rname, sd, ad)
                 for r in it.get("mediaRepos", []) + it.get("runnerRepos", []):
-                    register(r, sd)
+                    register(r, sd, ad)
                 for sec in it.get("repoSections", []):
-                    register(extract_repo_from_url(sec.get("url", "")), sd)
+                    register(extract_repo_from_url(sec.get("url", "")), sd, ad)
                 for a in it.get("also", []):
+                    if not is_project_visible(a):
+                        continue
                     aname = extract_repo_from_url(a.get("url", "")) or a.get("repo") or (a.get("name") if " " not in a.get("name", "") else None)
-                    register(aname, is_demo_opted_in(a, parent_visible=it_vis))
+                    register(aname, is_demo_opted_in(a, parent_visible=True), is_demo_allowed(a, parent_visible=True))
 
     for g in portfolio.get("more_work", {}).get("groups", []):
         for it in g.get("items", []):
-            it_vis = is_project_visible(it)
+            if not is_project_visible(it):
+                continue
             sd = is_demo_opted_in(it)
+            ad = is_demo_allowed(it)
             rname = extract_repo_from_url(it.get("url", "")) or it.get("repo") or (it.get("name") if " " not in it.get("name", "") else None)
-            register(rname, sd)
+            register(rname, sd, ad)
             for r in it.get("mediaRepos", []):
-                register(r, sd)
+                register(r, sd, ad)
             for r in it.get("runnerRepos", []):
-                register(r, sd)
+                register(r, sd, ad)
             for a in it.get("also", []):
+                if not is_project_visible(a):
+                    continue
                 aname = extract_repo_from_url(a.get("url", "")) or a.get("repo") or (a.get("name") if " " not in a.get("name", "") else None)
-                register(aname, is_demo_opted_in(a, parent_visible=it_vis))
+                register(aname, is_demo_opted_in(a, parent_visible=True), is_demo_allowed(a, parent_visible=True))
 
-    return repos, opted_in
+    return repos, opted_in, demo_allowed
 
 
 def resolve_raw_url(owner: str, repo: str, branch: str, rel_path: str) -> str:
@@ -395,7 +423,7 @@ def main():
 
     token = get_token()
     portfolio = json.loads(Path(args.portfolio).read_text(encoding="utf-8"))
-    all_repos, opted_in_private = collect_repos(portfolio)
+    all_repos, opted_in_private, demo_allowed_repos = collect_repos(portfolio)
     media_out = Path(args.media_out)
 
     result = {
@@ -481,11 +509,20 @@ def main():
                             "ext": Path(name).suffix.lower().lstrip("."),
                         })
 
-        # Private repo privacy gate: disabled by default unless explicitly opted in
+        # Privacy & demo gate: scrub metadata on un-opted private repos and honor showDemo=False on public repos
         if is_private and repo_key not in opted_in_private:
+            entry["stars"] = 0
+            entry["language"] = ""
+            entry["pushedAt"] = ""
+            entry["defaultBranch"] = ""
             entry["demoHiddenByDefault"] = True
             result["repos"][repo_key] = entry
-            print(f"  [PRIV] {repo_key}: metadata only (demos disabled by default)")
+            print(f"  [PRIV] {repo_key}: scrubbed private entry (demos disabled by default)")
+            continue
+        if repo_key not in demo_allowed_repos:
+            entry["demoHiddenByDefault"] = True
+            result["repos"][repo_key] = entry
+            print(f"  [SKIP] {repo_key}: showDemo disabled in portfolio.json")
             continue
 
         # Fetch assets/portfolio/manifest.json

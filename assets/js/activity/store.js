@@ -162,10 +162,63 @@
     return Object.keys(set).sort(function (a, b) { return Number(b) - Number(a); });
   }
 
+  function hydrateRepoRecord(r, repoDict) {
+    if (!r || !repoDict) return r;
+    var k = r.nameWithOwner || r.name;
+    var meta = k && repoDict[k];
+    return meta ? Object.assign({}, meta, r) : r;
+  }
+
+  function hydrateHubPeriod(hub, key) {
+    var hubPeriod = hub && hub.periods ? hub.periods[key] : null;
+    if (!hubPeriod) return null;
+    if (hubPeriod._hydrated) return hubPeriod;
+
+    var repoDict = hub.repoDict || null;
+    if (key === 'all' && hubPeriod.derivedFromYears) {
+      var yearKeys = (Array.isArray(hub.years) ? hub.years : []).slice();
+      var byRepo = Object.create(null);
+      var allEvents = [];
+      var allPriv = [];
+      yearKeys.forEach(function (yr) {
+        var yp = hydrateHubPeriod(hub, yr);
+        if (!yp) return;
+        (yp.repos || []).forEach(function (r) {
+          var k = r.nameWithOwner || r.name;
+          if (!byRepo[k]) {
+            byRepo[k] = Object.assign({}, r);
+          } else {
+            byRepo[k].commits = (byRepo[k].commits || 0) + (r.commits || 0);
+            byRepo[k].prs = (byRepo[k].prs || 0) + (r.prs || 0);
+            byRepo[k].reviews = (byRepo[k].reviews || 0) + (r.reviews || 0);
+            byRepo[k].issues = (byRepo[k].issues || 0) + (r.issues || 0);
+            if ((r.stars || 0) > (byRepo[k].stars || 0)) byRepo[k].stars = r.stars;
+          }
+        });
+        if (Array.isArray(yp.events)) allEvents = allEvents.concat(yp.events);
+        if (Array.isArray(yp.privateEvents)) allPriv = allPriv.concat(yp.privateEvents);
+      });
+      allEvents.sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')); });
+      allPriv.sort(function (a, b) { return String(b.month || b.date || '').localeCompare(String(a.month || a.date || '')); });
+      hubPeriod.repos = Object.keys(byRepo).map(function (k) { return byRepo[k]; })
+        .sort(function (a, b) { return repoContribTotal(b) - repoContribTotal(a); });
+      hubPeriod.events = allEvents;
+      hubPeriod.privateEvents = allPriv;
+      hubPeriod._hydrated = true;
+      return hubPeriod;
+    }
+
+    if (repoDict && Array.isArray(hubPeriod.repos)) {
+      hubPeriod.repos = hubPeriod.repos.map(function (r) { return hydrateRepoRecord(r, repoDict); });
+    }
+    hubPeriod._hydrated = true;
+    return hubPeriod;
+  }
+
   function getPeriod(yearKey) {
     var key = yearKey || ui.year || 'last';
     var hub = getHubData();
-    var hubPeriod = hub && hub.periods ? hub.periods[key] : null;
+    var hubPeriod = hub ? hydrateHubPeriod(hub, key) : null;
     var liveCal = null;
     if (S.liveContribs && key !== 'all') {
       liveCal = key === 'last'

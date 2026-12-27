@@ -459,10 +459,15 @@
     });
   }
 
-  function fetchLiveContributions(githubUrl) {
+  var LIVE_CONTRIBS_TTL_MS = 6 * 60 * 60 * 1000; // 6 hours
+
+  function fetchLiveContributions(githubUrl, force) {
     var store = P.activityStore;
     var ghUser = store.extractGhUsername(githubUrl);
     if (!ghUser || !global.fetch) return;
+    if (!force && S.liveContribs && S.liveContribs.fetchedAt && (Date.now() - S.liveContribs.fetchedAt) < LIVE_CONTRIBS_TTL_MS) {
+      return;
+    }
     var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
     var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 10000) : null;
     fetch('https://github-contributions-api.jogruber.de/v4/' + encodeURIComponent(ghUser), {
@@ -473,9 +478,12 @@
       .then(function (doc) {
         var fresh = store.normalizeLiveApiPayload(doc);
         if (!fresh) return;
+        var prevLast = S.liveContribs && S.liveContribs.lastYear;
+        var unchanged = !!(prevLast && fresh.lastYear && prevLast.total === fresh.lastYear.total && prevLast.to === fresh.lastYear.to);
         S.liveContribs = fresh;
         try { localStorage.setItem('gh_live_contribs_v2:' + ghUser, JSON.stringify(fresh)); } catch (e) {}
         var existing = document.getElementById('activity');
+        if (existing && unchanged) return;
         if (!existing) {
           var rl = S.resolvedLayout;
           var actCfg = rl && rl.sections && rl.sections.find(function (s) { return s.id === 'activity'; });

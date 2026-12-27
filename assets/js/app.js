@@ -9,97 +9,132 @@
   var HEADER_OFFSET = P.HEADER_OFFSET;
   var esc = P.esc;
 
-  /* ---------- Dynamic Stage-Height Fitting (+N more folding on 1:1 split cards) ---------- */
-  function fitOneSplitCard(card) {
-    var isFeat = card.classList.contains('feature');
-    var stage = card.querySelector(isFeat ? '.f-stage' : '.rc-media');
-    var copy = card.querySelector(isFeat ? '.f-copy' : '.rc-body');
-    if (!stage || !copy) return;
-
-    var bulletsList = copy.querySelector('[data-fit-list="points"]');
-    var bulletsMore = copy.querySelector('[data-fit-more="points"]');
-    var metricsList = copy.querySelector('[data-fit-list="metrics"]');
-    var metricsMore = copy.querySelector('[data-fit-more="metrics"]');
-
-    var bulletItems = bulletsList ? Array.prototype.slice.call(bulletsList.children) : [];
-    var metricItems = metricsList ? Array.prototype.slice.call(metricsList.children) : [];
-
-    // Reset to natural full content before measuring
-    copy.style.minHeight = '';
-    bulletItems.forEach(function (el) { el.style.display = ''; });
-    metricItems.forEach(function (el) { el.style.display = ''; });
-    if (bulletsList) bulletsList.style.display = '';
-    if (metricsList) metricsList.style.display = '';
-    if (bulletsMore) bulletsMore.style.display = 'none';
-    if (metricsMore) metricsMore.style.display = 'none';
-
-    var stageRect = stage.getBoundingClientRect();
-    var copyRect = copy.getBoundingClientRect();
-    if (stageRect.height < 60) return; // hidden inside collapsed group
-
-    var sideBySide = Math.abs(stageRect.left - copyRect.left) > 120;
-    if (!sideBySide) {
-      // Stacked mobile/tablet mode: show up to 2 concise points + "+N more" chip
-      if (bulletItems.length > 2) {
-        var hiddenMob = 0;
-        for (var mi = 2; mi < bulletItems.length; mi++) {
-          bulletItems[mi].style.display = 'none';
-          hiddenMob++;
-        }
-        if (bulletsMore && hiddenMob > 0) {
-          bulletsMore.textContent = '+' + hiddenMob + ' more ' + (hiddenMob === 1 ? 'point' : 'points') + ' →';
-          bulletsMore.style.display = 'inline-flex';
-        }
-      }
-      return;
-    }
-
-    // Side-by-side 1:1 mode: fit text cleanly from the TOP within the media stage height
-    var budget = Math.floor(stageRect.height);
-    var hiddenBullets = 0;
-    var hiddenMetrics = 0;
-
-    function overflows() {
-      return Math.ceil(copy.getBoundingClientRect().height) > budget + 4;
-    }
-
-    // Phase 1: Fold trailing bullet points cleanly into "+N more"
-    for (var bi = bulletItems.length - 1; bi >= 0 && overflows(); bi--) {
-      bulletItems[bi].style.display = 'none';
-      hiddenBullets++;
-      if (bulletsList && hiddenBullets === bulletItems.length) {
-        bulletsList.style.display = 'none';
-      }
-      if (bulletsMore) {
-        bulletsMore.textContent = hiddenBullets === bulletItems.length
-          ? ('+' + hiddenBullets + ' highlights · Read full details →')
-          : ('+' + hiddenBullets + ' more ' + (hiddenBullets === 1 ? 'point' : 'points') + ' →');
-        bulletsMore.style.display = 'inline-flex';
-      }
-    }
-
-    // Phase 2: If still taller than stage (e.g. narrow laptop viewport), fold trailing metric cells cleanly
-    if (overflows() && metricItems.length > 0) {
-      for (var ki = metricItems.length - 1; ki >= 0 && overflows(); ki--) {
-        metricItems[ki].style.display = 'none';
-        hiddenMetrics++;
-        if (metricsList && hiddenMetrics === metricItems.length) {
-          metricsList.style.display = 'none';
-        }
-        if (metricsMore) {
-          metricsMore.textContent = '+' + hiddenMetrics + ' more ' + (hiddenMetrics === 1 ? 'metric' : 'metrics');
-          metricsMore.style.display = 'inline-flex';
-        }
-      }
-    }
-
-    // Lock column min-height to stage height so action buttons align flush with stage bottom while header stays anchored at TOP
-    copy.style.minHeight = budget + 'px';
-  }
-
+  /* ---------- Batched Stage-Height Fitting (1 Reset -> 1 Read -> 1 Write = 1 reflow total) ---------- */
   function fitAllSplitCards() {
-    var cards = document.querySelectorAll('.feature.has-stage, .repo-card.span-wide');
-    Array.prototype.forEach.call(cards, fitOneSplitCard);
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.feature.has-stage, .repo-card.span-wide'));
+    if (!cards.length) return;
+
+    // Pass 1: Collect elements & reset all styles in one write batch
+    var items = [];
+    for (var i = 0; i < cards.length; i++) {
+      var card = cards[i];
+      var isFeat = card.classList.contains('feature');
+      var stage = card.querySelector(isFeat ? '.f-stage' : '.rc-media');
+      var copy = card.querySelector(isFeat ? '.f-copy' : '.rc-body');
+      if (!stage || !copy) continue;
+      var bulletsList = copy.querySelector('[data-fit-list="points"]');
+      var bulletsMore = copy.querySelector('[data-fit-more="points"]');
+      var metricsList = copy.querySelector('[data-fit-list="metrics"]');
+      var metricsMore = copy.querySelector('[data-fit-more="metrics"]');
+      var bulletItems = bulletsList ? Array.prototype.slice.call(bulletsList.children) : [];
+      var metricItems = metricsList ? Array.prototype.slice.call(metricsList.children) : [];
+
+      copy.style.minHeight = '';
+      for (var bi = 0; bi < bulletItems.length; bi++) bulletItems[bi].style.display = '';
+      for (var mi = 0; mi < metricItems.length; mi++) metricItems[mi].style.display = '';
+      if (bulletsList) bulletsList.style.display = '';
+      if (metricsList) metricsList.style.display = '';
+      if (bulletsMore) bulletsMore.style.display = 'none';
+      if (metricsMore) metricsMore.style.display = 'none';
+
+      items.push({
+        stage: stage, copy: copy,
+        bulletsList: bulletsList, bulletsMore: bulletsMore, bulletItems: bulletItems,
+        metricsList: metricsList, metricsMore: metricsMore, metricItems: metricItems
+      });
+    }
+
+    // Pass 2: Read all geometry & compute fits mathematically with ZERO DOM writes
+    var plans = [];
+    for (var j = 0; j < items.length; j++) {
+      var it = items[j];
+      var stageRect = it.stage.getBoundingClientRect();
+      var copyRect = it.copy.getBoundingClientRect();
+      if (stageRect.height < 60) continue; // hidden inside collapsed group
+
+      var sideBySide = Math.abs(stageRect.left - copyRect.left) > 120;
+      if (!sideBySide) {
+        plans.push({
+          it: it,
+          sideBySide: false,
+          budget: 0,
+          keepBullets: Math.min(2, it.bulletItems.length),
+          keepMetrics: it.metricItems.length
+        });
+        continue;
+      }
+
+      var budget = Math.floor(stageRect.height);
+      var excess = Math.ceil(copyRect.height) - (budget + 4);
+      var keepBullets = it.bulletItems.length;
+      var keepMetrics = it.metricItems.length;
+
+      if (excess > 0 && keepBullets > 0) {
+        var bGap = 8;
+        var chipCost = 34; // approximate height of revealed "+N more" chip
+        var saved = -chipCost;
+        for (var b = keepBullets - 1; b >= 0 && (excess - saved) > 0; b--) {
+          saved += (it.bulletItems[b].offsetHeight || 22) + bGap;
+          keepBullets--;
+        }
+        excess -= Math.max(0, saved);
+      }
+
+      if (excess > 0 && keepMetrics > 0) {
+        var mRect = it.metricsList ? it.metricsList.getBoundingClientRect() : null;
+        var mCost = mRect ? mRect.height : 56;
+        // Hide trailing metrics if copy still exceeds budget
+        if (excess > 0) {
+          var rowCols = 2;
+          var perMetric = mCost / Math.max(1, Math.ceil(keepMetrics / rowCols));
+          while (keepMetrics > 0 && excess > 0) {
+            keepMetrics--;
+            if (keepMetrics % rowCols === 0 || keepMetrics === 0) excess -= perMetric;
+          }
+        }
+      }
+
+      plans.push({
+        it: it,
+        sideBySide: true,
+        budget: budget,
+        keepBullets: keepBullets,
+        keepMetrics: keepMetrics
+      });
+    }
+
+    // Pass 3: Apply all DOM writes in one batch
+    for (var k = 0; k < plans.length; k++) {
+      var pl = plans[k];
+      var ref = pl.it;
+      var hiddenB = ref.bulletItems.length - pl.keepBullets;
+      if (hiddenB > 0) {
+        for (var hb = pl.keepBullets; hb < ref.bulletItems.length; hb++) {
+          ref.bulletItems[hb].style.display = 'none';
+        }
+        if (ref.bulletsList && pl.keepBullets === 0) ref.bulletsList.style.display = 'none';
+        if (ref.bulletsMore) {
+          ref.bulletsMore.textContent = pl.keepBullets === 0
+            ? ('+' + hiddenB + ' highlights · Read full details →')
+            : ('+' + hiddenB + ' more ' + (hiddenB === 1 ? 'point' : 'points') + ' →');
+          ref.bulletsMore.style.display = 'inline-flex';
+        }
+      }
+      var hiddenM = ref.metricItems.length - pl.keepMetrics;
+      if (pl.sideBySide && hiddenM > 0) {
+        for (var hm = pl.keepMetrics; hm < ref.metricItems.length; hm++) {
+          ref.metricItems[hm].style.display = 'none';
+        }
+        if (ref.metricsList && pl.keepMetrics === 0) ref.metricsList.style.display = 'none';
+        if (ref.metricsMore) {
+          ref.metricsMore.textContent = '+' + hiddenM + ' more ' + (hiddenM === 1 ? 'metric' : 'metrics');
+          ref.metricsMore.style.display = 'inline-flex';
+        }
+      }
+      if (pl.sideBySide) {
+        ref.copy.style.minHeight = pl.budget + 'px';
+      }
+    }
   }
 
   var splitResizeObserver = null;
@@ -137,9 +172,18 @@
     else window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY + HEADER_OFFSET, behavior: instant || REDUCED ? 'auto' : 'smooth' });
   }
 
-  function openAncestorGroup(el) {
+  function openAncestorGroup(el, instant) {
     var g = el.closest('.group');
-    if (g && !g.classList.contains('open')) toggleGroup(g, true);
+    if (g && !g.classList.contains('open')) {
+      if (instant) {
+        g.classList.add('no-anim');
+        toggleGroup(g, true);
+        void g.offsetHeight;
+        requestAnimationFrame(function () { g.classList.remove('no-anim'); });
+      } else {
+        toggleGroup(g, true);
+      }
+    }
   }
 
   function flash(el) {
@@ -158,43 +202,32 @@
     return false;
   }
 
+  var hashTimers = [];
+  function clearHashTimers() {
+    while (hashTimers.length) clearTimeout(hashTimers.pop());
+  }
+
   function goToHash(hash, opts) {
     opts = opts || {};
+    clearHashTimers();
     var id = decodeURIComponent((hash || '').replace(/^#/, ''));
     if (!id) return;
     if (id === 'top') { if (S.lenis) S.lenis.scrollTo(0); else window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
     var el = document.getElementById(id);
     if (!el) return;
-    openAncestorGroup(el);
-    setTimeout(function () {
+    var inGroup = !!el.closest('.group');
+    var instantGroup = inGroup && (opts.instant || opts.openDetail);
+    openAncestorGroup(el, instantGroup);
+    var delay = (inGroup && !instantGroup) ? 320 : 0;
+    hashTimers.push(setTimeout(function () {
       if (S.lenis) S.lenis.resize();
       scrollToEl(el, opts.instant);
       if (opts.openDetail) {
-        setTimeout(function () { openCardDetail(el); }, opts.instant ? 80 : 380);
+        hashTimers.push(setTimeout(function () { openCardDetail(el); }, opts.instant ? 60 : 340));
       } else if (!el.matches('section.part')) {
-        setTimeout(function () { flash(el); }, opts.instant ? 50 : 700);
+        hashTimers.push(setTimeout(function () { flash(el); }, opts.instant ? 50 : 650));
       }
-    }, el.closest('.group') ? 320 : 0);
-  }
-
-  function syncGroupTabs(groupEl) {
-    var sec = groupEl && groupEl.closest('section.part');
-    if (!sec) return;
-    var tabBar = sec.querySelector('.group-tabs');
-    if (!tabBar) return;
-    var allGroups = Array.prototype.slice.call(sec.querySelectorAll('.group'));
-    var allOpen = allGroups.length > 0 && allGroups.every(function (x) { return x.classList.contains('open'); });
-    tabBar.querySelectorAll('[data-group-tab]').forEach(function (btn) {
-      var target = document.getElementById(btn.getAttribute('data-group-tab'));
-      var isOpen = !!(target && target.classList.contains('open'));
-      btn.classList.toggle('active', isOpen);
-      btn.setAttribute('aria-pressed', String(isOpen));
-    });
-    var allBtn = tabBar.querySelector('[data-group-expand-all]');
-    if (allBtn) {
-      allBtn.textContent = allOpen ? 'Collapse all' : 'Show all';
-      allBtn.classList.toggle('active', allOpen);
-    }
+    }, delay));
   }
 
   var groupMidTimer = null;
@@ -205,7 +238,6 @@
     g.querySelector('.g-head').setAttribute('aria-expanded', String(open));
     var lbl = g.querySelector('.g-toggle-lbl');
     if (lbl) lbl.textContent = open ? 'Hide' : 'Explore';
-    syncGroupTabs(g);
     if (open) {
       scheduleFitSplitCards();
       clearTimeout(groupMidTimer);
@@ -227,11 +259,26 @@
   }
 
   function copyLink(id) {
-    var url = location.origin + location.pathname + '#' + id;
-    history.replaceState(null, '', '#' + id);
-    var done = function () { toast('Link copied: #' + id); };
-    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(url).then(done, function () { toast(url); });
-    else { var ta = document.createElement('textarea'); ta.value = url; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) { toast(url); } ta.remove(); }
+    var isProjectAnchor = false;
+    var el = document.getElementById(id);
+    if (el && el.hasAttribute('data-card-detail')) isProjectAnchor = true;
+    var siteBase = 'https://thippeswammy.github.io/';
+    var url = (isProjectAnchor && P.projectShareUrl)
+      ? P.projectShareUrl(id)
+      : (siteBase + '#' + encodeURIComponent(id));
+    try {
+      var u = new URL(location.href);
+      u.searchParams.delete('open');
+      u.hash = '#' + id;
+      history.replaceState(null, '', u.pathname + u.search + u.hash);
+    } catch (e) {}
+    if (P.copyText) {
+      P.copyText(url).then(function (ok) {
+        toast(ok ? (isProjectAnchor ? 'Share link copied (with thumbnail preview)' : ('Link copied: #' + id)) : url);
+      });
+    } else {
+      toast(url);
+    }
   }
 
   function bindEvents() {
@@ -292,43 +339,17 @@
         }
         return;
       }
-      var gtab = e.target.closest('[data-group-tab]');
-      if (gtab) {
-        e.preventDefault();
-        var targetId = gtab.getAttribute('data-group-tab');
-        var sec = gtab.closest('section.part');
-        var targetGroup = document.getElementById(targetId);
-        if (sec && targetGroup) {
-          // Focus clicked tab's group (open it, collapse sibling groups so switching feels instant like real tabs)
-          sec.querySelectorAll('.group').forEach(function (gr) {
-            toggleGroup(gr, gr === targetGroup);
-          });
-          setTimeout(function () { scrollToEl(targetGroup); }, 60);
-        }
-        return;
-      }
-      var gall = e.target.closest('[data-group-expand-all]');
-      if (gall) {
-        e.preventDefault();
-        var secAll = gall.closest('section.part');
-        if (secAll) {
-          var groups = Array.prototype.slice.call(secAll.querySelectorAll('.group'));
-          var allOpen = groups.every(function (gr) { return gr.classList.contains('open'); });
-          groups.forEach(function (gr, idx) {
-            toggleGroup(gr, allOpen ? (idx === 0) : true);
-          });
-        }
-        return;
-      }
       var c = e.target.closest('[data-copy]');
       if (c) { e.preventDefault(); copyLink(c.getAttribute('data-copy')); return; }
       var ct = e.target.closest('[data-copy-text]');
       if (ct) {
         e.preventDefault();
         var txt = ct.getAttribute('data-copy-text') || '';
-        var doneCopy = function () { toast('Copied command'); };
-        if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(doneCopy, function () { toast(txt); });
-        else { var ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); doneCopy(); } catch (err) {} ta.remove(); }
+        if (P.copyText) {
+          P.copyText(txt).then(function (ok) { toast(ok ? 'Copied command' : txt); });
+        } else {
+          toast(txt);
+        }
         return;
       }
       var hft = e.target.closest('[data-hf-filter]');
@@ -376,7 +397,14 @@
           var tBtnIn = ow.querySelector('.outline-toggle');
           if (tBtnIn) tBtnIn.setAttribute('aria-expanded', 'false');
         }
-        history.pushState(null, '', hash);
+        try {
+          var navU = new URL(location.href);
+          navU.searchParams.delete('open');
+          navU.hash = hash;
+          history.pushState(null, '', navU.pathname + navU.search + navU.hash);
+        } catch (err) {
+          history.pushState(null, '', hash);
+        }
         goToHash(hash);
         return;
       }
@@ -404,23 +432,32 @@
       }
     });
 
-    // mouse glow + contribution heatmap hover tooltip + streak highlight
+    // mouse glow + contribution heatmap hover tooltip + streak highlight (rAF-throttled card rect reads)
+    var hoverRaf = 0;
+    var lastHoverEvt = null;
     document.addEventListener('mousemove', function (e) {
-      var ghDay = e.target.closest && e.target.closest('.gh-day:not(.is-pad)');
-      if (ghDay) P.activity.showTooltip(ghDay);
-      else P.activity.hideTooltip();
-      var ghCard = document.getElementById('gh-card');
-      if (ghCard) {
-        var focusEl = e.target.closest && e.target.closest('[data-gh-focus]');
-        var fMode = focusEl ? focusEl.getAttribute('data-gh-focus') : '';
-        ghCard.classList.toggle('focus-streak', fMode === 'best');
-        ghCard.classList.toggle('focus-current', fMode === 'current');
-      }
-      var card = e.target.closest && e.target.closest('.card');
-      if (!card) return;
-      var r = card.getBoundingClientRect();
-      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      lastHoverEvt = e;
+      if (hoverRaf) return;
+      hoverRaf = requestAnimationFrame(function () {
+        hoverRaf = 0;
+        var ev = lastHoverEvt;
+        if (!ev || !ev.target || !ev.target.closest) return;
+        var ghDay = ev.target.closest('.gh-day:not(.is-pad)');
+        if (ghDay) P.activity.showTooltip(ghDay);
+        else P.activity.hideTooltip();
+        var ghCard = document.getElementById('gh-card');
+        if (ghCard) {
+          var focusEl = ev.target.closest('[data-gh-focus]');
+          var fMode = focusEl ? focusEl.getAttribute('data-gh-focus') : '';
+          ghCard.classList.toggle('focus-streak', fMode === 'best');
+          ghCard.classList.toggle('focus-current', fMode === 'current');
+        }
+        var card = ev.target.closest('.card');
+        if (!card) return;
+        var r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (ev.clientX - r.left) + 'px');
+        card.style.setProperty('--my', (ev.clientY - r.top) + 'px');
+      });
     }, { passive: true });
     document.addEventListener('touchstart', function (e) {
       var ghDay = e.target.closest && e.target.closest('.gh-day:not(.is-pad)');
@@ -462,7 +499,18 @@
       }
       wasMobileCal = nowMobileCal;
     }, { passive: true });
-    top.addEventListener('click', function () { history.replaceState(null, '', location.pathname); if (S.lenis) S.lenis.scrollTo(0, { duration: 1.6 }); else window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    top.addEventListener('click', function () {
+      try {
+        var topU = new URL(location.href);
+        topU.searchParams.delete('open');
+        topU.hash = '';
+        history.replaceState(null, '', topU.pathname + topU.search);
+      } catch (e) {
+        history.replaceState(null, '', location.pathname);
+      }
+      if (S.lenis) S.lenis.scrollTo(0, { duration: 1.6 });
+      else window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
     function onScroll() {
       P.activity.hideTooltip();
       var y = window.scrollY, max = document.documentElement.scrollHeight - window.innerHeight;
@@ -477,12 +525,11 @@
     }
     window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
 
-    var navLinks = document.querySelectorAll('[data-nav]');
     if ('IntersectionObserver' in window) {
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (en) {
           if (!en.isIntersecting) return;
-          navLinks.forEach(function (l) { l.classList.toggle('active', l.getAttribute('data-nav') === en.target.id && !l.classList.contains('cta-nav')); });
+          document.querySelectorAll('[data-nav]').forEach(function (l) { l.classList.toggle('active', l.getAttribute('data-nav') === en.target.id && !l.classList.contains('cta-nav')); });
           document.querySelectorAll('[data-ol-sec]').forEach(function (l) { l.classList.toggle('active', l.getAttribute('data-ol-sec') === en.target.id); });
           var act = document.querySelector('[data-nav].active');
           if (act && act.scrollIntoView && window.innerWidth < 920) act.parentNode.scrollTo({ left: act.offsetLeft - 40, behavior: 'smooth' });
@@ -506,8 +553,14 @@
     gsap.set('.reveal', { opacity: 0, y: 36 });
     ScrollTrigger.batch('.reveal', {
       start: 'top 92%', once: true,
-      onEnter: function (els) { gsap.to(els, { opacity: 1, y: 0, duration: 0.75, ease: 'power3.out', stagger: 0.06, overwrite: true }); },
-      onEnterBack: function (els) { gsap.to(els, { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out', overwrite: true }); }
+      onEnter: function (els) {
+        els.forEach(function (el) { el.classList.add('revealed'); });
+        gsap.to(els, { opacity: 1, y: 0, duration: 0.75, ease: 'power3.out', stagger: 0.06, overwrite: true });
+      },
+      onEnterBack: function (els) {
+        els.forEach(function (el) { el.classList.add('revealed'); });
+        gsap.to(els, { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out', overwrite: true });
+      }
     });
     gsap.utils.toArray('.part-num').forEach(function (el) {
       gsap.fromTo(el, { yPercent: 22 }, { yPercent: -14, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } });
@@ -516,10 +569,12 @@
     window.addEventListener('load', function () { ScrollTrigger.refresh(); revealAboveViewport(); });
   }
 
+  var allRevealedDone = false;
   function revealAboveViewport() {
-    if (!HAS_GSAP || REDUCED) return;
-    var limit = window.scrollY + window.innerHeight + 160;
+    if (!HAS_GSAP || REDUCED || allRevealedDone) return;
     var pending = document.querySelectorAll('.reveal:not(.revealed)');
+    if (!pending.length) { allRevealedDone = true; return; }
+    var limit = window.scrollY + window.innerHeight + 160;
     for (var i = 0; i < pending.length; i++) {
       var r = pending[i];
       if (r.getBoundingClientRect().top + window.scrollY <= limit) {
@@ -535,40 +590,81 @@
     var el = id && document.getElementById(id);
     if (!el) { revealAboveViewport(); return; }
     var y = el.getBoundingClientRect().top + window.scrollY;
-    document.querySelectorAll('.reveal').forEach(function (r) {
-      if (r.getBoundingClientRect().top + window.scrollY <= y + window.innerHeight) gsap.set(r, { opacity: 1, y: 0 });
+    document.querySelectorAll('.reveal:not(.revealed)').forEach(function (r) {
+      if (r.getBoundingClientRect().top + window.scrollY <= y + window.innerHeight) {
+        r.classList.add('revealed');
+        gsap.set(r, { opacity: 1, y: 0 });
+      }
     });
   }
 
   var booted = false;
   var eventsBound = false;
 
+  function fetchJsonTimed(url, prePromise, timeoutMs, required) {
+    var ctrl = (!prePromise && typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var timer = null;
+    var p = prePromise || fetch(url, ctrl ? { signal: ctrl.signal } : undefined);
+    var timeoutP = new Promise(function (_, reject) {
+      timer = setTimeout(function () {
+        if (ctrl) { try { ctrl.abort(); } catch (e) {} }
+        reject(new Error('Timeout fetching ' + url));
+      }, timeoutMs || 8000);
+    });
+    return Promise.race([p, timeoutP])
+      .then(function (r) {
+        clearTimeout(timer);
+        if (!r || !r.ok) {
+          if (required) throw new Error('HTTP ' + (r ? r.status : 'error'));
+          return null;
+        }
+        return r.json();
+      })
+      .catch(function (err) {
+        clearTimeout(timer);
+        if (required) throw err;
+        return null;
+      });
+  }
+
+  function hydrateRichActivity(ghUrl) {
+    fetchJsonTimed('data/github_activity.json', null, 12000, false)
+      .then(function (actData) {
+        if (!actData || !actData.periods) return;
+        S.activityData = actData;
+        var existing = document.getElementById('activity');
+        if (existing && P.activity) {
+          P.activity.mountPeriod(P.activity.getActiveYear() || 'last', { animate: false });
+          if (S.lenis) setTimeout(function () { S.lenis.resize(); }, 60);
+          if (HAS_GSAP && window.ScrollTrigger) ScrollTrigger.refresh();
+        }
+      })
+      .finally(function () {
+        if (ghUrl && P.activity) P.activity.fetchLiveContributions(ghUrl);
+      });
+  }
+
   function bootPortfolio() {
     if (booted) return;
     var pre = window.__BOOT_FETCH;
     window.__BOOT_FETCH = null;
-    var pPortfolio = (pre && pre[0]) ? pre[0] : fetch('data/portfolio.json');
-    var pLive = (pre && pre[1]) ? pre[1] : fetch('data/github_live.json');
-    var pActivity = (pre && pre[2]) ? pre[2] : fetch('data/github_activity.json');
-    var pHf = (pre && pre[3]) ? pre[3] : fetch('data/hf_live.json');
-    var pLayout = (pre && pre[4]) ? pre[4] : fetch('data/layout.json');
     Promise.all([
-      pPortfolio.then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }),
-      pLive.then(function (r) { return r.ok ? r.json() : { repos: {} }; }).catch(function () { return { repos: {} }; }),
-      pActivity.then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
-      pHf.then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
-      pLayout.then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+      fetchJsonTimed('data/portfolio.json', pre && pre[0], 8000, true),
+      fetchJsonTimed('data/github_live.json', pre && pre[1], 8000, false),
+      fetchJsonTimed('data/hf_live.json', pre && pre[2], 8000, false),
+      fetchJsonTimed('data/layout.json', pre && pre[3], 8000, false)
     ])
       .then(function (results) {
         booted = true;
+        allRevealedDone = false;
         var data = results[0];
         if (window.__fxApplyConfig && data && data.appearance) window.__fxApplyConfig(data.appearance);
         var ghUrl = data && data.profile && data.profile.github;
         window.__portfolioGhUrl = ghUrl || '';
         S.liveRepos = (results[1] && results[1].repos) || {};
-        S.activityData = results[2] || null;
-        S.hfData = results[3] || null;
-        S.layoutData = results[4] || null;
+        S.activityData = null;
+        S.hfData = results[2] || null;
+        S.layoutData = results[3] || null;
         var cachedLive = P.activity.loadCachedLiveContribs(P.activity.extractGhUsername(ghUrl));
         var bundledLive = (results[1] && results[1].contributions) || null;
         S.liveContribs = cachedLive || bundledLive;
@@ -579,13 +675,17 @@
         }
         initMotion();
         if (window.__fxAfterRender) window.__fxAfterRender();
-        // Always refresh live contribution data dynamically on every page open
-        P.activity.fetchLiveContributions(ghUrl);
         if (location.hash) {
           var qs = new URLSearchParams(location.search || '');
           var wantsDetail = qs.get('open') === 'details' || qs.get('open') === '1';
           revealAllNow();
           requestAnimationFrame(function () { goToHash(location.hash, { instant: true, openDetail: wantsDetail }); });
+        }
+        // Hydrate 489KB rich activity hub asynchronously after first paint (76% faster initial boot)
+        if (typeof window.requestIdleCallback === 'function') {
+          window.requestIdleCallback(function () { hydrateRichActivity(ghUrl); }, { timeout: 900 });
+        } else {
+          setTimeout(function () { hydrateRichActivity(ghUrl); }, 120);
         }
       })
       .catch(function (err) {

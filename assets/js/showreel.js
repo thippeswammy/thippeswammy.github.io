@@ -31,19 +31,25 @@
     if (!obj) return false;
     return !!(obj.private || (obj.status && obj.status.kind === 'private'));
   };
-  var isProjectVisible = P.isProjectVisible || function (obj) {
+  function isProjectVisible(obj, platformId) {
+    if (P.visibility && P.visibility.isProjectVisible) {
+      return P.visibility.isProjectVisible(obj, platformId);
+    }
     if (!obj) return false;
     if (obj.showProject === false || obj.hidden === true) return false;
     if (obj.visibility && obj.visibility.showProject === false) return false;
     return true;
-  };
-  var isMediaAllowed = P.isMediaAllowed || function (obj, priv) {
-    if (!isProjectVisible(obj)) return false;
+  }
+  function isMediaAllowed(obj, priv, platformId) {
+    if (P.visibility && P.visibility.isMediaAllowed) {
+      return P.visibility.isMediaAllowed(obj, priv, platformId);
+    }
+    if (!isProjectVisible(obj, platformId)) return false;
     var sd = (obj.visibility && typeof obj.visibility.showDemo === 'boolean') ? obj.visibility.showDemo : obj.showDemo;
     if (sd === false) return false;
     if (priv && sd !== true) return false;
     return true;
-  };
+  }
   var buildDiagramSlides = P.buildDiagramSlides || function (diagram, fallbackTitle) {
     if (!diagram) return [];
     var list = Array.isArray(diagram) ? diagram : [diagram];
@@ -115,10 +121,13 @@
     return withView('index.html?open=details#' + encodeURIComponent(anchor));
   }
 
+  var activePlatformId = 'github';
+
   function syncShowreelChrome(portfolio, layoutData) {
     if (!P.platform || !P.platform.resolveLayout) return;
     var resolved = P.platform.resolveLayout(layoutData);
     activeViewQuery = resolved.explicitQuery;
+    activePlatformId = resolved.platformId;
     document.documentElement.setAttribute('data-platform', resolved.platformId);
 
     var brand = document.querySelector('header.top a.brand');
@@ -170,7 +179,7 @@
   }
 
   /* ---------- Dynamic Project + Demo Collection (Zero Hardcoding) ---------- */
-  function buildProjectCatalog(portfolio, liveData) {
+  function buildProjectCatalog(portfolio, liveData, platformId) {
     var liveRepos = (liveData && liveData.repos) || {};
     if (P.state) P.state.liveRepos = liveRepos;
 
@@ -200,22 +209,28 @@
 
     function pushGroupItems(groups, categoryId, categoryLabel) {
       (groups || []).forEach(function (g) {
-        (g.items || []).filter(isProjectVisible).forEach(function (it) {
+        (g.items || []).filter(function (it) { return isProjectVisible(it, platformId); }).forEach(function (it) {
           var priv = isPrivateEntry(it);
-          var allowMedia = isMediaAllowed(it, priv);
+          var allowMedia = isMediaAllowed(it, priv, platformId);
           if (!allowMedia) return;
           var allowPriv = priv && allowMedia;
-          var visibleAlso = (it.also || []).filter(isProjectVisible);
+          var visibleAlso = (it.also || []).filter(function (a) { return isProjectVisible(a, platformId); });
           var mainRepo = repoFromUrl(it.url) || it.repo || (it.name && it.name.indexOf(' ') === -1 ? it.name : null);
           var mediaRepos = [];
+          var alsoPrivAllowed = false;
           if (mainRepo) mediaRepos.push(mainRepo);
           visibleAlso.forEach(function (a) {
+            var aPriv = isPrivateEntry(a);
+            if (!isMediaAllowed(a, aPriv, platformId)) return;
             var ar = repoFromUrl(a.url) || a.repo || (a.name && a.name.indexOf(' ') === -1 ? a.name : null);
-            if (ar && !isPrivateEntry(a)) mediaRepos.push(ar);
+            if (ar) {
+              mediaRepos.push(ar);
+              if (aPriv) alsoPrivAllowed = true;
+            }
           });
           if (it.mediaRepos) mediaRepos = mediaRepos.concat(it.mediaRepos);
 
-          var demos = collectDemos(mediaRepos, allowPriv);
+          var demos = collectDemos(mediaRepos, allowPriv || alsoPrivAllowed);
           if (it.diagram) {
             demos = demos.concat(buildDiagramSlides(it.diagram, it.name));
           }
@@ -244,9 +259,9 @@
       var catId = part.id || slug(part.nav || part.title);
       var catLabel = part.nav || part.title;
 
-      (part.featured || []).filter(isProjectVisible).forEach(function (p) {
+      (part.featured || []).filter(function (p) { return isProjectVisible(p, platformId); }).forEach(function (p) {
         var priv = isPrivateEntry(p);
-        var allowMedia = isMediaAllowed(p, priv);
+        var allowMedia = isMediaAllowed(p, priv, platformId);
         if (!allowMedia) return;
         var allowPriv = priv && allowMedia;
         var repoList = [];
@@ -1118,16 +1133,12 @@
       var url = (P.showreelShareUrl)
         ? P.showreelShareUrl(pr.anchor)
         : ('https://thippeswammy.github.io/s/' + encodeURIComponent(pr.anchor) + '.html');
-      var done = function () { showToast('Showreel share link copied (with thumbnail preview)'); };
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(url).then(done, function () { showToast(url); });
+      if (P.copyText) {
+        P.copyText(url).then(function (ok) {
+          showToast(ok ? 'Showreel share link copied (with thumbnail preview)' : url);
+        });
       } else {
-        var ta = document.createElement('textarea');
-        ta.value = url;
-        document.body.appendChild(ta);
-        ta.select();
-        try { document.execCommand('copy'); done(); } catch (e) { showToast(url); }
-        ta.remove();
+        showToast(url);
       }
     }
 
@@ -1327,9 +1338,14 @@
         }
       } else if (state.isPlaying) {
         if (state.activeVideo) {
-          state.activeVideo.play().catch(function () {});
+          var v = state.activeVideo;
+          v.play().catch(function () {});
+          var dur = (v.duration && isFinite(v.duration)) ? Math.min(v.duration, MAX_VIDEO_PREVIEW_MS / 1000) : (MAX_VIDEO_PREVIEW_MS / 1000);
+          var remMs = Math.max(900, (dur - (v.currentTime || 0)) * 1000);
+          scheduleAutoAdvance(remMs);
+        } else {
+          scheduleAutoAdvance(IMG_DURATION_MS);
         }
-        scheduleAutoAdvance(IMG_DURATION_MS);
       }
     });
 
@@ -1343,21 +1359,44 @@
   }
 
   /* ---------- Boot Showreel Data ---------- */
+  function fetchJsonTimed(url, prePromise, timeoutMs, required) {
+    var ctrl = (!prePromise && typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var timer = null;
+    var p = prePromise || fetch(url, ctrl ? { signal: ctrl.signal } : undefined);
+    var timeoutP = new Promise(function (_, reject) {
+      timer = setTimeout(function () {
+        if (ctrl) { try { ctrl.abort(); } catch (e) {} }
+        reject(new Error('Timeout fetching ' + url));
+      }, timeoutMs || 8000);
+    });
+    return Promise.race([p, timeoutP])
+      .then(function (r) {
+        clearTimeout(timer);
+        if (!r || !r.ok) {
+          if (required) throw new Error('HTTP ' + (r ? r.status : 'error'));
+          return null;
+        }
+        return r.json();
+      })
+      .catch(function (err) {
+        clearTimeout(timer);
+        if (required) throw err;
+        return null;
+      });
+  }
+
   function bootShowreel() {
     var pre = window.__BOOT_FETCH;
     window.__BOOT_FETCH = null;
-    var pPortfolio = (pre && pre[0]) ? pre[0] : fetch('data/portfolio.json');
-    var pLive = (pre && pre[1]) ? pre[1] : fetch('data/github_live.json');
-    var pLayout = (pre && pre[2]) ? pre[2] : fetch('data/layout.json');
 
     Promise.all([
-      pPortfolio.then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }),
-      pLive.then(function (r) { return r.ok ? r.json() : { repos: {} }; }).catch(function () { return { repos: {} }; }),
-      pLayout.then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+      fetchJsonTimed('data/portfolio.json', pre && pre[0], 8000, true),
+      fetchJsonTimed('data/github_live.json', pre && pre[1], 8000, false),
+      fetchJsonTimed('data/layout.json', pre && pre[2], 8000, false)
     ])
       .then(function (res) {
         var portfolio = res[0];
-        var liveData = res[1];
+        var liveData = res[1] || { repos: {} };
         var layoutData = res[2];
         syncShowreelChrome(portfolio, layoutData);
         if (portfolio && portfolio.appearance) {
@@ -1367,7 +1406,7 @@
             fallbackApplyTheme(portfolio.appearance);
           }
         }
-        var projects = buildProjectCatalog(portfolio, liveData);
+        var projects = buildProjectCatalog(portfolio, liveData, activePlatformId);
         mountShowreel(projects, portfolio);
       })
       .catch(function (err) {

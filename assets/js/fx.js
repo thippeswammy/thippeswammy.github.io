@@ -390,12 +390,18 @@
     }
 
     var LOW_POWER = COARSE || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
+    var lastDrawT = 0;
     function startLoop() {
       if (rafId || !visible || !bgEnabled || REDUCED || LOW_POWER) return;
       function tick(t) {
         rafId = 0;
         if (!visible || !bgEnabled || REDUCED || LOW_POWER) return;
-        if (!document.body.classList.contains('lb-open')) frame(t);
+        var isMorphing = curIdx !== nextIdx;
+        var minGap = isMorphing ? 0 : 32; // ~30fps when idle, full 60fps during scene morphs
+        if (!document.body.classList.contains('lb-open') && (t - lastDrawT >= minGap)) {
+          lastDrawT = t;
+          frame(t);
+        }
         rafId = requestAnimationFrame(tick);
       }
       rafId = requestAnimationFrame(tick);
@@ -480,32 +486,42 @@
     document.addEventListener('mouseleave', function () { g.style.opacity = 0; on = false; });
   }
 
-  /* ---------- magnetic buttons + card tilt (event delegation, no per-element listeners) ---------- */
+  /* ---------- magnetic buttons + card tilt (rAF-throttled event delegation) ---------- */
   function startInteractions() {
     if (COARSE || REDUCED) return;
-    var mag = null, tilt = null;
+    var mag = null, tilt = null, fxRaf = 0, lastE = null;
     document.addEventListener('mousemove', function (e) {
-      var b = e.target.closest && e.target.closest('.btn, .swatch, .to-top');
-      if (mag && mag !== b) { mag.style.transform = ''; mag = null; }
-      if (b) {
-        var r = b.getBoundingClientRect();
-        b.style.transform = 'translate(' + ((e.clientX - r.left - r.width / 2) * .22).toFixed(1) + 'px,' + ((e.clientY - r.top - r.height / 2) * .3).toFixed(1) + 'px)';
-        mag = b;
-      }
-      var overMedia = e.target.closest && e.target.closest('.stage, .cinema-lb');
-      var c = overMedia ? null : (e.target.closest && e.target.closest('.feature, .pub, .skill, .job'));
-      if (tilt && tilt !== c) { tilt.style.transform = ''; tilt = null; }
-      if (c) {
-        var q = c.getBoundingClientRect(), px = (e.clientX - q.left) / q.width - .5, py = (e.clientY - q.top) / q.height - .5;
-        c.style.transform = 'perspective(1100px) rotateX(' + (-py * 1.6).toFixed(2) + 'deg) rotateY(' + (px * 2.0).toFixed(2) + 'deg) translateZ(0)';
-        tilt = c;
-      }
+      lastE = e;
+      if (fxRaf) return;
+      fxRaf = requestAnimationFrame(function () {
+        fxRaf = 0;
+        var ev = lastE;
+        if (!ev || !ev.target || !ev.target.closest) return;
+        var b = ev.target.closest('.btn, .swatch, .to-top');
+        if (mag && mag !== b) { mag.style.transform = ''; mag = null; }
+        if (b) {
+          var r = b.getBoundingClientRect();
+          b.style.transform = 'translate(' + ((ev.clientX - r.left - r.width / 2) * .22).toFixed(1) + 'px,' + ((ev.clientY - r.top - r.height / 2) * .3).toFixed(1) + 'px)';
+          mag = b;
+        }
+        var overMedia = ev.target.closest('.stage, .cinema-lb');
+        var c = overMedia ? null : ev.target.closest('.feature, .pub, .skill, .job');
+        if (tilt && tilt !== c) { tilt.style.transform = ''; tilt = null; }
+        if (c) {
+          var q = c.getBoundingClientRect(), px = (ev.clientX - q.left) / q.width - .5, py = (ev.clientY - q.top) / q.height - .5;
+          c.style.transform = 'perspective(1100px) rotateX(' + (-py * 1.6).toFixed(2) + 'deg) rotateY(' + (px * 2.0).toFixed(2) + 'deg) translateZ(0)';
+          tilt = c;
+        }
+      });
     }, { passive: true });
     document.addEventListener('mouseleave', function () { if (mag) mag.style.transform = ''; if (tilt) tilt.style.transform = ''; });
   }
 
   /* ---------- rotating role line in the hero ---------- */
   var roleTimer = null;
+  var activeRoleTick = null;
+  var roleVisBound = false;
+
   function startRoles() {
     var el = document.querySelector('.eyebrow');
     if (!el || REDUCED) return;
@@ -528,9 +544,13 @@
       else if (del && ch === 0) { del = false; i++; d = 260; }
       roleTimer = setTimeout(type, d);
     }
-    document.addEventListener('visibilitychange', function () {
-      if (!document.hidden && !roleTimer) roleTimer = setTimeout(type, 120);
-    });
+    activeRoleTick = type;
+    if (!roleVisBound) {
+      roleVisBound = true;
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden && !roleTimer && activeRoleTick) roleTimer = setTimeout(activeRoleTick, 120);
+      });
+    }
     type();
   }
 
@@ -638,13 +658,17 @@
     });
     form.querySelector('[data-send="mailto"]').addEventListener('click', function () {
       if (!valid()) return; var c = compose();
-      window.location.href = 'mailto:' + to + '?subject=' + encodeURIComponent(c.subject) + '&body=' + encodeURIComponent(c.body);
+      var mailUrl = 'mailto:' + to + '?subject=' + encodeURIComponent(c.subject) + '&body=' + encodeURIComponent(c.body);
+      try { window.open(mailUrl, '_top'); } catch (e) { window.location.href = mailUrl; }
     });
     form.querySelector('[data-send="copy"]').addEventListener('click', function () {
       var t = document.getElementById('toast');
       function say(m) { if (!t) return; t.textContent = m; t.classList.add('show'); setTimeout(function () { t.classList.remove('show'); }, 1800); }
-      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(to).then(function () { say('Email copied: ' + to); }, function () { say(to); });
-      else say(to);
+      if (window.Portfolio && typeof window.Portfolio.copyText === 'function') {
+        window.Portfolio.copyText(to).then(function (ok) { say(ok ? ('Email copied: ' + to) : to); });
+      } else {
+        say(to);
+      }
     });
   }
 

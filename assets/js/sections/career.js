@@ -88,7 +88,7 @@
       var prof = (ctx.data && ctx.data.profile) || {};
       var emailReq = !!prof.contact_email_required;
       var h = '<section class="part" id="contact"><div class="card contact reveal"><div class="c-side"><h2>Let\'s talk</h2><p>I\'m looking for ' + esc(prof.looking_for) + '. Send a message directly from this page' + (emailReq ? '' : ' (no email required)') + ', or use Gmail / your mail app.</p><div class="c-links">';
-      h += '<a class="btn" href="mailto:' + esc(prof.email) + '">' + ICON.mail + esc(prof.email) + '</a>';
+      h += '<a class="btn" href="mailto:' + esc(prof.email) + '" target="_top">' + ICON.mail + esc(prof.email) + '</a>';
       h += '<a class="btn" href="' + esc(prof.linkedin) + '" target="_blank" rel="noopener">' + ICON.linkedin + 'LinkedIn</a>';
       h += '<a class="btn" href="' + esc(prof.github) + '" target="_blank" rel="noopener">' + ICON.github + 'GitHub</a>';
       if (prof.huggingface) h += '<a class="btn" href="' + esc(prof.huggingface) + '" target="_blank" rel="noopener">' + ICON.huggingface + 'Hugging Face</a>';
@@ -99,7 +99,10 @@
       h += '<label>Message<textarea name="message" required placeholder="Hi Thippeswamy, I\'d love to connect about a project, collaboration, or idea..."></textarea></label>';
       h += '<div class="btns"><button type="submit" class="btn primary" data-send="direct">' + ICON.mail + 'Send message</button>';
       h += '<button type="button" class="btn" data-send="gmail">Gmail</button><button type="button" class="btn" data-send="mailto">Mail app</button><button type="button" class="btn" data-send="copy">Copy email</button></div>';
-      h += '<p class="hint" id="contact-status" role="status" aria-live="polite">Sends directly to my inbox from thippeswammy.github.io — no mail app required.</p></form></div></section>';
+      var contactHint = ctx.platformId === 'huggingface'
+        ? 'Sends directly to my inbox — or use Gmail / Copy email below.'
+        : 'Sends directly to my inbox from thippeswammy.github.io — no mail app required.';
+      h += '<p class="hint" id="contact-status" role="status" aria-live="polite">' + esc(contactHint) + '</p></form></div></section>';
       return { html: h, children: [] };
     }
   });

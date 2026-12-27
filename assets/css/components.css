@@ -1,6 +1,6 @@
 /* Cards, featured split cards, GitHub Pages / Repo action units, catalog bento grid, pipeline & contact */
 /* Card (glass + mouse glow + accent bar) */
-.card { position: relative; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--r); overflow: hidden;
+.card { position: relative; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--r); overflow: hidden; contain: layout style;
   transition: transform .45s var(--ease), border-color .35s, box-shadow .4s; }
 .card::before { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: var(--grad); transform: scaleX(0); transform-origin: left; transition: transform .6s var(--ease); z-index: 3; }
 .card::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .4s; z-index: 0;
@@ -135,6 +135,7 @@ a.gh-repo-link:hover .act-ic { color: #fff; }
 .chev { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, .08); color: #fff; transition: transform .5s var(--ease), color .3s; }
 .group.open .chev { transform: rotate(180deg); color: #fff; }
 .g-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .55s var(--ease); }
+.group.no-anim .g-body { transition: none !important; }
 .group.open .g-body { grid-template-rows: 1fr; }
 .g-inner { overflow: hidden; }
 

@@ -78,16 +78,24 @@
     return false;
   }
 
-  function isProjectVisible(obj) {
+  function isProjectVisible(obj, platformId) {
+    var pid = platformId || (P.state.resolvedLayout && P.state.resolvedLayout.platformId) || null;
+    if (P.visibility && P.visibility.isProjectVisible) {
+      return P.visibility.isProjectVisible(obj, pid);
+    }
     if (!obj) return false;
     if (obj.showProject === false || obj.hidden === true) return false;
     if (obj.visibility && obj.visibility.showProject === false) return false;
     return true;
   }
 
-  function isMediaAllowed(obj, priv) {
+  function isMediaAllowed(obj, priv, platformId) {
+    var pid = platformId || (P.state.resolvedLayout && P.state.resolvedLayout.platformId) || null;
+    if (P.visibility && P.visibility.isMediaAllowed) {
+      return P.visibility.isMediaAllowed(obj, priv, pid);
+    }
     // Hierarchical visibility gate: if the project itself is hidden, its demos are always off
-    if (!isProjectVisible(obj)) return false;
+    if (!isProjectVisible(obj, pid)) return false;
     var sd = (obj.visibility && typeof obj.visibility.showDemo === 'boolean') ? obj.visibility.showDemo : obj.showDemo;
     if (sd === false) return false;
     if (priv && sd !== true) return false;
@@ -167,6 +175,37 @@
     return out;
   }
 
+  function copyText(text) {
+    var val = String(text == null ? '' : text);
+    function execFallback() {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = val;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, val.length);
+        var ok = false;
+        try { ok = !!document.execCommand('copy'); } catch (e) { ok = false; }
+        ta.remove();
+        return ok;
+      } catch (e) {
+        return false;
+      }
+    }
+    if (navigator.clipboard && window.isSecureContext && typeof navigator.clipboard.writeText === 'function') {
+      return navigator.clipboard.writeText(val).then(function () {
+        return true;
+      }, function () {
+        return execFallback();
+      });
+    }
+    return Promise.resolve(execFallback());
+  }
+
   var SHARE_BASE = 'https://thippeswammy.github.io/';
   function projectShareUrl(anchor) { return SHARE_BASE + 'p/' + encodeURIComponent(anchor) + '.html'; }
   function showreelShareUrl(anchor) { return SHARE_BASE + 's/' + encodeURIComponent(anchor) + '.html'; }
@@ -206,4 +245,5 @@
   P.renderMetaStrip = renderMetaStrip;
   P.projectShareUrl = projectShareUrl;
   P.showreelShareUrl = showreelShareUrl;
+  P.copyText = copyText;
 })(window);

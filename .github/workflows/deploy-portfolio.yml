@@ -41,13 +41,27 @@ jobs:
         run: |
           rm -rf _site
           mkdir -p _site
-          cp index.html showreel.html explorer.html sw.js .nojekyll _site/
+          cp index.html showreel.html sw.js .nojekyll _site/
           cp -r assets data _site/
+          rm -f _site/data/platform_overrides.json
           if [ -d f ]; then cp -r f _site/; fi
           if [ -d p ]; then cp -r p _site/; fi
           if [ -d s ]; then cp -r s _site/; fi
-          if [ -d contributions ]; then cp -r contributions _site/; fi
           if [ -d media ]; then cp -r media _site/; fi
+          python3 -c "
+          import json, pathlib
+          site = pathlib.Path('_site')
+          live = json.loads((site / 'data/github_live.json').read_text())
+          missing = []
+          for rk, r in live.get('repos', {}).items():
+              for d in r.get('demos', []):
+                  for k in ('src', 'poster', 'fullUrl'):
+                      v = d.get(k) or ''
+                      if v and not v.startswith(('http://', 'https://')) and not (site / v).exists():
+                          missing.append((rk, k, v))
+          assert not missing, f'Missing staged relative media files: {missing}'
+          print('Verified all relative media paths in _site/')
+          "
           ls -lh _site/ _site/data/
 
       - uses: actions/upload-pages-artifact@v3
