@@ -564,14 +564,14 @@
           "type": "video",
           "source": "local:ultrasonic_sensors/ultrasonic_sensors_video_11.mp4",
           "out": "ultrasonic_object_counter.mp4",
-          "title": "Ultrasonic Object Entry-Exit Counter Demo (Dual HC-SR04)",
+          "title": "Object Entry-Exit and Movement Tracker Demo (Dual HC-SR04)",
           "max_width": 1280
         },
         {
           "type": "image",
           "source": "local:ultrasonic_sensors/ultrasonic_sensors_image_01.jpg",
           "out": "ultrasonic_hardware_01.webp",
-          "title": "Ultrasonic Object Counter: Dual HC-SR04 Wiring & LED Indicator"
+          "title": "Object Entry-Exit and Movement Tracker: Dual HC-SR04 Wiring & LED"
         },
         {
           "type": "image",

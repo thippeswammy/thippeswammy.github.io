@@ -621,7 +621,7 @@
             "bullets": [
               "<b>IoT &amp; smart agriculture (v1 → v2):</b> evolved an <b>ESP8266 NodeMCU + Arduino IoT Cloud</b> system from v1 (AgriGuard telemetry) to v2 (AgVENTURE SmartWaterManager with 16×2 I2C LCD, active-LOW pump relay, ≤40% auto irrigation and cloud Auto/Manual sync).",
               "<b>Vision-guided mechatronics (shared MCU layer):</b> <b>YOLOv8</b> fire target locking, HSV flame direction, Haar face tracking and <b>MediaPipe</b> 0–5 finger counting streaming 9600-baud serial commands to 3 deduplicated <b>Arduino Uno</b> sketches (pan/tilt servo gimbal, 8-way directional controller and 5-LED bar).",
-              "<b>Automotive CAN, ultrasonic robotics &amp; circuits:</b> implemented <b>500 kbps MCP2515 CAN</b> over SPI (Arduino Mega), a 4-motor HC-SR04 obstacle-avoidance rover, a dual-HC-SR04 bidirectional entry/exit occupancy counter, two-way NodeMCU traffic signals and parallel/I2C LCD dashboards—all 12 sketches CI-compiled via <b>arduino-cli</b>."
+              "<b>Automotive CAN, ultrasonic robotics &amp; circuits:</b> implemented <b>500 kbps MCP2515 CAN</b> over SPI (Arduino Mega), a 4-motor HC-SR04 obstacle-avoidance rover, the <b>Object Entry-Exit and Movement Tracker</b> (dual-HC-SR04 bidirectional occupancy counter), two-way NodeMCU traffic signals and parallel/I2C LCD dashboards—all 12 sketches CI-compiled via <b>arduino-cli</b>."
             ],
             "stats": [
               { "value": "11 Builds", "label": "4 tracks · 12 CI sketches" },
