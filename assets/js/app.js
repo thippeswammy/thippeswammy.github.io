@@ -384,6 +384,14 @@
           var tBtnIn = ow.querySelector('.outline-toggle');
           if (tBtnIn) tBtnIn.setAttribute('aria-expanded', 'false');
         }
+        var targetId = decodeURIComponent(hash.replace(/^#/, ''));
+        if (!document.getElementById(targetId) && P.platform && P.platform.resolveAnchorHref) {
+          var cross = P.platform.resolveAnchorHref(hash);
+          if (cross && cross.external && cross.href) {
+            window.open(cross.href, '_blank', 'noopener');
+            return;
+          }
+        }
         try {
           var navU = new URL(location.href);
           navU.searchParams.delete('open');
@@ -665,6 +673,8 @@
         platformId: rl.platformId,
         explicitQuery: rl.explicitQuery,
         visibleAnchors: S.visibleAnchors,
+        allProjectAnchors: S.allProjectAnchors,
+        crossHost: (rl.raw && rl.raw.crossHost) || null,
         num: numEl ? numEl.textContent : ''
       });
       if (res && res.html) {
@@ -707,13 +717,20 @@
         booted = true;
         allRevealedDone = false;
         var data = results[0];
-        if (window.__fxApplyConfig && data && data.appearance) window.__fxApplyConfig(data.appearance);
         var ghUrl = data && data.profile && data.profile.github;
         window.__portfolioGhUrl = ghUrl || '';
         S.liveRepos = (results[1] && results[1].repos) || {};
         S.activityData = null;
         S.hfData = results[2] || null;
         S.layoutData = results[3] || null;
+        var resolvedBeforeFx = (P.platform && P.platform.resolveLayout) ? P.platform.resolveLayout(S.layoutData) : null;
+        var mergedAppearance = Object.assign(
+          {},
+          (data && data.appearance) || {},
+          (resolvedBeforeFx && resolvedBeforeFx.profile && resolvedBeforeFx.profile.appearance) || {},
+          resolvedBeforeFx ? { platformId: resolvedBeforeFx.platformId } : {}
+        );
+        if (window.__fxApplyConfig) window.__fxApplyConfig(mergedAppearance);
         var cachedLive = P.activity.loadCachedLiveContribs(P.activity.extractGhUsername(ghUrl));
         var bundledLive = (results[1] && results[1].contributions) || null;
         S.liveContribs = cachedLive || bundledLive;

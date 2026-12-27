@@ -19,23 +19,40 @@ All section ordering, platform adaptations, visibility gates, and navigation chr
 
 ---
 
-## 2. Conceptual Layers & Platform Profiles
+## 2. Conceptual Layers, Reusable Template Modes & Platform Profiles
 
-Every section belongs to one of 5 layers. Projects remain **contiguous** (never interrupted by unrelated background sections), and platform hubs swap cleanly between Primary and Secondary live proof:
+Every section belongs to one of 5 layers and renders through **three fixed, reusable template modes** so each host showcases its own ecosystem in full depth while keeping one canonical data source:
 
-| Position | GitHub Pages (`github` — default) | Hugging Face Space (`huggingface`) |
+| Template Mode | Purpose | Examples |
+| :--- | :--- | :--- |
+| **`full`** | Complete interactive experience (MediaStage videos, filters, drawers, heatmaps, detail modals). | `activity` & projects on `github`; `huggingface` (with inline previews & CLI/Python tabs) on `huggingface`. |
+| **`teaser`** | Compact 1-card live KPI strip + clickable chips + primary CTA routing directly to the ecosystem's home host (`target="_blank"`). | `huggingface` on `github`; `activity` on `huggingface`. |
+| **`directory`** | Categorized compact project index where every click deep-links directly to `https://thippeswammy.github.io/?open=details#<anchor>`. | `github-directory` on `huggingface` (and future non-GitHub hosts). |
+
+| Position | GitHub Pages (`github` — default · `amber` + `highway`) | Hugging Face Space (`huggingface` · `indigo` + `neural`) |
 | :---: | :--- | :--- |
-| **Top** | `hero` (Primary CTA: Resume) | `hero` (Primary CTA: Hugging Face + mirror context pill) |
-| **1** | `activity` (GitHub Activity — compact, unnumbered) | `huggingface` (Hugging Face Hub — Models, Datasets, Collections) |
-| **2** | `experience` | `cv-ml` (Computer Vision & Machine Learning) |
-| **3** | `publication` (IEEE DISCOVER 2026) | `robotics` (Autonomous Robotics & Spatial Intelligence) |
-| **4** | `cv-ml` (Computer Vision & Machine Learning) | `more-work` (`Embedded & Automotive` + `Software, Apps & Games`, collapsed by default) |
-| **5** | `robotics` (Autonomous Robotics & Spatial Intelligence) | `experience` |
-| **6** | `more-work` (`Embedded & Automotive` + `Software, Apps & Games`, collapsed by default) | `publication` (IEEE DISCOVER 2026) |
-| **7** | `huggingface` (Hugging Face Hub) | `activity` (GitHub Activity — numbered with section header) |
-| **8** | `skills` | `skills` |
-| **9** | `education` (Education & Certifications drawer) | `education` (Education & Certifications drawer) |
-| **10** | `contact` | `contact` |
+| **Top** | `hero` (Primary CTA: Resume · full showreel) | `hero` (Primary CTA: Hugging Face · AI/CV showreel · mirror pill) |
+| **1** | `activity` (`full` — compact, unnumbered) | `huggingface` (`full` — Models/Datasets open, previews, CLI/Python tabs) |
+| **2** | `experience` | `publication` (IEEE DISCOVER 2026 ↔ `SDVLab/GITAM-Campus-AV`) |
+| **3** | `publication` (IEEE DISCOVER 2026) | `github-directory` (`directory` — compact index → GitHub Pages) |
+| **4** | `cv-ml` (`full` — Computer Vision & Machine Learning) | `activity` (`teaser` — 1-row Pulse Strip → GitHub Pages `#activity`) |
+| **5** | `robotics` (`full` — Autonomous Robotics & Spatial Intelligence) | `experience` |
+| **6** | `more-work` (`full` — collapsed by default) | `skills` |
+| **7** | `huggingface` (`teaser` — KPI & chips → HF Space) | `education` (Certs cross-link to GitHub Pages) |
+| **8** | `skills` | `contact` |
+| **9** | `education` (Education & Certifications drawer) | — |
+| **10** | `contact` | — |
+
+### Per-Platform Visual Identity & Cross-Host Routing
+
+- **Profile `appearance`** in `data/layout.json` overrides `data/portfolio.json`'s default theme & 3D background scene on both `index.html` and `showreel.html`, scoped per platform in `localStorage` (`portfolio_prefs_v4:<platformId>`).
+- **Cross-host router (`Portfolio.platform.resolveAnchorHref`)**:
+  - Local rendered anchor → `#anchor`.
+  - Globally visible project not rendered locally (e.g. from `huggingface`) → `https://thippeswammy.github.io/?open=details#<anchor>` (`target="_blank" rel="noopener"`).
+  - `#activity` on non-GitHub hosts → `https://thippeswammy.github.io/#activity`.
+  - `#huggingface` / `#hf-*` on non-HF hosts → `https://huggingface.co/spaces/Thippeswammy/portfolio` (while individual artifact chips link straight to `https://huggingface.co/...`).
+  - Hidden projects (`showProject: false`, e.g. `InfratrackAdas` / `#infrastructer`) return `null` everywhere.
+- **Showreel (`showreel.html`)**: Runs natively on both hosts wearing the active host's `appearance` theme/3D scene; on `huggingface`, `"Explore Project"` routes externally to GitHub Pages (`?open=details#<anchor>`).
 
 ### Host Detection & Local Preview
 

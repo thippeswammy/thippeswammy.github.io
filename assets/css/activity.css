@@ -98,3 +98,21 @@
   .gh-side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 12px; align-items: stretch; }
   .gh-streaks { grid-template-columns: 1fr; }
 }
+
+/* Compact GitHub Activity Teaser / Pulse Strip (non-GitHub hosts -> routes to GitHub Pages) */
+.gh-teaser-card {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;
+  padding: 22px 26px;
+}
+.gh-teaser-card::before { transform: scaleX(1); opacity: .75; }
+.gh-pulse-wrap { display: flex; flex-direction: column; gap: 12px; flex: 1 1 520px; min-width: 0; }
+.gh-pulse-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.gh-pulse-orgs { display: flex; flex-wrap: wrap; gap: 7px; }
+.gh-pulse-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+@media (max-width: 860px) {
+  .gh-pulse-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .gh-teaser-card { padding: 18px 16px; }
+}

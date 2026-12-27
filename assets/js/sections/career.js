@@ -75,18 +75,32 @@
           }
         }
 
-        // Focused 3-link action bar: Project Page (primary) -> Read Paper (IEEE) -> Portfolio Project (#vo-benchmark)
+        // Focused 3-link action bar: Project Page (primary) -> Read Paper (IEEE) -> Portfolio Project (local or cross-host GitHub Pages)
         var focusedLinks = [];
         var pageItem = nav && nav.items && nav.items.find(function (it) { return it.kind === 'page' && it.url; });
         if (pageItem) focusedLinks.push({ label: pageItem.label || 'Project Page', url: pageItem.url });
         if (paperUrl) focusedLinks.push({ label: (nav && nav.items && (nav.items.find(function (it) { return it.kind === 'paper'; }) || {}).label) || 'Read Paper', url: paperUrl });
-        var portfolioVisible = !!(primaryProj && primaryProj.id && (
-          !P.visibility || !P.visibility.isAnchorVisible || P.visibility.isAnchorVisible('#' + primaryProj.id, ctx.visibleAnchors)
-        ));
-        if (portfolioVisible) focusedLinks.push({ label: 'Portfolio Project', url: '#' + primaryProj.id });
+        var resolvedProj = null;
+        if (primaryProj && primaryProj.id) {
+          if (P.platform && P.platform.resolveAnchorHref) {
+            resolvedProj = P.platform.resolveAnchorHref('#' + primaryProj.id, {
+              visibleAnchors: ctx.visibleAnchors,
+              allProjectAnchors: ctx.allProjectAnchors
+            });
+          } else if (!P.visibility || !P.visibility.isAnchorVisible || P.visibility.isAnchorVisible('#' + primaryProj.id, ctx.visibleAnchors)) {
+            resolvedProj = { href: '#' + primaryProj.id, external: false, anchor: primaryProj.id };
+          }
+        }
+        if (resolvedProj) {
+          focusedLinks.push({
+            label: resolvedProj.external ? 'Project Details (GitHub Pages)' : 'Portfolio Project',
+            url: resolvedProj.href
+          });
+        }
 
+        var localDetailActive = !!(detailId && (!resolvedProj || !resolvedProj.external));
         var cardAttrs = 'class="card pub pub-catalog reveal' + (previewSrc ? ' has-thumb' : '') + '" id="pub-' + esc(pubId) + '"' +
-          (detailId ? ' data-card-detail="' + esc(detailId) + '"' : '');
+          (localDetailActive ? ' data-card-detail="' + esc(detailId) + '"' : '');
 
         h += '<article ' + cardAttrs + '>';
         h += '<div class="pub-body">';
@@ -116,12 +130,22 @@
         h += '</div>';
 
         if (previewSrc) {
-          h += '<div class="pub-media"' + (detailId ? ' role="button" tabindex="0" aria-label="Open full publication demos and details"' : '') + '>';
-          h += '<img src="' + esc(previewSrc) + '" alt="' + esc(previewAlt) + '" loading="lazy" decoding="async">';
-          if (detailId) {
+          var mediaExtHref = (resolvedProj && resolvedProj.external) ? resolvedProj.href : paperUrl;
+          if (localDetailActive) {
+            h += '<div class="pub-media" role="button" tabindex="0" aria-label="Open full publication demos and details">';
+            h += '<img src="' + esc(previewSrc) + '" alt="' + esc(previewAlt) + '" loading="lazy" decoding="async">';
             h += '<span class="pub-media-hint">Click for full demos &amp; details</span>';
+            h += '</div>';
+          } else if (mediaExtHref) {
+            h += '<a class="pub-media" href="' + esc(mediaExtHref) + '" target="_blank" rel="noopener" aria-label="Open full publication demos and details">';
+            h += '<img src="' + esc(previewSrc) + '" alt="' + esc(previewAlt) + '" loading="lazy" decoding="async">';
+            h += '<span class="pub-media-hint">' + ((resolvedProj && resolvedProj.external) ? 'Open full demos on GitHub Pages ↗' : 'Read paper ↗') + '</span>';
+            h += '</a>';
+          } else {
+            h += '<div class="pub-media">';
+            h += '<img src="' + esc(previewSrc) + '" alt="' + esc(previewAlt) + '" loading="lazy" decoding="async">';
+            h += '</div>';
           }
-          h += '</div>';
         }
 
         h += '</article>';

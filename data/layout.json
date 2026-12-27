@@ -1,7 +1,12 @@
 {
-  "_comment": "Single architectural source of truth for UI section registry, section ordering, default accordion states, and host-aware presentation profiles (GitHub Pages vs. Hugging Face Static Space). Edit ordering and profile adaptations here—never hardcode section order in JavaScript.",
-  "schemaVersion": 1,
+  "_comment": "Single architectural source of truth for UI section registry, section ordering, reusable template modes (full | teaser | directory), default accordion states, appearance defaults, and host-aware presentation profiles (GitHub Pages vs. Hugging Face Static Space). Edit ordering and profile adaptations here—never hardcode section order in JavaScript.",
+  "schemaVersion": 2,
   "defaultProfile": "github",
+  "crossHost": {
+    "githubSiteUrl": "https://thippeswammy.github.io/",
+    "hfSpaceUrl": "https://huggingface.co/spaces/Thippeswammy/portfolio",
+    "hfProfileUrl": "https://huggingface.co/Thippeswammy"
+  },
   "hostDetection": {
     "queryParam": "view",
     "aliases": {
@@ -30,6 +35,7 @@
       "module": "activity",
       "enabled": true,
       "numbered": false,
+      "mode": "full",
       "showHeader": false,
       "kicker": "Open Source Pulse",
       "title": "GitHub Activity",
@@ -43,6 +49,7 @@
       "module": "huggingface",
       "enabled": true,
       "numbered": true,
+      "mode": "full",
       "kicker": "Open Hub",
       "title": "Hugging Face Hub",
       "intro": "Open-source perception weights, multi-sensor autonomous driving datasets, and curated Hub collections synced directly via the Hugging Face API.",
@@ -52,6 +59,19 @@
       "showInNav": true,
       "showInOutline": true,
       "hideHiddenProjectRepos": true
+    },
+    "github-directory": {
+      "module": "github-directory",
+      "enabled": false,
+      "numbered": true,
+      "mode": "directory",
+      "kicker": "Engineering Codebase",
+      "title": "GitHub Projects & Robotics Index",
+      "intro": "Compact index of my full CV, SLAM, ROS 2, embedded, and software repositories—click any project to open its full interactive demos, metrics, and architecture on GitHub Pages.",
+      "navLabel": "GitHub Projects",
+      "outlineLabel": "GitHub Projects Index",
+      "showInNav": true,
+      "showInOutline": true
     },
     "experience": {
       "module": "experience",
@@ -157,6 +177,13 @@
   "profiles": {
     "github": {
       "label": "GitHub Pages",
+      "appearance": {
+        "defaultTheme": "amber",
+        "defaultBgScene": "highway",
+        "bgAutoCycle": true,
+        "bgCycleSeconds": 14,
+        "bgEnabled": true
+      },
       "order": [
         "hero",
         "activity",
@@ -173,7 +200,15 @@
       "hero": {
         "ctaOrder": ["resume", "github", "showreel", "huggingface", "linkedin", "email"],
         "primaryCta": "resume",
-        "contextPill": null
+        "contextPill": null,
+        "reelRepos": [
+          "AutoSegmentor",
+          "ADAS-for-Indian-Road-Vehicle",
+          "DROID_slam",
+          "LaneLinesDetection",
+          "LaneMappingTool",
+          "MBD-dSPACE"
+        ]
       },
       "huggingface": {
         "showSpaceButton": true,
@@ -181,49 +216,95 @@
       },
       "sectionOverrides": {
         "activity": {
+          "mode": "full",
           "numbered": false,
           "showHeader": false
         },
+        "huggingface": {
+          "mode": "teaser",
+          "intro": "Open-source perception weights, autonomous driving datasets, and curated collections hosted on Hugging Face—click any item or open the interactive HF Space for full filtering, previews, and code snippets."
+        },
         "more-work": {
           "defaultGroupOpen": "collapsed"
+        },
+        "github-directory": {
+          "enabled": false
         }
+      },
+      "showreel": {
+        "detailsTarget": "local"
       }
     },
     "huggingface": {
       "label": "Hugging Face Space",
+      "appearance": {
+        "defaultTheme": "indigo",
+        "defaultBgScene": "neural",
+        "bgAutoCycle": true,
+        "bgCycleSeconds": 14,
+        "bgEnabled": true
+      },
       "order": [
         "hero",
         "huggingface",
-        "cv-ml",
-        "robotics",
-        "more-work",
-        "experience",
         "publication",
+        "github-directory",
         "activity",
+        "experience",
         "skills",
         "education",
         "contact"
       ],
       "hero": {
-        "ctaOrder": ["huggingface", "resume", "showreel", "github", "linkedin", "email"],
+        "ctaOrder": ["huggingface", "showreel", "resume", "github", "linkedin", "email"],
         "primaryCta": "huggingface",
+        "eyebrow": "Open Models · Autonomous Driving Datasets · Embodied AI",
         "contextPill": {
-          "label": "Hugging Face Space · Live mirror of thippeswammy.github.io",
+          "label": "Hugging Face Hub Space · Full Code & Robotics Portfolio on GitHub Pages",
           "url": "https://thippeswammy.github.io/"
-        }
+        },
+        "reelRepos": [
+          "ADAS-for-Indian-Road-Vehicle",
+          "AutoSegmentor",
+          "Comparative-Visual-Odometry",
+          "LaneLinesDetection",
+          "DROID_slam"
+        ]
       },
       "huggingface": {
         "showSpaceButton": false,
         "showGitHubPagesButton": true
       },
       "sectionOverrides": {
-        "activity": {
-          "numbered": true,
-          "showHeader": true
+        "huggingface": {
+          "mode": "full",
+          "defaultGroupOpen": "open",
+          "showMediaPreviews": true,
+          "showUsageTabs": true,
+          "showSpacesGroup": true
+        },
+        "cv-ml": {
+          "enabled": false
+        },
+        "robotics": {
+          "enabled": false
         },
         "more-work": {
-          "defaultGroupOpen": "collapsed"
+          "enabled": false
+        },
+        "github-directory": {
+          "enabled": true,
+          "mode": "directory"
+        },
+        "activity": {
+          "mode": "teaser",
+          "numbered": true,
+          "showHeader": true,
+          "intro": "Live open-source GitHub contribution snapshot—visit GitHub Pages for the full 53-week heatmap, lifetime matrix, org breakdown, and commit timeline."
         }
+      },
+      "showreel": {
+        "detailsTarget": "github"
       }
     }
   }

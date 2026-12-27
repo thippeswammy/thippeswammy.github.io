@@ -51,7 +51,10 @@
 
     var resolved = P.platform.resolveLayout(layoutCfg || S.layoutData);
     S.resolvedLayout = resolved;
-    S.visibleAnchors = P.visibility.collectVisibleAnchors(data, resolved.platformId);
+    S.visibleAnchors = P.visibility.collectVisibleAnchors(data, resolved.platformId, resolved);
+    S.allProjectAnchors = P.visibility.collectAllProjectAnchors
+      ? P.visibility.collectAllProjectAnchors(data, resolved.platformId)
+      : {};
     S.portfolioData = data;
     if (P.relations && P.relations.buildIndex) {
       P.relations.buildIndex(data);
@@ -79,6 +82,8 @@
         platformId: resolved.platformId,
         explicitQuery: resolved.explicitQuery,
         visibleAnchors: S.visibleAnchors,
+        allProjectAnchors: S.allProjectAnchors,
+        crossHost: (resolved.raw && resolved.raw.crossHost) || null,
         num: numStr
       };
 

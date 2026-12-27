@@ -235,7 +235,7 @@ a.gh-repo-link:hover .act-ic { color: #fff; }
 .pub.pub-catalog[data-card-detail] { cursor: pointer; }
 .pub.pub-catalog.has-thumb { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.95fr); gap: 24px; align-items: center; }
 .pub-body { display: flex; flex-direction: column; min-width: 0; }
-.pub-media { position: relative; border-radius: 14px; overflow: hidden; aspect-ratio: 16 / 10; background: rgba(6, 9, 20, .82);
+.pub-media { display: block; color: inherit; text-decoration: none; position: relative; border-radius: 14px; overflow: hidden; aspect-ratio: 16 / 10; background: rgba(6, 9, 20, .82);
   border: 1px solid rgba(255, 255, 255, .1); box-shadow: 0 12px 30px rgba(0, 0, 0, .35); transition: border-color .25s, transform .25s; }
 .pub-media img { width: 100%; height: 100%; object-fit: contain; display: block; padding: 6px; transition: transform .35s var(--ease); }
 .pub.pub-catalog:hover .pub-media { border-color: rgba(var(--accent-rgb), .5); }
@@ -276,4 +276,63 @@ a.gh-repo-link:hover .act-ic { color: #fff; }
   .pub-metrics[data-count="1"] { grid-template-columns: 1fr; }
   .pub-callout { padding: 8px 10px; gap: 6px 8px; }
   .pub-callout-ext { margin-left: 0; }
+}
+
+/* Reusable Compact GitHub Projects Directory (non-GitHub hosts -> routes to GitHub Pages) */
+.gh-dir-banner {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 18px;
+  padding: 20px 24px; margin-bottom: 20px;
+}
+.gh-dir-banner::before { transform: scaleX(1); opacity: .75; }
+.gh-dir-stats { display: grid; grid-template-columns: repeat(3, minmax(110px, 1fr)); gap: 10px; flex: 1 1 360px; max-width: 520px; }
+.gh-dir-banner-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+.gh-dir-buckets { display: grid; gap: 18px; }
+.gh-dir-bucket { padding: 22px 24px; }
+.gh-dir-bucket-head {
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; flex-wrap: wrap;
+  margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid rgba(255, 255, 255, .07);
+}
+.gh-dir-bucket-head h3 { font-family: var(--font-h); font-size: 19px; font-weight: 700; margin: 0 0 4px; color: var(--text); }
+.gh-dir-bucket-head p { font-size: 13.4px; color: var(--muted); margin: 0; max-width: 78ch; line-height: 1.45; }
+
+.gh-dir-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.gh-dir-item {
+  display: flex; flex-direction: column; gap: 8px; padding: 14px 15px; border-radius: 14px;
+  background: rgba(13, 17, 36, .66); border: 1px solid var(--border); color: var(--text);
+  text-decoration: none; min-width: 0;
+  transition: border-color .2s, background .2s, transform .22s var(--ease), box-shadow .22s;
+}
+.gh-dir-item:hover {
+  border-color: rgba(var(--accent-rgb), .62); background: rgba(var(--accent-rgb), .1);
+  transform: translateY(-2px); box-shadow: 0 10px 26px rgba(0, 0, 0, .28); color: #fff;
+}
+.gh-dir-item.is-featured {
+  background: linear-gradient(155deg, rgba(var(--accent-rgb), .11), rgba(13, 17, 36, .78) 65%);
+  border-color: rgba(var(--accent-rgb), .32);
+}
+.gh-dir-item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.gh-dir-name { font-family: var(--font-h); font-size: 14.8px; font-weight: 700; line-height: 1.28; color: #f8fafc; word-break: break-word; }
+.gh-dir-ext { font-family: var(--mono); font-size: 12px; color: var(--dim); flex: none; transition: color .2s, transform .2s; }
+.gh-dir-item:hover .gh-dir-ext { color: var(--cyan); transform: translate(1px, -1px); }
+.gh-dir-desc {
+  font-size: 12.4px; color: var(--muted); line-height: 1.42; margin: 0;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.gh-dir-meta { display: flex; flex-wrap: wrap; gap: 5px; margin-top: auto; padding-top: 2px; }
+.gh-dir-pill {
+  font-family: var(--mono); font-size: 10.2px; padding: 2px 7px; border-radius: 99px;
+  color: #cbd5e1; background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .1);
+}
+.gh-dir-pill.is-flag { color: var(--cyan); border-color: rgba(var(--accent2-rgb), .38); background: rgba(var(--accent2-rgb), .12); }
+.gh-dir-pill.is-priv { color: var(--private); border-color: rgba(196, 181, 253, .36); background: rgba(139, 92, 246, .12); }
+
+@media (max-width: 1120px) {
+  .gh-dir-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 768px) {
+  .gh-dir-banner { padding: 18px 16px; }
+  .gh-dir-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: none; }
+  .gh-dir-bucket { padding: 18px 16px; }
+  .gh-dir-grid { grid-template-columns: 1fr; }
 }
