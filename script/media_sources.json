@@ -557,7 +557,7 @@
         }
       ]
     },
-    "Arduino": {
+    "Embedded-Electronics": {
       "branch": "master",
       "items": [
         {
@@ -605,10 +605,6 @@
           "title": "Automated Light Controller Prototype"
         }
       ]
-    },
-    "EceProject": {
-      "branch": "master",
-      "items": []
     },
     "SpeechCalculator": {
       "branch": "main",
