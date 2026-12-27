@@ -15,7 +15,9 @@ Security & Privacy guarantees:
 from __future__ import annotations
 
 import argparse
+import copy
 import datetime
+import hashlib
 import json
 import os
 import re
@@ -168,9 +170,17 @@ def build_portfolio_anchor_map(portfolio: dict) -> dict[str, str]:
 
     bind_group_items(portfolio.get("more_work", {}).get("groups", []))
 
-    pub = portfolio.get("publication") or {}
-    for lnk in pub.get("links", []):
-        bind(_repo_key_from_url(lnk.get("url", "")), "publication")
+    pubs = list(portfolio.get("publications") or [])
+    if portfolio.get("publication"):
+        pubs.append(portfolio["publication"])
+    for pub in pubs:
+        if not isinstance(pub, dict) or not _is_visible_project(pub):
+            continue
+        pub_anchor = pub.get("id") or "publication"
+        for lnk in pub.get("links", []):
+            bind(_repo_key_from_url(lnk.get("url", "")), pub_anchor)
+        if pub.get("repo"):
+            bind(pub.get("repo"), pub_anchor)
 
     anchors.setdefault(f"{DEFAULT_OWNER}/{DEFAULT_OWNER}.github.io".lower(), "top")
     return anchors
@@ -950,11 +960,41 @@ def _build_all_time_period(
     }
 
 
+def _is_valid_frozen_period(period: dict | None) -> bool:
+    if not isinstance(period, dict):
+        return False
+    cal = period.get("calendar")
+    totals = period.get("totals")
+    if not isinstance(cal, dict) or not isinstance(totals, dict):
+        return False
+    if not cal.get("from") or not cal.get("to") or cal.get("counts") is None:
+        return False
+    return "all" in totals
+
+
+def _hydrate_frozen_period(period: dict, prev_repo_dict: dict) -> dict:
+    hydrated = copy.deepcopy(period)
+    repos_out: list[dict] = []
+    for r in hydrated.get("repos") or []:
+        rec = dict(r)
+        nwo = rec.get("nameWithOwner") or rec.get("name") or ""
+        meta = prev_repo_dict.get(nwo) or {}
+        merged = {**meta, **rec}
+        if not merged.get("owner") and "/" in nwo:
+            merged["owner"] = nwo.split("/", 1)[0]
+        if not merged.get("name") and "/" in nwo:
+            merged["name"] = nwo.split("/", 1)[-1]
+        repos_out.append(merged)
+    hydrated["repos"] = repos_out
+    return hydrated
+
+
 def sync_activity(
     owner: str = DEFAULT_OWNER,
     token: str = "",
     portfolio_path: Path = PORTFOLIO_PATH,
     prev_doc: dict | None = None,
+    force_archive: bool = False,
 ) -> dict | None:
     if not token:
         print("  [ACTIVITY] No GitHub token available; keeping previous github_activity.json snapshot")
@@ -1005,18 +1045,55 @@ def sync_activity(
     if last_period:
         periods["last"] = last_period
 
+    prev_periods = (prev_doc or {}).get("periods") or {}
+    prev_repo_dict = (prev_doc or {}).get("repoDict") or {}
+    prev_org_meta = {
+        o["login"]: o
+        for o in ((prev_doc or {}).get("organizations") or [])
+        if isinstance(o, dict) and o.get("login")
+    }
+
     # Also collect yearly calendar summaries for the All-Time lifetime period (account created -> today)
     all_year_periods: dict[str, dict] = {}
+    frozen_years: list[str] = []
+    queried_years: list[str] = []
     for y in years:
+        yr_key = str(y)
+        prev_yp = prev_periods.get(yr_key)
+        if not force_archive and y < cur_year and _is_valid_frozen_period(prev_yp):
+            yp = _hydrate_frozen_period(prev_yp, prev_repo_dict)
+            yp["frozen"] = True
+            all_year_periods[yr_key] = yp
+            periods[yr_key] = yp
+            frozen_years.append(yr_key)
+            for r in yp.get("repos") or []:
+                ow = r.get("owner") or ""
+                if ow and ow != owner and ow not in org_registry:
+                    pm = prev_org_meta.get(ow) or {}
+                    org_registry[ow] = {
+                        "login": ow,
+                        "name": pm.get("name") or ow,
+                        "kind": pm.get("kind") or ("member" if ow in member_org_logins else ("oss" if r.get("ownerType") == "Organization" else "external")),
+                        "ownerType": pm.get("ownerType") or r.get("ownerType") or "Organization",
+                        "avatarUrl": pm.get("avatarUrl") or "",
+                        "url": pm.get("url") or f"https://github.com/{ow}",
+                        "description": pm.get("description") or "",
+                    }
+            continue
+
         f_iso = f"{y}-01-01T00:00:00Z"
         t_iso = now.strftime("%Y-%m-%dT23:59:59Z") if y == cur_year else f"{y}-12-31T23:59:59Z"
         y_data = graphql_query(PERIOD_QUERY, {"login": owner, "from": f_iso, "to": t_iso}, token)
         y_cc = ((y_data or {}).get("user") or {}).get("contributionsCollection")
         yp = _extract_period(y_cc, anchors, org_registry, member_org_logins, owner)
+        queried_years.append(yr_key)
         if yp:
-            all_year_periods[str(y)] = yp
+            all_year_periods[yr_key] = yp
             if y == cur_year or yp["totals"]["all"] > 1:
-                periods[str(y)] = yp
+                if y < cur_year:
+                    yp["frozen"] = True
+                    frozen_years.append(yr_key)
+                periods[yr_key] = yp
 
     if "last" not in periods:
         print("  [ACTIVITY] Failed to extract rolling period; keeping previous snapshot")
@@ -1061,9 +1138,11 @@ def sync_activity(
     organizations.sort(key=lambda o: (-o["totalContributions"], 0 if o["kind"] == "member" else 1, o["login"].lower()))
 
     year_keys = sorted([k for k in periods.keys() if k not in ("last", "all")], key=int, reverse=True)
+    frozen_sorted = sorted(set(frozen_years), key=int, reverse=True)
+    gen_at = now.strftime("%Y-%m-%dT%H:%M:%SZ")
     result = {
         "schemaVersion": 2,
-        "generatedAt": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "generatedAt": gen_at,
         "user": {
             "login": user_node.get("login") or owner,
             "name": user_node.get("name") or owner,
@@ -1072,12 +1151,23 @@ def sync_activity(
             "createdAt": created_at_iso,
         },
         "years": year_keys,
+        "frozenYears": frozen_sorted,
         "organizations": organizations,
         "periods": periods,
     }
     result = compact_activity_doc(result)
+    payload_hash = hashlib.sha256(
+        json.dumps(result, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    ).hexdigest()[:8]
+    result["_meta"] = {
+        "schemaVersion": 3,
+        "source": "github-graphql-sync",
+        "generatedAt": gen_at,
+        "hash": payload_hash,
+    }
     print(
         f"  [ACTIVITY] Synced {len(periods)} periods ({', '.join(['last'] + year_keys)}), "
+        f"frozen={frozen_sorted}, queried={queried_years}, "
         f"{len(organizations)} organizations, {len(periods['last']['events'])} rolling events"
     )
     return result
@@ -1117,6 +1207,7 @@ def main():
     ap.add_argument("--owner", default=DEFAULT_OWNER)
     ap.add_argument("--portfolio", default=str(PORTFOLIO_PATH))
     ap.add_argument("--out", default=str(DEFAULT_OUT_JSON))
+    ap.add_argument("--force-archive", action="store_true", help="Re-query past calendar years instead of reusing frozen archive")
     args = ap.parse_args()
 
     out_path = Path(args.out)
@@ -1133,6 +1224,7 @@ def main():
         token=token,
         portfolio_path=Path(args.portfolio),
         prev_doc=prev_doc,
+        force_archive=args.force_archive,
     )
     if not doc:
         print("ERROR: unable to sync GitHub activity and no prior snapshot exists.", file=sys.stderr)

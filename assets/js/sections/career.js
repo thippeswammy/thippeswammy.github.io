@@ -6,6 +6,8 @@
   var P = global.Portfolio = global.Portfolio || {};
   var ICON = P.ICON;
   var esc = P.esc;
+  var slug = P.slug;
+  var copyBtn = P.copyBtn;
   var tags = P.tags;
   var isGithubPageUrl = P.isGithubPageUrl;
   var renderActionLink = P.renderActionLink;
@@ -28,21 +30,77 @@
 
   P.sections.register('publication', {
     render: function (ctx) {
-      var pub = ctx.data && ctx.data.publication;
-      if (!pub) return null;
-      var h = '<section class="part" id="publication">' + P.cards.partHead(ctx.num, ctx.section.kicker || 'Research', ctx.section.title || 'Publication', 'publication');
-      h += '<article class="card pub reveal"><span class="badge paper">' + esc(pub.venue) + '</span>';
-      h += '<h3 class="p-title">' + (pub.url ? '<a href="' + esc(pub.url) + '" target="_blank" rel="noopener">' + esc(pub.title) + '</a>' : esc(pub.title)) + '</h3>';
-      h += '<div class="p-venue">' + pub.authors + '</div><p class="p-abs">' + esc(pub.abstract) + '</p>';
-      if (pub.links && pub.links.length) {
-        var pubPages = pub.links.filter(function (l) { return isGithubPageUrl(l.url); });
-        var pubOthers = pub.links.filter(function (l) { return !isGithubPageUrl(l.url); });
-        h += '<div class="f-links">' + pubPages.concat(pubOthers).map(function (l) {
-          return renderActionLink(l.label, l.url, '');
-        }).join('') + '</div>';
-      }
-      h += '</article></section>';
-      return { html: h, children: [] };
+      var d = ctx.data || {};
+      var pubs = Array.isArray(d.publications)
+        ? d.publications
+        : (d.publication ? [d.publication] : []);
+      if (!pubs.length) return null;
+
+      var isMulti = pubs.length > 1;
+      var secTitle = isMulti ? 'Publications' : (ctx.section.title || 'Publication');
+      var navLabel = isMulti ? 'Publications' : (ctx.section.navLabel || 'Publication');
+      var outlineLabel = isMulti ? 'Publications' : (ctx.section.outlineLabel || 'Publication');
+      var pubChildren = isMulti
+        ? pubs.map(function (pub, idx) {
+            var pid = pub.id || slug(pub.title || ('publication-' + (idx + 1)));
+            var lbl = (P.cards && P.cards.shortTitle) ? P.cards.shortTitle(pub.title || pub.venue || ('Publication ' + (idx + 1))) : (pub.title || 'Publication');
+            return { id: 'pub-' + pid, label: lbl };
+          })
+        : [];
+
+      var h = '<section class="part" id="publication">' + P.cards.partHead(ctx.num, ctx.section.kicker || 'Research', secTitle, 'publication', '', pubChildren);
+      h += '<div class="pub-list">';
+
+      pubs.forEach(function (pub, idx) {
+        var pubId = pub.id || slug(pub.title || ('publication-' + (idx + 1)));
+        var paperUrl = pub.paperUrl || pub.url || '';
+        var nav = (P.relations && P.relations.getPublicationNav)
+          ? P.relations.getPublicationNav(pub, d, ctx.visibleAnchors)
+          : null;
+
+        h += '<article class="card pub reveal" id="pub-' + esc(pubId) + '">';
+        h += '<div class="pub-head"><div class="pub-meta">';
+        if (pub.venue) h += '<span class="badge paper">' + esc(pub.venue) + '</span>';
+        if (pub.year) h += '<span class="rc-pill pub-year">' + esc(pub.year) + '</span>';
+        if (pub.kind) h += '<span class="rc-pill pub-kind">' + esc(pub.kind) + '</span>';
+        h += '</div>' + copyBtn('pub-' + pubId, pub.title || 'Publication') + '</div>';
+
+        h += '<h3 class="p-title">' + (paperUrl ? '<a href="' + esc(paperUrl) + '" target="_blank" rel="noopener">' + esc(pub.title) + '</a>' : esc(pub.title)) + '</h3>';
+        if (pub.authors) h += '<div class="p-venue">' + pub.authors + '</div>';
+        if (pub.abstract) h += '<p class="p-abs">' + esc(pub.abstract) + '</p>';
+
+        if (nav && nav.metrics && nav.metrics.length) {
+          var pubMetrics = nav.metrics.slice(0, 4);
+          h += '<div class="pub-metrics" data-count="' + pubMetrics.length + '">' + pubMetrics.map(function (m) {
+            return '<div class="pub-metric-chip" title="' + esc(m.value + ' — ' + m.label) + '"><b>' + esc(m.value) + '</b><span>' + esc(m.label) + '</span></div>';
+          }).join('') + '</div>';
+        }
+
+        if (nav && nav.items && nav.items.length) {
+          h += '<div class="f-links pub-links">' + nav.items.map(function (it) {
+            if (it.type === 'detail' && it.detailId) {
+              return '<button type="button" class="link-btn primary-detail" data-open-detail="' + esc(it.detailId) + '">' + esc(it.label || 'Demos & Details') + '</button>';
+            }
+            return renderActionLink(it.label, it.url, '');
+          }).join('') + '</div>';
+        } else if (pub.links && pub.links.length) {
+          var pubPages = pub.links.filter(function (l) { return isGithubPageUrl(l.url); });
+          var pubOthers = pub.links.filter(function (l) { return !isGithubPageUrl(l.url); });
+          h += '<div class="f-links pub-links">' + pubPages.concat(pubOthers).map(function (l) {
+            return renderActionLink(l.label, l.url, '');
+          }).join('') + '</div>';
+        }
+
+        h += '</article>';
+      });
+
+      h += '</div></section>';
+      return {
+        html: h,
+        navLabel: navLabel,
+        outlineLabel: outlineLabel,
+        children: pubChildren
+      };
     }
   });
 

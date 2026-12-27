@@ -19,6 +19,7 @@ Privacy rule:
 import argparse
 import base64
 import datetime
+import hashlib
 import json
 import os
 import re
@@ -474,7 +475,26 @@ def main():
         if not info:
             print(f"  [MISS] {repo_key}: not accessible or not found")
             if repo_key in prev:
-                result["repos"][repo_key] = prev[repo_key]
+                fallback = json.loads(json.dumps(prev[repo_key]))
+                kept_demos = []
+                stripped = 0
+                for d in fallback.get("demos", []):
+                    src = d.get("src") or ""
+                    if src and not src.startswith(("http://", "https://")) and not (ROOT / src).exists():
+                        stripped += 1
+                        continue
+                    for k in ("poster", "fullUrl"):
+                        v = d.get(k) or ""
+                        if v and not v.startswith(("http://", "https://")) and not (ROOT / v).exists():
+                            d.pop(k, None)
+                    kept_demos.append(d)
+                if stripped:
+                    print(
+                        f"  [WARN] {repo_key}: pruned {stripped} relative demo(s) missing on disk "
+                        "(set PORTFOLIO_SYNC_TOKEN secret to mirror private demos in CI)"
+                    )
+                fallback["demos"] = kept_demos
+                result["repos"][repo_key] = fallback
             continue
 
         is_private = bool(info.get("private", False))
@@ -598,11 +618,20 @@ def main():
     if not result["repos"] and prev:
         print("ERROR: sync produced zero repos (network down or rate limited); keeping existing data file.", file=sys.stderr)
         sys.exit(1)
+    payload_hash = hashlib.sha256(
+        json.dumps(result, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    ).hexdigest()[:8]
+    result["_meta"] = {
+        "schemaVersion": 3,
+        "source": "github-rest-sync",
+        "generatedAt": result["generatedAt"],
+        "hash": payload_hash,
+    }
     out_path.parent.mkdir(parents=True, exist_ok=True)
     tmp_path = out_path.with_suffix(out_path.suffix + ".tmp")
     tmp_path.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     tmp_path.replace(out_path)
-    print(f"Wrote {out_path} ({len(result['repos'])} repos)")
+    print(f"Wrote {out_path} ({len(result['repos'])} repos, hash={payload_hash})")
 
 
 if __name__ == "__main__":
