@@ -9,7 +9,7 @@ Before editing any UI layout, section, navigation, or JavaScript module in `thip
 1. **Declarative Layout Only (`data/layout.json`)**:
    - Never hardcode section order, host detection, or default group open/collapsed states inside JS renderers.
    - All section ordering, profile differences (`github` vs. `huggingface`), Hero CTA priority, and `navExtras` MUST be edited in `data/layout.json`.
-   - Keep project sections contiguous (`cv-ml` → `robotics` → `publication` → `more-work`); do not scatter project categories across unrelated sections.
+   - Keep project sections contiguous (`cv-ml` → `robotics` → `more-work`); do not scatter project categories across unrelated sections.
 
 2. **Strict Separation of Concerns**:
    - `data/portfolio.json` owns canonical content, prose, metrics, and project visibility (`showProject`, `showDemo`, optional `platforms`). Never rewrite existing prose unless asked.

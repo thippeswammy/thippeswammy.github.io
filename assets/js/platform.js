@@ -43,14 +43,14 @@
     profiles: {
       github: {
         label: 'GitHub Pages',
-        order: ['hero', 'activity', 'experience', 'cv-ml', 'robotics', 'publication', 'more-work', 'huggingface', 'skills', 'education', 'contact'],
+        order: ['hero', 'activity', 'experience', 'publication', 'cv-ml', 'robotics', 'more-work', 'huggingface', 'skills', 'education', 'contact'],
         hero: { ctaOrder: ['resume', 'github', 'showreel', 'huggingface', 'linkedin', 'email'], primaryCta: 'resume', contextPill: null },
         huggingface: { showSpaceButton: true, showGitHubPagesButton: false },
         sectionOverrides: { activity: { numbered: false, showHeader: false }, 'more-work': { defaultGroupOpen: 'collapsed' } }
       },
       huggingface: {
         label: 'Hugging Face Space',
-        order: ['hero', 'huggingface', 'cv-ml', 'robotics', 'publication', 'more-work', 'experience', 'activity', 'skills', 'education', 'contact'],
+        order: ['hero', 'huggingface', 'cv-ml', 'robotics', 'more-work', 'experience', 'publication', 'activity', 'skills', 'education', 'contact'],
         hero: { ctaOrder: ['huggingface', 'resume', 'showreel', 'github', 'linkedin', 'email'], primaryCta: 'huggingface', contextPill: { label: 'Hugging Face Space · Live mirror of thippeswammy.github.io', url: 'https://thippeswammy.github.io/' } },
         huggingface: { showSpaceButton: false, showGitHubPagesButton: true },
         sectionOverrides: { activity: { numbered: true, showHeader: true }, 'more-work': { defaultGroupOpen: 'collapsed' } }

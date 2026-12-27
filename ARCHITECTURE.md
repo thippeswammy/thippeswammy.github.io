@@ -28,10 +28,10 @@ Every section belongs to one of 5 layers. Projects remain **contiguous** (never 
 | **Top** | `hero` (Primary CTA: Resume) | `hero` (Primary CTA: Hugging Face + mirror context pill) |
 | **1** | `activity` (GitHub Activity — compact, unnumbered) | `huggingface` (Hugging Face Hub — Models, Datasets, Collections) |
 | **2** | `experience` | `cv-ml` (Computer Vision & Machine Learning) |
-| **3** | `cv-ml` (Computer Vision & Machine Learning) | `robotics` (Autonomous Robotics & Spatial Intelligence) |
-| **4** | `robotics` (Autonomous Robotics & Spatial Intelligence) | `publication` (IEEE DISCOVER 2026) |
-| **5** | `publication` (IEEE DISCOVER 2026) | `more-work` (`Embedded & Automotive` + `Software, Apps & Games`, collapsed by default) |
-| **6** | `more-work` (`Embedded & Automotive` + `Software, Apps & Games`, collapsed by default) | `experience` |
+| **3** | `publication` (IEEE DISCOVER 2026) | `robotics` (Autonomous Robotics & Spatial Intelligence) |
+| **4** | `cv-ml` (Computer Vision & Machine Learning) | `more-work` (`Embedded & Automotive` + `Software, Apps & Games`, collapsed by default) |
+| **5** | `robotics` (Autonomous Robotics & Spatial Intelligence) | `experience` |
+| **6** | `more-work` (`Embedded & Automotive` + `Software, Apps & Games`, collapsed by default) | `publication` (IEEE DISCOVER 2026) |
 | **7** | `huggingface` (Hugging Face Hub) | `activity` (GitHub Activity — numbered with section header) |
 | **8** | `skills` | `skills` |
 | **9** | `education` (Education & Certifications drawer) | `education` (Education & Certifications drawer) |
