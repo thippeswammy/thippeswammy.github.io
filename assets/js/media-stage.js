@@ -233,9 +233,14 @@
         v.setAttribute('playsinline', '');
         v.setAttribute('muted', '');
         v.loop = items.length === 1;
-        v.preload = state.isVisible ? 'metadata' : 'none';
+        v.preload = 'none';
         if (poster) v.poster = poster;
-        v.src = item.src;
+        // Defer assigning v.src until stage enters viewport so off-screen cards hold zero decoder memory
+        v.dataset.src = item.src;
+        if (state.isVisible) {
+          v.preload = 'metadata';
+          v.src = item.src;
+        }
         applyFit(v, item);
 
         v.addEventListener('loadedmetadata', function () {
@@ -314,10 +319,25 @@
       }
     }
 
+    function unloadVideo() {
+      if (!state.video) return;
+      try { state.video.pause(); } catch (e) {}
+      if (state.video.getAttribute('src')) {
+        state.video.removeAttribute('src');
+        state.video.load(); // release GPU/RAM decoder buffers while retaining poster frame
+      }
+    }
+
     function play() {
       if (state.isHeld || lightbox) return;
       if (state.video) {
-        if (!state.video.src) state.video.src = items[state.idx].src;
+        if (!state.video.getAttribute('src')) {
+          var targetSrc = state.video.dataset.src || (items[state.idx] && items[state.idx].src);
+          if (targetSrc) {
+            state.video.preload = 'metadata';
+            state.video.src = targetSrc;
+          }
+        }
         state.video.play().catch(function () {});
         if (items.length > 1) {
           var item = items[state.idx];
@@ -410,6 +430,7 @@
             var oldest = activeSet.values().next().value;
             if (oldest && oldest !== api) {
               oldest.pause();
+              if (oldest.unload) oldest.unload();
               activeSet.delete(oldest);
             }
           }
@@ -418,10 +439,12 @@
         } else {
           activeSet.delete(api);
           pause();
+          unloadVideo();
         }
       },
       pause: pause,
-      play: play
+      play: play,
+      unload: unloadVideo
     };
     stages.push(api);
     return api;

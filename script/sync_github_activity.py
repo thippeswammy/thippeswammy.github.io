@@ -1075,11 +1075,41 @@ def sync_activity(
         "organizations": organizations,
         "periods": periods,
     }
+    result = compact_activity_doc(result)
     print(
         f"  [ACTIVITY] Synced {len(periods)} periods ({', '.join(['last'] + year_keys)}), "
         f"{len(organizations)} organizations, {len(periods['last']['events'])} rolling events"
     )
     return result
+
+
+def compact_activity_doc(doc: dict) -> dict:
+    """Normalize repeated repo metadata into top-level repoDict and mark periods.all as derivedFromYears."""
+    periods = doc.get("periods") or {}
+    repo_meta_keys = ("name", "owner", "url", "description", "language", "languageColor", "stars", "portfolioAnchor", "isPrivate")
+    repo_dict: dict[str, dict] = dict(doc.get("repoDict") or {})
+
+    for pk, pv in periods.items():
+        if pk == "all":
+            continue
+        for r in pv.get("repos") or []:
+            k = r.get("nameWithOwner") or r.get("name")
+            if not k:
+                continue
+            if k not in repo_dict:
+                repo_dict[k] = {mk: r[mk] for mk in repo_meta_keys if mk in r and r[mk] not in ("", None, False, 0)}
+            for mk in repo_meta_keys:
+                r.pop(mk, None)
+
+    if "all" in periods and doc.get("years"):
+        p_all = periods["all"]
+        p_all["derivedFromYears"] = True
+        p_all["repos"] = []
+        p_all["events"] = []
+        p_all["privateEvents"] = []
+
+    doc["repoDict"] = repo_dict
+    return doc
 
 
 def main():

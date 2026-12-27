@@ -143,7 +143,7 @@ a.fact:hover { border-color: var(--border-hi); transform: translateY(-3px); colo
 .swatch { width: 17px; height: 17px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; transition: transform .3s var(--ease), border-color .3s; padding: 0; }
 .swatch:hover { transform: scale(1.2); }
 .swatch[aria-pressed="true"] { border-color: #fff; }
-.btn, .to-top, .swatch { will-change: transform; }
+.to-top { will-change: transform; }
 .card.feature, .card.pub, .card.skill, .card.job { transition: transform .35s var(--ease), border-color .4s, box-shadow .4s; }
 
 footer { padding: 48px 0 60px; text-align: center; font-size: 13px; color: var(--dim); }
