@@ -230,8 +230,19 @@ a.gh-repo-link:hover .act-ic { color: #fff; }
 .cform .btns { justify-content: flex-start; }
 .cform .hint { font-size: 12.5px; color: var(--dim); }
 
-/* Unified Publication Cards & Project <-> Publication Bidirectional Linking */
+/* Unified Publication Catalog Cards & Project <-> Publication Bidirectional Linking */
 .pub-list { display: grid; gap: 20px; }
+.pub.pub-catalog[data-card-detail] { cursor: pointer; }
+.pub.pub-catalog.has-thumb { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.95fr); gap: 24px; align-items: center; }
+.pub-body { display: flex; flex-direction: column; min-width: 0; }
+.pub-media { position: relative; border-radius: 14px; overflow: hidden; aspect-ratio: 16 / 10; background: rgba(6, 9, 20, .82);
+  border: 1px solid rgba(255, 255, 255, .1); box-shadow: 0 12px 30px rgba(0, 0, 0, .35); transition: border-color .25s, transform .25s; }
+.pub-media img { width: 100%; height: 100%; object-fit: contain; display: block; padding: 6px; transition: transform .35s var(--ease); }
+.pub.pub-catalog:hover .pub-media { border-color: rgba(var(--accent-rgb), .5); }
+.pub.pub-catalog:hover .pub-media img { transform: scale(1.02); }
+.pub-media-hint { position: absolute; right: 10px; bottom: 10px; padding: 4px 10px; border-radius: 99px; font-family: var(--mono); font-size: 10.5px;
+  color: #f8fafc; background: rgba(7, 10, 22, .84); border: 1px solid rgba(255, 255, 255, .16); backdrop-filter: blur(8px); opacity: .88; transition: opacity .2s, border-color .2s; }
+.pub.pub-catalog:hover .pub-media-hint { opacity: 1; border-color: rgba(var(--accent-rgb), .55); }
 .pub-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
 .pub-meta { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
 .pub-year { color: #e2e8f0; border-color: rgba(255, 255, 255, .14); background: rgba(255, 255, 255, .05); }
@@ -255,6 +266,10 @@ a.gh-repo-link:hover .act-ic { color: #fff; }
 .pub-callout-ext:hover { color: #fff; }
 .rc-pill.pub-pill { color: #fcd34d; border-color: rgba(252, 211, 77, .32); background: rgba(245, 158, 11, .1); transition: background .2s, border-color .2s, color .2s; }
 .rc-pill.pub-pill:hover { color: #fff; border-color: rgba(252, 211, 77, .65); background: rgba(245, 158, 11, .22); }
+
+@media (max-width: 960px) {
+  .pub.pub-catalog.has-thumb { grid-template-columns: 1fr; gap: 16px; }
+}
 
 @media (max-width: 768px) {
   .pub-metrics, .pub-metrics[data-count="3"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }

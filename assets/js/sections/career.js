@@ -57,15 +57,47 @@
         var nav = (P.relations && P.relations.getPublicationNav)
           ? P.relations.getPublicationNav(pub, d, ctx.visibleAnchors)
           : null;
+        var primaryProj = nav && nav.primaryProject;
+        var detailItem = nav && nav.items && nav.items.find(function (it) { return it.type === 'detail' && it.detailId; });
+        var detailId = detailItem ? detailItem.detailId : '';
 
-        h += '<article class="card pub reveal" id="pub-' + esc(pubId) + '">';
+        // Pull crisp visual preview from linked primary project's live demos (fallback to project OG thumb)
+        var previewSrc = '';
+        var previewAlt = pub.title || 'Publication preview';
+        if (primaryProj) {
+          var pRepo = primaryProj.raw && (primaryProj.raw.repo || (primaryProj.raw.repos && primaryProj.raw.repos[0]));
+          var pDemos = (pRepo && P.collectDemos) ? P.collectDemos([pRepo], false) : [];
+          if (pDemos.length) {
+            previewSrc = pDemos[0].poster || pDemos[0].src || '';
+            previewAlt = pDemos[0].title || previewAlt;
+          } else if (primaryProj.id) {
+            previewSrc = 'assets/p-thumbs/' + primaryProj.id + '.jpg';
+          }
+        }
+
+        // Focused 3-link action bar: Project Page (primary) -> Read Paper (IEEE) -> Portfolio Project (#vo-benchmark)
+        var focusedLinks = [];
+        var pageItem = nav && nav.items && nav.items.find(function (it) { return it.kind === 'page' && it.url; });
+        if (pageItem) focusedLinks.push({ label: pageItem.label || 'Project Page', url: pageItem.url });
+        if (paperUrl) focusedLinks.push({ label: (nav && nav.items && (nav.items.find(function (it) { return it.kind === 'paper'; }) || {}).label) || 'Read Paper', url: paperUrl });
+        var portfolioVisible = !!(primaryProj && primaryProj.id && (
+          !P.visibility || !P.visibility.isAnchorVisible || P.visibility.isAnchorVisible('#' + primaryProj.id, ctx.visibleAnchors)
+        ));
+        if (portfolioVisible) focusedLinks.push({ label: 'Portfolio Project', url: '#' + primaryProj.id });
+
+        var cardAttrs = 'class="card pub pub-catalog reveal' + (previewSrc ? ' has-thumb' : '') + '" id="pub-' + esc(pubId) + '"' +
+          (detailId ? ' data-card-detail="' + esc(detailId) + '"' : '');
+
+        h += '<article ' + cardAttrs + '>';
+        h += '<div class="pub-body">';
         h += '<div class="pub-head"><div class="pub-meta">';
         if (pub.venue) h += '<span class="badge paper">' + esc(pub.venue) + '</span>';
         if (pub.year) h += '<span class="rc-pill pub-year">' + esc(pub.year) + '</span>';
         if (pub.kind) h += '<span class="rc-pill pub-kind">' + esc(pub.kind) + '</span>';
         h += '</div>' + copyBtn('pub-' + pubId, pub.title || 'Publication') + '</div>';
 
-        h += '<h3 class="p-title">' + (paperUrl ? '<a href="' + esc(paperUrl) + '" target="_blank" rel="noopener">' + esc(pub.title) + '</a>' : esc(pub.title)) + '</h3>';
+        var titleHref = (pageItem && pageItem.url) || paperUrl;
+        h += '<h3 class="p-title">' + (titleHref ? '<a href="' + esc(titleHref) + '" target="_blank" rel="noopener">' + esc(pub.title) + '</a>' : esc(pub.title)) + '</h3>';
         if (pub.authors) h += '<div class="p-venue">' + pub.authors + '</div>';
         if (pub.abstract) h += '<p class="p-abs">' + esc(pub.abstract) + '</p>';
 
@@ -76,19 +108,20 @@
           }).join('') + '</div>';
         }
 
-        if (nav && nav.items && nav.items.length) {
-          h += '<div class="f-links pub-links">' + nav.items.map(function (it) {
-            if (it.type === 'detail' && it.detailId) {
-              return '<button type="button" class="link-btn primary-detail" data-open-detail="' + esc(it.detailId) + '">' + esc(it.label || 'Demos & Details') + '</button>';
-            }
-            return renderActionLink(it.label, it.url, '');
-          }).join('') + '</div>';
-        } else if (pub.links && pub.links.length) {
-          var pubPages = pub.links.filter(function (l) { return isGithubPageUrl(l.url); });
-          var pubOthers = pub.links.filter(function (l) { return !isGithubPageUrl(l.url); });
-          h += '<div class="f-links pub-links">' + pubPages.concat(pubOthers).map(function (l) {
+        if (focusedLinks.length) {
+          h += '<div class="f-links pub-links">' + focusedLinks.map(function (l) {
             return renderActionLink(l.label, l.url, '');
           }).join('') + '</div>';
+        }
+        h += '</div>';
+
+        if (previewSrc) {
+          h += '<div class="pub-media"' + (detailId ? ' role="button" tabindex="0" aria-label="Open full publication demos and details"' : '') + '>';
+          h += '<img src="' + esc(previewSrc) + '" alt="' + esc(previewAlt) + '" loading="lazy" decoding="async">';
+          if (detailId) {
+            h += '<span class="pub-media-hint">Click for full demos &amp; details</span>';
+          }
+          h += '</div>';
         }
 
         h += '</article>';
