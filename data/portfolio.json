@@ -634,6 +634,11 @@
             "name": "EceProject",
             "url": "https://github.com/thippeswammy/EceProject",
             "page": "https://thippeswammy.github.io/EceProject/",
+            "diagram": {
+              "src": "assets/diagrams/eceproject-arch.svg",
+              "title": "EceProject — Six Python Computer Vision to Arduino Uno Hardware Builds",
+              "badge": "OVERVIEW"
+            },
             "desc": "Small Python computer vision projects (face tracking, fire tracking, finger counting) that send serial commands to an Arduino Uno to move servos or switch LEDs.",
             "bullets": [
               "<b>Fire tracking:</b> HSV colour-contour and <b>YOLOv8</b> variants find a flame in the camera frame and send direction commands over serial to <b>Arduino Uno</b> servo sketches.",
@@ -715,23 +720,38 @@
             "tech": "Java · Android Studio · Speech Recognition · Expression Parser"
           },
           {
-            "name": "AR-Cube-Drop",
-            "url": "https://github.com/thippeswammy/AR-Cube-Drop",
-            "also": [
-              { "name": "3D Car Racing", "url": "https://github.com/thippeswammy/3D-Car-racing-game" }
-            ],
-            "desc": "Unity and C# spatial-computing and 3D simulation projects pairing an ARFoundation mobile object-placement & frame-capture app with a cross-platform 3D car racing and free-roam driving game.",
+            "name": "3D-Car-racing-game",
+            "url": "https://github.com/thippeswammy/3D-Car-racing-game",
+            "desc": "Cross-platform Unity and C# 3D car racing and free-roam driving game featuring selectable supercars, on-foot character exploration, navigation HUD overlays and multi-environment physics tracks.",
             "bullets": [
-              "<b>ARFoundation mobile placement (AR-Cube-Drop):</b> spawns randomly colored 3D cubes 2 m ahead of the AR camera on screen tap and automatically captures an AR scene snapshot 10 frames post-placement on Android/iOS.",
-              "<b>3D vehicle &amp; character simulation (3D Car Racing):</b> features selectable supercars, on-foot character control, navigation HUD overlays, sound effects and automatic multi-resolution UI scaling.",
+              "<b>3D vehicle &amp; character simulation:</b> features selectable supercars, on-foot character control, navigation HUD overlays, sound effects and automatic multi-resolution UI scaling.",
               "<b>Diverse 3D environments:</b> spans 5+ playable tracks—desert stunt highway, off-road terrain, coastal night highway, high-speed tunnel circuit and snowy mountain pass—targeted for Windows and Android."
             ],
             "stats": [
-              { "value": "ARFoundation", "label": "tap-to-place + AR snap" },
               { "value": "5+ 3D Tracks", "label": "desert · off-road · snow" },
+              { "value": "6 Gameplay Clips", "label": "full driving showcases" },
               { "value": "Win + Android", "label": "Unity C# cross-platform" }
             ],
-            "tech": "Unity · C# · ARFoundation · 3D Physics · Android · Windows"
+            "tech": "Unity · C# · 3D Physics · Navigation HUD · Android · Windows"
+          },
+          {
+            "name": "AR-Cube-Drop",
+            "url": "https://github.com/thippeswammy/AR-Cube-Drop",
+            "diagram": {
+              "src": "assets/diagrams/ar-cube-drop-arch.svg",
+              "title": "AR-Cube-Drop — Unity ARFoundation Tap-to-Place & Auto-Capture Pipeline",
+              "badge": "ARCHITECTURE"
+            },
+            "desc": "Unity ARFoundation (ARCore, C#) mobile spatial-computing app that spawns randomly colored 3D cubes in front of the camera on each screen tap and automatically captures an AR scene PNG snapshot ten frames later.",
+            "bullets": [
+              "<b>ARFoundation mobile placement:</b> spawns randomly colored 3D cubes 2 m ahead of the AR camera on screen tap using Unity ARFoundation and ARCore.",
+              "<b>Automated frame capture:</b> automatically saves an AR camera PNG snapshot 10 frames after each cube placement for mobile AR logging on Android/iOS."
+            ],
+            "stats": [
+              { "value": "ARFoundation", "label": "tap-to-place 3D cubes" },
+              { "value": "Auto Capture", "label": "10-frame AR PNG snap" }
+            ],
+            "tech": "Unity · C# · ARFoundation · ARCore · Android / iOS"
           },
           {
             "name": "Early Java projects (~20)",

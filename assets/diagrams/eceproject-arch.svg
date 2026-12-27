@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" style="width:100%;height:100%;display:block;background:#070a18" role="img" aria-label="EceProject overview of six Python computer vision projects sending 9600-baud serial commands to an Arduino Uno">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070a18"/>
+      <stop offset="55%" stop-color="#0a0f24"/>
+      <stop offset="100%" stop-color="#080c1e"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f43f5e"/>
+      <stop offset="50%" stop-color="#fb923c"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="cardGlass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#131936" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#0b0f24" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="stripGlass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f1530" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#0a0e22" stop-opacity="0.96"/>
+    </linearGradient>
+    <radialGradient id="glowRose" cx="20%" cy="22%" r="48%">
+      <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#f43f5e" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowCyan" cx="82%" cy="74%" r="46%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.13"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="gridDots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.9" fill="#94a3b8" fill-opacity="0.11"/>
+    </pattern>
+  </defs>
+
+  <rect width="960" height="540" fill="url(#bgGrad)"/>
+  <rect width="960" height="540" fill="url(#gridDots)"/>
+  <rect width="960" height="540" fill="url(#glowRose)"/>
+  <rect width="960" height="540" fill="url(#glowCyan)"/>
+
+  <!-- Header -->
+  <text x="480" y="32" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15.5" font-weight="700" letter-spacing="0.06em" fill="#f1f5f9">
+    ECEPROJECT — PYTHON COMPUTER VISION TO ARDUINO UNO
+  </text>
+  <text x="480" y="51" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.6" fill="#94a3b8">
+    6 Hardware-Coupled Builds  ·  OpenCV, YOLOv8 &amp; MediaPipe  ·  USB Serial @ 9600 Baud
+  </text>
+  <line x1="24" y1="64" x2="936" y2="64" stroke="url(#accentGrad)" stroke-opacity="0.32" stroke-width="1"/>
+
+  <!-- Column 1: Face Tracking & Direction -->
+  <g>
+    <rect x="24" y="78" width="292" height="284" rx="12" fill="url(#cardGlass)" stroke="#38bdf8" stroke-opacity="0.48" stroke-width="1.4"/>
+    <rect x="24" y="78" width="292" height="4" rx="2" fill="#38bdf8"/>
+    <text x="40" y="102" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="600" fill="#7dd3fc">01 · HAAR CASCADE VISION</text>
+    <text x="40" y="122" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700" fill="#f1f5f9">Face Tracking &amp; Direction</text>
+
+    <rect x="38" y="138" width="264" height="96" rx="9" fill="#0d152e" stroke="#38bdf8" stroke-opacity="0.28"/>
+    <text x="50" y="159" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.2" font-weight="600" fill="#bae6fd">SingleFaceTracking</text>
+    <text x="50" y="179" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#cbd5e1">Formats face center as XnnnYnnn</text>
+    <text x="50" y="197" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#94a3b8">Pan/tilt servos (pins 9 &amp; 10) track</text>
+    <text x="50" y="214" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#94a3b8">within ±30 px center deadband</text>
+
+    <rect x="38" y="246" width="264" height="100" rx="9" fill="#0d152e" stroke="#38bdf8" stroke-opacity="0.28"/>
+    <text x="50" y="267" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.2" font-weight="600" fill="#bae6fd">FaceDetection</text>
+    <text x="50" y="287" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#cbd5e1">Maps offset to 1-letter command</text>
+    <text x="50" y="305" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#94a3b8">Sends Q/E/X/Z (or L/U/R/D) to</text>
+    <text x="50" y="322" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#94a3b8">direction LEDs on pins 10–13</text>
+  </g>
+
+  <!-- Column 2: Fire Detection & Locking -->
+  <g>
+    <rect x="334" y="78" width="292" height="284" rx="12" fill="url(#cardGlass)" stroke="#fb923c" stroke-opacity="0.5" stroke-width="1.4"/>
+    <rect x="334" y="78" width="292" height="4" rx="2" fill="#fb923c"/>
+    <text x="350" y="102" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="600" fill="#fdba74">02 · YOLOV8 &amp; HSV FLAME</text>
+    <text x="350" y="122" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700" fill="#f1f5f9">Fire Detection &amp; Tracking</text>
+
+    <rect x="348" y="138" width="264" height="96" rx="9" fill="#0d152e" stroke="#fb923c" stroke-opacity="0.28"/>
+    <text x="360" y="159" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.2" font-weight="600" fill="#fed7aa">FireTracking (YOLOv8)</text>
+    <text x="360" y="179" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#cbd5e1">Custom FireModel.pt detector</text>
+    <text x="360" y="197" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#94a3b8">Nearest-target locking sends X/Y</text>
+    <text x="360" y="214" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#94a3b8">aiming coordinates to Uno servos</text>
+
+    <rect x="348" y="246" width="264" height="100" rx="9" fill="#0d152e" stroke="#fb923c" stroke-opacity="0.28"/>
+    <text x="360" y="267" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.2" font-weight="600" fill="#fed7aa">FireDetectionByColor</text>
+    <text x="360" y="287" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#cbd5e1">No-model HSV contour baseline</text>
+    <text x="360" y="305" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#94a3b8">Morphological open/close + boxes</text>
+    <text x="360" y="322" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#94a3b8">emits 1-char direction commands</text>
+  </g>
+
+  <!-- Column 3: Hand Gesture LED Control -->
+  <g>
+    <rect x="644" y="78" width="292" height="284" rx="12" fill="url(#cardGlass)" stroke="#10b981" stroke-opacity="0.5" stroke-width="1.4"/>
+    <rect x="644" y="78" width="292" height="4" rx="2" fill="#10b981"/>
+    <text x="660" y="102" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="600" fill="#34d399">03 · MEDIAPIPE HANDS</text>
+    <text x="660" y="122" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700" fill="#f1f5f9">Hand Gesture LED Control</text>
+
+    <rect x="658" y="138" width="264" height="96" rx="9" fill="#0d152e" stroke="#10b981" stroke-opacity="0.28"/>
+    <text x="670" y="159" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.2" font-weight="600" fill="#6ee7b7">HandGestureLED</text>
+    <text x="670" y="179" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#cbd5e1">21-landmark finger count (0–5)</text>
+    <text x="670" y="197" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#94a3b8">Drives 5 LEDs (pins 9–13) and</text>
+    <text x="670" y="214" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#94a3b8">resets to 0 when no hand is visible</text>
+
+    <rect x="658" y="246" width="264" height="100" rx="9" fill="#0d152e" stroke="#10b981" stroke-opacity="0.28"/>
+    <text x="670" y="267" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.2" font-weight="600" fill="#6ee7b7">GestureControlledLED</text>
+    <text x="670" y="287" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#cbd5e1">Real-time webcam serial trigger</text>
+    <text x="670" y="305" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#94a3b8">Companion Arduino Uno sketch</text>
+    <text x="670" y="322" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#94a3b8">kept side-by-side with Python CV</text>
+  </g>
+
+  <!-- Bottom Strip: Shared Hardware Loop -->
+  <g>
+    <rect x="24" y="378" width="912" height="140" rx="14" fill="url(#stripGlass)" stroke="#f43f5e" stroke-opacity="0.32" stroke-width="1.2"/>
+    <text x="42" y="401" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.2" font-weight="600" letter-spacing="0.06em" fill="#fda4af">
+      UNIFIED PC VISION → ARDUINO UNO SERIAL CONTROL LOOP
+    </text>
+    <text x="918" y="401" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" fill="#94a3b8">
+      Python · OpenCV · YOLOv8 · MediaPipe · pyserial · Arduino C++
+    </text>
+
+    <rect x="42" y="414" width="210" height="88" rx="10" fill="#0b1025" stroke="#38bdf8" stroke-opacity="0.36" stroke-width="1.1"/>
+    <text x="56" y="444" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="800" fill="#38bdf8">6 Builds</text>
+    <text x="56" y="466" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">Paired Py + .ino</text>
+    <text x="56" y="484" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.8" fill="#94a3b8">Arduino Uno/ subfolders</text>
+
+    <rect x="264" y="414" width="210" height="88" rx="10" fill="#0b1025" stroke="#fb923c" stroke-opacity="0.36" stroke-width="1.1"/>
+    <text x="278" y="444" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="800" fill="#fb923c">4 Detectors</text>
+    <text x="278" y="466" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">Classical + Deep CV</text>
+    <text x="278" y="484" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.8" fill="#94a3b8">Haar · HSV · YOLO · MP</text>
+
+    <rect x="486" y="414" width="210" height="88" rx="10" fill="#0b1025" stroke="#f43f5e" stroke-opacity="0.36" stroke-width="1.1"/>
+    <text x="500" y="444" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="800" fill="#fb7185">9600 Baud</text>
+    <text x="500" y="466" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">3 Serial Protocols</text>
+    <text x="500" y="484" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.8" fill="#94a3b8">X/Y · Direction · 0–5</text>
+
+    <rect x="708" y="414" width="210" height="88" rx="10" fill="#0b1025" stroke="#10b981" stroke-opacity="0.36" stroke-width="1.1"/>
+    <text x="722" y="444" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="800" fill="#34d399">Servos &amp; LEDs</text>
+    <text x="722" y="466" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">Physical Actuation</text>
+    <text x="722" y="484" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.8" fill="#94a3b8">Pan/Tilt + 5-LED bank</text>
+  </g>
+</svg>

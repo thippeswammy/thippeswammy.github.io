@@ -365,29 +365,29 @@
         {
           "type": "video",
           "source": "local:Robot-Simulation/robot_simulation.webm",
-          "out": "my_bot_gazebo_simulation.mp4",
-          "title": "ROS 2 Humble & Gazebo Differential-Drive Robot Simulation",
+          "out": "diffbot_gazebo_simulation.mp4",
+          "title": "ROS 2 Jazzy & Gazebo Differential-Drive Robot Simulation",
           "max_width": 1280,
           "crf": 24
         },
         {
           "type": "image",
           "source": "local:Robot-Simulation/from 2025-10-31 18-40-03.png",
-          "out": "my_bot_lidar_camera_view.webp",
-          "title": "Gazebo Simulation: Camera Frustum & 2D LiDAR Sensor Rays",
+          "out": "diffbot_lidar_camera_view.webp",
+          "title": "Gazebo Simulation: Camera Frustum & LiDAR Sensor Rays",
           "fit": "contain"
         },
         {
           "type": "image",
           "source": "local:Robot-Simulation/from 2025-10-31 18-41-42.png",
-          "out": "my_bot_urdf_closeup.webp",
+          "out": "diffbot_urdf_closeup.webp",
           "title": "Differential-Drive Robot URDF Model with LiDAR & Camera",
           "fit": "contain"
         },
         {
           "type": "image",
           "source": "local:Robot-Simulation/from 2025-10-31 09-48-03.png",
-          "out": "my_bot_obstacle_world.webp",
+          "out": "diffbot_obstacle_world.webp",
           "title": "Gazebo Obstacle Cone Course Environment",
           "fit": "contain"
         }
@@ -563,27 +563,34 @@
         {
           "type": "video",
           "source": "local:ultrasonic_sensors/ultrasonic_sensors_video_11.mp4",
-          "out": "ultrasonic_obstacle_avoidance.mp4",
-          "title": "Ultrasonic Sensor Obstacle-Avoiding Car Demo",
+          "out": "ultrasonic_object_counter.mp4",
+          "title": "Ultrasonic Object Entry-Exit Counter Demo (Dual HC-SR04)",
           "max_width": 1280
         },
         {
           "type": "image",
           "source": "local:ultrasonic_sensors/ultrasonic_sensors_image_01.jpg",
           "out": "ultrasonic_hardware_01.webp",
-          "title": "Ultrasonic Ranging & Microcontroller Wiring"
+          "title": "Ultrasonic Object Counter: Dual HC-SR04 Wiring & LED Indicator"
         },
         {
           "type": "image",
           "source": "local:automatic_irrigation_system/automatic_irrigation_system_image_01.jpg",
           "out": "iot_irrigation_01.webp",
-          "title": "IoT Automatic Irrigation & Water Management Hardware"
+          "title": "SmartWaterManager: ESP8266, Sensors & Status Display Prototype"
         },
         {
           "type": "image",
           "source": "local:automatic_irrigation_system/automatic_irrigation_system_image_07.jpg",
           "out": "iot_irrigation_02.webp",
-          "title": "Soil-Moisture Sensing & Relay Pump Assembly"
+          "title": "SmartWaterManager: Water Pump Tubing & Relay Hardware Assembly"
+        },
+        {
+          "type": "image",
+          "source": "local:automatic_irrigation_system/automatic_irrigation_system_image_10.png",
+          "out": "iot_water_dashboard.webp",
+          "title": "SmartWaterManager: Arduino IoT Cloud Live Telemetry Dashboard",
+          "fit": "contain"
         },
         {
           "type": "image",
@@ -601,14 +608,7 @@
     },
     "EceProject": {
       "branch": "master",
-      "items": [
-        {
-          "type": "image",
-          "source": "github:EceProject/master/Arduino Uno/FireTracking/assets/Images/fireImages1.png",
-          "out": "fire_tracking_frame_01.webp",
-          "title": "Fire test pictures loaded by FireByImages.py"
-        }
-      ]
+      "items": []
     },
     "SpeechCalculator": {
       "branch": "main",

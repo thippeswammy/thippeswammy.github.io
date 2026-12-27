@@ -25,7 +25,7 @@
       "ORB_SLAM3": "https://thippeswammy.github.io/?open=details#repo-orb-slam3",
       "ORB_SLAM3_ROS2": "https://thippeswammy.github.io/?open=details#repo-orb-slam3",
       "ORB_SLAM2": "https://thippeswammy.github.io/?open=details#repo-orb-slam3",
-      "3D-Car-racing-game": "https://thippeswammy.github.io/?open=details#repo-ar-cube-drop",
+      "3D-Car-racing-game": "https://thippeswammy.github.io/?open=details#repo-3d-car-racing-game",
       "AR-Cube-Drop": "https://thippeswammy.github.io/?open=details#repo-ar-cube-drop",
       "Carla": "https://thippeswammy.github.io/?open=details#repo-carla",
       "ros2_learning": "https://thippeswammy.github.io/?open=details#repo-ros2-learning",
@@ -192,13 +192,14 @@
         "skills": ["Computer Vision", "ONNX", "OpenCV", "Deep Learning", "Python (Programming Language)", "Autonomous Vehicles"]
       },
       {
-        "title": "3D Uneven-Terrain Robot Navigation (sdf_to_nav_mesh & 3d_Mesh_robot)",
+        "title": "3D Uneven-Terrain Robot Navigation (sdf_to_nav_mesh & skidbot-mesh-nav)",
         "dates": "Aug 2025 – Nov 2025",
         "associated": null,
         "urls": [
-          "https://thippeswammy.github.io/p/repo-sdf-to-nav-mesh.html"
+          "https://thippeswammy.github.io/p/repo-sdf-to-nav-mesh.html",
+          "https://thippeswammy.github.io/skidbot-mesh-nav/"
         ],
-        "description": "Standard 2D costmaps break down on ramps, slopes, and rough outdoor terrain. I built a ROS 2 Humble geometry compiler that converts Gazebo .sdf/.world scenes directly into manifold-cleaned navigation meshes (.ply, .dae, and LVR2 HDF5 .h5 encoding normals, roughness, and steepness) and paired it with Move Base Flex, mesh_navigation, GPU CuPy elevation mapping, and lidarslam_ros2.",
+        "description": "Standard 2D costmaps break down on ramps, slopes, and rough outdoor terrain. I built a ROS 2 Jazzy geometry compiler (sdf_to_nav_mesh) that converts Gazebo .sdf/.world scenes directly into manifold-cleaned navigation meshes (.ply, .dae, and LVR2 HDF5 .h5 encoding surface normals, roughness, and steepness) and paired it with a simulated four-wheel skid-steer robot (skidbot-mesh-nav) using Move Base Flex and mesh_navigation (CVP mesh planner) with 3D LiDAR and IMU.",
         "skills": ["ROS 2", "SLAM", "C++", "Python (Programming Language)", "LiDAR", "Autonomous Vehicles"]
       }
     ],

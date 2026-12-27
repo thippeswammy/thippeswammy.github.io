@@ -1,15 +1,16 @@
 {
   "adas-indian-roads.jpg": "423605b643a1",
   "autosegmentor.jpg": "4195ec37e763",
-  "repo-ar-cube-drop.jpg": "72ce06b9446a",
-  "repo-arduino.jpg": "34097eb1c271",
+  "repo-3d-car-racing-game.jpg": "72ce06b9446a",
+  "repo-ar-cube-drop.jpg": "df6cc41bebab",
+  "repo-arduino.jpg": "abcecdc0ee3f",
   "repo-carla.jpg": "36f89326c454",
   "repo-connect2park.jpg": "63f79c0cc5a1",
   "repo-deep-learning-specialization.jpg": "351fbde595e5",
-  "repo-diffbot-nav2.jpg": "e23621fd0189",
+  "repo-diffbot-nav2.jpg": "6caf17f6585d",
   "repo-droid-slam.jpg": "7b79d95dbd1b",
   "repo-early-java-projects-20.jpg": "23d20b4fc899",
-  "repo-eceproject.jpg": "3e4aabe080cf",
+  "repo-eceproject.jpg": "dcc8e97156cb",
   "repo-facerecognition.jpg": "c13489433976",
   "repo-gitam-campus-av.jpg": "915b6eb593c1",
   "repo-imageprocessingcourse.jpg": "1b50b3f90658",
@@ -24,6 +25,6 @@
   "repo-sdf-to-nav-mesh.jpg": "6e587800f35f",
   "repo-speechcalculator.jpg": "177d1e649b19",
   "repo-zed2i.jpg": "4482ebf74d05",
-  "semantic-robot-perception.jpg": "e507b5c84117",
+  "semantic-robot-perception.jpg": "b12d0b6b8291",
   "vo-benchmark.jpg": "028a41e021b0"
 }

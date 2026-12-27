@@ -1,6 +1,6 @@
 {
   "schemaVersion": "2.0",
-  "generatedAt": "2026-12-27T02:17:56+00:00",
+  "generatedAt": "2026-12-27T03:33:28+00:00",
   "baseUrl": "https://thippeswammy.github.io/",
   "mirrorUrls": {
     "githubPages": "https://thippeswammy.github.io/",
@@ -19,9 +19,9 @@
     "cacheBust": "Thumbnails include ?v={og.hash} so LinkedInBot refreshes automatically after media changes."
   },
   "counts": {
-    "total": 27,
-    "withThumbnails": 27,
-    "withShowreel": 27,
+    "total": 28,
+    "withThumbnails": 28,
+    "withShowreel": 28,
     "withVideoShowreel": 18,
     "featured": 4,
     "privateShowcaseEnabled": 3
@@ -43,7 +43,7 @@
       "width": 1200,
       "height": 630,
       "hash": "45e46392",
-      "title": "Interactive Engineering Showreel \u2014 27 Projects & Live Demos | Thippeswamy K S"
+      "title": "Interactive Engineering Showreel \u2014 28 Projects & Live Demos | Thippeswamy K S"
     },
     "huggingface": {
       "shareUrl": "https://thippeswammy.github.io/f/huggingface.html",
@@ -1217,7 +1217,7 @@
       ],
       "mediaCounts": {
         "videos": 1,
-        "images": 5,
+        "images": 6,
         "diagrams": 0,
         "runners": 0
       },
@@ -1232,12 +1232,12 @@
       },
       "hasShowreel": true,
       "hasVideoDemo": true,
-      "thumbnail": "https://thippeswammy.github.io/assets/p-thumbs/repo-arduino.jpg?v=6fb3fcf2",
+      "thumbnail": "https://thippeswammy.github.io/assets/p-thumbs/repo-arduino.jpg?v=d6e2eff2",
       "og": {
-        "image": "https://thippeswammy.github.io/assets/p-thumbs/repo-arduino.jpg?v=6fb3fcf2",
+        "image": "https://thippeswammy.github.io/assets/p-thumbs/repo-arduino.jpg?v=d6e2eff2",
         "width": 1200,
         "height": 630,
-        "hash": "6fb3fcf2",
+        "hash": "d6e2eff2",
         "typeDetails": "article",
         "typeShowreel": "video.other"
       },
@@ -1273,8 +1273,8 @@
       ],
       "mediaCounts": {
         "videos": 0,
-        "images": 1,
-        "diagrams": 0,
+        "images": 0,
+        "diagrams": 1,
         "runners": 0
       },
       "visibility": {
@@ -1288,12 +1288,12 @@
       },
       "hasShowreel": true,
       "hasVideoDemo": false,
-      "thumbnail": "https://thippeswammy.github.io/assets/p-thumbs/repo-eceproject.jpg?v=4356d36f",
+      "thumbnail": "https://thippeswammy.github.io/assets/p-thumbs/repo-eceproject.jpg?v=de0b05e0",
       "og": {
-        "image": "https://thippeswammy.github.io/assets/p-thumbs/repo-eceproject.jpg?v=4356d36f",
+        "image": "https://thippeswammy.github.io/assets/p-thumbs/repo-eceproject.jpg?v=de0b05e0",
         "width": 1200,
         "height": 630,
-        "hash": "4356d36f",
+        "hash": "de0b05e0",
         "typeDetails": "article",
         "typeShowreel": "article"
       },
@@ -1478,18 +1478,18 @@
         "showreelUrl": "https://thippeswammy.github.io/s/repo-speechcalculator.html"
       }
     },
-    "repo-ar-cube-drop": {
-      "id": "repo-ar-cube-drop",
+    "repo-3d-car-racing-game": {
+      "id": "repo-3d-car-racing-game",
       "num": 26,
-      "title": "AR-Cube-Drop",
-      "shortTitle": "AR-Cube-Drop",
+      "title": "3D-Car-racing-game",
+      "shortTitle": "3D-Car-racing-game",
       "category": "Software, Apps & Games",
-      "summary": "Unity and C# spatial-computing and 3D simulation projects pairing an ARFoundation mobile object-placement & frame-capture app with a cross-platform 3D car racing and free-roam driving game.",
+      "summary": "Cross-platform Unity and C# 3D car racing and free-roam driving game featuring selectable supercars, on-foot character exploration, navigation HUD overlays and multi-environment physics tracks.",
       "tags": [
         "Unity",
         "C#",
-        "ARFoundation",
         "3D Physics",
+        "Navigation HUD",
         "Android",
         "Windows"
       ],
@@ -1510,14 +1510,69 @@
       },
       "hasShowreel": true,
       "hasVideoDemo": true,
-      "thumbnail": "https://thippeswammy.github.io/assets/p-thumbs/repo-ar-cube-drop.jpg?v=75c24a45",
+      "thumbnail": "https://thippeswammy.github.io/assets/p-thumbs/repo-3d-car-racing-game.jpg?v=75c24a45",
       "og": {
-        "image": "https://thippeswammy.github.io/assets/p-thumbs/repo-ar-cube-drop.jpg?v=75c24a45",
+        "image": "https://thippeswammy.github.io/assets/p-thumbs/repo-3d-car-racing-game.jpg?v=75c24a45",
         "width": 1200,
         "height": 630,
         "hash": "75c24a45",
         "typeDetails": "article",
         "typeShowreel": "video.other"
+      },
+      "links": {
+        "shareDetails": "https://thippeswammy.github.io/p/repo-3d-car-racing-game.html",
+        "shareShowreel": "https://thippeswammy.github.io/s/repo-3d-car-racing-game.html",
+        "directDetails": "https://thippeswammy.github.io/?open=details#repo-3d-car-racing-game",
+        "directShowreel": "https://thippeswammy.github.io/showreel.html#repo-3d-car-racing-game",
+        "github": "https://github.com/thippeswammy/3D-Car-racing-game",
+        "pages": null,
+        "pypi": null,
+        "huggingface": []
+      },
+      "linkedin": {
+        "recommendedUrl": "https://thippeswammy.github.io/p/repo-3d-car-racing-game.html",
+        "showreelUrl": "https://thippeswammy.github.io/s/repo-3d-car-racing-game.html"
+      }
+    },
+    "repo-ar-cube-drop": {
+      "id": "repo-ar-cube-drop",
+      "num": 27,
+      "title": "AR-Cube-Drop",
+      "shortTitle": "AR-Cube-Drop",
+      "category": "Software, Apps & Games",
+      "summary": "Unity ARFoundation (ARCore, C#) mobile spatial-computing app that spawns randomly colored 3D cubes in front of the camera on each screen tap and automatically captures an AR scene PNG snapshot ten frames later.",
+      "tags": [
+        "Unity",
+        "C#",
+        "ARFoundation",
+        "ARCore",
+        "Android / iOS"
+      ],
+      "mediaCounts": {
+        "videos": 0,
+        "images": 0,
+        "diagrams": 1,
+        "runners": 0
+      },
+      "visibility": {
+        "private": false,
+        "showProject": true,
+        "showDemo": true,
+        "platforms": [
+          "github",
+          "huggingface"
+        ]
+      },
+      "hasShowreel": true,
+      "hasVideoDemo": false,
+      "thumbnail": "https://thippeswammy.github.io/assets/p-thumbs/repo-ar-cube-drop.jpg?v=52bd5693",
+      "og": {
+        "image": "https://thippeswammy.github.io/assets/p-thumbs/repo-ar-cube-drop.jpg?v=52bd5693",
+        "width": 1200,
+        "height": 630,
+        "hash": "52bd5693",
+        "typeDetails": "article",
+        "typeShowreel": "article"
       },
       "links": {
         "shareDetails": "https://thippeswammy.github.io/p/repo-ar-cube-drop.html",
@@ -1536,7 +1591,7 @@
     },
     "repo-early-java-projects-20": {
       "id": "repo-early-java-projects-20",
-      "num": 27,
+      "num": 28,
       "title": "Early Java projects (~20)",
       "shortTitle": "Early Java projects (~20)",
       "category": "Software, Apps & Games",
