@@ -299,7 +299,7 @@
       "items": [
         {
           "type": "video",
-          "repoPath": "assets/demos/hybridnets_city_driving.mp4",
+          "repoPath": "assets/portfolio/hybridnets_city_driving.mp4",
           "poster": "hybridnets_city_driving.poster.webp",
           "title": "04 · HybridNets Multi-Task ONNX — City Driving (Road + Lanes + Vehicles)"
         },
@@ -389,6 +389,13 @@
           "source": "local:Robot-Simulation/from 2025-10-31 09-48-03.png",
           "out": "diffbot_obstacle_world.webp",
           "title": "Gazebo Obstacle Cone Course Environment",
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "source": "local:Robot-Simulation/from 2025-10-31 10-00-02.png",
+          "out": "diffbot_rviz_slam_nav2.webp",
+          "title": "RViz2 Live 2D SLAM Map, Nav2 Costmap Inflation & Global Path",
           "fit": "contain"
         }
       ]
