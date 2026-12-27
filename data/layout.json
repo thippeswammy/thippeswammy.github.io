@@ -48,6 +48,7 @@
       "intro": "Open-source perception weights, multi-sensor autonomous driving datasets, and curated Hub collections synced directly via the Hugging Face API.",
       "navLabel": "Hugging Face",
       "outlineLabel": "Hugging Face Hub",
+      "defaultGroupOpen": "collapsed",
       "showInNav": true,
       "showInOutline": true,
       "hideHiddenProjectRepos": true

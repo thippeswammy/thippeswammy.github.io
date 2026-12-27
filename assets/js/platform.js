@@ -27,7 +27,7 @@
     sections: {
       hero: { module: 'hero', enabled: true, numbered: false, showInNav: false, showInOutline: false },
       activity: { module: 'activity', enabled: true, numbered: false, showHeader: false, navLabel: 'Activity', outlineLabel: 'GitHub Activity', showInNav: true, showInOutline: true },
-      huggingface: { module: 'huggingface', enabled: true, numbered: true, kicker: 'Open Hub', title: 'Hugging Face Hub', navLabel: 'Hugging Face', outlineLabel: 'Hugging Face Hub', showInNav: true, showInOutline: true, hideHiddenProjectRepos: true },
+      huggingface: { module: 'huggingface', enabled: true, numbered: true, kicker: 'Open Hub', title: 'Hugging Face Hub', navLabel: 'Hugging Face', outlineLabel: 'Hugging Face Hub', defaultGroupOpen: 'collapsed', showInNav: true, showInOutline: true, hideHiddenProjectRepos: true },
       experience: { module: 'experience', enabled: true, numbered: true, kicker: 'Career', title: 'Experience', navLabel: 'Experience', outlineLabel: 'Experience', showInNav: true, showInOutline: true },
       'cv-ml': { module: 'project-part', partId: 'cv-ml', enabled: true, numbered: true, kicker: 'Projects', navLabel: 'CV & ML', outlineLabel: 'CV & ML', defaultGroupOpen: 'auto', showInNav: true, showInOutline: true },
       robotics: { module: 'project-part', partId: 'robotics', enabled: true, numbered: true, kicker: 'Projects', navLabel: 'Robotics', outlineLabel: 'Robotics', defaultGroupOpen: 'auto', showInNav: true, showInOutline: true },

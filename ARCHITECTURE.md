@@ -94,4 +94,4 @@ Every section registers with `Portfolio.sections.register(moduleName, { render(c
    - `hf-hub.js` and `cards.js` (certifications) verify every internal `#anchor` against `visibleAnchors` before emitting `"Project Details"` / `"View Project"` buttons. Hidden projects (e.g., `InfratrackAdas` / `#infrastructer` when `showProject: false`) never produce dead links.
 4. **Group defaults (`defaultGroupOpen`)**:
    - Core project groups (`cv-repos`, `slam-repos`, `ros-repos`) use `"auto"` (open on desktop `> 768px`, collapsed on mobile).
-   - `more-work` groups (`embedded`, `software`) default to `"collapsed"` across viewports and auto-open on click or hash deep-link (`#embedded`, `#software`, `#repo-*`).
+   - `more-work` groups (`embedded`, `software`) and `huggingface` groups (`hf-models`, `hf-datasets`, `hf-collections`) default to `"collapsed"` across viewports and auto-open on click, hash deep-link (`#embedded`, `#software`, `#repo-*`, `#hf-models`, `#hf-datasets`, `#hf-collections`), or active top-level filtering/search.
