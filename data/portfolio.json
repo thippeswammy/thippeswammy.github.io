@@ -614,43 +614,21 @@
             "tech": "MATLAB · Simulink · dSPACE SCALEXIO · ControlDesk · CAN · Arduino · Raspberry Pi · HIL / SIL"
           },
           {
-            "name": "Arduino",
-            "url": "https://github.com/thippeswammy/Arduino",
-            "page": "https://thippeswammy.github.io/Arduino/",
-            "desc": "Nine hands-on microcontroller and mechatronics builds spanning 500 kbps MCP2515 CAN bus communication, OpenCV-to-Arduino pan/tilt face tracking, ultrasonic robotics and Arduino IoT Cloud automation.",
+            "name": "Embedded-Electronics",
+            "url": "https://github.com/thippeswammy/Embedded-Electronics",
+            "page": "https://thippeswammy.github.io/Embedded-Electronics/",
+            "desc": "Unified hardware and mechatronics suite spanning 11 embedded builds across 4 tracks: versioned ESP8266 Arduino IoT Cloud irrigation (v1 AgriGuard → v2 SmartWaterManager), YOLOv8/MediaPipe/OpenCV vision-to-Arduino actuation, 500 kbps MCP2515 CAN bus, and ultrasonic robotics—with automated arduino-cli CI verification.",
             "bullets": [
-              "<b>Automotive CAN &amp; CV mechatronics:</b> implemented <b>500 kbps MCP2515 CAN</b> messaging over SPI and a real-time 2-axis <b>OpenCV + PySerial</b> pan/tilt face-tracking servo gimbal.",
-              "<b>Ultrasonic robotics &amp; sensing:</b> built a 4-motor <b>HC-SR04</b> obstacle-avoidance car (Adafruit Motor Shield), ultrasonic object counter and servo actuation controllers.",
-              "<b>IoT automation &amp; peripheral drivers:</b> engineered an <b>Arduino IoT Cloud</b> smart water manager (DHT11, water sensor, relay pump, 16×2 I2C LCD), two-way traffic controller and parallel/I2C LCD interfaces."
+              "<b>IoT &amp; smart agriculture (v1 → v2):</b> evolved an <b>ESP8266 NodeMCU + Arduino IoT Cloud</b> system from v1 (AgriGuard telemetry) to v2 (AgVENTURE SmartWaterManager with 16×2 I2C LCD, active-LOW pump relay, ≤40% auto irrigation and cloud Auto/Manual sync).",
+              "<b>Vision-guided mechatronics (shared MCU layer):</b> <b>YOLOv8</b> fire target locking, HSV flame direction, Haar face tracking and <b>MediaPipe</b> 0–5 finger counting streaming 9600-baud serial commands to 3 deduplicated <b>Arduino Uno</b> sketches (pan/tilt servo gimbal, 8-way directional controller and 5-LED bar).",
+              "<b>Automotive CAN, ultrasonic robotics &amp; circuits:</b> implemented <b>500 kbps MCP2515 CAN</b> over SPI (Arduino Mega), a 4-motor HC-SR04 obstacle-avoidance rover, the <b>Object Entry-Exit and Movement Tracker</b> (dual-HC-SR04 bidirectional occupancy counter), two-way NodeMCU traffic signals and parallel/I2C LCD dashboards—all 12 sketches CI-compiled via <b>arduino-cli</b>."
             ],
             "stats": [
-              { "value": "9 Projects", "label": "C++ MCU & mechatronics" },
-              { "value": "500k CAN", "label": "MCP2515 SPI bus comms" },
-              { "value": "CV + IoT", "label": "OpenCV gimbal & Cloud" }
+              { "value": "11 Builds", "label": "4 tracks · 12 CI sketches" },
+              { "value": "500k CAN + IoT", "label": "MCP2515 & ESP8266 Cloud" },
+              { "value": "Vision → Uno", "label": "YOLOv8 · MediaPipe · CV" }
             ],
-            "tech": "C++ · Arduino · CAN (MCP2515) · SPI / I2C · OpenCV · IoT Cloud"
-          },
-          {
-            "name": "EceProject",
-            "url": "https://github.com/thippeswammy/EceProject",
-            "page": "https://thippeswammy.github.io/EceProject/",
-            "diagram": {
-              "src": "assets/diagrams/eceproject-arch.svg",
-              "title": "EceProject — Six Python Computer Vision to Arduino Uno Hardware Builds",
-              "badge": "OVERVIEW"
-            },
-            "desc": "Small Python computer vision projects (face tracking, fire tracking, finger counting) that send serial commands to an Arduino Uno to move servos or switch LEDs.",
-            "bullets": [
-              "<b>Fire tracking:</b> HSV colour-contour and <b>YOLOv8</b> variants find a flame in the camera frame and send direction commands over serial to <b>Arduino Uno</b> servo sketches.",
-              "<b>Face tracking &amp; finger counting:</b> Haar-cascade face offsets (X/Y) drive pan/tilt servos, and <b>MediaPipe</b> hand landmarks map a raised-finger count to Arduino LEDs.",
-              "<b>Serial control:</b> short letter and X/Y command formats at <b>9600 baud</b>, with the matching Arduino sketches kept in the repo."
-            ],
-            "stats": [
-              { "value": "YOLOv8 + MediaPipe", "label": "fire & finger tracking" },
-              { "value": "Python → Uno", "label": "serial at 9600 baud" },
-              { "value": "3 formats", "label": "serial command styles" }
-            ],
-            "tech": "Python · OpenCV · YOLOv8 · MediaPipe · pyserial · Arduino Uno"
+            "tech": "C++ · Arduino · ESP8266 · CAN (MCP2515) · Arduino IoT Cloud · Python · OpenCV · YOLOv8 · MediaPipe"
           }
         ]
       },

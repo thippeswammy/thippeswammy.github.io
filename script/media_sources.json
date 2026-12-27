@@ -250,7 +250,7 @@
       "items": [
         {
           "type": "video",
-          "source": "local:ORB-SLAM/ORB_SLAM_GITAM_Data_03.webm",
+          "source": "local:ORB-SLAM/01_orb_slam3_gitam_outdoor_loop.mp4",
           "out": "orb_slam3_gitam_outdoor_loop_timelapse.mp4",
           "title": "ORB-SLAM3 Outdoor Campus Loop — Live Map & Feature Tracking (5×)",
           "max_width": 1280,
@@ -263,7 +263,7 @@
         },
         {
           "type": "video",
-          "source": "local:ORB-SLAM/ORB_SLAM_GITAM_Data_01.webm",
+          "source": "local:ORB-SLAM/02_orb_slam3_gitam_corridor_ros2.mp4",
           "out": "orb_slam3_gitam_corridor_ros2_timelapse.mp4",
           "title": "ORB-SLAM3 ROS 2 Indoor-to-Outdoor Monocular Mapping (5×)",
           "max_width": 1280,
@@ -299,7 +299,7 @@
       "items": [
         {
           "type": "video",
-          "repoPath": "assets/demos/hybridnets_city_driving.mp4",
+          "repoPath": "assets/portfolio/hybridnets_city_driving.mp4",
           "poster": "hybridnets_city_driving.poster.webp",
           "title": "04 · HybridNets Multi-Task ONNX — City Driving (Road + Lanes + Vehicles)"
         },
@@ -364,7 +364,7 @@
       "items": [
         {
           "type": "video",
-          "source": "local:Robot-Simulation/robot_simulation.webm",
+          "source": "local:Robot-Simulation/01_diffbot_gazebo_simulation.mp4",
           "out": "diffbot_gazebo_simulation.mp4",
           "title": "ROS 2 Jazzy & Gazebo Differential-Drive Robot Simulation",
           "max_width": 1280,
@@ -372,23 +372,30 @@
         },
         {
           "type": "image",
-          "source": "local:Robot-Simulation/from 2025-10-31 18-40-03.png",
+          "source": "local:Robot-Simulation/02_diffbot_lidar_camera_view.png",
           "out": "diffbot_lidar_camera_view.webp",
           "title": "Gazebo Simulation: Camera Frustum & LiDAR Sensor Rays",
           "fit": "contain"
         },
         {
           "type": "image",
-          "source": "local:Robot-Simulation/from 2025-10-31 18-41-42.png",
+          "source": "local:Robot-Simulation/03_diffbot_urdf_closeup.png",
           "out": "diffbot_urdf_closeup.webp",
           "title": "Differential-Drive Robot URDF Model with LiDAR & Camera",
           "fit": "contain"
         },
         {
           "type": "image",
-          "source": "local:Robot-Simulation/from 2025-10-31 09-48-03.png",
+          "source": "local:Robot-Simulation/04_diffbot_obstacle_world.png",
           "out": "diffbot_obstacle_world.webp",
           "title": "Gazebo Obstacle Cone Course Environment",
+          "fit": "contain"
+        },
+        {
+          "type": "image",
+          "source": "local:Robot-Simulation/05_diffbot_rviz_slam_nav2.png",
+          "out": "diffbot_rviz_slam_nav2.webp",
+          "title": "RViz2 Live 2D SLAM Map, Nav2 Costmap Inflation & Global Path",
           "fit": "contain"
         }
       ]
@@ -557,21 +564,21 @@
         }
       ]
     },
-    "Arduino": {
+    "Embedded-Electronics": {
       "branch": "master",
       "items": [
         {
           "type": "video",
           "source": "local:ultrasonic_sensors/ultrasonic_sensors_video_11.mp4",
-          "out": "ultrasonic_object_counter.mp4",
-          "title": "Ultrasonic Object Entry-Exit Counter Demo (Dual HC-SR04)",
+          "out": "object_entry_exit_tracker.mp4",
+          "title": "Object Entry-Exit and Movement Tracker Demo (Dual HC-SR04)",
           "max_width": 1280
         },
         {
           "type": "image",
           "source": "local:ultrasonic_sensors/ultrasonic_sensors_image_01.jpg",
-          "out": "ultrasonic_hardware_01.webp",
-          "title": "Ultrasonic Object Counter: Dual HC-SR04 Wiring & LED Indicator"
+          "out": "object_entry_exit_hardware.webp",
+          "title": "Object Entry-Exit and Movement Tracker: Dual HC-SR04 Wiring & LED"
         },
         {
           "type": "image",
@@ -605,10 +612,6 @@
           "title": "Automated Light Controller Prototype"
         }
       ]
-    },
-    "EceProject": {
-      "branch": "master",
-      "items": []
     },
     "SpeechCalculator": {
       "branch": "main",
