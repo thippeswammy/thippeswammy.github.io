@@ -1,16 +1,16 @@
 /* Offline-resilient Service Worker for thippeswammy.github.io.
    Strategy:
-   - Network-first with Cache fallback for same-origin HTML, JSON, JS, CSS, and SVG diagrams.
-     Online visitors always receive the freshest deploy immediately; offline reloads work seamlessly.
+   - Network-first with 4s Lie-Fi timeout and Cache fallback for same-origin HTML, JSON, JS, CSS, and SVG diagrams.
+   - Complete offline precache for BOTH index.html and showreel.html (without eagerly bloating install with 489KB activity JSON).
    - Skips non-GET requests, cross-origin API POSTs, and HTTP Range video streams (preserving native 206 streaming). */
 'use strict';
 
-var CACHE_NAME = 'portfolio-shell-v20';
+var CACHE_NAME = 'portfolio-shell-v21';
+var NETWORK_TIMEOUT_MS = 4000;
 var PRECACHE_URLS = [
   './',
   './index.html',
   './showreel.html',
-  './explorer.html',
   './assets/css/tokens.css',
   './assets/css/layout.css',
   './assets/css/activity.css',
@@ -19,6 +19,7 @@ var PRECACHE_URLS = [
   './assets/css/hf-hub.css',
   './assets/css/media-stage.css',
   './assets/css/responsive.css',
+  './assets/css/showreel.css',
   './assets/js/bg-scenes.js',
   './assets/js/link-icons.js',
   './assets/js/fx.js',
@@ -38,10 +39,10 @@ var PRECACHE_URLS = [
   './assets/js/hf-hub.js',
   './assets/js/composer.js',
   './assets/js/app.js',
+  './assets/js/showreel.js',
   './data/portfolio.json',
   './data/layout.json',
   './data/github_live.json',
-  './data/github_activity.json',
   './data/hf_live.json'
 ];
 
@@ -50,7 +51,7 @@ self.addEventListener('install', function (event) {
     caches.open(CACHE_NAME).then(function (cache) {
       return Promise.allSettled(
         PRECACHE_URLS.map(function (url) {
-          return fetch(url, { cache: 'no-cache' }).then(function (res) {
+          return fetch(url).then(function (res) {
             if (res && res.ok) return cache.put(url, res);
           });
         })
@@ -75,6 +76,19 @@ self.addEventListener('activate', function (event) {
   );
 });
 
+function fetchWithTimeout(req, ms) {
+  if (typeof AbortController === 'undefined') return fetch(req);
+  var ctrl = new AbortController();
+  var timer = setTimeout(function () { ctrl.abort(); }, ms);
+  return fetch(req, { signal: ctrl.signal }).then(function (res) {
+    clearTimeout(timer);
+    return res;
+  }, function (err) {
+    clearTimeout(timer);
+    throw err;
+  });
+}
+
 self.addEventListener('fetch', function (event) {
   var req = event.request;
   if (req.method !== 'GET' || req.headers.has('range')) return;
@@ -86,12 +100,12 @@ self.addEventListener('fetch', function (event) {
     return;
   }
 
-  // Only cache same-origin shell, data, diagrams, and contribution snapshots (skip large MP4s)
+  // Only cache same-origin shell, data, diagrams, and contribution snapshots (skip large MP4s & PDFs)
   if (url.origin !== self.location.origin) return;
-  if (/\.mp4($|\?)/i.test(url.pathname)) return;
+  if (/\.(mp4|webm|pdf)($|\?)/i.test(url.pathname)) return;
 
   event.respondWith(
-    fetch(req)
+    fetchWithTimeout(req, NETWORK_TIMEOUT_MS)
       .then(function (res) {
         if (res && res.ok && res.status === 200) {
           var copy = res.clone();
@@ -105,7 +119,9 @@ self.addEventListener('fetch', function (event) {
         return caches.match(req, { ignoreSearch: req.mode === 'navigate' }).then(function (cached) {
           if (cached) return cached;
           if (req.mode === 'navigate') {
-            return caches.match('./index.html');
+            var p = url.pathname;
+            if (p === '/' || p === '/index.html') return caches.match('./index.html');
+            if (p === '/showreel.html') return caches.match('./showreel.html');
           }
           throw new Error('Offline and not in cache');
         });

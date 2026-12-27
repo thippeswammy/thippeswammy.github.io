@@ -1359,21 +1359,44 @@
   }
 
   /* ---------- Boot Showreel Data ---------- */
+  function fetchJsonTimed(url, prePromise, timeoutMs, required) {
+    var ctrl = (!prePromise && typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var timer = null;
+    var p = prePromise || fetch(url, ctrl ? { signal: ctrl.signal } : undefined);
+    var timeoutP = new Promise(function (_, reject) {
+      timer = setTimeout(function () {
+        if (ctrl) { try { ctrl.abort(); } catch (e) {} }
+        reject(new Error('Timeout fetching ' + url));
+      }, timeoutMs || 8000);
+    });
+    return Promise.race([p, timeoutP])
+      .then(function (r) {
+        clearTimeout(timer);
+        if (!r || !r.ok) {
+          if (required) throw new Error('HTTP ' + (r ? r.status : 'error'));
+          return null;
+        }
+        return r.json();
+      })
+      .catch(function (err) {
+        clearTimeout(timer);
+        if (required) throw err;
+        return null;
+      });
+  }
+
   function bootShowreel() {
     var pre = window.__BOOT_FETCH;
     window.__BOOT_FETCH = null;
-    var pPortfolio = (pre && pre[0]) ? pre[0] : fetch('data/portfolio.json');
-    var pLive = (pre && pre[1]) ? pre[1] : fetch('data/github_live.json');
-    var pLayout = (pre && pre[2]) ? pre[2] : fetch('data/layout.json');
 
     Promise.all([
-      pPortfolio.then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }),
-      pLive.then(function (r) { return r.ok ? r.json() : { repos: {} }; }).catch(function () { return { repos: {} }; }),
-      pLayout.then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+      fetchJsonTimed('data/portfolio.json', pre && pre[0], 8000, true),
+      fetchJsonTimed('data/github_live.json', pre && pre[1], 8000, false),
+      fetchJsonTimed('data/layout.json', pre && pre[2], 8000, false)
     ])
       .then(function (res) {
         var portfolio = res[0];
-        var liveData = res[1];
+        var liveData = res[1] || { repos: {} };
         var layoutData = res[2];
         syncShowreelChrome(portfolio, layoutData);
         if (portfolio && portfolio.appearance) {

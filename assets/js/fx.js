@@ -390,12 +390,18 @@
     }
 
     var LOW_POWER = COARSE || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
+    var lastDrawT = 0;
     function startLoop() {
       if (rafId || !visible || !bgEnabled || REDUCED || LOW_POWER) return;
       function tick(t) {
         rafId = 0;
         if (!visible || !bgEnabled || REDUCED || LOW_POWER) return;
-        if (!document.body.classList.contains('lb-open')) frame(t);
+        var isMorphing = curIdx !== nextIdx;
+        var minGap = isMorphing ? 0 : 32; // ~30fps when idle, full 60fps during scene morphs
+        if (!document.body.classList.contains('lb-open') && (t - lastDrawT >= minGap)) {
+          lastDrawT = t;
+          frame(t);
+        }
         rafId = requestAnimationFrame(tick);
       }
       rafId = requestAnimationFrame(tick);
@@ -480,26 +486,33 @@
     document.addEventListener('mouseleave', function () { g.style.opacity = 0; on = false; });
   }
 
-  /* ---------- magnetic buttons + card tilt (event delegation, no per-element listeners) ---------- */
+  /* ---------- magnetic buttons + card tilt (rAF-throttled event delegation) ---------- */
   function startInteractions() {
     if (COARSE || REDUCED) return;
-    var mag = null, tilt = null;
+    var mag = null, tilt = null, fxRaf = 0, lastE = null;
     document.addEventListener('mousemove', function (e) {
-      var b = e.target.closest && e.target.closest('.btn, .swatch, .to-top');
-      if (mag && mag !== b) { mag.style.transform = ''; mag = null; }
-      if (b) {
-        var r = b.getBoundingClientRect();
-        b.style.transform = 'translate(' + ((e.clientX - r.left - r.width / 2) * .22).toFixed(1) + 'px,' + ((e.clientY - r.top - r.height / 2) * .3).toFixed(1) + 'px)';
-        mag = b;
-      }
-      var overMedia = e.target.closest && e.target.closest('.stage, .cinema-lb');
-      var c = overMedia ? null : (e.target.closest && e.target.closest('.feature, .pub, .skill, .job'));
-      if (tilt && tilt !== c) { tilt.style.transform = ''; tilt = null; }
-      if (c) {
-        var q = c.getBoundingClientRect(), px = (e.clientX - q.left) / q.width - .5, py = (e.clientY - q.top) / q.height - .5;
-        c.style.transform = 'perspective(1100px) rotateX(' + (-py * 1.6).toFixed(2) + 'deg) rotateY(' + (px * 2.0).toFixed(2) + 'deg) translateZ(0)';
-        tilt = c;
-      }
+      lastE = e;
+      if (fxRaf) return;
+      fxRaf = requestAnimationFrame(function () {
+        fxRaf = 0;
+        var ev = lastE;
+        if (!ev || !ev.target || !ev.target.closest) return;
+        var b = ev.target.closest('.btn, .swatch, .to-top');
+        if (mag && mag !== b) { mag.style.transform = ''; mag = null; }
+        if (b) {
+          var r = b.getBoundingClientRect();
+          b.style.transform = 'translate(' + ((ev.clientX - r.left - r.width / 2) * .22).toFixed(1) + 'px,' + ((ev.clientY - r.top - r.height / 2) * .3).toFixed(1) + 'px)';
+          mag = b;
+        }
+        var overMedia = ev.target.closest('.stage, .cinema-lb');
+        var c = overMedia ? null : ev.target.closest('.feature, .pub, .skill, .job');
+        if (tilt && tilt !== c) { tilt.style.transform = ''; tilt = null; }
+        if (c) {
+          var q = c.getBoundingClientRect(), px = (ev.clientX - q.left) / q.width - .5, py = (ev.clientY - q.top) / q.height - .5;
+          c.style.transform = 'perspective(1100px) rotateX(' + (-py * 1.6).toFixed(2) + 'deg) rotateY(' + (px * 2.0).toFixed(2) + 'deg) translateZ(0)';
+          tilt = c;
+        }
+      });
     }, { passive: true });
     document.addEventListener('mouseleave', function () { if (mag) mag.style.transform = ''; if (tilt) tilt.style.transform = ''; });
   }

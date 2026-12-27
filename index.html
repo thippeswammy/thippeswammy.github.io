@@ -38,7 +38,7 @@
 
   <script>
     if (window.fetch) {
-      window.__BOOT_FETCH = [fetch('data/portfolio.json'), fetch('data/github_live.json'), fetch('data/github_activity.json'), fetch('data/hf_live.json'), fetch('data/layout.json')];
+      window.__BOOT_FETCH = [fetch('data/portfolio.json'), fetch('data/github_live.json'), fetch('data/hf_live.json'), fetch('data/layout.json')];
     }
   </script>
   <script type="application/ld+json">
@@ -115,7 +115,7 @@
   <script defer src="assets/js/composer.js"></script>
   <script defer src="assets/js/app.js"></script>
   <script>
-    if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+    if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && window.self === window.top) {
       window.addEventListener('load', function () {
         navigator.serviceWorker.register('sw.js').catch(function () {});
       });
